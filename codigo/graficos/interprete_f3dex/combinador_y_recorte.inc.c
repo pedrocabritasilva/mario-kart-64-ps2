@@ -688,7 +688,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         u32 c = St.color_relleno >> 16;
         u8 r = ((c >> 11) & 0x1F) << 3, g = ((c >> 6) & 0x1F) << 3, b = ((c >> 1) & 0x1F) << 3;
 
-        gs_fill_rect((int) ws_x(ulx), (int) (uly * GS_HEIGHT / 240.0f), (int) ws_x(lrx), (int) (lry * GS_HEIGHT / 240.0f), r,
+        gs_fill_rect((int) ws_x(ulx), (int) (uly * GS_HEIGHT / 240.0f), (int) ws_x(lrx), (int) ((lry * GS_HEIGHT + 239.0f) / 240.0f), r,
                      g, b);
     } else {
         /* 1/2 ciclos: color del combinador (fundidos, cajas del HUD). */

@@ -200,7 +200,7 @@ static void tmem_invalidar_vram(void);
 void tmem_empezar_frame(void)
 {
     if (gs_take_lost_uploads()) {
-        tmem_invalidar_vram();
+        tmem_invalidar_vram(); renglones_atlas = 0; ci_tbp = 0; renglones_atlas = 0; ci_tbp = 0;
     }
     if (renglones_atlas == 0) {
         u32 base = gs_vram_texture_start();

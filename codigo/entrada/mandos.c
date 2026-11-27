@@ -12,6 +12,7 @@
 #include "entrada/vibracion.h"
 #include "graficos/interprete_f3dex.h"
 #include "graficos/menu_video_ps2.h"
+#include "graficos/menu_video_ps2.h"
 #include "depuracion/guiones_prueba.h"
 #ifdef SMK64_MEDIDOR
 #include "depuracion/medidor_rendimiento.h"
@@ -264,6 +265,7 @@ static void mover_motores(int puerto, int ranura, u8 pequeno, u8 grande)
     }
 }
 
+static u32 pad_crudos_p1 = 0;
 void leer_mandos_ps2(void)
 {
     int jugador;
@@ -292,7 +294,7 @@ void leer_mandos_ps2(void)
         if (padman_ok) {
             mover_motores(puerto, ranura, vib_pequeno[jugador], vib_grande[jugador]);
         }
-        if (jugador == 0) {
+        if (jugador == 0) { pad_crudos_p1 = crudos;
             /* R3 solo (sin L3, que con R3 es el medidor): 60 FPS si/no. */
             static u32 ant_r3;
             u32 r3 = (crudos & (PAD_R3 | PAD_L3)) == PAD_R3;
@@ -310,7 +312,7 @@ void leer_mandos_ps2(void)
 #endif
         }
     }
-    if (guion_prueba_activo()) {
+    ps2_video_menu_input(pad_crudos_p1); if (ps2_video_menu_is_open()) { memset(&s_rellenos, 0, sizeof(OSContPad)); } if (guion_prueba_activo()) {
         avanzar_guion_prueba(s_rellenos); /* el guion sustituye a los mandos */
     }
 }
