@@ -595,9 +595,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     (void) voltear;
 
     memset(&a, 0, sizeof(a));
-    if (lrx >= 319.5f && s1 > 1.0f) s1 -= 0.5f;
-    int full_ws = (!smk64_menu_ws_centered || ws_widen == 1.0f);
-    a.x = full_ws ? ws_x(ulx) : ((ws_widen == 1.0f) ? (ulx * gs_scale_x) : (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x));
+    a.x = (smk64_menu_ws_centered && ws_widen != 1.0f) ? (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x) : ws_x(ulx);
     a.y = uly * gs_scale_y;
     a.z = 0;
     a.q = 1.0f;
@@ -607,7 +605,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
     a.fog = 255;
     b = a;
-    b.x = full_ws ? ws_x(lrx) : ((ws_widen == 1.0f) ? (lrx * gs_scale_x) : (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x));
+    b.x = (smk64_menu_ws_centered && ws_widen != 1.0f) ? (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x) : ws_x(lrx);
     b.y = lry * gs_scale_y;
     if (St.valido_tex) {
         float mitad = 0.0f;
@@ -690,7 +688,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         u32 c = St.color_relleno >> 16;
         u8 r = ((c >> 11) & 0x1F) << 3, g = ((c >> 6) & 0x1F) << 3, b = ((c >> 1) & 0x1F) << 3;
 
-        gs_fill_rect((int) ws_x(ulx), (int) (uly * GS_HEIGHT / 240.0f), (int) ws_x(lrx), (int) ((lry * GS_HEIGHT + 239.0f) / 240.0f), r,
+        gs_fill_rect((int) ws_x(ulx), (int) (uly * GS_HEIGHT / 240.0f), (int) ws_x(lrx), (int) (lry * GS_HEIGHT / 240.0f), r,
                      g, b);
     } else {
         /* 1/2 ciclos: color del combinador (fundidos, cajas del HUD). */

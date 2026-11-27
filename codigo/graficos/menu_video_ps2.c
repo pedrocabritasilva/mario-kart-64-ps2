@@ -90,11 +90,10 @@ void ps2_video_menu_input(u32 raw_buttons) {
 }
 static void refresh_menu_text(void) {
     static const char *names[GS_NUM_VIDEO_MODES] = { "240P (320X224)", "480I (704X452)", "480P (704X452)", "720P (1280X720)", "1080I (1920X1080)" };
-    int active = gs_get_video_mode(), interp = ps2_gfx_interp_activado(), i; char line[TEXTO_COLUMNAS + 1];
+    int active = gs_get_video_mode(), interp = ps2_gfx_interp_activado(), mm = ps2_meter_get_mode(), i; char line[TEXTO_COLUMNAS + 1];
     if (!tex_initialized) { memset(&menu_tex, 0, sizeof(menu_tex)); menu_tex.vram = gs_vram_video_menu(); tex_initialized = 1; }
     texto_limpiar(&menu_tex);
     texto_escribir_linea(&menu_tex, 0, "  MARIO KART 64 - VIDEO OPTIONS", TEXTO_AMARILLO);
-    texto_escribir_linea(&menu_tex, 1, "  -----------------------------", TEXTO_BLANCO);
     if (confirm_timer > 0) {
         int sec = (confirm_timer + 59) / 60;
         texto_escribir_linea(&menu_tex, 3, "  KEEP THESE VIDEO SETTINGS?", TEXTO_AMARILLO);
@@ -106,19 +105,19 @@ static void refresh_menu_text(void) {
     for (i = 0; i < GS_NUM_VIDEO_MODES; i++) {
         u32 col = (cursor == i) ? TEXTO_AMARILLO : ((active == i) ? TEXTO_VERDE : TEXTO_BLANCO);
         snprintf(line, sizeof(line), " %s %s%s", (cursor == i) ? ">" : " ", names[i], (active == i) ? " [ACTIVE]" : "");
-        texto_escribir_linea(&menu_tex, 2 + i, line, col);
+        texto_escribir_linea(&menu_tex, 1 + i, line, col);
     }
-    snprintf(line, sizeof(line), " %s WIDESCREEN: %s", (cursor == ITEM_WIDESCREEN) ? ">" : " ", smk64_widescreen ? "ON (16:9)" : "OFF (4:3)");
-    texto_escribir_linea(&menu_tex, 7, line, (cursor == ITEM_WIDESCREEN) ? TEXTO_AMARILLO : (smk64_widescreen ? TEXTO_VERDE : TEXTO_BLANCO));
-    snprintf(line, sizeof(line), " %s MENU WS:    %s", (cursor == ITEM_MENU_WS) ? ">" : " ", smk64_menu_ws_centered ? "CENTERED" : "FULL");
-    texto_escribir_linea(&menu_tex, 8, line, (cursor == ITEM_MENU_WS) ? TEXTO_AMARILLO : TEXTO_BLANCO);
-    snprintf(line, sizeof(line), " %s 60 FPS:     %s", (cursor == ITEM_60FPS) ? ">" : " ", interp ? "ON" : "OFF");
-    texto_escribir_linea(&menu_tex, 9, line, (cursor == ITEM_60FPS) ? TEXTO_AMARILLO : (interp ? TEXTO_VERDE : TEXTO_BLANCO));
-    snprintf(line, sizeof(line), " %%s FPS HUD:    %%s", (cursor == ITEM_FPS_HUD) ? ">" : " ", (ps2_meter_get_mode() == 1) ? "ON" : "OFF");
-    texto_escribir_linea(&menu_tex, 10, line, (cursor == ITEM_FPS_HUD) ? TEXTO_AMARILLO : ((ps2_meter_get_mode() == 1) ? TEXTO_VERDE : TEXTO_BLANCO));
-    snprintf(line, sizeof(line), " %%s DEBUG METER:%%s", (cursor == ITEM_DEBUG_METER) ? ">" : " ", (ps2_meter_get_mode() == 2) ? "ON" : "OFF");
-    texto_escribir_linea(&menu_tex, 11, line, (cursor == ITEM_DEBUG_METER) ? TEXTO_AMARILLO : ((ps2_meter_get_mode() == 2) ? TEXTO_VERDE : TEXTO_BLANCO));
-    texto_escribir_linea(&menu_tex, 13, "  [X] APPLY    [O] CLOSE", TEXTO_BLANCO);
+    snprintf(line, sizeof(line), " %s WIDESCREEN:  %s", (cursor == ITEM_WIDESCREEN) ? ">" : " ", smk64_widescreen ? "ON (16:9)" : "OFF (4:3)");
+    texto_escribir_linea(&menu_tex, 6, line, (cursor == ITEM_WIDESCREEN) ? TEXTO_AMARILLO : (smk64_widescreen ? TEXTO_VERDE : TEXTO_BLANCO));
+    snprintf(line, sizeof(line), " %s MENU WS:     %s", (cursor == ITEM_MENU_WS) ? ">" : " ", smk64_menu_ws_centered ? "CENTERED" : "FULL");
+    texto_escribir_linea(&menu_tex, 7, line, (cursor == ITEM_MENU_WS) ? TEXTO_AMARILLO : TEXTO_BLANCO);
+    snprintf(line, sizeof(line), " %s 60 FPS:      %s", (cursor == ITEM_60FPS) ? ">" : " ", interp ? "ON" : "OFF");
+    texto_escribir_linea(&menu_tex, 8, line, (cursor == ITEM_60FPS) ? TEXTO_AMARILLO : (interp ? TEXTO_VERDE : TEXTO_BLANCO));
+    snprintf(line, sizeof(line), " %s FPS HUD:     %s", (cursor == ITEM_FPS_HUD) ? ">" : " ", (mm == 1) ? "ON" : "OFF");
+    texto_escribir_linea(&menu_tex, 9, line, (cursor == ITEM_FPS_HUD) ? TEXTO_AMARILLO : ((mm == 1) ? TEXTO_VERDE : TEXTO_BLANCO));
+    snprintf(line, sizeof(line), " %s DEBUG METER: %s", (cursor == ITEM_DEBUG_METER) ? ">" : " ", (mm == 2) ? "ON" : "OFF");
+    texto_escribir_linea(&menu_tex, 10, line, (cursor == ITEM_DEBUG_METER) ? TEXTO_AMARILLO : ((mm == 2) ? TEXTO_VERDE : TEXTO_BLANCO));
+    texto_escribir_linea(&menu_tex, 11, "  [X] APPLY     [O] CLOSE", TEXTO_BLANCO);
     text_dirty = 0;
 }
 static void draw_mk64_frame(float x, float y, float w, float h) {
@@ -131,7 +130,7 @@ static void draw_mk64_frame(float x, float y, float w, float h) {
     a.x = x; a.y = y; b.x = x + w; b.y = y + h; a.r=b.r=0x08; a.g=b.g=0x10; a.b=b.b=0x28; a.a=b.a=0x72; gs_sprite(&a, &b);
 }
 void ps2_video_menu_draw(void) {
-    int lines = 14; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
+    int lines = 12; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
     if (!menu_open) return;
     if (text_dirty || !tex_initialized) refresh_menu_text();
     if (menu_tex.pendiente_subir) { gs_upload_texture(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, menu_tex.pixeles, TEXTO_ANCHO_TEXTURA, TEXTO_ALTO_TEXTURA); menu_tex.pendiente_subir = 0; }

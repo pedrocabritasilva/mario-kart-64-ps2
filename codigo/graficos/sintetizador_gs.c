@@ -492,14 +492,13 @@ void gs_init(void)
     s_gs->ZBuffering = hires ? GS_SETTING_OFF : GS_SETTING_ON;
     s_gs->DoubleBuffering = hires ? GS_SETTING_OFF : GS_SETTING_ON;
     s_gs->PrimAlphaEnable = GS_SETTING_ON;
-    s_gs->Dithering = GS_SETTING_OFF;
+    s_gs->Dithering = GS_SETTING_ON;
 
     dmaKit_init(D_CTRL_RELE_OFF, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_STD_OFF, D_CTRL_RCYC_8,
                 1 << DMA_CHANNEL_GIF);
     dmaKit_chan_init(DMA_CHANNEL_GIF);
-    gsKit_vram_clear(s_gs);
     gsKit_init_screen(s_gs);
-    gsKit_mode_switch(s_gs, GS_ONESHOT); VSync(0);
+    gsKit_mode_switch(s_gs, GS_ONESHOT);
     gsKit_queue_exec(s_gs);
     if (hires) {
         hires_init();
@@ -1801,7 +1800,7 @@ void gs_upload_image(u32 tbp, u32 tbw, u32 psm, u32 x, u32 y, const void *pixels
 
 int gs_get_video_mode(void) { return current_video_mode; }
 void gs_request_video_mode(int mode) { if (mode >= 0 && mode < GS_NUM_VIDEO_MODES && mode != current_video_mode) pending_video_mode = mode; }
-u32 gs_vram_video_menu(void) { return ((s_gs->CurrentPointer + 8191) & ~8191u); }
+u32 gs_vram_video_menu(void) { return gs_vram_texture_start() - (256 * 128 * 4); }
 int gs_apply_pending_video_mode(void) {
     int mode = pending_video_mode, i;
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;
@@ -1811,6 +1810,6 @@ int gs_apply_pending_video_mode(void) {
     wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
-    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } GsPutIMR(0xFF00); DisableIntc(INTC_GS); *(volatile u64 *)0x12001000 = 0x200; *(volatile u64 *)0x12001000 = 0xFF; __asm__ __volatile__("sync.l" ::: "memory");
-    state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); uploads_lost = 1; return 1;
+    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory");
+    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); uploads_lost = 1; return 1;
 }

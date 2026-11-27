@@ -65,7 +65,7 @@ typedef struct {
 extern s32 estado_juego;
 
 static int iniciado;
-static int modo_panel = PANEL_COMPLETO;
+static int modo_panel = PANEL_OCULTO;
 static u32 botones_anteriores;
 static s32 escena_anterior = -1;
 static int reiniciar_pendiente;
@@ -276,30 +276,30 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     }
     texto_rendimiento = 1;
 
-    snprintf(t1, sizeof(t1), "%u.%02u", (unsigned) (fps / 100), (unsigned) (fps % 100));
+    extern int ps2_gfx_interp_activado(void); u32 disp_fps = ps2_gfx_interp_activado() ? (fps * 2) : fps; snprintf(t1, sizeof(t1), "%u.%02u", (unsigned) (disp_fps / 100), (unsigned) (disp_fps % 100));
     snprintf(t2, sizeof(t2), "%u.%u", (unsigned) (a->fps_minimo / 100), (unsigned) (a->fps_minimo % 100 / 10));
     snprintf(t3, sizeof(t3), "%u.%u", (unsigned) (a->fps_maximo / 100), (unsigned) (a->fps_maximo % 100 / 10));
     snprintf(t4, sizeof(t4), "%u.%u", (unsigned) (fps_promedio / 100), (unsigned) (fps_promedio % 100 / 10));
     if (a->ventanas_cerradas <= 1) {
-        snprintf(linea, sizeof(linea), "FPS %s  MIN -  MAX -  PROM -", t1);
+        snprintf(linea, sizeof(linea), "FPS %s  MIN -  MAX -  AVG -", t1);
     } else {
-        snprintf(linea, sizeof(linea), "FPS %s MIN %s MAX %s PROM %s", t1, t2, t3, t4);
+        snprintf(linea, sizeof(linea), "FPS %s MIN %s MAX %s AVG %s", t1, t2, t3, t4);
     }
     texto_escribir_linea(&texto, 0, linea, color_fps(fps));
 
     decimas(t1, sizeof(t1), ciclos_a_decimas_ms(transcurrido, frames));
     decimas(t2, sizeof(t2), ciclos_a_decimas_ms(v->periodo_maximo, 1));
-    snprintf(linea, sizeof(linea), "FRAME %s MS  PICO %s  CPU %u%%", t1, t2, (unsigned) pct_cpu);
+    snprintf(linea, sizeof(linea), "FRAME %s MS  PEAK %s  CPU %u%%", t1, t2, (unsigned) pct_cpu);
     texto_escribir_linea(&texto, 1, linea, pct_cpu >= 90 ? TEXTO_AMARILLO : TEXTO_BLANCO);
 
     decimas(t1, sizeof(t1), ciclos_a_decimas_ms(v->render_ciclos, frames));
     decimas(t2, sizeof(t2), ciclos_a_decimas_ms(v->ciclos_audio, frames));
     decimas(t3, sizeof(t3), ciclos_a_decimas_ms(v->ciclos_espera_gs, frames));
     decimas(t4, sizeof(t4), ciclos_a_decimas_ms(v->ciclos_espera_dma, frames));
-    snprintf(linea, sizeof(linea), "MS/F REND %s AUD %s GS %s DMA %s", t1, t2, t3, t4);
+    snprintf(linea, sizeof(linea), "MS/F GFX %s AUD %s GS %s DMA %s", t1, t2, t3, t4);
     texto_escribir_linea(&texto, 2, linea, TEXTO_BLANCO);
 
-    snprintf(linea, sizeof(linea), "CPU%% VIDEO %u JUEGO %u AUDIO %u LIBRE %u", (unsigned) pct_video,
+    snprintf(linea, sizeof(linea), "CPU%% VIDEO %u GAME %u AUDIO %u IDLE %u", (unsigned) pct_video,
              (unsigned) pct_juego, (unsigned) pct_audio, (unsigned) pct_libre);
     texto_escribir_linea(&texto, 3, linea, pct_libre < 10 ? TEXTO_AMARILLO : TEXTO_BLANCO);
 
@@ -359,7 +359,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     decimas(t1, sizeof(t1), ciclos_a_decimas_ms(ciclos_seccion(JUEGO_PROF), frames));
     decimas(t2, sizeof(t2), ciclos_a_decimas_ms(ciclos_seccion(PROF_AUDIOGAME), frames));
     decimas(t3, sizeof(t3), ciclos_a_decimas_ms(ciclos_seccion(PROF_DL), frames));
-    snprintf(linea, sizeof(linea), "JUEGO %s AUDJ %s DL %s", t1, t2, t3);
+    snprintf(linea, sizeof(linea), "GAME %s AUDJ %s DL %s", t1, t2, t3);
     texto_escribir_linea(&texto, 10, linea, TEXTO_BLANCO);
 
     {
