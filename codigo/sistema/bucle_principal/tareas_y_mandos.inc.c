@@ -581,7 +581,7 @@ void bucle_logica_carrera(void) {
         case MODO_PANTALLA_1P:
             pasos_por_frame = 2;
             bucle_repeticiones();
-            if (juego_en_pausa == 0) {
+            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
                 for (i = 0; i < pasos_por_frame; i++) {
                     if (dato_8015011E) {
                         temporizador_circuito += ITER_TEMPORIZADOR_CIRCUITO;
@@ -646,7 +646,7 @@ void bucle_logica_carrera(void) {
 #ifdef TARGET_PS2
             pasos_por_frame = ps2_ritmo_pasos(pasos_por_frame);
 #endif
-            if (juego_en_pausa == 0) {
+            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
                 for (i = 0; i < pasos_por_frame; i++) {
                     if (dato_8015011E != 0) {
                         temporizador_circuito += ITER_TEMPORIZADOR_CIRCUITO;
@@ -695,7 +695,7 @@ void bucle_logica_carrera(void) {
             pasos_por_frame = ps2_ritmo_pasos(pasos_por_frame);
 #endif
 
-            if (juego_en_pausa == 0) {
+            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
                 for (i = 0; i < pasos_por_frame; i++) {
                     if (dato_8015011E != 0) {
                         temporizador_circuito += ITER_TEMPORIZADOR_CIRCUITO;
@@ -765,7 +765,7 @@ void bucle_logica_carrera(void) {
 #ifdef TARGET_PS2
             pasos_por_frame = ps2_ritmo_pasos(pasos_por_frame);
 #endif
-            if (juego_en_pausa == 0) {
+            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
                 for (i = 0; i < pasos_por_frame; i++) {
                     if (dato_8015011E != 0) {
                         temporizador_circuito += ITER_TEMPORIZADOR_CIRCUITO;

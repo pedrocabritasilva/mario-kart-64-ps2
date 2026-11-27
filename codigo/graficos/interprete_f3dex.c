@@ -13,6 +13,7 @@
 #include "sistema/sistema_ps2.h"
 #include "graficos/memoria_texturas.h"
 #include "graficos/pantallas_gigantes.h"
+#include "graficos/menu_video_ps2.h"
 #include "sistema/perfilado.h"
 #include "sistema/cronometro_fases.h"
 #include <juego/definiciones.h>

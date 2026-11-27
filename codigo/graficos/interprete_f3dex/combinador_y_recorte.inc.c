@@ -595,7 +595,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     (void) voltear;
 
     memset(&a, 0, sizeof(a));
-    a.x = ws_x(ulx);
+    a.x = (ws_widen == 1.0f) ? (ulx * gs_scale_x) : ((estado_juego == FINAL && ulx < 160.0f && lrx <= 160.0f) ? (GS_WIDTH * 0.25f + (ulx - 80.0f) * ws_scale_x) : ((estado_juego == FINAL && ulx >= 160.0f) ? (GS_WIDTH * 0.75f + (ulx - 240.0f) * ws_scale_x) : (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x)));
     a.y = uly * gs_scale_y;
     a.z = 0;
     a.q = 1.0f;
@@ -605,7 +605,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
     a.fog = 255;
     b = a;
-    b.x = ws_x(lrx);
+    b.x = (ws_widen == 1.0f) ? (lrx * gs_scale_x) : ((estado_juego == FINAL && ulx < 160.0f && lrx <= 160.0f) ? (GS_WIDTH * 0.25f + (lrx - 80.0f) * ws_scale_x) : ((estado_juego == FINAL && ulx >= 160.0f) ? (GS_WIDTH * 0.75f + (lrx - 240.0f) * ws_scale_x) : (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x)));
     b.y = lry * gs_scale_y;
     if (St.valido_tex) {
         float mitad = 0.0f;
@@ -705,7 +705,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
     rv.r = rv.g = rv.b = rv.a = 0;
         a_vertice_recorte(&rv, &cv);
         memset(&a, 0, sizeof(a));
-        a.x = ws_x(ulx);
+        a.x = (ws_widen == 1.0f) ? (ulx * gs_scale_x) : ((estado_juego == FINAL && ulx < 160.0f && lrx <= 160.0f) ? (GS_WIDTH * 0.25f + (ulx - 80.0f) * ws_scale_x) : ((estado_juego == FINAL && ulx >= 160.0f) ? (GS_WIDTH * 0.75f + (ulx - 240.0f) * ws_scale_x) : (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x)));
         a.y = uly * gs_scale_y;
         a.q = 1.0f;
         a.r = limitar_u8(cv.r);
@@ -714,7 +714,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
         a.fog = 255;
         bb = a;
-        bb.x = ws_x(lrx);
+        bb.x = (ws_widen == 1.0f) ? (lrx * gs_scale_x) : ((estado_juego == FINAL && ulx < 160.0f && lrx <= 160.0f) ? (GS_WIDTH * 0.25f + (lrx - 80.0f) * ws_scale_x) : ((estado_juego == FINAL && ulx >= 160.0f) ? (GS_WIDTH * 0.75f + (lrx - 240.0f) * ws_scale_x) : (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x)));
         bb.y = lry * gs_scale_y;
         gs_sprite(&a, &bb);
     }

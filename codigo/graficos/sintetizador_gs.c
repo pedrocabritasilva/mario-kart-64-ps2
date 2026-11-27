@@ -95,6 +95,8 @@ static const struct VideoMode video_modes[GS_NUM_VIDEO_MODES] = {
     { "1080i", GS_MODE_DTV_1080I, GS_INTERLACED,    GS_FRAME, 1920, 540, 1 },
 };
 
+static int current_video_mode = GS_VIDEO_MODE;
+static volatile int pending_video_mode = -1;
 static const struct VideoMode *video_mode = &video_modes[GS_VIDEO_MODE];
 int gs_width, gs_height;
 float gs_scale_x, gs_scale_y;
@@ -106,6 +108,7 @@ int gs_set_video_mode(int mode)
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES || s_gs != NULL) {
         return 0;
     }
+    current_video_mode = mode;
     video_mode = &video_modes[mode];
     return 1;
 }
@@ -387,17 +390,17 @@ u64 gs_zbuf_value(int write_enable)
 /* The meter panel sits right after the Z-buffer */
 u32 gs_vram_meter(void)
 {
-    return (s_gs->CurrentPointer + 8191) & ~8191u;
+    return ((s_gs->CurrentPointer + 8191) & ~8191u) + (256 * 128 * 4);
 }
 
 u32 gs_vram_texture_start(void)
 {
-    return gs_vram_meter() + MEDIDOR_VRAM_BYTES;
+    return gs_vram_meter() + MEDIDOR_VRAM_BYTES + (256 * 128 * 4);
 }
 #else
 u32 gs_vram_texture_start(void)
 {
-    return (s_gs->CurrentPointer + 8191) & ~8191u;
+    return ((s_gs->CurrentPointer + 8191) & ~8191u) + (256 * 128 * 4);
 }
 #endif
 
@@ -1269,7 +1272,7 @@ void gs_apply_state(const GsState *st)
         n += 2;
     }
     ad(GSR_FOGCOL, st->fogcol);
-    ad(GSR_DTHE, st->dither ? 1 : 0);
+    ad(GSR_DTHE, 0);
     n += 2;
     if (st->textured) {
         ad(GSR_TEX0_1, st->tex0);
@@ -1792,4 +1795,20 @@ void gs_upload_image(u32 tbp, u32 tbw, u32 psm, u32 x, u32 y, const void *pixels
     capture_append(cur - (qwc + 8), qwc + 8);
     gs_stats.uploads++;
     gs_stats.upload_bytes += qwc * 16;
+}
+
+int gs_get_video_mode(void) { return current_video_mode; }
+void gs_request_video_mode(int mode) { if (mode >= 0 && mode < GS_NUM_VIDEO_MODES && mode != current_video_mode) pending_video_mode = mode; }
+u32 gs_vram_video_menu(void) { return gs_vram_texture_start() - (256 * 128 * 4); }
+int gs_apply_pending_video_mode(void) {
+    int mode = pending_video_mode, i;
+    if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;
+    pending_video_mode = -1;
+    if (mode == current_video_mode) return 0;
+    if (hires) { hires_paused = 1; DI(); GsPutIMR(GsGetIMR() | 0x0400); DisableIntc(INTC_GS); RemoveIntcHandler(INTC_GS, band_gs_interrupt); EI(); }
+    wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
+    if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
+    if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
+    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory");
+    state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); uploads_lost = 1; return 1;
 }

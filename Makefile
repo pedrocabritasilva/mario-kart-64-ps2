@@ -70,7 +70,7 @@ endif
 # Panel de rendimiento en pantalla (L3 + R3)
 MEDIDOR ?= $(if $(filter 1,$(DEV)),0,$(DEBUG))
 ifeq ($(MEDIDOR),1)
-  EXTRA_SRC += codigo/depuracion/medidor_rendimiento.c codigo/depuracion/texto_pantalla.c \
+  EXTRA_SRC += codigo/depuracion/medidor_rendimiento.c \
                codigo/depuracion/estadisticas_memoria.c
   DEFINES += -DSMK64_MEDIDOR=1
 endif
@@ -160,7 +160,7 @@ PS2_SRC := \
   codigo/sistema/retrazo_vertical.c codigo/sistema/ritmo_fisica.c codigo/sistema/carga_rom.c \
   codigo/sistema/tareas_rsp.c codigo/depuracion/muestreo_cpu.c codigo/sistema/guardado_ps2.c \
   codigo/sistema/segmentos.c codigo/sistema/doble_precision.c codigo/sistema/cronometro_fases.c \
-  codigo/graficos/memoria_texturas.c codigo/graficos/pantallas_gigantes.c \
+  codigo/graficos/memoria_texturas.c codigo/graficos/pantallas_gigantes.c codigo/graficos/menu_video_ps2.c codigo/depuracion/texto_pantalla.c \
   codigo/carrera/ia/caminos_vehiculos.c \
   codigo/sistema/descompresion_tkmk00.c codigo/sistema/descompresion_mio0.c $(EXTRA_SRC)
 

@@ -23,6 +23,9 @@ enum {
 /* Only before gs_init: the VRAM layout (framebuffers, texture atlas) is fixed after that.
    Returns 0 if the mode is out of range or the GS is already initialised. */
 int gs_set_video_mode(int mode);
+int gs_get_video_mode(void);
+void gs_request_video_mode(int mode);
+int gs_apply_pending_video_mode(void);
 /* 1 in 720p/1080i (banded multi-pass rendering), valid after gs_init */
 int gs_hires(void);
 /* Hires: 0 if an upload of this size would go over this frame's upload budget (every band pass
@@ -111,6 +114,7 @@ void gs_fill_rect(int x0, int y0, int x1, int y1, u8 r, u8 g, u8 b);
 
 /* Initial framebuffer/zbuffer register for gs_apply_state. */
 u64 gs_zbuf_value(int write_enable);
+u32 gs_vram_video_menu(void);
 u32 gs_vram_texture_start(void);
 u32 gs_vram_texture_end(void);
 #ifdef SMK64_MEDIDOR

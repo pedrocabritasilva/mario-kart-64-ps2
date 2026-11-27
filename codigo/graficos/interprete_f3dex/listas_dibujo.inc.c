@@ -1,3 +1,4 @@
+static void update_ps2_screen_params(void);
 // Listas dibujo
 
 #ifdef SMK64_DEV
@@ -392,14 +393,16 @@ void inicializar_renderizador(void)
     St.mirada[1][1] = 127;
     gs_init();
     /* 720p and 1080i are 16:9 */
-    ws_widen = (SMK64_WIDESCREEN && gs_hires()) ? (16.0f / 9.0f) / (4.0f / 3.0f) : 1.0f;
-    ws_scale_x = gs_scale_x / ws_widen;
+    update_ps2_screen_params();
+    
     /* y: viewports are at most the screen height, centred at most H/2 from the top; hires bands
        shift window y up by under H, so y within -(2040 - H) .. 2040 is safe both ways */
     guardia_y = (GUARDIA_VENTANA_MAX - GS_HEIGHT) / (GS_HEIGHT / 2) + 1.0f;
     guardia_y = guardia_y > GUARDIA_MAX ? GUARDIA_MAX : guardia_y;
     tmem_inicializar();
 }
+
+static void update_ps2_screen_params(void) { ws_widen = smk64_widescreen ? ((16.0f / 9.0f) / (4.0f / 3.0f)) : 1.0f; ws_scale_x = gs_scale_x / ws_widen;  guardia_y = (GUARDIA_VENTANA_MAX - GS_HEIGHT) / (GS_HEIGHT / 2) + 1.0f; guardia_y = guardia_y > GUARDIA_MAX ? GUARDIA_MAX : guardia_y; }
 
 static void reiniciar_estado_rsp(void)
 {
@@ -425,6 +428,7 @@ static void reiniciar_estado_rsp(void)
     St.vp_trans[0] = 160.0f;
     St.vp_trans[1] = 120.0f;
     St.vp_trans[2] = 511.0f;
+    update_ps2_screen_params();
     ws_viewport();
     St.tijera[0] = 0;
     St.tijera[1] = 0;

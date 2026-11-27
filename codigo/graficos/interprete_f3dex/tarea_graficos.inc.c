@@ -25,7 +25,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         ultimo_vblank_tarea = vb;
     }
     s_disp = gs_displayed_buffer();
-    candidato = candidato_interp();
+    candidato = ps2_video_menu_is_open() ? 0 : candidato_interp();
     interp_planned = interp_decide();
     serie_tarea++;
 
@@ -101,8 +101,10 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #ifdef SMK64_MEDIDOR
     medidor_dibujar();
 #endif
+    ps2_video_menu_draw();
     gs_finish_packet(negro);
     gs_set_overflow_hook(NULL);
+    if (gs_apply_pending_video_mode()) { reiniciar_pantallas_gigantes(); ps2_tmem_estatico_rango(NULL, 0); ps2_video_menu_invalidate_texture(); update_ps2_screen_params(); }
     gs_capture_uploads(0);
     s_recording = 0;
     if (desborde_descarte) {
@@ -139,7 +141,8 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #ifdef SMK64_MEDIDOR
         medidor_dibujar();
 #endif
-        gs_finish_packet(negro);
+        ps2_video_menu_draw();
+    gs_finish_packet(negro);
         if (tmem_pasada_fallido() || interp_abort || gs_packet_failed(GS_PACKET_INTERP) || pos_descarte != cantidad_descarte) {
             interp_planned = 0;
             interp_salteado++;

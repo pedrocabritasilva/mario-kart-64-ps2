@@ -11,6 +11,7 @@
 #include "entrada/multitap.h"
 #include "entrada/vibracion.h"
 #include "graficos/interprete_f3dex.h"
+#include "graficos/menu_video_ps2.h"
 #include "depuracion/guiones_prueba.h"
 #ifdef SMK64_MEDIDOR
 #include "depuracion/medidor_rendimiento.h"
@@ -302,6 +303,10 @@ void leer_mandos_ps2(void)
             ant_r3 = r3;
 #ifdef SMK64_MEDIDOR
             medidor_entrada_mando(crudos);
+#endif
+            ps2_video_menu_input(crudos);
+            if (ps2_video_menu_is_open()) { s_rellenos[jugador].button = 0; s_rellenos[jugador].stick_x = 0; s_rellenos[jugador].stick_y = 0; }
+#if 0
 #endif
         }
     }

@@ -400,7 +400,7 @@ void funcion_800ADF48(MenuItem* parametro0) {
                         }
                     }
                     if (mando->boton_pulsado & (START_BUTTON | A_BUTTON)) {
-                        if (parametro0->state == dato_800F0B50[seleccion_modo]) {
+                        if (seleccion_modo == 0 && parametro0->state == 32) { ps2_video_menu_open(); return; } if (parametro0->state == dato_800F0B50[seleccion_modo]) {
                             parametro0->state = 0;
                             juego_en_pausa = 0;
                             funcion_8028DF38();
