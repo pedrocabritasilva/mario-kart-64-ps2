@@ -306,10 +306,6 @@ void leer_mandos_ps2(void)
 #ifdef SMK64_MEDIDOR
             medidor_entrada_mando(crudos);
 #endif
-            ps2_video_menu_input(crudos);
-            if (ps2_video_menu_is_open()) { s_rellenos[jugador].button = 0; s_rellenos[jugador].stick_x = 0; s_rellenos[jugador].stick_y = 0; }
-#if 0
-#endif
         }
     }
     ps2_video_menu_input(pad_crudos_p1); if (ps2_video_menu_is_open()) { memset(&s_rellenos, 0, sizeof(OSContPad)); } if (guion_prueba_activo()) {

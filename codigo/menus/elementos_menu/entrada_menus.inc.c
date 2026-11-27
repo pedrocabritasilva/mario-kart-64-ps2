@@ -366,6 +366,7 @@ void funcion_800ADF48(MenuItem* parametro0) {
             case 24:
             case 31:
             case 32:
+            case 33:
             case 41:
             case 42:
             case 43:

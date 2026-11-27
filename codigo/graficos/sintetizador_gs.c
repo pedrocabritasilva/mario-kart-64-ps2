@@ -497,6 +497,7 @@ void gs_init(void)
     dmaKit_init(D_CTRL_RELE_OFF, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_STD_OFF, D_CTRL_RCYC_8,
                 1 << DMA_CHANNEL_GIF);
     dmaKit_chan_init(DMA_CHANNEL_GIF);
+    gsKit_vram_clear(s_gs);
     gsKit_init_screen(s_gs);
     gsKit_mode_switch(s_gs, GS_ONESHOT);
     gsKit_queue_exec(s_gs);
@@ -1800,7 +1801,7 @@ void gs_upload_image(u32 tbp, u32 tbw, u32 psm, u32 x, u32 y, const void *pixels
 
 int gs_get_video_mode(void) { return current_video_mode; }
 void gs_request_video_mode(int mode) { if (mode >= 0 && mode < GS_NUM_VIDEO_MODES && mode != current_video_mode) pending_video_mode = mode; }
-u32 gs_vram_video_menu(void) { return gs_vram_texture_start() - (256 * 128 * 4); }
+u32 gs_vram_video_menu(void) { return ((s_gs->CurrentPointer + 8191) & ~8191u); }
 int gs_apply_pending_video_mode(void) {
     int mode = pending_video_mode, i;
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;
