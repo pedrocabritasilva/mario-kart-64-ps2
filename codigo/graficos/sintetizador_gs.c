@@ -244,6 +244,7 @@ static void flush_prims(void)
 
 static void kick(int wait);
 
+static int band_intc_id = -1;
 static void hires_init(void);
 
 static void packet_full(void);
@@ -758,7 +759,7 @@ static void hires_init(void)
 
     /* gsKit_init_screen masked every GS interrupt: unmask HSINT */
     DI();
-    AddIntcHandler(INTC_GS, band_gs_interrupt, 0);
+    band_intc_id = AddIntcHandler(INTC_GS, band_gs_interrupt, 0);
     EnableIntc(INTC_GS);
     GsPutIMR(GsGetIMR() & ~0x0400);
     EI();
@@ -1805,7 +1806,7 @@ int gs_apply_pending_video_mode(void) {
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;
     pending_video_mode = -1;
     if (mode == current_video_mode) return 0;
-    if (hires) { hires_paused = 1; DI(); GsPutIMR(GsGetIMR() | 0x0400); DisableIntc(INTC_GS); RemoveIntcHandler(INTC_GS, band_gs_interrupt); EI(); }
+    if (hires) { hires_paused = 1; DI(); GsPutIMR(GsGetIMR() | 0x0400); DisableIntc(INTC_GS); if (band_intc_id >= 0) { RemoveIntcHandler(INTC_GS, band_intc_id); band_intc_id = -1; } EI(); }
     wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
