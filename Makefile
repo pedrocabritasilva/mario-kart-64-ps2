@@ -68,7 +68,7 @@ ifeq ($(DEBUG_AUDIO),1)
   OBJDIR  := $(OBJDIR)/debug_audio
 endif
 # Panel de rendimiento en pantalla (L3 + R3)
-MEDIDOR ?= $(if $(filter 1,$(DEV)),0,$(DEBUG))
+MEDIDOR ?= 1
 ifeq ($(MEDIDOR),1)
   EXTRA_SRC += codigo/depuracion/medidor_rendimiento.c \
                codigo/depuracion/estadisticas_memoria.c
@@ -92,7 +92,7 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-pointer-sign \
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
-OPT      ?= -O2
+OPT      ?= -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only
 CFLAGS   := $(OPT) -G0 -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
 ASFLAGS  := -G0 -msingle-float -march=r5900 -I incluir/juego -I . -I $(BUILD) --defsym VERSION_US=1
@@ -238,13 +238,13 @@ test: $(CAMINOS)
 	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iincluir -Iincluir/libultra \
 	    -o $(PRUEBAS)/prueba_combinador herramientas/pruebas/prueba_combinador.c codigo/graficos/combinador_color.c -lm
 	$(V)$(PRUEBAS)/prueba_combinador
-	$(V)gcc -std=gnu99 -Wall -O2 -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
+	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
 	    -o $(PRUEBAS)/prueba_caminos_vehiculos herramientas/pruebas/prueba_caminos_vehiculos.c -lm
 	$(V)$(PRUEBAS)/prueba_caminos_vehiculos
 
 # --- Herramientas del PC ------------------------------------------------------------
 
-HOST_CFLAGS := -Iincluir -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -s
+HOST_CFLAGS := -Iincluir -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -s
 
 $(MIO0TOOL): codigo/sistema/descompresion_mio0.c incluir/sistema/descompresion_mio0.h
 	@mkdir -p $(dir $@)

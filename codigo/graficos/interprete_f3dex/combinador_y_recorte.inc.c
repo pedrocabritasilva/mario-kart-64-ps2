@@ -596,8 +596,8 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
 
     memset(&a, 0, sizeof(a));
     if (lrx >= 319.5f && s1 > 1.0f) s1 -= 0.5f;
-    int full_ws = (!smk64_menu_ws_centered && ws_widen != 1.0f && estado_juego != 4);
-    a.x = full_ws ? (ulx * gs_scale_x) : ((ws_widen == 1.0f) ? (ulx * gs_scale_x) : (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x));
+    int full_ws = (!smk64_menu_ws_centered || ws_widen == 1.0f);
+    a.x = full_ws ? ws_x(ulx) : ((ws_widen == 1.0f) ? (ulx * gs_scale_x) : (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x));
     a.y = uly * gs_scale_y;
     a.z = 0;
     a.q = 1.0f;
@@ -607,7 +607,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
     a.fog = 255;
     b = a;
-    b.x = full_ws ? (lrx * gs_scale_x) : ((ws_widen == 1.0f) ? (lrx * gs_scale_x) : (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x));
+    b.x = full_ws ? ws_x(lrx) : ((ws_widen == 1.0f) ? (lrx * gs_scale_x) : (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x));
     b.y = lry * gs_scale_y;
     if (St.valido_tex) {
         float mitad = 0.0f;

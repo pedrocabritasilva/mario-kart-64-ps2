@@ -31,6 +31,8 @@ void medidor_sumar_audio(u32 ciclos);
 void medidor_cola_audio(u32 bytes_encolados);
 
 void medidor_entrada_mando(u32 pulsados);
+int ps2_meter_get_mode(void);
+void ps2_meter_set_mode(int mode);
 
 /* Hilo inactivo del juego (hilo1_inactivo en src/bucle_principal.c) */
 void medidor_bucle_inactivo(void) __attribute__((noreturn));

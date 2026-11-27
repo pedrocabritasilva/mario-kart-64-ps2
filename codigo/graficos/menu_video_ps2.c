@@ -6,10 +6,12 @@
 #include "graficos/interprete_f3dex.h"
 #include "graficos/menu_video_ps2.h"
 #include "depuracion/texto_pantalla.h"
+#include "depuracion/medidor_rendimiento.h"
+#include "depuracion/medidor_rendimiento.h"
 
 int smk64_widescreen = 1;
 int smk64_menu_ws_centered = 0;
-enum { ITEM_240P = 0, ITEM_480I, ITEM_480P, ITEM_720P, ITEM_1080I, ITEM_WIDESCREEN, ITEM_MENU_WS, ITEM_60FPS, ITEM_COUNT };
+enum { ITEM_240P = 0, ITEM_480I, ITEM_480P, ITEM_720P, ITEM_1080I, ITEM_WIDESCREEN, ITEM_MENU_WS, ITEM_60FPS, ITEM_FPS_HUD, ITEM_DEBUG_METER, ITEM_COUNT };
 static int menu_open = 0, cursor = ITEM_1080I, hold_frames = 0, hold_locked = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1;
 static int confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
 extern s32 estado_juego, seleccion_menu;
@@ -78,6 +80,10 @@ void ps2_video_menu_input(u32 raw_buttons) {
         } else if (cursor == ITEM_WIDESCREEN) { smk64_widescreen = !smk64_widescreen; text_dirty = 1; }
         else if (cursor == ITEM_MENU_WS) { smk64_menu_ws_centered = !smk64_menu_ws_centered; text_dirty = 1; }
         else if (cursor == ITEM_60FPS) { alternar_interp_gfx_ps2(); text_dirty = 1; }
+        else if (cursor == ITEM_FPS_HUD) { ps2_meter_set_mode(ps2_meter_get_mode() == 1 ? 0 : 1); text_dirty = 1; }
+        else if (cursor == ITEM_DEBUG_METER) { ps2_meter_set_mode(ps2_meter_get_mode() == 2 ? 0 : 2); text_dirty = 1; }
+        else if (cursor == ITEM_FPS_HUD) { ps2_meter_set_mode(ps2_meter_get_mode() == 1 ? 0 : 1); text_dirty = 1; }
+        else if (cursor == ITEM_DEBUG_METER) { ps2_meter_set_mode(ps2_meter_get_mode() == 2 ? 0 : 2); text_dirty = 1; }
     }
     if (newly_pressed & (PAD_CIRCLE | PAD_TRIANGLE | PAD_START)) close_video_menu();
     prev_buttons = raw_buttons;
@@ -108,7 +114,11 @@ static void refresh_menu_text(void) {
     texto_escribir_linea(&menu_tex, 8, line, (cursor == ITEM_MENU_WS) ? TEXTO_AMARILLO : TEXTO_BLANCO);
     snprintf(line, sizeof(line), " %s 60 FPS:     %s", (cursor == ITEM_60FPS) ? ">" : " ", interp ? "ON" : "OFF");
     texto_escribir_linea(&menu_tex, 9, line, (cursor == ITEM_60FPS) ? TEXTO_AMARILLO : (interp ? TEXTO_VERDE : TEXTO_BLANCO));
-    texto_escribir_linea(&menu_tex, 11, "  [X] APPLY    [O] CLOSE", TEXTO_BLANCO);
+    snprintf(line, sizeof(line), " %%s FPS HUD:    %%s", (cursor == ITEM_FPS_HUD) ? ">" : " ", (ps2_meter_get_mode() == 1) ? "ON" : "OFF");
+    texto_escribir_linea(&menu_tex, 10, line, (cursor == ITEM_FPS_HUD) ? TEXTO_AMARILLO : ((ps2_meter_get_mode() == 1) ? TEXTO_VERDE : TEXTO_BLANCO));
+    snprintf(line, sizeof(line), " %%s DEBUG METER:%%s", (cursor == ITEM_DEBUG_METER) ? ">" : " ", (ps2_meter_get_mode() == 2) ? "ON" : "OFF");
+    texto_escribir_linea(&menu_tex, 11, line, (cursor == ITEM_DEBUG_METER) ? TEXTO_AMARILLO : ((ps2_meter_get_mode() == 2) ? TEXTO_VERDE : TEXTO_BLANCO));
+    texto_escribir_linea(&menu_tex, 13, "  [X] APPLY    [O] CLOSE", TEXTO_BLANCO);
     text_dirty = 0;
 }
 static void draw_mk64_frame(float x, float y, float w, float h) {
@@ -121,7 +131,7 @@ static void draw_mk64_frame(float x, float y, float w, float h) {
     a.x = x; a.y = y; b.x = x + w; b.y = y + h; a.r=b.r=0x08; a.g=b.g=0x10; a.b=b.b=0x28; a.a=b.a=0x72; gs_sprite(&a, &b);
 }
 void ps2_video_menu_draw(void) {
-    int lines = 12; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
+    int lines = 14; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
     if (!menu_open) return;
     if (text_dirty || !tex_initialized) refresh_menu_text();
     if (menu_tex.pendiente_subir) { gs_upload_texture(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, menu_tex.pixeles, TEXTO_ANCHO_TEXTURA, TEXTO_ALTO_TEXTURA); menu_tex.pendiente_subir = 0; }

@@ -512,3 +512,6 @@ void medidor_fin_frame(void)
     ventana.triangulos += gs_stats.triangles;
     ventana.rectangulos += gs_stats.sprites;
 }
+
+int ps2_meter_get_mode(void) { return modo_panel; }
+void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == PANEL_COMPLETO) reiniciar_pendiente = 1; }
