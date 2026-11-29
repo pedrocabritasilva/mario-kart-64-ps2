@@ -154,14 +154,14 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     b.a = 0x60;
     gs_sprite(&a, &b);
 
-    /* Texto: los texels transparentes no pasan la prueba de alfa. */
+    /* Text: transparent texels fail alpha test */
     estado.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1);
     estado.alpha = 0;
     estado.tex0 = GS_SETREG_TEX0(tex->vram / 256, TEXTO_ANCHO_TEXTURA / 64, GS_PSM_CT32, 8, TEXTO_ALTO_GS_LOG2, 1, 1,
                                  0, 0, 0, 0, 0);
-    estado.tex1 = GS_SETREG_TEX1(1, 0, 0, 0, 0, 0, 0); /* sin filtro: la escala es entera */
+    estado.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); /* nearest-neighbor: integer scale */
     estado.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0);
-    estado.prim = 1 << 4; /* TME, coordenadas ST */
+    estado.prim = 1 << 4; /* TME, ST coordinates */
     estado.textured = 1;
     gs_apply_state(&estado);
     a.x = x;

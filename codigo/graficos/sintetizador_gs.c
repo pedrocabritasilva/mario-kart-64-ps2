@@ -83,8 +83,8 @@ struct VideoMode {
 
 static const struct VideoMode video_modes[GS_NUM_VIDEO_MODES] = {
     { "240p",         GS_MODE_NTSC,      GS_NONINTERLACED, GS_FRAME,  320, 224, 0 },
-    { "fake480p-320", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  320, 448, 0 },
-    { "fake480p-704", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 448, 0 },
+    { "fake480p-320", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  320, 452, 0 },
+    { "fake480p-704", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 452, 0 },
 #if !defined(VERSION_EU)
     { "480i",  GS_MODE_NTSC,      GS_INTERLACED,    GS_FIELD,  704, 452, 0 },
     { "480p",  GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 452, 0 },
@@ -1450,7 +1450,7 @@ void gs_fill_rect(int x0, int y0, int x1, int y1, u8 r, u8 g, u8 b)
 
     st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
     st.zbuf = gs_zbuf_value(0);
-    st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
+    st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0) | (1ULL << 63);
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.prim = 0;
     st.textured = 0;
