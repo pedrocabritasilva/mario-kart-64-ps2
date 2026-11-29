@@ -8,6 +8,7 @@
    of the frame rather than the start in those modes. */
 enum {
     GS_VIDEO_240P,
+    GS_VIDEO_240P_2X,
     GS_VIDEO_480I, /* 576i in PAL builds */
     GS_VIDEO_480P, /* 576p in PAL builds */
     GS_VIDEO_720P,
@@ -25,6 +26,7 @@ enum {
 int gs_set_video_mode(int mode);
 int gs_get_video_mode(void);
 void gs_request_video_mode(int mode);
+extern int ps2_scanline_alpha;
 int gs_apply_pending_video_mode(void);
 /* 1 in 720p/1080i (banded multi-pass rendering), valid after gs_init */
 int gs_hires(void);
