@@ -1450,7 +1450,7 @@ void gs_fill_rect(int x0, int y0, int x1, int y1, u8 r, u8 g, u8 b)
 
     st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
     st.zbuf = gs_zbuf_value(0);
-    st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0) | (1ULL << 63);
+    st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); state.alpha = 1ULL;
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.prim = 0;
     st.textured = 0;

@@ -1,6 +1,22 @@
-// Hud animado
+// Animated HUD
 
 void funcion_8005AB60(void) {
+    /* Widescreen 16:9 FULL vs 16:9 CENTERED / 4:3 HUD anchor targets (1P) */
+    extern int smk64_widescreen, smk64_menu_ws_centered;
+    int hud_full = (smk64_widescreen && !smk64_menu_ws_centered && cantidad_jugador == 1);
+    if (hud_full) {
+        int k; for (k = 0; k < 8; k++) dato_8018D0C8[k] = 18.0f;
+        h_ud_jugador[JUGADOR_UNO].puesto_x = 0x001C;
+        if (h_ud_jugador[JUGADOR_UNO].unk_78 == 0) h_ud_jugador[JUGADOR_UNO].velocimetro_x = 0x11A;
+        if (h_ud_jugador[JUGADOR_UNO].desconocido_7A == 0) h_ud_jugador[JUGADOR_UNO].temporizador_x = 0xFC;
+        if (h_ud_jugador[JUGADOR_UNO].desconocido_7D == 0) h_ud_jugador[JUGADOR_UNO].vuelta_x = 0x3F;
+    } else if (cantidad_jugador == 1) {
+        int k; for (k = 0; k < 8; k++) dato_8018D0C8[k] = 40.0f;
+        h_ud_jugador[JUGADOR_UNO].puesto_x = 0x0034;
+        if (h_ud_jugador[JUGADOR_UNO].unk_78 == 0) h_ud_jugador[JUGADOR_UNO].velocimetro_x = 0x106;
+        if (h_ud_jugador[JUGADOR_UNO].desconocido_7A == 0) h_ud_jugador[JUGADOR_UNO].temporizador_x = 0xE4;
+        if (h_ud_jugador[JUGADOR_UNO].desconocido_7D == 0) h_ud_jugador[JUGADOR_UNO].vuelta_x = 0x53;
+    }
     switch (h_ud_jugador[JUGADOR_UNO].unk_78) {
         case 0:
             break;
