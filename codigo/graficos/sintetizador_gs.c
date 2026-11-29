@@ -82,8 +82,9 @@ struct VideoMode {
 };
 
 static const struct VideoMode video_modes[GS_NUM_VIDEO_MODES] = {
-    { "240p",    GS_MODE_NTSC,      GS_NONINTERLACED, GS_FRAME,  704, 224, 0 },
-    { "240p-2x", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 448, 0 },
+    { "240p",         GS_MODE_NTSC,      GS_NONINTERLACED, GS_FRAME,  320, 224, 0 },
+    { "fake480p-320", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  320, 448, 0 },
+    { "fake480p-704", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 448, 0 },
 #if !defined(VERSION_EU)
     { "480i",  GS_MODE_NTSC,      GS_INTERLACED,    GS_FIELD,  704, 452, 0 },
     { "480p",  GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 452, 0 },
@@ -1313,7 +1314,7 @@ static inline void emit_vertex(const GsVertex *v)
     /* Signed */
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (current_video_mode == GS_VIDEO_240P_2X) y &= ~0x1Fu;
+    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704) y &= ~0x1Fu;
 
     if (prim_regs == 3) {
         cur->f[0] = v->s;
@@ -1339,7 +1340,7 @@ void gs_pack_vertex(const GsVertex *v, u128 out[3])
     Qword *q = (Qword *) out;
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (current_video_mode == GS_VIDEO_240P_2X) y &= ~0x1Fu;
+    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704) y &= ~0x1Fu;
 
     q[0].f[0] = v->s;
     q[0].f[1] = v->t;

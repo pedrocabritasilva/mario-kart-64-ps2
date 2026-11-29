@@ -8,7 +8,8 @@
    of the frame rather than the start in those modes. */
 enum {
     GS_VIDEO_240P,
-    GS_VIDEO_240P_2X,
+    GS_VIDEO_FAKE_480P_320,
+    GS_VIDEO_FAKE_480P_704,
     GS_VIDEO_480I, /* 576i in PAL builds */
     GS_VIDEO_480P, /* 576p in PAL builds */
     GS_VIDEO_720P,
