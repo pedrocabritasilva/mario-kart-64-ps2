@@ -149,8 +149,9 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     a.x = x - 4.0f;
     a.y = y - 2.0f;
     a.a = 0x60;
-    b.x = x + TEXTO_ANCHO_TEXTURA * 2.0f + 4.0f;
-    b.y = y + alto * 2.0f + 2.0f;
+    float sc = (GS_WIDTH < 640) ? 1.0f : ((GS_WIDTH >= 1280) ? 2.0f : 1.25f);
+    b.x = x + TEXTO_ANCHO_TEXTURA * sc + 4.0f;
+    b.y = y + alto * sc + 2.0f;
     b.a = 0x60;
     gs_sprite(&a, &b);
 
@@ -170,8 +171,8 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     a.t = 0.0f;
     a.q = 1.0f;
     a.a = 0x80;
-    b.x = x + TEXTO_ANCHO_TEXTURA * 2.0f;
-    b.y = y + alto * 2.0f;
+    b.x = x + TEXTO_ANCHO_TEXTURA * sc;
+    b.y = y + alto * sc;
     b.s = 1.0f;
     b.t = alto / (float) (1 << TEXTO_ALTO_GS_LOG2);
     b.q = 1.0f;

@@ -281,7 +281,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     if (a->ventanas_cerradas <= 1) {
         snprintf(linea, sizeof(linea), "FPS %s  MIN -  MAX -  AVG -", t1);
     } else {
-        { extern int ps2_gfx_interp_activado(void); snprintf(linea, sizeof(linea), "FPS %s [%s] MIN %s MAX %s", t1, ps2_gfx_interp_activado() ? "60" : "30", t2, t3); }
+        { extern int ps2_gfx_interp_activado(void); snprintf(linea, sizeof(linea), "FPS %s", t1); }
     }
     texto_escribir_linea(&texto, 0, linea, color_fps(fps));
 
@@ -468,7 +468,6 @@ void medidor_dibujar(void)
     }
 #endif
     int lines = (modo_panel == 1) ? 1 : ((modo_panel == 2) ? 4 : MEDIDOR_LINEAS);
-    gs_fill_rect(12, 12, (modo_panel == 1) ? 240 : 410, 16 + lines * 12, 0, 0, 0);
     texto_dibujar(&texto, 16.0f, 16.0f, lines);
 }
 
