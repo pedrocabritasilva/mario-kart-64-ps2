@@ -447,3 +447,5 @@ $(ELF): $(CODE_OBJS) $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf compilaci
 
 print-%:
 	@echo $($*)
+
+$(OBJDIR)/codigo/graficos/menu_video_ps2.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d)\"
