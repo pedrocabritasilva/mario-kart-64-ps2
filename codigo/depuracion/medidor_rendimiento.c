@@ -221,7 +221,7 @@ static u32 porcentaje_hilo(const MuestrasCpu *ahora, const MuestrasCpu *antes, O
 
 static u32 color_fps(u32 fps_x_100)
 {
-    /* La logica del juego va a 30 Hz como maximo */
+    /* Game logic runs at 30 Hz maximum */
     if (fps_x_100 >= 2950) {
         return TEXTO_VERDE;
     }
@@ -443,12 +443,13 @@ void medidor_dibujar(void)
 {
     extern int ps2_video_menu_is_open(void);
     if (!iniciado || modo_panel == PANEL_OCULTO || ps2_video_menu_is_open()) {
+        if (iniciado) texto.pendiente_subir = 1;
         texto_rendimiento = 1;
         return;
     }
 #ifdef SMK64_DEBUG_AUDIO
     if (modo_panel == PANEL_AUDIO) {
-        /* se reescribe cada 30 frames */
+        /* Rewritten every 30 frames */
         static u32 cuenta;
 
         if (texto_rendimiento || ++cuenta >= 30) {
@@ -466,29 +467,6 @@ void medidor_dibujar(void)
         return;
     }
 #endif
-    if (modo_panel == PANEL_PERFIL) {
-        /* Rewritten once a second; cumulative since the page was opened */
-        static u32 cuenta;
-
-        if (++cuenta >= 30) {
-            u32 dir[MEDIDOR_LINEAS - 1], n[MEDIDOR_LINEAS - 1], total, kernel;
-            char linea[48];
-            int i, k = perfil_pantalla_top(dir, n, MEDIDOR_LINEAS - 1, &total, &kernel);
-
-            cuenta = 0;
-            texto_limpiar(&texto);
-            snprintf(linea, sizeof(linea), "PERFIL %u MUESTRAS KERNEL %u%%", (unsigned) total,
-                     (unsigned) (total ? kernel * 100 / total : 0));
-            texto_escribir_linea(&texto, 0, linea, TEXTO_AMARILLO);
-            for (i = 0; i < k; i++) {
-                snprintf(linea, sizeof(linea), "%06X %3u.%u%%", (unsigned) dir[i], (unsigned) (n[i] * 100 / total),
-                         (unsigned) (n[i] * 1000 / total % 10));
-                texto_escribir_linea(&texto, i + 1, linea, TEXTO_BLANCO);
-            }
-        }
-        texto_dibujar(&texto, 16.0f, 16.0f, MEDIDOR_LINEAS);
-        return;
-    }
     int lines = (modo_panel == 1) ? 1 : ((modo_panel == 2) ? 4 : MEDIDOR_LINEAS);
     gs_fill_rect(12, 12, (modo_panel == 1) ? 240 : 410, 16 + lines * 12, 0, 0, 0);
     texto_dibujar(&texto, 16.0f, 16.0f, lines);
@@ -516,5 +494,5 @@ void medidor_fin_frame(void)
 }
 
 int ps2_meter_get_mode(void) { return modo_panel; }
-void ps2_meter_invalidate_texture(void) { if (iniciado) { texto_limpiar(&texto); reiniciar_pendiente = 1; } }
+void ps2_meter_invalidate_texture(void) { if (iniciado) { texto.pendiente_subir = 1; reiniciar_pendiente = 1; } }
 void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == 0 && iniciado) { memset(texto.pixeles, 0, sizeof(texto.pixeles)); texto_limpiar(&texto); } else if (mode >= 1) reiniciar_pendiente = 1; }
