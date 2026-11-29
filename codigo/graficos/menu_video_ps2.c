@@ -12,7 +12,7 @@
 int smk64_widescreen = 1;
 int smk64_menu_ws_centered = 0;
 extern int smk64_4p_full_music; extern u8 dato_800EA108; extern s32 sonido_modo; extern void fijar_modo_sonido(void); extern void funcion_800CA0A0(void); extern void funcion_800CA0B8(void);
-enum { ITEM_240P = 0, ITEM_480I, ITEM_480P, ITEM_720P, ITEM_1080I, ITEM_WIDESCREEN, ITEM_MENU_WS, ITEM_60FPS, ITEM_FPS_HUD, (page == 0 ? ITEM_COUNT : A_COUNT) };
+enum { ITEM_240P = 0, ITEM_480I, ITEM_480P, ITEM_720P, ITEM_1080I, ITEM_WIDESCREEN, ITEM_MENU_WS, ITEM_60FPS, ITEM_FPS_HUD, ITEM_COUNT };
 enum { A_MODE = 0, A_MUSIC, A_4PMUSIC, A_COUNT }; static int page = 0;
 static int menu_open = 0, cursor = ITEM_1080I, hold_frames = 0, hold_locked = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1;
 static int confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
