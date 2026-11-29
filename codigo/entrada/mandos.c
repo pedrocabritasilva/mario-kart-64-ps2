@@ -12,7 +12,7 @@
 #include "entrada/vibracion.h"
 #include "graficos/interprete_f3dex.h"
 #include "graficos/menu_video_ps2.h"
-#include "graficos/menu_video_ps2.h"
+extern s32 estado_juego;
 #include "depuracion/guiones_prueba.h"
 #ifdef SMK64_MEDIDOR
 #include "depuracion/medidor_rendimiento.h"
@@ -20,12 +20,12 @@
 
 enum { PUERTO_CERRADO, ESTABLE_ESPERA_PUERTO, MODO_ESPERA_PUERTO, MOTORES_ESPERA_PUERTO, LISTO_PUERTO };
 
-/* Un buffer de 256 bytes por conector (puerto y ranura del multitap), alineado a 64 para XPADMAN */
+/* 256-byte buffer per connector (port and multitap slot), 64-byte aligned for XPADMAN */
 static char buffer_relleno[PUERTOS_MANDO_PS2][RANURAS_MULTITAP][256] __attribute__((aligned(64)));
 static u8 estado_conector[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
 static u8 intentos_modo[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
 static u8 tiene_motores[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
-/* Ultimo valor enviado a los motores (pequeno, grande), para no repetir la llamada cada frame */
+/* Last values sent to rumble motors (small, large) to avoid redundant calls each frame */
 static u8 motores_enviados[PUERTOS_MANDO_PS2][RANURAS_MULTITAP][2];
 static OSContPad s_rellenos[MAXCONTROLLERS];
 static int rellenos_inicializado;
@@ -36,7 +36,7 @@ u8 __osMaxControllers = MAXCONTROLLERS;
 
 #define CENTRO_PALANCA   128
 #define ZONA_MUERTA_PALANCA 24
-#define MAX_PALANCA_N64  80 /* recorrido tipico de un stick de N64 en MK64 */
+#define MAX_PALANCA_N64  80 /* typical N64 analog stick range in MK64 */
 
 static s8 convertir_eje(u8 crudo)
 {
@@ -63,10 +63,15 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
 
     if (b & PAD_CROSS)    n |= A_BUTTON;
     if (b & PAD_SQUARE)   n |= B_BUTTON;
-    if (b & PAD_L1)       n |= L_TRIG;
-    if (b & PAD_L2)       n |= Z_TRIG;
-    if (b & PAD_R1)       n |= R_TRIG;
-    if (b & PAD_R2)       n |= Z_TRIG;
+    if (estado_juego == 4) {
+        /* In-race: L1/L2 = Z (item), R1/R2 = R (hop/drift), decoupled from L_TRIG */
+        if (b & (PAD_L1 | PAD_L2)) n |= Z_TRIG;
+        if (b & (PAD_R1 | PAD_R2)) n |= R_TRIG;
+    } else {
+        /* Menus: L1/L2 = L button ([L] OPTION), R1 = R */
+        if (b & (PAD_L1 | PAD_L2)) n |= L_TRIG;
+        if (b & PAD_R1)            n |= R_TRIG;
+    }
     if (b & PAD_START)    n |= START_BUTTON;
     if (b & PAD_TRIANGLE) n |= U_CBUTTONS;
     if (b & PAD_CIRCLE)   n |= L_CBUTTONS;
@@ -77,12 +82,12 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
 
     if (analogico) {
         sx = convertir_eje(in->ljoy_h);
-        sy = (s8) -convertir_eje(in->ljoy_v); /* N64: arriba es positivo */
+        sy = (s8) -convertir_eje(in->ljoy_v); /* N64: up is positive */
 
-        if (in->rjoy_h < CENTRO_PALANCA - 64) n |= L_CBUTTONS;
+        /* Right stick: Left = L_TRIG (race audio/HUD toggle), Up & Down = C-Up (no accidental item use) */
+        if (in->rjoy_h < CENTRO_PALANCA - 64) n |= L_TRIG;
         if (in->rjoy_h > CENTRO_PALANCA + 64) n |= R_CBUTTONS;
-        if (in->rjoy_v < CENTRO_PALANCA - 64) n |= U_CBUTTONS;
-        if (in->rjoy_v > CENTRO_PALANCA + 64) n |= D_CBUTTONS;
+        if (in->rjoy_v < CENTRO_PALANCA - 64 || in->rjoy_v > CENTRO_PALANCA + 64) n |= U_CBUTTONS;
     }
 
     if (sx == 0 && sy == 0) {
@@ -98,7 +103,7 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
     salida->errno = 0;
 }
 
-/* Abre las ranuras que existen ahora: las 4 con multitap, solo la primera sin el. */
+/* Open active slots: all 4 with multitap connected, only slot 0 without it. */
 static void abrir_conectores(void)
 {
     int puerto, ranura;
@@ -142,7 +147,7 @@ void inicializar_mandos_ps2(void)
     inicializar_guiones_prueba();
 }
 
-/* Motor pequeno en el actuador 0 y grande en el 1 (DualShock). Pasa a MOTORES_ESPERA_PUERTO o a LISTO_PUERTO. */
+/* Small motor on actuator 0 and large on 1 (DualShock). Advances to MOTORES_ESPERA_PUERTO or LISTO_PUERTO. */
 static void preparar_motores(int puerto, int ranura)
 {
     static const char alineacion[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
@@ -159,7 +164,7 @@ static void preparar_motores(int puerto, int ranura)
     *estado_c = LISTO_PUERTO;
 }
 
-/* Lee un conector. Devuelve 1 y deja los botones crudos (activos a 1) si hay un mando listo. */
+/* Poll one connector. Returns 1 and outputs active-high raw buttons if a controller is ready. */
 static int sondear_conector(int puerto, int ranura, OSContPad *salida, u32 *crudos)
 {
     struct padButtonStatus botones;
@@ -186,7 +191,7 @@ static int sondear_conector(int puerto, int ranura, OSContPad *salida, u32 *crud
     }
 
     if (*estado_c == ESTABLE_ESPERA_PUERTO) {
-        /* Mando recien conectado: modo analogico bloqueado si lo admite */
+        /* Newly connected controller: lock analog mode if supported */
         if (padInfoMode(puerto, ranura, PAD_MODECUREXID, 0) != 0 &&
             padSetMainMode(puerto, ranura, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK) == 1) {
             *estado_c = MODO_ESPERA_PUERTO;
