@@ -401,13 +401,14 @@ void funcion_800ADF48(MenuItem* parametro0) {
                         }
                     }
                     if (mando->boton_pulsado & (START_BUTTON | A_BUTTON)) {
-                        if (seleccion_modo == 0 && parametro0->state == 32) { ps2_video_menu_open(); return; } if (seleccion_modo == 0 && parametro0->state == 32) { ps2_video_menu_open(); return; } if (parametro0->state == dato_800F0B50[seleccion_modo]) {
+                        if (seleccion_modo == 0 && parametro0->state == 32) { ps2_video_menu_open(); return; }
+                        if (seleccion_modo == 0 && parametro0->state == 33) { ps2_audio_menu_open(); return; } if (parametro0->state == dato_800F0B50[seleccion_modo]) {
                             parametro0->state = 0;
                             juego_en_pausa = 0;
                             funcion_8028DF38();
                             funcion_800C9F90(0U);
                         } else {
-                            if (seleccion_modo == 0 && parametro0->state == 33) parametro0->state = 32; funcion_8009DFE0(30);
+                            if (seleccion_modo == 0 && parametro0->state == 34) parametro0->state = 32; funcion_8009DFE0(30);
                             reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
                             funcion_800CA330(FUNC_800ADF48DEF);
                             if (parametro0->paramf < 4.2) {

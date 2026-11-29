@@ -1800,7 +1800,7 @@ void gs_upload_image(u32 tbp, u32 tbw, u32 psm, u32 x, u32 y, const void *pixels
 
 int gs_get_video_mode(void) { return current_video_mode; }
 void gs_request_video_mode(int mode) { if (mode >= 0 && mode < GS_NUM_VIDEO_MODES && mode != current_video_mode) pending_video_mode = mode; }
-u32 gs_vram_video_menu(void) { return gs_vram_texture_start() - (256 * 128 * 4); }
+u32 gs_vram_video_menu(void) { return gs_vram_meter(); }
 int gs_apply_pending_video_mode(void) {
     int mode = pending_video_mode, i;
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;

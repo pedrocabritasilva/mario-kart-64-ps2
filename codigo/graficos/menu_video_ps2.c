@@ -85,7 +85,6 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == ITEM_FPS_HUD) { ps2_meter_set_mode((ps2_meter_get_mode() + 1) % 4); text_dirty = 1; }
         else if (cursor == ITEM_FPS_HUD) { ps2_meter_set_mode((ps2_meter_get_mode() + 1) % 4); text_dirty = 1; }
     }
-    if (newly_pressed & (PAD_L1 | PAD_R1)) { if (page == 0) ps2_audio_menu_open(); else ps2_video_menu_open(); prev_buttons = raw_buttons; return; }
     if (newly_pressed & (PAD_SELECT | PAD_CIRCLE | PAD_TRIANGLE | PAD_START)) { close_video_menu(); prev_buttons = raw_buttons; return; }
     prev_buttons = raw_buttons;
 }
@@ -94,7 +93,7 @@ static void refresh_menu_text(void) {
     int active = gs_get_video_mode(), interp = ps2_gfx_interp_activado(), mm = ps2_meter_get_mode(), i; char line[TEXTO_COLUMNAS + 1];
     if (!tex_initialized) { memset(&menu_tex, 0, sizeof(menu_tex)); menu_tex.vram = gs_vram_video_menu(); tex_initialized = 1; }
     texto_limpiar(&menu_tex);
-    texto_escribir_linea(&menu_tex, 0, page == 0 ? "  [VIDEO] |  AUDIO   (L1/R1 TAB)" : "   VIDEO  | [AUDIO]  (L1/R1 TAB)", TEXTO_AMARILLO);
+    texto_escribir_linea(&menu_tex, 0, page == 0 ? "  MARIO KART 64 - VIDEO OPTIONS" : "  MARIO KART 64 - SOUND OPTIONS", TEXTO_AMARILLO);
     if (confirm_timer > 0) {
         int sec = (confirm_timer + 59) / 60;
         texto_escribir_linea(&menu_tex, 3, "  KEEP THESE VIDEO SETTINGS?", TEXTO_AMARILLO);

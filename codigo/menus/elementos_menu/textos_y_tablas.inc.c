@@ -374,7 +374,7 @@ char* dato_800E7744[] = {
 };
 
 char* boton_pausa_texto[] = {
-    "CONTINUE GAME", "RETRY", "COURSE CHANGE", "DRIVER CHANGE", "QUIT", "REPLAY", "SAVE GHOST", "VIDEO OPTIONS",
+    "CONTINUE GAME", "RETRY", "COURSE CHANGE", "DRIVER CHANGE", "QUIT", "REPLAY", "SAVE GHOST", "VIDEO OPTIONS", "SOUND OPTIONS",
 };
 
 char* dato_800E7778[] = {
@@ -656,7 +656,7 @@ const s8 dato_800F0B28[] = {
 };
 
 const s8 dato_800F0B50[] = { 0x1f, 0x0b, 0x15, 0x29 };
-const s8 dato_800F0B54[] = { 0x21, 0x0f, 0x18, 0x2c };
+const s8 dato_800F0B54[] = { 0x22, 0x0f, 0x18, 0x2c };
 
 RGBA16 dato_800E7AC8[] = {
     { 0x00, 0x00, 0x00, 0x00 },

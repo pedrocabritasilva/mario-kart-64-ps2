@@ -443,7 +443,9 @@ void medidor_inicio_frame(void)
 
 void medidor_dibujar(void)
 {
-    if (!iniciado || modo_panel == PANEL_OCULTO) {
+    extern int ps2_video_menu_is_open(void);
+    if (!iniciado || modo_panel == PANEL_OCULTO || ps2_video_menu_is_open()) {
+        texto_rendimiento = 1;
         return;
     }
 #ifdef SMK64_DEBUG_AUDIO

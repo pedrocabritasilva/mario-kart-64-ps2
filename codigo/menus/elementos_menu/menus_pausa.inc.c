@@ -201,9 +201,10 @@ void renderizar_pausa_gran_premio(MenuItem* parametro0) {
     fijar_color_texto(AMARILLO_TEXTO);
     imprimir_modo_centro_texto1_1(160, temporal_s3->row - 30,
                               duplicar_nombres_circuito[orden_circuito_copa[seleccion_copa][indice_circuito_en_copa]], 0, 1.0f, 1.0f);
-    for (variable_s0 = 0; variable_s0 < 3; variable_s0++) {
+    for (variable_s0 = 0; variable_s0 < 4; variable_s0++) {
+        int idx = (variable_s0 == 0) ? 0 : ((variable_s0 == 1) ? 7 : ((variable_s0 == 2) ? 8 : 4));
         efecto_rainbow_texto(parametro0->state - 31, variable_s0, AMARILLO_TEXTO);
-        imprimir_modo_texto_1(temporal_s3->column, temporal_s3->row + (variable_s0 * 13), boton_pausa_texto[(variable_s0 == 0) ? 0 : ((variable_s0 == 1) ? 7 : 4)], 0, 0.75f, 0.75f);
+        imprimir_modo_texto_1(temporal_s3->column, temporal_s3->row + (variable_s0 * 13), boton_pausa_texto[idx], 0, 0.75f, 0.75f);
     }
 }
 
