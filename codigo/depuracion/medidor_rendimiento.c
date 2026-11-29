@@ -271,9 +271,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     fps_promedio = (a->vblanks_totales != 0) ? a->frames_totales * VBLANKS_POR_SEGUNDO_X100 / a->vblanks_totales : fps;
 
     consultar_memoria(&mem);
-    if (modo_panel == PANEL_PERFIL) {
-        return; /* the profile page owns the text */
-    }
+
     texto_rendimiento = 1;
 
     u32 disp_fps = fps; snprintf(t1, sizeof(t1), "%u.%02u", (unsigned) (disp_fps / 100), (unsigned) (disp_fps % 100));
@@ -283,7 +281,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     if (a->ventanas_cerradas <= 1) {
         snprintf(linea, sizeof(linea), "FPS %s  MIN -  MAX -  AVG -", t1);
     } else {
-        snprintf(linea, sizeof(linea), "FPS %s MIN %s MAX %s AVG %s", t1, t2, t3, t4);
+        { extern int ps2_gfx_interp_activado(void); snprintf(linea, sizeof(linea), "FPS %s [%s] MIN %s MAX %s", t1, ps2_gfx_interp_activado() ? "60" : "30", t2, t3); }
     }
     texto_escribir_linea(&texto, 0, linea, color_fps(fps));
 
@@ -303,7 +301,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
              (unsigned) pct_juego, (unsigned) pct_audio, (unsigned) pct_libre);
     texto_escribir_linea(&texto, 3, linea, pct_libre < 10 ? TEXTO_AMARILLO : TEXTO_BLANCO);
 
-    snprintf(linea, sizeof(linea), "DMA %u/F %uKB/F SUBIDAS %u/F %uKB/F", (unsigned) (v->envios / frames),
+    snprintf(linea, sizeof(linea), "DMA %u/F %uKB/F UPLOADS %u/F %uKB/F", (unsigned) (v->envios / frames),
              (unsigned) (v->bytes_paquete / frames / 1024), (unsigned) (v->subidas / frames),
              (unsigned) (v->bytes_subidas / frames / 1024));
     texto_escribir_linea(&texto, 4, linea, TEXTO_BLANCO);
@@ -343,7 +341,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
                  (unsigned) gs_stats.band_overruns, (unsigned) gs_stats.dropped);
         texto_escribir_linea(&texto, 8, linea, gs_stats.band_overruns != 0 || gs_stats.dropped != 0 ? TEXTO_AMARILLO : TEXTO_BLANCO);
     } else {
-        snprintf(linea, sizeof(linea), "OTROS HILOS %u%%  ROM EN RAM %u%%", (unsigned) pct_otros,
+        snprintf(linea, sizeof(linea), "OTHER THREADS %u%%  ROM IN RAM %u%%", (unsigned) pct_otros,
                  (unsigned) (rom_total != 0 ? rom_cargados * 100 / rom_total : 100));
         texto_escribir_linea(&texto, 8, linea, (rom_total != 0 && rom_cargados < rom_total) ? TEXTO_AMARILLO : TEXTO_BLANCO);
     }
@@ -413,7 +411,7 @@ void medidor_inicio_frame(void)
         iniciado = 1;
         texto.vram = gs_vram_meter();
         texto_limpiar(&texto);
-        texto_escribir_linea(&texto, 0, "MIDIENDO...", TEXTO_BLANCO);
+        texto_escribir_linea(&texto, 0, "MEASURING...", TEXTO_BLANCO);
         reiniciar_acumulado();
         empezar_ventana(ahora);
         anterior_inicio_frame = ahora;
@@ -518,4 +516,5 @@ void medidor_fin_frame(void)
 }
 
 int ps2_meter_get_mode(void) { return modo_panel; }
-void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode >= 2) reiniciar_pendiente = 1; }
+void ps2_meter_invalidate_texture(void) { if (iniciado) { texto_limpiar(&texto); reiniciar_pendiente = 1; } }
+void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == 0 && iniciado) { memset(texto.pixeles, 0, sizeof(texto.pixeles)); texto_limpiar(&texto); } else if (mode >= 1) reiniciar_pendiente = 1; }
