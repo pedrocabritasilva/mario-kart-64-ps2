@@ -172,9 +172,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #endif
         gs_present_packet(GS_PACKET_INTERP);
         interp_frames++;
-#ifdef SMK64_MEDIDOR
-        medidor_frame_intermedio();
-#endif
+medidor_frame_intermedio();
 #ifndef SMK64_DEV_ONLYINTERP
         gs_present_packet(GS_PACKET_REAL); /* se muestra un retrazo despues de I */
 #else

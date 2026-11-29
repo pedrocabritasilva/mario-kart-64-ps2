@@ -576,7 +576,7 @@ static inline float ws_x_orto(float sx)
     if (sx - ws_vp_der <= 0.5f && sx - ws_vp_der >= -0.5f) {
         return ws_vp_centre + ws_vp_half + (sx - ws_vp_der) * ws_scale_x;
     }
-    return ws_x(sx);
+    return ws_vp_centre + (sx - St.vp_trans[0]) * ws_scale_x;
 }
 
 /* Projection type and viewport extent, before a draw */

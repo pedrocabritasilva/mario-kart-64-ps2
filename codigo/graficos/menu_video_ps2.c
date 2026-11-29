@@ -14,7 +14,7 @@ int smk64_menu_ws_centered = 0;
 extern int smk64_4p_full_music; extern u8 dato_800EA108; extern s32 sonido_modo; extern void fijar_modo_sonido(void); extern void funcion_800CA0A0(void); extern void funcion_800CA0B8(void);
 enum { ITEM_240P = 0, ITEM_480I, ITEM_480P, ITEM_720P, ITEM_1080I, ITEM_WIDESCREEN, ITEM_MENU_WS, ITEM_60FPS, ITEM_FPS_HUD, ITEM_COUNT };
 enum { A_MODE = 0, A_MUSIC, A_4PMUSIC, A_COUNT }; static int page = 0;
-static int menu_open = 0, cursor = ITEM_1080I, hold_frames = 0, hold_locked = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1;
+static int pending_open = 0, res_cursor = 4, menu_open = 0, cursor = ITEM_1080I, hold_frames = 0, hold_locked = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1;
 static int confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
 extern s32 estado_juego, seleccion_menu;
 extern s16 juego_en_pausa;
@@ -35,10 +35,11 @@ static void close_video_menu(void) {
     if (muted_by_menu) { if (juego_en_pausa == 0) funcion_800C9F90(0); muted_by_menu = 0; }
 }
 void ps2_audio_menu_open(void) { page = 1; cursor = 0; if ((estado_juego == 4 || estado_juego == 5) && !muted_by_menu) { funcion_8028DF00(); funcion_800C9F90(1); muted_by_menu = 1; } menu_open = 1; text_dirty = 1; repeat_timer = 0; }
-void ps2_video_menu_open(void) { page = 0;
+void ps2_video_menu_open(void) { pending_open = 1; }
+static void do_open_menu(void) { pending_open = 0; res_cursor = gs_get_video_mode(); if (res_cursor < 0 || res_cursor >= GS_NUM_VIDEO_MODES) res_cursor = 4; cursor = 0;
     int mode = gs_get_video_mode();
     if (mode >= 0 && mode < GS_NUM_VIDEO_MODES) cursor = mode;
-    if ((estado_juego == 4 || estado_juego == 5)) { funcion_8028DF00(); if (!muted_by_menu) { funcion_800C9F90(1); muted_by_menu = 1; } }
+    if (juego_en_pausa != 0 || estado_juego == 5) { funcion_8028DF00(); if (!muted_by_menu) { funcion_800C9F90(1); muted_by_menu = 1; } }
     menu_open = 1; text_dirty = 1; repeat_timer = 0;
 }
 void ps2_video_menu_input(u32 raw_buttons) {
@@ -53,7 +54,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
         prev_buttons = raw_buttons; return;
     } else reset_frames = 0;
     if (!menu_open) {
-        if (newly_pressed & PAD_SELECT) { ps2_video_menu_open(); prev_buttons = raw_buttons; return; }
+        if (pending_open || (newly_pressed & PAD_SELECT)) { do_open_menu(); prev_buttons = raw_buttons; return; }
         if (combo_held) { if (++hold_frames >= OPEN_HOLD_FRAMES) { hold_frames = 0; confirm_timer = 0; gs_request_video_mode(1); } } else hold_frames = 0;
         prev_buttons = raw_buttons; return;
     }

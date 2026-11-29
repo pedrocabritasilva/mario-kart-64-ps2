@@ -126,7 +126,7 @@ void medidor_entrada_mando(u32 pulsados)
     int antes = (botones_anteriores & BOTONES_CAMBIO_PANEL) == BOTONES_CAMBIO_PANEL;
 
     if (combinacion && !antes) {
-        modo_panel = (modo_panel + 1) % 4;
+        modo_panel = (modo_panel == 0) ? 1 : ((modo_panel == 1) ? 2 : 0);
         if (modo_panel >= 2) {
             reiniciar_pendiente = 1;
         }

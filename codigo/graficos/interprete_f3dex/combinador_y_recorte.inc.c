@@ -688,8 +688,15 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         u32 c = St.color_relleno >> 16;
         u8 r = ((c >> 11) & 0x1F) << 3, g = ((c >> 6) & 0x1F) << 3, b = ((c >> 1) & 0x1F) << 3;
 
-        gs_fill_rect((int) ws_x(ulx), (int) (uly * GS_HEIGHT / 240.0f), (int) ws_x(lrx), (int) (lry * GS_HEIGHT / 240.0f), r,
-                     g, b);
+        int fx0 = (ulx <= 1.0f) ? 0 : (int) ws_x(ulx);
+        int fx1 = (lrx >= 318.0f) ? GS_WIDTH : (int) ws_x(lrx);
+        int fy0 = (uly <= 1.0f) ? 0 : (int) (uly * GS_HEIGHT / 240.0f);
+        int fy1 = (lry >= 238.0f) ? GS_HEIGHT : (int) (lry * GS_HEIGHT / 240.0f);
+        if (c == 0 && ulx <= 1.0f && lrx >= 318.0f) {
+            if (uly <= 1.0f && lry > 2.0f && lry < 80.0f) { St.tijera[1] = fy1; St.sucio_estado = 1; }
+            else if (uly > 160.0f && lry >= 238.0f) { St.tijera[3] = fy0; St.sucio_estado = 1; }
+        }
+        gs_fill_rect(fx0, fy0, fx1, fy1, r, g, b);
     } else {
         /* 1/2 ciclos: color del combinador (fundidos, cajas del HUD). */
         VerticeRsp rv;
