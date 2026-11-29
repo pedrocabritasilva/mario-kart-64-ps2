@@ -7,7 +7,6 @@
 #include "graficos/menu_video_ps2.h"
 #include "depuracion/texto_pantalla.h"
 #include "depuracion/medidor_rendimiento.h"
-#include "depuracion/medidor_rendimiento.h"
 
 int smk64_widescreen = 1;
 int smk64_menu_ws_centered = 0;

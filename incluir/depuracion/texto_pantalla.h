@@ -22,7 +22,7 @@ typedef struct {
     u32 pixeles[TEXTO_ANCHO_TEXTURA * TEXTO_ALTO_TEXTURA] __attribute__((aligned(16)));
     u32 vram;          /* direccion en bytes de la copia en VRAM */
     int pendiente_subir;
-} TexturaTexto;
+} __attribute__((aligned(64))) TexturaTexto;
 
 void texto_limpiar(TexturaTexto *tex);
 /* Escribe una linea (se corta en TEXTO_COLUMNAS) */
