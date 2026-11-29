@@ -599,9 +599,7 @@ void bucle_logica_carrera(void) {
                 }
                 funcion_80022744();
             }
-            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
-                funcion_8005A070();
-            }
+            funcion_8005A070();
             num_vblanks = 0;
             perfilador_registro_hilo5_tiempo(EJECUTAR_GUION_NIVEL);
             dato_8015F788 = 0;
@@ -668,9 +666,7 @@ void bucle_logica_carrera(void) {
                 }
                 funcion_80022744();
             }
-            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
-                funcion_8005A070();
-            }
+            funcion_8005A070();
             perfilador_registro_hilo5_tiempo(EJECUTAR_GUION_NIVEL);
             num_vblanks = 0;
             mover_tabla_segmento_a_dmem();
@@ -721,9 +717,7 @@ void bucle_logica_carrera(void) {
             }
             perfilador_registro_hilo5_tiempo(EJECUTAR_GUION_NIVEL);
             num_vblanks = (u16) 0;
-            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
-                funcion_8005A070();
-            }
+            funcion_8005A070();
             mover_tabla_segmento_a_dmem();
             inicializar_rdp();
             if (dato_800DC5B0 != 0) {
@@ -795,9 +789,7 @@ void bucle_logica_carrera(void) {
                 }
                 funcion_80022744();
             }
-            if (juego_en_pausa == 0 && !ps2_video_menu_is_open()) {
-                funcion_8005A070();
-            }
+            funcion_8005A070();
             num_vblanks = 0;
             perfilador_registro_hilo5_tiempo(EJECUTAR_GUION_NIVEL);
             mover_tabla_segmento_a_dmem();

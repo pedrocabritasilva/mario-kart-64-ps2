@@ -93,7 +93,7 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
 OPT      ?= -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only
-CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d)\" -G0 -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
+CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
 ASFLAGS  := -G0 -msingle-float -march=r5900 -I incluir/juego -I . -I $(BUILD) --defsym VERSION_US=1
 
@@ -448,4 +448,4 @@ $(ELF): $(CODE_OBJS) $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf compilaci
 print-%:
 	@echo $($*)
 
-$(OBJDIR)/codigo/graficos/menu_video_ps2.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d)\"
+$(OBJDIR)/codigo/graficos/menu_video_ps2.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"
