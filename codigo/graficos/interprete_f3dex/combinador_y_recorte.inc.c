@@ -692,6 +692,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         int fx1 = (lrx >= 318.0f) ? GS_WIDTH : (int) ws_x(lrx);
         int fy0 = (uly <= 1.0f) ? 0 : (int) (uly * GS_HEIGHT / 240.0f);
         int fy1 = (lry >= 238.0f) ? GS_HEIGHT : (int) (lry * GS_HEIGHT / 240.0f);
+        /* Clip 3D geometry behind cinematic top/bottom black letterbox bars (e.g., OoT-style intros) */
         if (c == 0 && ulx <= 1.0f && lrx >= 318.0f) {
             if (uly <= 1.0f && lry > 2.0f && lry < 80.0f) { St.tijera[1] = fy1; St.sucio_estado = 1; }
             else if (uly > 160.0f && lry >= 238.0f) { St.tijera[3] = fy0; St.sucio_estado = 1; }
@@ -712,6 +713,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
     rv.r = rv.g = rv.b = rv.a = 0;
         a_vertice_recorte(&rv, &cv);
         memset(&a, 0, sizeof(a));
+        /* Expand full-width N64 screen dimmers/fades across the full 16:9 viewport */
         int full_dim = (ws_widen != 1.0f && ulx <= 1.0f && lrx >= 318.0f);
         a.x = full_dim ? 0.0f : ws_x(ulx);
         a.y = (full_dim && uly <= 1.0f) ? 0.0f : (uly * gs_scale_y);

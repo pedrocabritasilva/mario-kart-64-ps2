@@ -172,7 +172,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #endif
         gs_present_packet(GS_PACKET_INTERP);
         interp_frames++;
-medidor_frame_intermedio();
+        medidor_frame_intermedio(); /* Count interpolated 60 FPS frames unconditionally */
 #ifndef SMK64_DEV_ONLYINTERP
         gs_present_packet(GS_PACKET_REAL); /* se muestra un retrazo despues de I */
 #else
