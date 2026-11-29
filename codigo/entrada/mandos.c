@@ -63,14 +63,13 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
 
     if (b & PAD_CROSS)    n |= A_BUTTON;
     if (b & PAD_SQUARE)   n |= B_BUTTON;
-    if (b & PAD_L1)       n |= Z_TRIG;
+    if (b & PAD_L1)       n |= L_TRIG;
     if (b & PAD_L2)       n |= Z_TRIG;
     if (b & PAD_R1)       n |= R_TRIG;
-    if (b & PAD_R2)       n |= R_TRIG;
-    if (b & PAD_SELECT)   n |= L_TRIG;
+    if (b & PAD_R2)       n |= Z_TRIG;
     if (b & PAD_START)    n |= START_BUTTON;
     if (b & PAD_TRIANGLE) n |= U_CBUTTONS;
-    if (b & PAD_CIRCLE)   n |= D_CBUTTONS;
+    if (b & PAD_CIRCLE)   n |= L_CBUTTONS;
     if (b & PAD_UP)       n |= U_JPAD;
     if (b & PAD_DOWN)     n |= D_JPAD;
     if (b & PAD_LEFT)     n |= L_JPAD;

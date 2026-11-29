@@ -1,3 +1,4 @@
+int smk64_4p_full_music = 1;
 // Secuencias musica
 
 void funcion_800C86D8(u8 id_jugador) {
@@ -240,7 +241,7 @@ void funcion_800C92CC(u8 id_jugador, u32 sonido_bits) {
     u8 variable_s0;
     struct desconocido_8018EFD8* temporal_v0;
 
-    if ((dato_800EA108 == 0) && (dato_800EA0F0 == 0) && ((s32) dato_800EA1C0 < 2)) {
+    if ((dato_800EA108 == 0) && (dato_800EA0F0 == 0) && (smk64_4p_full_music || (s32) dato_800EA1C0 < 2)) {
         for (variable_s0 = 0; variable_s0 < dato_800EA1C0 + 1; variable_s0++) {
             temporal_v0 = funcion_800C1C88(id_jugador, jugadores[id_jugador].pos, jugadores[id_jugador].velocidad, dato_800EA1C8,
                                     (u8) variable_s0, sonido_bits);

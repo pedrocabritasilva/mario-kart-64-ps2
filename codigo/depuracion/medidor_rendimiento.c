@@ -126,8 +126,8 @@ void medidor_entrada_mando(u32 pulsados)
     int antes = (botones_anteriores & BOTONES_CAMBIO_PANEL) == BOTONES_CAMBIO_PANEL;
 
     if (combinacion && !antes) {
-        modo_panel = (modo_panel == PANEL_OCULTO) ? PANEL_ULTIMO : modo_panel - 1;
-        if (modo_panel == PANEL_COMPLETO) {
+        modo_panel = (modo_panel + 1) % 4;
+        if (modo_panel >= 2) {
             reiniciar_pendiente = 1;
         }
         if (modo_panel == PANEL_PERFIL) {
@@ -276,7 +276,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     }
     texto_rendimiento = 1;
 
-    extern int ps2_gfx_interp_activado(void); u32 disp_fps = ps2_gfx_interp_activado() ? (fps * 2) : fps; snprintf(t1, sizeof(t1), "%u.%02u", (unsigned) (disp_fps / 100), (unsigned) (disp_fps % 100));
+    u32 disp_fps = fps; snprintf(t1, sizeof(t1), "%u.%02u", (unsigned) (disp_fps / 100), (unsigned) (disp_fps % 100));
     snprintf(t2, sizeof(t2), "%u.%u", (unsigned) (a->fps_minimo / 100), (unsigned) (a->fps_minimo % 100 / 10));
     snprintf(t3, sizeof(t3), "%u.%u", (unsigned) (a->fps_maximo / 100), (unsigned) (a->fps_maximo % 100 / 10));
     snprintf(t4, sizeof(t4), "%u.%u", (unsigned) (fps_promedio / 100), (unsigned) (fps_promedio % 100 / 10));
@@ -489,7 +489,9 @@ void medidor_dibujar(void)
         texto_dibujar(&texto, 16.0f, 16.0f, MEDIDOR_LINEAS);
         return;
     }
-    texto_dibujar(&texto, 16.0f, 16.0f, modo_panel == PANEL_COMPLETO ? MEDIDOR_LINEAS : 1);
+    int lines = (modo_panel == 1) ? 1 : ((modo_panel == 2) ? 4 : MEDIDOR_LINEAS);
+    gs_fill_rect(12, 12, (modo_panel == 1) ? 240 : 410, 16 + lines * 12, 0, 0, 0);
+    texto_dibujar(&texto, 16.0f, 16.0f, lines);
 }
 
 void medidor_frame_intermedio(void)
@@ -514,4 +516,4 @@ void medidor_fin_frame(void)
 }
 
 int ps2_meter_get_mode(void) { return modo_panel; }
-void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == PANEL_COMPLETO) reiniciar_pendiente = 1; }
+void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode >= 2) reiniciar_pendiente = 1; }

@@ -705,8 +705,9 @@ static void dibujar_fillrect(u32 w0, u32 w1)
     rv.r = rv.g = rv.b = rv.a = 0;
         a_vertice_recorte(&rv, &cv);
         memset(&a, 0, sizeof(a));
-        a.x = ws_x(ulx);
-        a.y = uly * gs_scale_y;
+        int full_dim = (ws_widen != 1.0f && ulx <= 1.0f && lrx >= 318.0f);
+        a.x = full_dim ? 0.0f : ws_x(ulx);
+        a.y = (full_dim && uly <= 1.0f) ? 0.0f : (uly * gs_scale_y);
         a.q = 1.0f;
         a.r = limitar_u8(cv.r);
         a.g = limitar_u8(cv.g);
@@ -714,8 +715,8 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
         a.fog = 255;
         bb = a;
-        bb.x = ws_x(lrx);
-        bb.y = lry * gs_scale_y;
+        bb.x = full_dim ? (float) GS_WIDTH : ws_x(lrx);
+        bb.y = (full_dim && lry >= 238.0f) ? (float) GS_HEIGHT : (lry * gs_scale_y);
         gs_sprite(&a, &bb);
     }
     St.sucio_estado = 1;
