@@ -1034,6 +1034,15 @@ void gs_finish_packet(int black)
 {
     Qword *tag;
 
+    if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704) && ps2_scanline_alpha > 0) {
+        GsState st; GsVertex a, b; int y;
+        state_valid = 0; memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+        st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
+        gs_apply_state(&st);
+        memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
+        for (y = 1; y < GS_HEIGHT; y += 2) { a.y = (float) y; b.y = (float) (y + 1); gs_sprite(&a, &b); }
+        flush_prims();
+    }
     if (black) {
         gs_fill_rect(0, 0, GS_WIDTH, GS_HEIGHT, 0, 0, 0);
     }
