@@ -92,9 +92,12 @@ static const struct VideoMode video_modes[GS_NUM_VIDEO_MODES] = {
     { "576i",  GS_MODE_PAL,       GS_INTERLACED,    GS_FIELD,  704, 536, 0 },
     { "576p",  GS_MODE_DTV_576P,  GS_NONINTERLACED, GS_FRAME,  704, 536, 0 },
 #endif
-    { "720p",  GS_MODE_DTV_720P,  GS_NONINTERLACED, GS_FRAME, 1280, 720, 1 },
+    { "fake720p-1280",  GS_MODE_DTV_720P,  GS_NONINTERLACED, GS_FRAME, 1280, 720, 1 },
+    { "720p",           GS_MODE_DTV_720P,  GS_NONINTERLACED, GS_FRAME, 1280, 720, 1 },
     /* 540 lines per field; alternate fields are drawn half a line apart */
-    { "1080i", GS_MODE_DTV_1080I, GS_INTERLACED,    GS_FRAME, 1920, 540, 1 },
+    { "fake1080i-960",  GS_MODE_DTV_1080I, GS_INTERLACED,    GS_FRAME,  960, 540, 1 },
+    { "fake1080i-1280", GS_MODE_DTV_1080I, GS_INTERLACED,    GS_FRAME, 1280, 540, 1 },
+    { "1080i",          GS_MODE_DTV_1080I, GS_INTERLACED,    GS_FRAME, 1920, 540, 1 },
 };
 
 static int current_video_mode = GS_VIDEO_MODE;
@@ -1052,9 +1055,9 @@ void gs_finish_packet(int black)
 {
     Qword *tag;
 
-    if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704) && ps2_scanline_alpha > 0) {
-        GsState st; GsVertex a, b; int y;
-        state_valid = 0; memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+    if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) && ps2_scanline_alpha > 0) {
+        GsState st = state; GsVertex a, b; int y;
+        st.textured = 0; st.dither = 0; st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
         gs_apply_state(&st);
         memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
@@ -1341,7 +1344,7 @@ static inline void emit_vertex(const GsVertex *v)
     /* Signed */
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704) y &= ~0x1Fu;
+    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) y &= ~0x1Fu;
 
     if (prim_regs == 3) {
         cur->f[0] = v->s;
@@ -1367,7 +1370,7 @@ void gs_pack_vertex(const GsVertex *v, u128 out[3])
     Qword *q = (Qword *) out;
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704) y &= ~0x1Fu;
+    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) y &= ~0x1Fu;
 
     q[0].f[0] = v->s;
     q[0].f[1] = v->t;
