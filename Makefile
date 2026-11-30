@@ -213,7 +213,7 @@ all: elf
 elf: $(ELF)
 
 # ISO: recursos/disco (SYSTEM.CNF) + ELF + ROM, empaquetado con mkisofs
-ISO_BASE     := SLUS_999.99.MarioKart64PS2$(if $(filter 1,$(DEBUG)),_DEBUG).iso
+ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(BUILD_ID)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
 ISO_NAME     := compilaciones/$(ISO_BASE)
 ISO_STAGE    := $(OBJDIR)/iso
 ISO_OPL      := compilaciones/disco/OPL/CD

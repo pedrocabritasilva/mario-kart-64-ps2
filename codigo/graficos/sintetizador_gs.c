@@ -1840,6 +1840,8 @@ int gs_apply_pending_video_mode(void) {
     if (mode == current_video_mode) return 0;
     /* Drain any queued page flips before tearing down INTC_GS / hires bands */
     gs_wait_flip();
+    /* Drain any queued page flips before tearing down INTC_GS / hires bands */
+    gs_wait_flip();
     if (hires) { hires_paused = 1; DI(); GsPutIMR(GsGetIMR() | 0x0400); DisableIntc(INTC_GS); if (band_intc_id >= 0) { RemoveIntcHandler(INTC_GS, band_intc_id); band_intc_id = -1; } EI(); }
     wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
