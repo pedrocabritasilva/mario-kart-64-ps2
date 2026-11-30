@@ -281,7 +281,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     if (a->ventanas_cerradas <= 1) {
         snprintf(linea, sizeof(linea), "FPS %s  MIN -  MAX -  AVG -", t1);
     } else {
-        { extern int ps2_gfx_interp_activado(void); snprintf(linea, sizeof(linea), "FPS %s", t1); }
+        { extern int ps2_gfx_interp_activado(void); if (modo_panel == 1) snprintf(linea, sizeof(linea), "FPS %s", t1); else snprintf(linea, sizeof(linea), "FPS %s MIN %s MAX %s AVG %s", t1, t2, t3, t4); }
     }
     texto_escribir_linea(&texto, 0, linea, color_fps(fps));
 

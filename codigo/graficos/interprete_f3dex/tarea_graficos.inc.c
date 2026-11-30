@@ -98,6 +98,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     }
 #endif
     dibujar_overlay_dev();
+    gs_capture_uploads(0);
 #ifdef SMK64_MEDIDOR
     medidor_dibujar();
 #endif
@@ -105,7 +106,6 @@ void ejecutar_tarea_graficos(Gfx *dl)
     gs_finish_packet(negro);
     gs_set_overflow_hook(NULL);
     if (gs_apply_pending_video_mode()) { reiniciar_pantallas_gigantes(); ps2_video_menu_invalidate_texture(); { extern void ps2_meter_invalidate_texture(void); ps2_meter_invalidate_texture(); } update_ps2_screen_params(); }
-    gs_capture_uploads(0);
     s_recording = 0;
     if (desborde_descarte) {
         mtx_tab[act_mtx].valido = 0;

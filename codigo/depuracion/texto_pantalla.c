@@ -142,17 +142,17 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     b = a;
 
     estado.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
-    estado.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
-    estado.prim = 1 << 6;
+    estado.alpha = 0;
+    estado.prim = 0;
     estado.textured = 0;
     gs_apply_state(&estado);
     a.x = x - 4.0f;
     a.y = y - 2.0f;
-    a.a = 0x60;
+    a.a = 0x80;
     float sc = (GS_WIDTH < 640) ? 1.0f : ((GS_WIDTH >= 1280) ? 2.0f : 1.25f);
     b.x = x + TEXTO_ANCHO_TEXTURA * sc + 4.0f;
     b.y = y + alto * sc + 2.0f;
-    b.a = 0x60;
+    b.a = 0x80;
     gs_sprite(&a, &b);
 
     /* Text: transparent texels fail alpha test */
