@@ -390,23 +390,41 @@ u64 gs_zbuf_value(int write_enable)
     return GS_SETREG_ZBUF(s_gs->ZBuffer / 8192, s_gs->PSMZ & 0xF, write_enable ? 0 : 1);
 }
 
-#ifdef SMK64_MEDIDOR
-/* The meter panel sits right after the Z-buffer */
+/* ============================================================================
+ * FIXED HIGH-VRAM PARTITION (0x280000+ of 4 MB GS VRAM)
+ * ============================================================================
+ * Rationale:
+ *   Previously, gs_vram_meter() and gs_vram_texture_start() floated directly
+ *   above s_gs->CurrentPointer. Switching video modes (e.g. 240p -> 480p ->
+ *   1080i) shifted every cached TEX0 base address and resized the 1024-wide
+ *   atlas mid-race, causing stale texture/CLUT corruption.
+ *
+ * Memory Budget & HD Impact (720p / 1080i):
+ *   - 720p and 1080i (hires single front buffer + 16-bit Z) end at ~0x240000.
+ *   - Pinning gs_vram_meter() at >= 0x280000 (128 KB) and gs_vram_texture_start()
+ *     at >= 0x2A0000 leaves 0x2A0000..0x3E0000 (1,280 KB = 1024x320 texels: 256
+ *     RGBA rows + 64 CLUT rows) completely intact for 720p and 1080i (0 bytes
+ *     lost vs. the original formula, which also resolved to 0x2A0000 in hires).
+ *   - Modes whose double-buffered CT32+Z24 exceeds 0x280000 (e.g. 480p 704x452
+ *     at ~0x2B0000) automatically push above zp via the clamp below.
+ *
+ * Trade-offs & Rollback:
+ *   - In 240p/FAKE-480P-320, ~1.5 MB below 0x280000 remains unused instead of
+ *     expanding the atlas to 512 rows. If future HD texture packs require a
+ *     larger atlas in low-res modes, lower 0x280000u / 0x2A0000u or restore the
+ *     dynamic CurrentPointer calculation from commit 888143b.
+ * ============================================================================ */
 u32 gs_vram_meter(void)
 {
-    return ((s_gs->CurrentPointer + 8191) & ~8191u) + (256 * 128 * 4);
+    u32 zp = (s_gs->CurrentPointer + 8191) & ~8191u;
+    return (zp > 0x280000u) ? zp : 0x280000u;
 }
 
 u32 gs_vram_texture_start(void)
 {
-    return gs_vram_meter() + MEDIDOR_VRAM_BYTES + (256 * 128 * 4);
+    u32 m = gs_vram_meter() + 0x20000u;
+    return (m > 0x2A0000u) ? m : 0x2A0000u;
 }
-#else
-u32 gs_vram_texture_start(void)
-{
-    return ((s_gs->CurrentPointer + 8191) & ~8191u) + (256 * 128 * 4);
-}
-#endif
 
 #ifdef SMK64_DEV
 /* Hires: one strip of CT32 for gs_hires_capture at the end of VRAM */
@@ -1820,10 +1838,12 @@ int gs_apply_pending_video_mode(void) {
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;
     pending_video_mode = -1;
     if (mode == current_video_mode) return 0;
+    /* Drain any queued page flips before tearing down INTC_GS / hires bands */
+    gs_wait_flip();
     if (hires) { hires_paused = 1; DI(); GsPutIMR(GsGetIMR() | 0x0400); DisableIntc(INTC_GS); if (band_intc_id >= 0) { RemoveIntcHandler(INTC_GS, band_intc_id); band_intc_id = -1; } EI(); }
     wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
-    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory");
+    if (s_gs != NULL) { gsKit_vsync_wait(); gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory");
     queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); uploads_lost = 1; return 1;
 }
