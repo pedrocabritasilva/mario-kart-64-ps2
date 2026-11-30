@@ -1058,7 +1058,7 @@ void gs_finish_packet(int black)
         st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
         gs_apply_state(&st);
         memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
-        for (y = 1; y < GS_HEIGHT; y += 2) { a.y = (float) y; b.y = (float) (y + 1); gs_sprite(&a, &b); }
+        for (y = 0; y < GS_HEIGHT; y += 2) { a.y = (float) y + 0.5f; b.y = a.y + 1.0f; gs_sprite(&a, &b); }
         flush_prims();
     }
     if (black) {
@@ -1846,6 +1846,6 @@ int gs_apply_pending_video_mode(void) {
     wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
-    if (s_gs != NULL) { gsKit_vsync_wait(); gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory");
+    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory"); __asm__ __volatile__("sync.l" ::: "memory");
     queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); uploads_lost = 1; return 1;
 }

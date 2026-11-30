@@ -1,5 +1,4 @@
-// Item window and minimap
-static inline s16 ws_minimap_dx(void) { extern int smk64_widescreen, smk64_menu_ws_centered; return (smk64_widescreen && !smk64_menu_ws_centered && cantidad_jugador == 1) ? 18 : 0; }
+// Ventana item y minimapa
 
 SIN_USO void funcion_8004CC24(s32 parametro0, s32 parametro1, u8* textura) {
     funcion_8004C628(parametro0, parametro1, 32, 32, textura);
@@ -556,19 +555,17 @@ void funcion_8004EB38(s32 id_jugador) {
 void funcion_8004ED40(s32 parametro0) {
     funcion_8004A2F4(h_ud_jugador[parametro0].velocimetro_x, h_ud_jugador[parametro0].velocimetro_y, 0U, 1.0f, dato_8018D300, dato_8018D308,
                   dato_8018D310, 0xFF, velocimetro_textura_comun, dato_0D0064B0, 64, 96, 64, 48);
-    funcion_8004A258(h_ud_jugador[parametro0].velocimetro_x + 0x18, dato_8018CFF4, dato_8016579E, 1.0f, comun_textura_velocimetro_aguja, dato_0D005FF0, 0x40, 0x20,
+    funcion_8004A258(dato_8018CFEC, dato_8018CFF4, dato_8016579E, 1.0f, comun_textura_velocimetro_aguja, dato_0D005FF0, 0x40, 0x20,
                   0x40, 0x20);
 }
 
 void funcion_8004EE54(s32 parametro0) {
     if (es_modo_espejo != 0) {
-        funcion_8004D4E8(/* IMPORTANT: Keep minimap ribbon, finish line, and all 8 racer dots locked with ws_minimap_dx() */
-        (minimapa_linea_meta_x[parametro0] + ws_minimap_dx()) + dato_8018D2F0, minimapa_linea_meta_y[parametro0] + dato_8018D2F8, (u8*) dato_8018D240,
+        funcion_8004D4E8(minimapa_linea_meta_x[parametro0] + dato_8018D2F0, minimapa_linea_meta_y[parametro0] + dato_8018D2F8, (u8*) dato_8018D240,
                       (s32) dato_8018D300, (s32) dato_8018D308, (s32) dato_8018D310, 0x000000FF, (s32) dato_8018D2B0,
                       (s32) dato_8018D2B8, (s32) dato_8018D2B0, (s32) dato_8018D2B8);
     } else {
-        funcion_8004D37C(/* IMPORTANT: Keep minimap ribbon, finish line, and all 8 racer dots locked with ws_minimap_dx() */
-        (minimapa_linea_meta_x[parametro0] + ws_minimap_dx()) + dato_8018D2F0, minimapa_linea_meta_y[parametro0] + dato_8018D2F8, (u8*) dato_8018D240,
+        funcion_8004D37C(minimapa_linea_meta_x[parametro0] + dato_8018D2F0, minimapa_linea_meta_y[parametro0] + dato_8018D2F8, (u8*) dato_8018D240,
                       (s32) dato_8018D300, (s32) dato_8018D308, (s32) dato_8018D310, 0x000000FF, (s32) dato_8018D2B0,
                       (s32) dato_8018D2B8, (s32) dato_8018D2B0, (s32) dato_8018D2B8);
     }
@@ -588,8 +585,7 @@ void renderizar_minimapa_linea_meta(s32 parametro0) {
     f32 variable_f0;
     f32 variable_f2;
 
-    variable_f2 = ((/* IMPORTANT: Keep minimap ribbon, finish line, and all 8 racer dots locked with ws_minimap_dx() */
-        (minimapa_linea_meta_x[parametro0] + ws_minimap_dx()) + dato_8018D2F0) - (dato_8018D2B0 / 2)) + minimapa_x;
+    variable_f2 = ((minimapa_linea_meta_x[parametro0] + dato_8018D2F0) - (dato_8018D2B0 / 2)) + minimapa_x;
     variable_f0 = ((minimapa_linea_meta_y[parametro0] + dato_8018D2F8) - (dato_8018D2B8 / 2)) + minimapa_y;
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
     switch (id_circuito_actual) { /* irregular */
@@ -619,8 +615,7 @@ void dibujar_personaje_minimapa(s32 parametro0, s32 id_jugador, s32 id_personaje
     if (jugador->type & (1 << 15)) {
         cosa0 = jugador->pos[0] * minimapa_escala_marcador;
         cosa1 = jugador->pos[2] * minimapa_escala_marcador;
-        x = ((/* IMPORTANT: Keep minimap ribbon, finish line, and all 8 racer dots locked with ws_minimap_dx() */
-        (minimapa_linea_meta_x[parametro0] + ws_minimap_dx()) + dato_8018D2F0) - (dato_8018D2B0 / 2)) + minimapa_x + (s16)(cosa0);
+        x = ((minimapa_linea_meta_x[parametro0] + dato_8018D2F0) - (dato_8018D2B0 / 2)) + minimapa_x + (s16)(cosa0);
         y = ((minimapa_linea_meta_y[parametro0] + dato_8018D2F8) - (dato_8018D2B8 / 2)) + minimapa_y + (s16)(cosa1);
         if (id_personaje != 8) {
             if ((gp_actual_carrera_puesto_por_id_jugador[id_jugador] == 0) && (seleccion_modo != 3) && (seleccion_modo != 1)) {
