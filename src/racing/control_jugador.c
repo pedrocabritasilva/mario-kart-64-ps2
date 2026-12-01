@@ -7,7 +7,7 @@
 #include "racing/control_jugador.h"
 #include "racing/preparacion_carrera.h"
 #include "game/atributos_kart.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "system/matematicas.h"
 #include "graphics/dibujar_jugador.h"
 #include "racing/efectos.h"

@@ -3,6 +3,9 @@
 #include <ee_debug.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <loadfile.h>
+#include <delaythread.h>
+#include <sifrpc.h>
 #include <string.h>
 
 #include <ultra64.h>
@@ -332,7 +335,7 @@ static void mostrar_pantalla(const char *titulo)
     linea_pantalla(&renglon, "");
     linea_pantalla(&renglon, "Log (most recent last):");
     /* Las ultimas lineas del registro que quepan. */
-    registrar_renglones = RENGLONES_PANTALLA - renglon;
+    registrar_renglones = RENGLONES_PANTALLA - 1 - renglon;
     cantidad = 0;
     for (i = 0; i < LINEAS_REGISTRO; i++) {
         if (registro[i][0] != '\0') {
@@ -349,6 +352,18 @@ static void mostrar_pantalla(const char *titulo)
         if (l[0] != '\0') {
             linea_pantalla(&renglon, l);
         }
+    }
+    {
+        extern char smk64_boot_elf[];
+        int sec;
+        for (sec = 10; sec > 0; sec--) {
+            snprintf(line, sizeof(line), " Auto-restarting in %ds...", sec);
+            scr_setXY(0, RENGLONES_PANTALLA - 1);
+            scr_printf("%-78s", line);
+            DelayThread(1000000);
+        }
+        SifExitRpc();
+        LoadExecPS2(smk64_boot_elf, 0, NULL);
     }
 }
 

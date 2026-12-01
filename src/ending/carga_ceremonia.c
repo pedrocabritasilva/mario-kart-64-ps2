@@ -6,7 +6,7 @@
 #include <game/pista.h>
 
 #include "ending/carga_ceremonia.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/camara.h"
 #include "ending/camara_ceremonia.h"
 #include "racing/aparicion_jugadores.h"

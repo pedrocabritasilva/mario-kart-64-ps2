@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include "memory/buffer_salida_graficos.h"
+#include "memory/gfx_output_buffer.h"
 
 ALIGNED8 u64 gfx_sp_tarea_salida_buffer[GFX_TAMANIO_BUFFER_SALIDA];
 

@@ -6,7 +6,7 @@
 
 #include "racing/actualizar_objetos.h"
 #include "system/bucle_principal.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/camara.h"
 #include "system/matematicas.h"
 #include "system/matematicas_2.h"
@@ -34,7 +34,7 @@
 #include "menus/menus.h"
 #include "data/otras_texturas.h"
 #include "data/vertices_jugadores_y_listas.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "update_objects/ventana_item_y_objetos.inc.c"
 #include "update_objects/humo_tren_y_barco.inc.c"
 #include "update_objects/llamas_humo_y_hojas.inc.c"

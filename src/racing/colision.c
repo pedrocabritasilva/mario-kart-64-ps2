@@ -7,7 +7,7 @@
 #include <game/pista.h>
 
 #include "system/bucle_principal.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/colision.h"
 #include "system/matematicas.h"
 #include "racing/preparacion_carrera.h"

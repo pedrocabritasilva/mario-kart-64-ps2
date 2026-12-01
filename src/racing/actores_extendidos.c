@@ -4,7 +4,7 @@
 #include <game/tipos_actores.h>
 #include "racing/preparacion_carrera.h"
 #include "system/matematicas.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "game/camino.h"
 #include "racing/ia_vehiculos_y_camara.h"
 #include "menus/elementos_menu.h"

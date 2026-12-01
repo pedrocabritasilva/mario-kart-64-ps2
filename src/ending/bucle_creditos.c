@@ -10,7 +10,7 @@
 #include <game/segmentos.h>
 #include "racing/preparacion_carrera.h"
 #include "racing/camara.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "system/matematicas.h"
 #include "ending/bucle_creditos.h"
 #include "ending/carga_ceremonia.h"

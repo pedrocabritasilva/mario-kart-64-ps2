@@ -5,8 +5,8 @@
 #include <system/bucle_principal.h>
 #include "memory/buffers.h"
 #include <PR/rcp.h>
-#include "memory/tablas_trigonometricas.h"
+#include "memory/trig_tables.h"
 #include "math.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "math/vectores_y_matrices.inc.c"
 #include "math/angulos_y_aleatorio.inc.c"

@@ -6,7 +6,7 @@
 #include <game/estructuras_comunes.h>
 #include <game/tipos_actores.h>
 #include "racing/camara.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "system/matematicas.h"
 #include "system/matematicas_2.h"
 #include "game/objetos.h"

@@ -8,7 +8,7 @@
 #include "racing/camara.h"
 #include "racing/preparacion_carrera.h"
 #include "system/matematicas.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "game/camino.h"
 #include "graphics/dibujar_jugador.h"
 #include "racing/colision.h"

@@ -9,7 +9,7 @@
 #include "system/bucle_principal.h"
 #include "racing/actores.h"
 #include "racing/preparacion_carrera.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include <game/definiciones.h>
 #include "system/matematicas.h"
 #include "system/matematicas_2.h"

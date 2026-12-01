@@ -18,7 +18,7 @@
 #include "data/segmento_datos_2.h"
 #include "graphics/vertices_luces_800AF9B0.h"
 #include "ending/carga_ceremonia.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "audio/externo.h"
 #include "graphics/dibujar_objetos.h"
 #include "racing/repeticiones.h"

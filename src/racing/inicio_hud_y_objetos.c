@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include <memory/memoria_carrera.h>
+#include <memory/memory.h>
 #include <game/definiciones.h>
 #include <game/mk64.h>
 

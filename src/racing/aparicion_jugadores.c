@@ -5,7 +5,7 @@
 #include "racing/aparicion_jugadores.h"
 #include "racing/preparacion_carrera.h"
 #include "game/atributos_kart.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "game/camino.h"
 #include "memory/buffers.h"
 #include "graphics/texturas_kart.h"

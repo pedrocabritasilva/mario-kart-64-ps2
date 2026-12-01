@@ -5,7 +5,7 @@
 #include <debug/game_debug.h>
 #include <game/estructuras_comunes.h>
 #include "system/bucle_principal.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include <assets/common_data.h>
 #include "graphics/dibujar_jugador.h"
 #include "graphics/dibujar_objetos.h"

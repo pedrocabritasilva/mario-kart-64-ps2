@@ -7,7 +7,7 @@
 #include "graphics/cielo_y_pantalla_dividida.h"
 #include "racing/preparacion_carrera.h"
 #include <game/estructuras_comunes.h>
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/camara.h"
 #include <assets/common_data.h>
 #include "graphics/dibujar_jugador.h"

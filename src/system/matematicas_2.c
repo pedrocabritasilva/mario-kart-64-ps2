@@ -6,7 +6,7 @@
 #include "system/matematicas.h"
 #include "game/objetos.h"
 
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/colision.h"
 #include "graphics/dibujar_jugador.h"
 #include "racing/objetos_y_efectos.h"

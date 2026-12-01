@@ -9,7 +9,7 @@
 #include "audio/sintesis.h"
 #include "audio/reproductor_secuencias.h"
 #include "audio/puerto_eu.h"
-#include "memory/buffer_salida_graficos.h"
+#include "memory/gfx_output_buffer.h"
 
 #define ALIGN16(val) (((val) + 0xF) & ~0xF)
 

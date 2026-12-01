@@ -5,6 +5,6 @@
 #include <game/segmentos.h>
 #include <game/decodificacion.h>
 
-#include "memory/memoria_carrera.h"
-#include "racing_memory/pools_y_segmentos.inc.c"
+#include "memory/memory.h"
+#include "racing_memory/pools_and_segments.inc.c"
 #include "racing_memory/descomprimir_pista.inc.c"

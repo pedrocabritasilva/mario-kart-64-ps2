@@ -3,7 +3,7 @@
 #include <game/mk64.h>
 
 #include "racing/preparacion_carrera.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "game/camino.h"
 #include "racing/actores.h"
 #include "game/tipos_actores.h"
@@ -11,7 +11,7 @@
 #include "audio/externo.h"
 #include <game/definiciones.h>
 #include "racing/colision.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "menus/elementos_menu.h"
 #include "graphics/cielo_y_pantalla_dividida.h"
 #include "racing/inicio_hud_y_objetos.h"

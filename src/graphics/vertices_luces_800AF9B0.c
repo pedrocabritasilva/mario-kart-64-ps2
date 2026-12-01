@@ -5,7 +5,7 @@
 #include "graphics/vertices_luces_800AF9B0.h"
 
 #include "menus/elementos_menu.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "system/bucle_principal.h"
 #include "system/matematicas.h"
 

@@ -9,7 +9,7 @@
 #include "game/objetos.h"
 #include "system/matematicas.h"
 #include "system/matematicas_2.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/actualizar_objetos.h"
 #include "racing/colision.h"
 #include "audio/externo.h"

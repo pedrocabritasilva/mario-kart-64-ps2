@@ -11,7 +11,7 @@
 #include "racing/preparacion_carrera.h"
 #include "system/bucle_principal.h"
 #include "system/matematicas.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "racing/actores_extendidos.h"
 #include "racing/actores.h"
 #include "game/camino.h"

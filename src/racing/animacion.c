@@ -3,7 +3,7 @@
 #include <game/mk64.h>
 #include "system/matematicas.h"
 #include "racing/animacion.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include <system/bucle_principal.h>
 #include <PR/gbi.h>
 #include "racing/objetos_y_efectos.h"

@@ -11,7 +11,7 @@
 
 #include "system/perfilador.h"
 #include "system/bucle_principal.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "menus/menus.h"
 #include <game/segmentos.h>
 #include <game/estructuras_comunes.h>
@@ -38,7 +38,7 @@
 #include "racing/repeticiones.h"
 #include <debug/game_debug.h>
 #include "system/pantalla_fallo.h"
-#include "memory/buffer_salida_graficos.h"
+#include "memory/gfx_output_buffer.h"
 #ifdef TARGET_PS2
 #include "system/perfilado.h"
 #endif

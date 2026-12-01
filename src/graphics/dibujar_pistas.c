@@ -10,7 +10,7 @@
 #include "system/bucle_principal.h"
 #include "racing/actores.h"
 #include "system/matematicas.h"
-#include "memory/memoria_carrera.h"
+#include "memory/memory.h"
 #include "ending/carga_ceremonia.h"
 #include "racing/colision.h"
 #include "graphics/cielo_y_pantalla_dividida.h"

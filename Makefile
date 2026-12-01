@@ -125,10 +125,10 @@ JUEGO_SRC := \
   src/audio/puerto_eu.c src/audio/datos.c src/audio/ajustes_sesion.c \
   src/data/metadatos_caminos.c src/data/atributos_kart.c src/data/vertices_jugadores_y_listas.c \
   src/data/lights_800E45C0.c src/data/vertices_800E8700.c \
-  src/memory/pool_memoria.c src/memory/aleatorio.c src/memory/buffers.c \
-  src/memory/buffer_salida_graficos.c src/memory/monton_audio.c src/memory/tablas_trigonometricas.c \
+  src/memory/memory_pool.c src/memory/random.c src/memory/buffers.c \
+  src/memory/gfx_output_buffer.c src/memory/audio_heap.c src/memory/trig_tables.c \
   src/racing/logica_carrera.c src/graphics/dibujar_pistas.c src/racing/actores.c \
-  src/graphics/cielo_y_pantalla_dividida.c src/memory/memoria_carrera.c src/racing/colision.c \
+  src/graphics/cielo_y_pantalla_dividida.c src/memory/memory.c src/racing/colision.c \
   src/racing/actores_extendidos.c src/system/matematicas.c \
   src/data/tabla_pistas.c \
   src/ending/bucle_creditos.c src/ending/actores_podio.c src/ending/camara_ceremonia.c \
