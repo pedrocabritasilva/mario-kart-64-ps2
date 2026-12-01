@@ -6,7 +6,7 @@ void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4]) {
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            temp[i][j] = 0.0;
+            temp[i][j] = 0.0f;
             for (k = 0; k < 4; k++) {
                 temp[i][j] += mf[i][k] * nf[k][j];
             }

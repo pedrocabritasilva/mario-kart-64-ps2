@@ -5,7 +5,7 @@ void guScaleF(float mf[4][4], float x, float y, float z) {
     mf[0][0] = x;
     mf[1][1] = y;
     mf[2][2] = z;
-    mf[3][3] = 1.0;
+    mf[3][3] = 1.0f;
 }
 
 void guScale(Mtx* m, float x, float y, float z) {
