@@ -124,7 +124,6 @@ char smk64_boot_elf[256] = "cdrom0:\\SLUS_999.99;1";
 
 int main(int argc, char *argv[])
 {
-    if (argc > 0 && argv != NULL && argv[0] != NULL && argv[0][0] != '\0') { strncpy(smk64_boot_elf, argv[0], sizeof(smk64_boot_elf) - 1); smk64_boot_elf[sizeof(smk64_boot_elf) - 1] = '\0'; }
 
     ETAPA(0);
     empezar_tiempos_ps2("arranque");
