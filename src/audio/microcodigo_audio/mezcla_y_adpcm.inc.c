@@ -729,7 +729,7 @@ static void mezcla_a(u32 cantidad16, s16 ganancia, u16 direccion_entrada, u16 di
         MMI_C(4);
     }
 #endif
-    /* De 16 en 16 muestras y con el orden del microcodigo */
+    /* De 16 en 16 muestras y con el orden del microsrc */
     memcpy(a, in, sizeof(a));
     while (nbytes > 0) {
         memcpy(b, salida, sizeof(b));

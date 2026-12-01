@@ -80,7 +80,7 @@ ifeq ($(DEV)$(MEDIDOR),10)
 endif
 
 # build/ps2/be primero: texturas u16 con los bytes invertidos
-INCLUDES := -I$(BUILD)/be -Iincluir -Iincluir/libultra -I$(BUILD) -I$(BUILD)/include -Icodigo -I. \
+INCLUDES := -I$(BUILD)/be -Iinclude -Iinclude/libultra -I$(BUILD) -I$(BUILD)/include -Isrc -I. \
             -I$(PS2SDK)/ee/include -I$(PS2SDK)/common/include -I$(PS2DEV)/gsKit/include
 ifneq ($(EXTRA_INCLUDES),)
   INCLUDES += $(EXTRA_INCLUDES)
@@ -235,7 +235,7 @@ clean:
 PRUEBAS := $(BUILD)/pruebas
 test: $(CAMINOS)
 	@mkdir -p $(PRUEBAS)
-	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iincluir -Iincluir/libultra \
+	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iinclude -Iinclude/libultra \
 	    -o $(PRUEBAS)/prueba_combinador tools/pruebas/prueba_combinador.c src/graficos/combinador_color.c -lm
 	$(V)$(PRUEBAS)/prueba_combinador
 	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
@@ -244,7 +244,7 @@ test: $(CAMINOS)
 
 # --- Herramientas del PC ------------------------------------------------------------
 
-HOST_CFLAGS := -Iincluir -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -s
+HOST_CFLAGS := -Iinclude -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -s
 
 $(MIO0TOOL): src/sistema/descompresion_mio0.c include/sistema/descompresion_mio0.h
 	@mkdir -p $(dir $@)
@@ -252,7 +252,7 @@ $(MIO0TOOL): src/sistema/descompresion_mio0.c include/sistema/descompresion_mio0
 
 $(DLPACKER): tools/empaquetador_listas.c
 	@mkdir -p $(dir $@)
-	$(V)gcc $(HOST_CFLAGS) -Wno-unused-result -Iincluir/libultra -DF3DEX_GBI=1 -D_LANGUAGE_C=1 $< -o $@
+	$(V)gcc $(HOST_CFLAGS) -Wno-unused-result -Iinclude/libultra -DF3DEX_GBI=1 -D_LANGUAGE_C=1 $< -o $@
 
 # --- Texturas u16 con los bytes invertidos -------------------------------------------
 

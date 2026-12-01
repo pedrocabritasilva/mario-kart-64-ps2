@@ -388,7 +388,7 @@ void inicializar_renderizador(void)
         memset(&St, 0, sizeof(St));
     }
 #endif
-    /* Valores por defecto del microcodigo */
+    /* Valores por defecto del microsrc */
     St.mirada[0][0] = 127;
     St.mirada[1][1] = 127;
     gs_init();

@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include <assets/vertices_800E8700.h>
 
-/* Extraidos de la ROM (codigo de la N64 en 0x800E8700): carteles de onomatopeyas, rayo, globo y particulas. */
+/* Extraidos de la ROM (src de la N64 en 0x800E8700): carteles de onomatopeyas, rayo, globo y particulas. */
 
 Vtx dato_800E8700[] = {
     {{{     8,      8,      0}, 0, {   960,      0}, {255, 255, 255, 255}}},

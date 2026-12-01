@@ -21,7 +21,7 @@ extern u8 irx_libsd[];
 extern u32 tamanio_irx_libsd;
 extern u8 irx_audsrv[];
 extern u32 tamanio_irx_audsrv;
-/* Datos del microcodigo de audio (big-endian). */
+/* Datos del microsrc de audio (big-endian). */
 extern u8 datos_microcodigo_audio[];
 
 /* Contadores del reparto de notas del motor (reproduccion.c) */

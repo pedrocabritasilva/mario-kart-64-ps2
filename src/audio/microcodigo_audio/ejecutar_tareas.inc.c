@@ -400,7 +400,7 @@ static void ejecutar_ordenes(const u32 *cmd, u32 n)
             }
             case A_ENVSETUP1:
                 Rsp.humedo_vol = (u16) (((w0 >> 16) & 0xFF) << 8);
-                /* El microcodigo de MK64 no usa rampa de reverberacion */
+                /* El microsrc de MK64 no usa rampa de reverberacion */
                 Rsp.humedo_tasa = 0;
                 Rsp.tasa[0] = (s16) (w1 >> 16);
                 Rsp.tasa[1] = (s16) (w1 & 0xFFFF);

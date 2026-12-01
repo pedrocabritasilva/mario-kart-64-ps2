@@ -1,7 +1,7 @@
 # Mario Kart 64 PS2 Port
 
 Port de Mario Kart 64 a PlayStation 2. Incluye el juego descompilado, una capa
-que reemplaza el hardware de la N64 con el de la PS2 y todos los recursos
+que reemplaza el hardware de la N64 con el de la PS2 y todos los assets
 (texturas, pistas, karts, música y efectos) ya extraídos. No hace falta la ROM
 para compilar.
 
@@ -104,7 +104,7 @@ los trae, el juego carga SIO2MAN y PADMAN y funciona con dos mandos.
 | `src/entrada/` | Mandos |
 | `src/memoria/` | Pools, buffers y tablas |
 | `src/depuracion/` | Registro, guiones de prueba y panel de rendimiento (DEBUG/DEV) |
-| `src/datos/` | Tablas del juego y listas de recursos binarios (`.s`) |
+| `src/datos/` | Tablas del juego y listas de assets binarios (`.s`) |
 | `include/` | Cabeceras por área. `include/libultra/` es la API de la N64, sin traducir |
 | `assets/pistas/` | Las 20 pistas: modelos, listas de dibujo, vértices y metadatos |
 | `assets/texturas/` | Karts, personajes, Lakitu, objetos, menús, HUD y texturas de pistas |

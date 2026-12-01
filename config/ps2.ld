@@ -194,7 +194,7 @@ SECTIONS {
 		*(.spad)
 	}
 
-	/* Microcodigo del RSP */
+	/* Microsrc del RSP */
 	rspF3DBootStart = 0; rspF3DBootEnd = 0;
 	gspF3DEXTextStart = 0; gspF3DEXDataStart = 0;
 	gspF3DLXTextStart = 0; gspF3DLXDataStart = 0;

@@ -450,7 +450,7 @@ void mostrar_y_esperar_retrazo(void) {
 }
 
 #ifdef TARGET_PS2
-/* En PS2 el codigo de estos segmentos no se recarga */
+/* En PS2 el src de estos segmentos no se recarga */
 void reiniciar_segmento_final(void);
 void reiniciar_segmento_carreras(void);
 

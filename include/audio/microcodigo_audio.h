@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-/* Datos del microcodigo (big-endian, rspAspMainDataStart) */
+/* Datos del microsrc (big-endian, rspAspMainDataStart) */
 void inicializar_aspmain(const u8 *asp_principal_datos_be);
 /* Ejecuta una tarea de audio: bytes_tamanio / 8 comandos Acmd. */
 void ejecutar_tarea_aspmain(u64 *lista_cmd, u32 bytes_tamanio);
