@@ -2,10 +2,10 @@
 #include <PR/os.h>
 #include <PR/sptask.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "graphics/interprete_f3dex.h"
 #include "audio/salida_audio.h"
-#include "system/perfilado.h"
+#include "system/profiling.h"
 
 static OSTask *tarea_cargado;
 

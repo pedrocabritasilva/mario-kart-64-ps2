@@ -4,8 +4,8 @@
 #include <stdarg.h>
 #include <string.h>
 
-#include "system/pantalla_fallo.h"
-#include "system/bucle_principal.h"
+#include "system/crash_screen.h"
+#include "system/main.h"
 
 #ifdef CRASH_SCREEN_ENHANCEMENT
 #include "debug/crash_screen_enhancement.h"

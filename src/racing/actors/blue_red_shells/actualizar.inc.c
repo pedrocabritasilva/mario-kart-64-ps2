@@ -1,7 +1,7 @@
 #include <racing/actores.h>
 #include <game/camino.h>
 #include <game/definiciones.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <racing/actores_extendidos.h>
 #include <racing/preparacion_carrera.h>
 

@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <racing/preparacion_carrera.h>
 #include <game/definiciones.h>
 #include "racing/colision.h"

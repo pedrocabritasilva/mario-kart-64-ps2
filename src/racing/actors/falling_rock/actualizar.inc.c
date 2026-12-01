@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <racing/preparacion_carrera.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/choco_mountain/datos_pista.h"
 
 void funcion_8029CF0C(struct DatosAparicionActor* aparecer_datos, struct RocaCayendo* roca) {

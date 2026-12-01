@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/choco_mountain/datos_pista.h"
 
 void renderizar_roca_cayendo_actor(Camara* camara, struct RocaCayendo* roca) {

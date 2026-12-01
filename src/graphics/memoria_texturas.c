@@ -7,10 +7,10 @@
 #include <gsKit.h>
 
 #include "graphics/sintetizador_gs.h"
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "graphics/memoria_texturas.h"
 #include "graphics/pantallas_gigantes.h"
-#include "system/perfilado.h"
+#include "system/profiling.h"
 #include "texture_memory/tmem_loads.inc.c"
 #include "texture_memory/decode_and_cache.inc.c"
 #include "texture_memory/prepare_texture.inc.c"

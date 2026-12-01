@@ -10,14 +10,14 @@
 #include "graphics/combinador_color.h"
 #include "graphics/interprete_f3dex.h"
 #include "graphics/sintetizador_gs.h"
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "graphics/memoria_texturas.h"
 #include "graphics/pantallas_gigantes.h"
 #include "graphics/menu_video_ps2.h"
-#include "system/perfilado.h"
-#include "system/cronometro_fases.h"
+#include "system/profiling.h"
+#include "system/phase_timer.h"
 #include <game/definiciones.h>
-#include "system/bucle_principal.h" /* struct GfxPool: direcciones del pool de graficos */
+#include "system/main.h" /* struct GfxPool: direcciones del pool de graficos */
 #include "debug/test_scripts.h"
 #ifdef SMK64_MEDIDOR
 #include "debug/perf_meter.h"

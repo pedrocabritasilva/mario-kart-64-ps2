@@ -1,3 +1,12 @@
+/* ==========================================================================
+ * Mario Kart 64 PS2 Linker Script (config/ps2.ld)
+ * Preserves static N64-shaped memory arenas (.racing_bss, .ending_bss,
+ * .trig_tables, .memory_pool) in 32 MB physical EE RDRAM so multi-cup
+ * sessions have zero heap fragmentation while staying compatible with
+ * n64decomp/mk64 segment macros (unlike PC ports such as SpaghettiKart
+ * that dynamically allocate segments on virtual memory OSes).
+ * NOTE: Any renamed .c file listed below MUST also be updated here.
+ * ========================================================================== */
 ENTRY(__start);
 
 PHDRS {
@@ -44,7 +53,7 @@ SECTIONS {
 		*src/memory/memory.o(.data .data.*)
 		*src/racing/colision.o(.data .data.*)
 		*src/racing/actores_extendidos.o(.data .data.*)
-		*src/system/matematicas.o(.data .data.*)
+		*src/system/math_util.o(.data .data.*)
 		*src/racing/ai/caminos_vehiculos.o(.data .data.*)
 		*src/data/tabla_pistas.o(.data .data.*)
 		. = ALIGN(16);
@@ -122,7 +131,7 @@ SECTIONS {
 		*src/memory/memory.o(.bss .bss.* COMMON)
 		*src/racing/colision.o(.bss .bss.* COMMON)
 		*src/racing/actores_extendidos.o(.bss .bss.* COMMON)
-		*src/system/matematicas.o(.bss .bss.* COMMON)
+		*src/system/math_util.o(.bss .bss.* COMMON)
 		*src/racing/ai/caminos_vehiculos.o(.bss .bss.* COMMON)
 		*src/memory/random.o(.bss .bss.* COMMON)
 		. = ALIGN(16);

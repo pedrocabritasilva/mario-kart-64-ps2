@@ -4,7 +4,7 @@
 #include <ultra64.h>
 
 #include "graphics/memoria_texturas.h"
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 #define LONGITUD_CABECERA_MIO0 16
 

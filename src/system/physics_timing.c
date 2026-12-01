@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 #define VBLANK_US   16683u
 #define US_MARGEN   4000u

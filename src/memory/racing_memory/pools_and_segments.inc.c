@@ -4,9 +4,9 @@
 void ps2_tmem_estatico_rango(const void* empezar, u32 size);
 void ps2_tmem_estatico_bloque(const void* empezar, u32 size, int permanente);
 #endif
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/preparacion_carrera.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "data/tabla_pistas.h"
 #include "game/definiciones.h"
 

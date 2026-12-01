@@ -9,7 +9,7 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "audio/salida_audio.h"
 #include "audio/microcodigo_audio.h"
 #ifdef SMK64_MEDIDOR

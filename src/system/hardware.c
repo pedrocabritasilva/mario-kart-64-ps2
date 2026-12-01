@@ -6,7 +6,7 @@
 #include <PR/os.h>
 
 #include "graphics/memoria_texturas.h"
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 u32 osTvType = OS_TV_NTSC;
 s32 osRomType = 0;

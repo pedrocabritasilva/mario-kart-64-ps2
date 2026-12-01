@@ -7,7 +7,7 @@
 #include "game/camino.h"
 #include "racing/actores.h"
 #include "game/tipos_actores.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "audio/externo.h"
 #include <game/definiciones.h>
 #include "racing/colision.h"
@@ -18,7 +18,7 @@
 #include "racing/aparicion_jugadores.h"
 #include "racing/repeticiones.h"
 #include "graphics/dibujar_pistas.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "assets/courses/todos_datos_pistas.h"
 #include "assets/courses/todas_listas_empaquetadas.h"
 #include "menus/menus.h"

@@ -1,7 +1,7 @@
 #include <racing/actores.h>
 #include <racing/preparacion_carrera.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 
 void renderizar_actor_caja_item_falsa(Camara* camara, struct CajaItemFalsa* caja_item_falsa_2) {
     Vec3s algun_rot;

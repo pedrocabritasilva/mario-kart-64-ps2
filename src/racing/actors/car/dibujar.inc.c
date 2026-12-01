@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <game/definiciones.h>
 
 void renderizar_automovil_actor(Camara* parametro0, struct Actor* parametro1) {

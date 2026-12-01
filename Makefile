@@ -111,15 +111,15 @@ LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -
 # --- Codigo (en este orden de enlace) ------------------------------------------------
 
 JUEGO_SRC := \
-  src/system/bucle_principal.c src/racing/preparacion_carrera.c src/system/perfilador.c \
-  src/system/pantalla_fallo.c src/racing/animacion.c src/racing/repeticiones.c \
+  src/system/main.c src/racing/preparacion_carrera.c src/system/profiler.c \
+  src/system/crash_screen.c src/racing/animacion.c src/racing/repeticiones.c \
   src/racing/camara.c src/graphics/dibujar_jugador.c src/graphics/texturas_kart.c \
   src/racing/control_jugador.c src/racing/aparicion_jugadores.c src/racing/fisica_superficie.c \
-  src/graphics/macros_gbi.c src/system/matematicas_2.c src/graphics/dibujar_objetos.c \
+  src/graphics/macros_gbi.c src/system/math_util_2.c src/graphics/dibujar_objetos.c \
   src/racing/objetos_y_efectos.c src/racing/variables_objetos.c src/racing/inicio_hud_y_objetos.c \
   src/racing/actualizar_objetos.c src/racing/utilidades_objetos.c src/racing/efectos.c \
   src/racing/camara_espectador.c src/graphics/vertices_luces_800AF9B0.c src/menus/menus.c \
-  src/system/guardado.c \
+  src/system/save.c \
   src/audio/sintesis.c src/audio/monton.c src/audio/carga.c src/audio/reproduccion.c \
   src/audio/efectos.c src/audio/reproductor_secuencias.c src/audio/externo.c \
   src/audio/puerto_eu.c src/audio/datos.c src/audio/ajustes_sesion.c \
@@ -129,7 +129,7 @@ JUEGO_SRC := \
   src/memory/gfx_output_buffer.c src/memory/audio_heap.c src/memory/trig_tables.c \
   src/racing/logica_carrera.c src/graphics/dibujar_pistas.c src/racing/actores.c \
   src/graphics/cielo_y_pantalla_dividida.c src/memory/memory.c src/racing/colision.c \
-  src/racing/actores_extendidos.c src/system/matematicas.c \
+  src/racing/actores_extendidos.c src/system/math_util.c \
   src/data/tabla_pistas.c \
   src/ending/bucle_creditos.c src/ending/actores_podio.c src/ending/camara_ceremonia.c \
   src/ending/carga_ceremonia.c src/ending/dibujar_podio.c src/ending/ceremonia_y_creditos.c \
@@ -154,15 +154,15 @@ LIBULTRA_SRC := \
 PS2_SRC := \
   src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/audio_debug.c \
   src/debug/audio_monitor.c src/debug/test_scripts.c src/graphics/combinador_color.c \
-  src/debug/debug.c src/system/descompresion.c src/graphics/interprete_f3dex.c \
-  src/graphics/sintetizador_gs.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/arranque_ps2.c \
-  src/system/memory_card.c src/system/hardware.c src/system/hilos.c \
-  src/system/retrazo_vertical.c src/system/ritmo_fisica.c src/system/carga_rom.c \
-  src/system/tareas_rsp.c src/debug/cpu_sampler.c src/system/guardado_ps2.c \
-  src/system/segmentos.c src/system/doble_precision.c src/system/cronometro_fases.c \
+  src/debug/debug.c src/system/decompress.c src/graphics/interprete_f3dex.c \
+  src/graphics/sintetizador_gs.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/ps2_boot.c \
+  src/system/memory_card.c src/system/hardware.c src/system/threads.c \
+  src/system/vi.c src/system/physics_timing.c src/system/rom_loader.c \
+  src/system/rsp_tasks.c src/debug/cpu_sampler.c src/system/ps2_save.c \
+  src/system/segments.c src/system/double_precision.c src/system/phase_timer.c \
   src/graphics/memoria_texturas.c src/graphics/pantallas_gigantes.c src/graphics/menu_video_ps2.c src/debug/screen_text.c \
   src/racing/ai/caminos_vehiculos.c \
-  src/system/descompresion_tkmk00.c src/system/descompresion_mio0.c $(EXTRA_SRC)
+  src/system/tkmk00.c src/system/mio0.c $(EXTRA_SRC)
 
 # Caminos 2D del tren y del barco, calculados al compilar
 CAMINOS := $(BUILD)/tabla_caminos_vehiculos.h
@@ -246,7 +246,7 @@ test: $(CAMINOS)
 
 HOST_CFLAGS := -Iinclude -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -s
 
-$(MIO0TOOL): src/system/descompresion_mio0.c include/system/descompresion_mio0.h
+$(MIO0TOOL): src/system/mio0.c include/system/mio0.h
 	@mkdir -p $(dir $@)
 	$(V)gcc $(HOST_CFLAGS) -DMIO0_STANDALONE $< -o $@
 

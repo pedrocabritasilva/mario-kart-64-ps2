@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/mario_raceway/datos_pista.h"
 
 void renderizar_actor_mario_cartel(Camara* parametro0, SIN_USO Mat4 parametro1, struct Actor* parametro2) {

@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/koopa_troopa_beach/datos_pista.h"
 
 void renderizar_arbol_palmera_actor(Camara* parametro0, SIN_USO Mat4 parametro1, struct ArbolPalmera* parametro2) {

@@ -1,8 +1,8 @@
 #include <ultra64.h>
 #include <game/mk64.h>
 #include <game/macros.h>
-#include <system/matematicas.h>
-#include <system/bucle_principal.h>
+#include <system/math_util.h>
+#include <system/main.h>
 #include "memory/buffers.h"
 #include <PR/rcp.h>
 #include "memory/trig_tables.h"

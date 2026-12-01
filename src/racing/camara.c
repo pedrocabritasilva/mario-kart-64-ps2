@@ -7,14 +7,14 @@
 
 #include "racing/camara.h"
 #include "racing/preparacion_carrera.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "memory/memory.h"
 #include "game/camino.h"
 #include "graphics/dibujar_jugador.h"
 #include "racing/colision.h"
 #include "racing/objetos_y_efectos.h"
 #include "racing/ia_vehiculos_y_camara.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/aparicion_jugadores.h"
 
 #include <game/pista.h>

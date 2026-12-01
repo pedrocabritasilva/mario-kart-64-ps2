@@ -6,12 +6,12 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include <game/segmentos.h>
 #include "racing/preparacion_carrera.h"
 #include "racing/camara.h"
 #include "memory/memory.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "ending/bucle_creditos.h"
 #include "ending/carga_ceremonia.h"
 #include "graphics/cielo_y_pantalla_dividida.h"
@@ -25,7 +25,7 @@
 #include "racing/objetos_y_efectos.h"
 #include "racing/actores.h"
 #include "graphics/dibujar_pistas.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "graphics/dibujar_jugador.h"
 
 s32 dato_802874A0;

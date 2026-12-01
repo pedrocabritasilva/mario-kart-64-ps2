@@ -4,8 +4,8 @@
 #include <game/pista.h>
 
 #include "ending/dibujar_podio.h"
-#include "system/bucle_principal.h"
-#include "system/matematicas.h"
+#include "system/main.h"
+#include "system/math_util.h"
 #include "graphics/cielo_y_pantalla_dividida.h"
 #include "graphics/dibujar_objetos.h"
 #include "racing/objetos_y_efectos.h"

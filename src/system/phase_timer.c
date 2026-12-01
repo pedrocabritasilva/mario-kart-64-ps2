@@ -3,8 +3,8 @@
 
 #include <ultra64.h>
 
-#include "system/sistema_ps2.h"
-#include "system/cronometro_fases.h"
+#include "system/ps2_system.h"
+#include "system/phase_timer.h"
 
 #define GRUPOS_MAX 4
 #define PASOS_MAX  24

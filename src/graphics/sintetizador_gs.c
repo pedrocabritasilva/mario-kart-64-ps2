@@ -11,9 +11,9 @@
 #include <ultra64.h>
 
 #include "graphics/sintetizador_gs.h"
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "graphics/pantallas_gigantes.h"
-#include "system/perfilado.h"
+#include "system/profiling.h"
 #ifdef SMK64_MEDIDOR
 #include "debug/perf_meter.h"
 #endif

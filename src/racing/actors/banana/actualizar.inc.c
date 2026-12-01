@@ -1,7 +1,7 @@
 #include <racing/actores.h>
 #include <racing/preparacion_carrera.h>
 #include <game/definiciones.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 
 void actualizar_banana_actor(struct BananaActor* banana) {
     SIN_USO f32 relleno;

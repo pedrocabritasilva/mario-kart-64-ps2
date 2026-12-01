@@ -12,8 +12,8 @@
 
 #include "graphics/interprete_f3dex.h"
 #include "graphics/sintetizador_gs.h"
-#include "system/sistema_ps2.h"
-#include "system/cronometro_fases.h"
+#include "system/ps2_system.h"
+#include "system/phase_timer.h"
 
 #define LINEAS_REGISTRO 32
 #define ANCHO_REGISTRO 200

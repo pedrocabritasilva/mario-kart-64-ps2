@@ -3,7 +3,7 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include <game/estructuras_comunes.h>
 #include "racing/control_jugador.h"
 #include "racing/efectos.h"

@@ -7,9 +7,9 @@
 
 #include "graphics/dibujar_pistas.h"
 #include "racing/preparacion_carrera.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/actores.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "memory/memory.h"
 #include "ending/carga_ceremonia.h"
 #include "racing/colision.h"

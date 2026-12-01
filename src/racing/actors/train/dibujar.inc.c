@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/kalimari_desert/datos_pista.h"
 
 void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {

@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include <game/macros.h>
 #include <PR/gu.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include <game/mk64.h>
 
 extern s16 dato_800E43A8;

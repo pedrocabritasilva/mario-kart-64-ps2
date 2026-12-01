@@ -1,9 +1,9 @@
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/estructuras_comunes.h>
-#include "system/matematicas_2.h"
-#include "system/bucle_principal.h"
-#include "system/matematicas.h"
+#include "system/math_util_2.h"
+#include "system/main.h"
+#include "system/math_util.h"
 #include "game/objetos.h"
 
 #include "memory/memory.h"

@@ -6,8 +6,8 @@
 
 #include "menus/elementos_menu.h"
 #include "memory/memory.h"
-#include "system/bucle_principal.h"
-#include "system/matematicas.h"
+#include "system/main.h"
+#include "system/math_util.h"
 
 Ambient dato_800E8680 = { {
     { 31, 31, 31 },

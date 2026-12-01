@@ -1,8 +1,8 @@
 #include <stdint.h>
 #include <string.h>
 
-#include "system/descompresion_tkmk00.h"
-#include "system/utilidades.h"
+#include "system/tkmk00.h"
+#include "system/utils.h"
 #if defined(_WIN32) || defined(_WIN64)
 #include <io.h>
 #include <fcntl.h>

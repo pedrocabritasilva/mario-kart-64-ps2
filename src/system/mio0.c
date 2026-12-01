@@ -6,8 +6,8 @@
 #include <fcntl.h>
 #endif
 
-#include "system/descompresion_mio0.h"
-#include "system/utilidades.h"
+#include "system/mio0.h"
+#include "system/utils.h"
 
 #define MIO0_VERSION "0.1"
 

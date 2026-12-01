@@ -4,9 +4,9 @@
 #include <ultra64.h>
 
 #include "graphics/sintetizador_gs.h"
-#include "system/sistema_ps2.h"
-#include "system/perfilado.h"
-#include "system/cronometro_fases.h"
+#include "system/ps2_system.h"
+#include "system/profiling.h"
+#include "system/phase_timer.h"
 #include "graphics/memoria_texturas.h"
 #include "debug/mem_stats.h"
 #include "debug/screen_text.h"

@@ -8,10 +8,10 @@
 
 #include <ultra64.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "input/multitap.h"
-#include "system/guardado_ps2.h"
-#include "system/cronometro_fases.h"
+#include "system/ps2_save.h"
+#include "system/phase_timer.h"
 
 #define PUERTO_MC 0
 #define RANURA_MC 0

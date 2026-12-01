@@ -9,8 +9,8 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "system/perfilador.h"
-#include "system/bucle_principal.h"
+#include "system/profiler.h"
+#include "system/main.h"
 #include "memory/memory.h"
 #include "menus/menus.h"
 #include <game/segmentos.h>
@@ -18,7 +18,7 @@
 #include <game/definiciones.h>
 #include "memory/buffers.h"
 #include "racing/camara.h"
-#include "system/perfilador.h"
+#include "system/profiler.h"
 #include "racing/logica_carrera.h"
 #include "graphics/cielo_y_pantalla_dividida.h"
 #include "graphics/dibujar_objetos.h"
@@ -30,17 +30,17 @@
 #include "ending/actores_podio.h"
 #include "menus/elementos_menu.h"
 #include "racing/objetos_y_efectos.h"
-#include "system/perfilador.h"
+#include "system/profiler.h"
 #include "racing/control_jugador.h"
 #include "graphics/dibujar_jugador.h"
 #include "graphics/dibujar_pistas.h"
 #include "racing/actores.h"
 #include "racing/repeticiones.h"
 #include <debug/game_debug.h>
-#include "system/pantalla_fallo.h"
+#include "system/crash_screen.h"
 #include "memory/gfx_output_buffer.h"
 #ifdef TARGET_PS2
-#include "system/perfilado.h"
+#include "system/profiling.h"
 #endif
 #include "main_loop/tareas_y_mandos.inc.c"
 #include "main_loop/hilos_video_y_audio.inc.c"

@@ -2,7 +2,7 @@
 #define GRAFICOS_DIBUJAR_OBJETOS_H
 
 #include <game/estructuras_comunes.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 
 void funcion_80045738(u8*, u8*, s32, s32);
 void funcion_80057114(s32);

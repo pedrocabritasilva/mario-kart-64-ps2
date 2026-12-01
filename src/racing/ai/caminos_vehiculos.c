@@ -1,7 +1,7 @@
 #include <ultra64.h>
 
 #include "game/camino.h"
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "racing/caminos_vehiculos.h"
 
 typedef struct {

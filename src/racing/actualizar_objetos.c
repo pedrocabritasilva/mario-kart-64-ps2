@@ -5,11 +5,11 @@
 #include <game/mk64.h>
 
 #include "racing/actualizar_objetos.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "memory/memory.h"
 #include "racing/camara.h"
-#include "system/matematicas.h"
-#include "system/matematicas_2.h"
+#include "system/math_util.h"
+#include "system/math_util_2.h"
 #include "graphics/dibujar_objetos.h"
 #include "game/objetos.h"
 #include "game/camino.h"

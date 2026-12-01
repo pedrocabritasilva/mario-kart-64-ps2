@@ -2,12 +2,12 @@
 #include <game/macros.h>
 #include <game/segmentos.h>
 #include <game/estructuras_comunes.h>
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "ending/ceremonia_y_creditos.h"
 #include "racing/preparacion_carrera.h"
 #include "ending/bucle_creditos.h"
 #include "game/objetos.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/camara.h"
 #include "audio/externo.h"
 #include <game/sonidos.h>

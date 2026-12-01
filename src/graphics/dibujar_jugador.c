@@ -7,9 +7,9 @@
 
 #include "racing/preparacion_carrera.h"
 #include "racing/camara.h"
-#include "system/matematicas.h"
-#include "system/matematicas_2.h"
-#include "system/bucle_principal.h"
+#include "system/math_util.h"
+#include "system/math_util_2.h"
+#include "system/main.h"
 #include "game/decodificacion.h"
 #include "graphics/texturas_kart.h"
 #include "game/objetos.h"

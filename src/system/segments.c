@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 extern u8 _inicio_datos_carreras[], _fin_datos_carreras[];
 extern u8 _inicio_bss_carreras[], _fin_bss_carreras[];

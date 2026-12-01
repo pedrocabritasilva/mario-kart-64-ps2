@@ -9,8 +9,8 @@
 #include <PR/gbi.h>
 
 #include "racing/preparacion_carrera.h"
-#include "system/bucle_principal.h"
-#include "system/matematicas.h"
+#include "system/main.h"
+#include "system/math_util.h"
 #include "memory/memory.h"
 #include "racing/actores_extendidos.h"
 #include "racing/actores.h"
@@ -23,7 +23,7 @@
 #include "audio/externo.h"
 #include <assets/common_data.h>
 #include "assets/courses/todos_datos_pistas.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "data/otras_texturas.h"
 #include "actors/actores_basicos.inc.c"
 #include "actors/aparicion_actores.inc.c"

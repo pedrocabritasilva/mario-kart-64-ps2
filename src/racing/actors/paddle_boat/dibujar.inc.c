@@ -2,7 +2,7 @@
 #include <game/macros.h>
 #include <game/tipos_actores.h>
 #include "racing/camara.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/actores.h"
 #include "assets/courses/todos_datos_pistas.h"
 #include <PR/gbi.h>

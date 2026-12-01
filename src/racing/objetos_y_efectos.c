@@ -6,13 +6,13 @@
 
 #include "racing/camara.h"
 #include "racing/objetos_y_efectos.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/actores.h"
 #include "racing/preparacion_carrera.h"
 #include "memory/memory.h"
 #include <game/definiciones.h>
-#include "system/matematicas.h"
-#include "system/matematicas_2.h"
+#include "system/math_util.h"
+#include "system/math_util_2.h"
 #include "racing/ia_vehiculos_y_camara.h"
 #include "graphics/dibujar_jugador.h"
 #include "graphics/dibujar_objetos.h"

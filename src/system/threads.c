@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 #define MAX_HILOS_PS2    16
 #define PILA_HILO_PS2   (64 * 1024)

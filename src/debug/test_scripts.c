@@ -10,8 +10,8 @@
 #include <game/estructuras_comunes.h>
 #include <game/definiciones.h>
 
-#include "system/sistema_ps2.h"
-#include "system/perfilado.h"
+#include "system/ps2_system.h"
+#include "system/profiling.h"
 #include "audio/salida_audio.h"
 #include "audio/microcodigo_audio.h"
 #include "debug/test_scripts.h"

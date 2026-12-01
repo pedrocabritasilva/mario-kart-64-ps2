@@ -3,7 +3,7 @@
 #include <game/definiciones.h>
 #include <game/camino.h>
 #include <game/pista.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/ia_vehiculos_y_camara.h"
 
 bool son_en_curva(SIN_USO s32 parametro0, u16 indice_punto_camino) {

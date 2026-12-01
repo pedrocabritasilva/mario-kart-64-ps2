@@ -6,10 +6,10 @@
 #include <game/tipos_actores.h>
 #include <game/pista.h>
 
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "memory/memory.h"
 #include "racing/colision.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "racing/preparacion_carrera.h"
 #include <game/definiciones.h>
 #include "collision/superficies.inc.c"

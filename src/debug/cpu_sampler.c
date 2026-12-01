@@ -5,7 +5,7 @@
 
 #include <ultra64.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 #define DESPLAZAMIENTO_CUBOS  4
 #define CANTIDAD_CUBOS ((1600 * 1024) >> DESPLAZAMIENTO_CUBOS)

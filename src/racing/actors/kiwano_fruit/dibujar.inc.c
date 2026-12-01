@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/dks_jungle_parkway/datos_pista.h"
 
 void renderizar_actor_kiwano_fruta(SIN_USO Camara* camara, Mat4 parametro1, struct Actor* actor) {

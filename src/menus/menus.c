@@ -6,7 +6,7 @@
 #include <game/pista.h>
 
 #include "menus/menus.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/preparacion_carrera.h"
 #include "racing/actores.h"
 #include "audio/externo.h"
@@ -14,7 +14,7 @@
 #include "racing/ia_vehiculos_y_camara.h"
 #include "menus/elementos_menu.h"
 #include "graphics/vertices_luces_800AF9B0.h"
-#include "system/guardado.h"
+#include "system/save.h"
 #include "racing/repeticiones.h"
 #include "game/datos_guardado.h"
 #include <game/sonidos.h>

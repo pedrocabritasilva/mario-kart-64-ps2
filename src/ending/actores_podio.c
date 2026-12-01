@@ -4,7 +4,7 @@
 #include <game/mk64.h>
 #include <debug/game_debug.h>
 #include <game/estructuras_comunes.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "memory/memory.h"
 #include <assets/common_data.h>
 #include "graphics/dibujar_jugador.h"
@@ -15,7 +15,7 @@
 #include "racing/objetos_y_efectos.h"
 #include "racing/ia_vehiculos_y_camara.h"
 #include "ending/dibujar_podio.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 
 s32 color_cono_fuego_artificial[] = {
     0x00FF4080,

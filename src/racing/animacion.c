@@ -1,10 +1,10 @@
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/mk64.h>
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "racing/animacion.h"
 #include "memory/memory.h"
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <PR/gbi.h>
 #include "racing/objetos_y_efectos.h"
 

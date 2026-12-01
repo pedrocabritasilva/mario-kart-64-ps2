@@ -18,7 +18,7 @@
 #include "ending/dibujar_podio.h"
 #include "racing/preparacion_carrera.h"
 #include "menus/elementos_menu.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "menus/menus.h"
 #include "graphics/dibujar_pistas.h"
 

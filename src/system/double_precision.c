@@ -1,4 +1,4 @@
-#include "system/doble_precision_nucleo.h"
+#include "system/double_precision_core.h"
 
 typedef union {
     double d;

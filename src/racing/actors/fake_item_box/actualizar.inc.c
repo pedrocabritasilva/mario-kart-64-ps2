@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 
 void actualizar_actor_caja_item_falsa(struct CajaItemFalsa* caja_item_falsa) {
     u32 temporal_v1 = caja_item_falsa->id_jugador;

@@ -3,7 +3,7 @@
 #include <game/macros.h>
 #include <game/mk64.h>
 #include <game/definiciones.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/preparacion_carrera.h"
 #include "input/rumble.h"
 

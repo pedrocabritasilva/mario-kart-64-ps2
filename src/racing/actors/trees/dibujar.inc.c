@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <assets/common_data.h>
 #include "assets/courses/todos_datos_pistas.h"
 

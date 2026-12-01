@@ -1,7 +1,7 @@
 #include <racing/camara.h>
 #include <racing/actores.h>
 #include <game/definiciones.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/yoshi_valley/datos_pista.h"
 
 void renderizar_actor_yoshi_huevo(Camara* parametro0, Mat4 parametro1, struct YoshiValleyHuevo* huevo, u16 parametro3) {

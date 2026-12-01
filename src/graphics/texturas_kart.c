@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "memory/buffers.h"
 #include <game/estructuras_comunes.h>
 #include "graphics/texturas_kart.h"

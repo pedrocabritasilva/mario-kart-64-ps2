@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <game/macros.h>
 
 void renderizar_actor_caja_item(Camara* camara, struct CajaItem* caja_item_2) {

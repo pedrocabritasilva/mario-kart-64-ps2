@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 
 #define PRIORIDAD_HILO_VI 1 /* por encima de todos los hilos del juego */
 /* Huecos que los retrazos dejan libres en la cola del VI. El planificador (hilo3_video) ejecuta

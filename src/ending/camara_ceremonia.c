@@ -5,9 +5,9 @@
 
 #include "ending/camara_ceremonia.h"
 #include "racing/camara.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "ending/ceremonia_y_creditos.h"
-#include "system/bucle_principal.h"
+#include "system/main.h"
 
 void actualizar_ceremonia_podio_camara(void) {
     Camara* camara;

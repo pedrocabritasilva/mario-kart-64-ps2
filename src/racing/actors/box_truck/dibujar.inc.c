@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <game/definiciones.h>
 #include "assets/courses/toads_turnpike/datos_pista.h"
 

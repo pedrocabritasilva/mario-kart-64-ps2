@@ -1,9 +1,9 @@
 #include <game/tipos_actores.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/preparacion_carrera.h"
 #include "racing/camara_espectador.h"
 #include "racing/camara.h"
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "racing/colision.h"
 
 void funcion_800914A0(void) {

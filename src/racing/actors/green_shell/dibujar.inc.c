@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <assets/common_data.h>
 
 void renderizar_actor_caparazon_verde(Camara* camara, Mat4 matriz, struct ActorCaparazon* caparazon) {

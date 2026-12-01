@@ -1,8 +1,8 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include "system/perfilador.h"
+#include "system/profiler.h"
 #include <game/mk64.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 
 struct DatosFramePerfilador datos_frame_perfilador[2];
 

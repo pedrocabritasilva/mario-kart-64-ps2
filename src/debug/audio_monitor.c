@@ -6,7 +6,7 @@
 #include "audio/carga.h"
 #include "audio/monton.h"
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "audio/salida_audio.h"
 #include "debug/audio_monitor.h"
 

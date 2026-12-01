@@ -1,5 +1,5 @@
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <PR/gbi.h>
 #include "assets/courses/mario_raceway/datos_pista.h"
 #include "assets/courses/royal_raceway/datos_pista.h"

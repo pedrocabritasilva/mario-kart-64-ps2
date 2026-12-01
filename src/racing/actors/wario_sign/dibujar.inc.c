@@ -1,6 +1,6 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include "assets/courses/wario_stadium/datos_pista.h"
 
 void renderizar_actor_wario_cartel(Camara* parametro0, struct Actor* parametro1) {

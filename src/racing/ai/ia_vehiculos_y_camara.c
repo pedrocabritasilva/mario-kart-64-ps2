@@ -7,7 +7,7 @@
 #include "racing/pesos_camino.h"
 #include "racing/caminos_vehiculos.h"
 #endif
-#include "system/matematicas.h"
+#include "system/math_util.h"
 #include "racing/preparacion_carrera.h"
 #include "memory/memory.h"
 #include "game/camino.h"
@@ -26,7 +26,7 @@
 #include "assets/courses/todos_datos_pistas.h"
 #include <assets/common_data.h>
 #include <game/estructuras_comunes.h>
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "menus/menus.h"
 #include "menus/elementos_menu.h"
 #include "audio/externo.h"
@@ -34,7 +34,7 @@
 #include "racing/aparicion_jugadores.h"
 #include "game/sonidos.h"
 #include "data/metadatos_caminos.h"
-#include "system/matematicas_2.h"
+#include "system/math_util_2.h"
 #include "vehicle_camera_ai/posiciones_carrera.inc.c"
 #include "vehicle_camera_ai/caminos_y_vehiculos.inc.c"
 #include "vehicle_camera_ai/camara_puntos_camino.inc.c"

@@ -7,7 +7,7 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "system/sistema_ps2.h"
+#include "system/ps2_system.h"
 #include "input/multitap.h"
 #include "input/rumble.h"
 #include "graphics/interprete_f3dex.h"

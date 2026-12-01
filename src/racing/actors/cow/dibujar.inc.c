@@ -1,6 +1,6 @@
 #include <racing/camara.h>
 #include <racing/actores.h>
-#include <system/bucle_principal.h>
+#include <system/main.h>
 #include <PR/gbi.h>
 #include "assets/courses/moo_moo_farm/datos_pista.h"
 

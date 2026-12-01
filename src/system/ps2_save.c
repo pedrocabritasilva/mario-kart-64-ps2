@@ -3,8 +3,8 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "system/sistema_ps2.h"
-#include "system/guardado_ps2.h"
+#include "system/ps2_system.h"
+#include "system/ps2_save.h"
 
 ImagenGuardadoPs2 guardado_ps2;
 static int sucio;

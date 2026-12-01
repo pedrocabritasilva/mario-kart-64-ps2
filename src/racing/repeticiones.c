@@ -6,10 +6,10 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "system/bucle_principal.h"
+#include "system/main.h"
 #include "racing/preparacion_carrera.h"
 #include "memory/buffers.h"
-#include "system/guardado.h"
+#include "system/save.h"
 #include "racing/repeticiones.h"
 #include "racing/inicio_hud_y_objetos.h"
 #include "menus/elementos_menu.h"
