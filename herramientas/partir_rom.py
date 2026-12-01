@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Parte la ROM en la cabecera (va en el ELF) y SMK64ROM.BIN (se carga del disco).
+"""Parte la ROM en la cabecera (va en el ELF) y MK64ROM.BIN (se carga del disco).
 
-    partir_rom.py rom.bin <desplazamiento> cabecera.bin SMK64ROM.BIN
+    partir_rom.py rom.bin <desplazamiento> cabecera.bin MK64ROM.BIN
 """
 import sys
 

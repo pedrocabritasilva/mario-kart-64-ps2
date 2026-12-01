@@ -1,6 +1,6 @@
 # Mario Kart 64 PS2 Port
 #
-#   make                 ELF final (build/ps2/SLUS_999.99) + build/ps2/SMK64ROM.BIN
+#   make                 ELF final (build/ps2/SLUS_999.99) + build/ps2/MK64ROM.BIN
 #   make iso             imagen ISO para OPL o PCSX2 (compilaciones/)
 #   make DEBUG=1         panel de rendimiento y registro (build/ps2/debug)
 #   make DEV=1           DEBUG + registro y guiones por host: (build/ps2/dev)
@@ -34,7 +34,7 @@ endif
 
 # --- Opciones -------------------------------------------------------------------
 
-# ROM_STREAM=1: la ROM grande va en SMK64ROM.BIN y se carga en segundo plano.
+# ROM_STREAM=1: la ROM grande va en MK64ROM.BIN y se carga en segundo plano.
 DEV ?= 0
 DEBUG ?= $(DEV)
 MONOLITICO ?= 0
@@ -201,7 +201,7 @@ ROM_OBJS := $(addprefix $(BUILD)/,$(ROM_ASM:.s=.o) $(ROM_C:.c=.o)) \
 SWAP_STAMP := $(BUILD)/be/.stamp
 # Cambiar las opciones recompila el codigo
 FLAGS_STAMP := $(OBJDIR)/.cflags_$(shell echo '$(CFLAGS)' | md5sum | cut -c1-12)
-ELF        := $(OBJDIR)/smk64.elf
+ELF        := $(OBJDIR)/mk64.elf
 
 # --- Objetivos --------------------------------------------------------------------
 
@@ -221,7 +221,7 @@ iso: $(ELF)
 	@echo "  ISO     $(ISO_NAME)"
 	$(V)rm -rf $(ISO_STAGE) && cp -r recursos/disco $(ISO_STAGE)
 	$(V)cp $(OBJDIR)/SLUS_999.99 $(ISO_STAGE)/SLUS_999.99
-	$(if $(filter 1,$(ROM_STREAM)),$(V)cp $(OBJDIR)/SMK64ROM.BIN $(ISO_STAGE)/SMK64ROM.BIN)
+	$(if $(filter 1,$(ROM_STREAM)),$(V)cp $(OBJDIR)/MK64ROM.BIN $(ISO_STAGE)/MK64ROM.BIN)
 	$(V)mkdir -p $(ISO_OPL)
 	$(V)mkisofs -quiet -o $(ISO_NAME) -iso-level 2 -V SMK64_PS2 $(ISO_STAGE)/
 	$(V)cp $(ISO_NAME) $(ISO_OPL)/$(ISO_BASE)
@@ -410,11 +410,11 @@ $(BUILD)/rom.bin: $(BUILD)/rom.elf
 	$(V)$(OBJCOPY) -O binary $< $@
 	@echo "  ROM     $$(stat -c %s $@) bytes"
 
-# ROM entera (monolitico) o solo la cabecera (el resto en SMK64ROM.BIN)
-$(BUILD)/rom_cabecera.bin $(BUILD)/SMK64ROM.BIN &: $(BUILD)/rom.bin $(BUILD)/rom.elf herramientas/partir_rom.py
+# ROM entera (monolitico) o solo la cabecera (el resto en MK64ROM.BIN)
+$(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN &: $(BUILD)/rom.bin $(BUILD)/rom.elf herramientas/partir_rom.py
 	$(V)$(PYTHON) herramientas/partir_rom.py $(BUILD)/rom.bin \
 	    0x$$($(NM) $(BUILD)/rom.elf | awk '/ __rom_stream_start$$/ {print $$1}') \
-	    $(BUILD)/rom_cabecera.bin $(BUILD)/SMK64ROM.BIN
+	    $(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN
 
 $(BUILD)/rom_blob_full.o: $(BUILD)/rom.bin
 	$(V)printf '.section .rom_blob, "a"\n.balign 16\n.incbin "$<"\n' | $(AS) $(ASFLAGS) -o $@ -
@@ -435,13 +435,13 @@ $(BUILD)/rom_syms.ld: $(BUILD)/rom.elf
 # --- Enlace final ------------------------------------------------------------------------
 
 $(ELF): $(CODE_OBJS) $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf compilacion/ps2.ld \
-        $(if $(filter 1,$(ROM_STREAM)),$(BUILD)/SMK64ROM.BIN)
+        $(if $(filter 1,$(ROM_STREAM)),$(BUILD)/MK64ROM.BIN)
 	@echo "  LD      $@"
 	$(V)$(CC) $(LDFLAGS) -Wl,-R,$(BUILD)/rom.elf $(foreach e,$(MIO0_ELFS),-Wl,-R,$(e)) \
 	    -o $@ $(CODE_OBJS) $(ROM_BLOB) $(LIBS)
 	$(V)$(STRIP) -o $(OBJDIR)/SLUS_999.99 $@
-	$(V)$(if $(filter-out $(BUILD),$(OBJDIR)),$(if $(filter 1,$(ROM_STREAM)),cp $(BUILD)/SMK64ROM.BIN $(OBJDIR)/SMK64ROM.BIN,rm -f $(OBJDIR)/SMK64ROM.BIN),true)
-	@echo "  OK      $@ ($$(stat -c %s $(OBJDIR)/SLUS_999.99) bytes sin simbolos$(if $(filter 1,$(ROM_STREAM)), + SMK64ROM.BIN $$(stat -c %s $(OBJDIR)/SMK64ROM.BIN) bytes))"
+	$(V)$(if $(filter-out $(BUILD),$(OBJDIR)),$(if $(filter 1,$(ROM_STREAM)),cp $(BUILD)/MK64ROM.BIN $(OBJDIR)/MK64ROM.BIN,rm -f $(OBJDIR)/MK64ROM.BIN),true)
+	@echo "  OK      $@ ($$(stat -c %s $(OBJDIR)/SLUS_999.99) bytes sin simbolos$(if $(filter 1,$(ROM_STREAM)), + MK64ROM.BIN $$(stat -c %s $(OBJDIR)/MK64ROM.BIN) bytes))"
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 

@@ -10,8 +10,8 @@
 #include "sistema/guardado_ps2.h"
 #include "sistema/cronometro_fases.h"
 
-#define DISC_ARCHIVO_ROM "\\SMK64ROM.BIN;1"
-#define HOST_ARCHIVO_ROM "host:SMK64ROM.BIN"
+#define DISC_ARCHIVO_ROM "\\MK64ROM.BIN;1"
+#define HOST_ARCHIVO_ROM "host:MK64ROM.BIN"
 #define TROZO         (64 * 1024)
 #define SECTORS_TROZO (TROZO / 2048)
 #define TROZOS_MAX    256
@@ -31,7 +31,7 @@ static volatile int fatal;
 volatile int esperando_rom_ps2;        /* alguien espera datos del disco (perro guardian) */
 
 static int desde_disc;
-static u32 s_lsn;                    /* primer sector de SMK64ROM.BIN */
+static u32 s_lsn;                    /* primer sector de MK64ROM.BIN */
 static FILE *archivo_host;
 static u32 vblank_inicio;
 static volatile u32 s_waits, vblanks_espera; /* esperas de esperar_rom_ps2 y su duracion */
@@ -117,8 +117,8 @@ static void hilo_cargador(void *parametro)
         }
         if (!leer_trozos(primer, cantidad)) {
             fatal = 1;
-            registrar("ROM: no se pudo leer SMK64ROM.BIN (trozo %u)", (unsigned) primer);
-            detener_por_error("no se pudo leer SMK64ROM.BIN del disco");
+            registrar("ROM: no se pudo leer MK64ROM.BIN (trozo %u)", (unsigned) primer);
+            detener_por_error("failed to read MK64ROM.BIN from disc");
         }
         {
             u32 i;
@@ -153,7 +153,7 @@ int inicializar_rom_ps2(const char *camino_arranque)
     trozos = (bytes_flujo + TROZO - 1) / TROZO;
     bytes_flujo = trozos * TROZO; /* el fichero va rellenado a trozos enteros */
     if (trozos > TROZOS_MAX) {
-        detener_por_error("ROM: SMK64ROM.BIN mas grande de lo previsto");
+        detener_por_error("ROM: MK64ROM.BIN mas grande de lo previsto");
     }
 
     /* Arrancado desde disco (OPL, disco, PCSX2 con ISO) */

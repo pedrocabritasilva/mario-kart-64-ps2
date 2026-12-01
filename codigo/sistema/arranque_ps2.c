@@ -144,7 +144,7 @@ int main(int argc, char *argv[])
     ETAPA(2);
     registrar("arranque: ROM %u KB en %p", (unsigned) ((__rom_end - __rom_start) / 1024), __rom_start);
     if (!inicializar_rom_ps2(argc > 0 ? argv[0] : NULL)) {
-        detener_por_error("falta SMK64ROM.BIN: usa la ISO completa (o el ELF monolitico con uLaunchELF)");
+        detener_por_error("missing MK64ROM.BIN: use the full ISO (or monolithic ELF via uLaunchELF)");
     }
     marcar_tiempos_ps2("datos del disco: inicio de la carga");
 
