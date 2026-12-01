@@ -2,7 +2,7 @@
 #define RECURSOS_LUCES_800E45C0_H
 
 #include <ultra64.h>
-#include <juego/estructuras_comunes.h>
+#include <game/estructuras_comunes.h>
 
 extern Lights1 dato_800E45C0[];
 extern Lights1 dato_800E4620;

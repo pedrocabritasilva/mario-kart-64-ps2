@@ -3,7 +3,7 @@
 
 #include "audio/interno.h"
 #include "audio/datos.h"
-#include "memoria/monton_audio.h"
+#include "memory/monton_audio.h"
 
 struct EUAjustesReverb ajustes_reverb[] = {
     { 0x01, 0x28, 0x4fff },

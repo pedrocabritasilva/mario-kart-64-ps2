@@ -2,7 +2,7 @@
 #define RECURSOS_LOGO_INICIO_H
 
 #include <ultra64.h>
-#include <juego/estructuras_comunes.h>
+#include <game/estructuras_comunes.h>
 
 extern Vtx inicio_logo_seg6_vtx_0[];
 extern Vtx inicio_logo_seg6_vtx_200[];

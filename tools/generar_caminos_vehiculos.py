@@ -11,8 +11,8 @@ import sys
 
 PATHS = [
     # (nombre en la tabla, fichero, array)
-    ("tren", "assets/pistas/kalimari_desert/datos_pista.c", "d_circuito_kalimari_desert_camino_tren"),
-    ("barco", "assets/pistas/dks_jungle_parkway/datos_pista.c", "d_circuito_dks_jungle_parkway_camino_ferry"),
+    ("tren", "assets/courses/kalimari_desert/datos_pista.c", "d_circuito_kalimari_desert_camino_tren"),
+    ("barco", "assets/courses/dks_jungle_parkway/datos_pista.c", "d_circuito_dks_jungle_parkway_camino_ferry"),
 ]
 
 

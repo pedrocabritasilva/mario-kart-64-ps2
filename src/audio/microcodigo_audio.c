@@ -6,7 +6,7 @@
 
 #include "audio/microcodigo_audio.h"
 #ifdef SMK64_DEV
-#include "sistema/sistema_ps2.h"
+#include "system/sistema_ps2.h"
 #endif
-#include "microcodigo_audio/mezcla_y_adpcm.inc.c"
-#include "microcodigo_audio/ejecutar_tareas.inc.c"
+#include "audio_microcode/mezcla_y_adpcm.inc.c"
+#include "audio_microcode/ejecutar_tareas.inc.c"

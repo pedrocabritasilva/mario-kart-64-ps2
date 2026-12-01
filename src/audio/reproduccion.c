@@ -1,5 +1,5 @@
 #include <ultra64.h>
-#include <juego/macros.h>
+#include <game/macros.h>
 
 #include "audio/interno.h"
 #include "audio/reproduccion.h"

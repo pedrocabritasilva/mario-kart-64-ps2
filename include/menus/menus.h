@@ -2,8 +2,8 @@
 #define MENUS_MENUS_H
 
 #include <PR/os.h>
-#include <juego/estructuras_comunes.h>
-#include <juego/definiciones.h>
+#include <game/estructuras_comunes.h>
+#include <game/definiciones.h>
 
 union PaqueteModoJuego {
     u8 modos[4];

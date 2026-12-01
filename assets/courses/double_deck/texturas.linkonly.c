@@ -1,0 +1,9 @@
+#include "assets/courses/double_deck/texturas.linkonly.h"
+
+u8 textura_dd_adoquin_gris[] = {
+	#include "assets/textures/general/adoquin_gris.rgba16.inc.c"
+};
+
+u8 textura_dd_642978[] = {
+	#include "assets/textures/general/642978.rgba16.inc.c"
+};

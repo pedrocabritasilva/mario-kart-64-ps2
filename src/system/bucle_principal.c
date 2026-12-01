@@ -1,0 +1,46 @@
+#ifndef GCC
+#define carrera_estado_as_u16
+#endif
+#include <ultra64.h>
+#include <PR/os.h>
+#include <PR/ucode.h>
+#include <game/macros.h>
+#include <game/decodificacion.h>
+#include <game/mk64.h>
+#include <game/pista.h>
+
+#include "system/perfilador.h"
+#include "system/bucle_principal.h"
+#include "memory/memoria_carrera.h"
+#include "menus/menus.h"
+#include <game/segmentos.h>
+#include <game/estructuras_comunes.h>
+#include <game/definiciones.h>
+#include "memory/buffers.h"
+#include "racing/camara.h"
+#include "system/perfilador.h"
+#include "racing/logica_carrera.h"
+#include "graphics/cielo_y_pantalla_dividida.h"
+#include "graphics/dibujar_objetos.h"
+#include "racing/efectos.h"
+#include "ending/carga_ceremonia.h"
+#include "audio/externo.h"
+#include "racing/preparacion_carrera.h"
+#include "ending/bucle_creditos.h"
+#include "ending/actores_podio.h"
+#include "menus/elementos_menu.h"
+#include "racing/objetos_y_efectos.h"
+#include "system/perfilador.h"
+#include "racing/control_jugador.h"
+#include "graphics/dibujar_jugador.h"
+#include "graphics/dibujar_pistas.h"
+#include "racing/actores.h"
+#include "racing/repeticiones.h"
+#include <debug/depuracion_juego.h>
+#include "system/pantalla_fallo.h"
+#include "memory/buffer_salida_graficos.h"
+#ifdef TARGET_PS2
+#include "system/perfilado.h"
+#endif
+#include "main_loop/tareas_y_mandos.inc.c"
+#include "main_loop/hilos_video_y_audio.inc.c"

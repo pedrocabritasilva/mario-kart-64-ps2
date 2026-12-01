@@ -1,0 +1,22 @@
+#include <ultra64.h>
+#include <game/macros.h>
+#include <PR/gbi.h>
+#include <game/mk64.h>
+#include <game/pista.h>
+
+#include "graphics/cielo_y_pantalla_dividida.h"
+#include "racing/preparacion_carrera.h"
+#include <game/estructuras_comunes.h>
+#include "memory/memoria_carrera.h"
+#include "racing/camara.h"
+#include <assets/datos_comunes.h>
+#include "graphics/dibujar_jugador.h"
+#include "racing/objetos_y_efectos.h"
+#include "menus/elementos_menu.h"
+#include "racing/actores.h"
+#include "graphics/dibujar_pistas.h"
+#include "system/matematicas.h"
+#include "system/bucle_principal.h"
+#include "menus/menus.h"
+#include "sky_splitscreen/cielo_y_viewport.inc.c"
+#include "sky_splitscreen/pantallas_jugadores.inc.c"

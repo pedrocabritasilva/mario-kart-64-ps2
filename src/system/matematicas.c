@@ -1,0 +1,12 @@
+#include <ultra64.h>
+#include <game/mk64.h>
+#include <game/macros.h>
+#include <system/matematicas.h>
+#include <system/bucle_principal.h>
+#include "memory/buffers.h"
+#include <PR/rcp.h>
+#include "memory/tablas_trigonometricas.h"
+#include "math.h"
+#include "memory/memoria_carrera.h"
+#include "math/vectores_y_matrices.inc.c"
+#include "math/angulos_y_aleatorio.inc.c"

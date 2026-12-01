@@ -1,8 +1,8 @@
 #ifndef AUDIO_EXTERNO_H
 #define AUDIO_EXTERNO_H
 
-#include <juego/estructuras_comunes.h>
-#include "carrera/camara.h"
+#include <game/estructuras_comunes.h>
+#include "racing/camara.h"
 
 #define ADSR_ESTADO_DESACTIVADO 0
 #define INICIAL_ESTADO_ADSR 1

@@ -1,0 +1,21 @@
+#include <ultra64.h>
+#include <game/macros.h>
+#include <game/estructuras_comunes.h>
+#include <game/mk64.h>
+#include <game/pista.h>
+
+#include "racing/utilidades_objetos.h"
+#include "racing/camara.h"
+#include "game/objetos.h"
+#include "system/matematicas.h"
+#include "system/matematicas_2.h"
+#include "memory/memoria_carrera.h"
+#include "racing/actualizar_objetos.h"
+#include "racing/colision.h"
+#include "audio/externo.h"
+#include "system/bucle_principal.h"
+#include "racing/objetos_y_efectos.h"
+#include "game/definiciones.h"
+#include "object_utils/distancias_y_angulos.inc.c"
+#include "object_utils/posicion_y_origen.inc.c"
+#include "object_utils/desplazamiento_nuevo.inc.c"

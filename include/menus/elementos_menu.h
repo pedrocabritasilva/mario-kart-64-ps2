@@ -1,9 +1,9 @@
 #ifndef MENUS_ELEMENTOS_MENU_H
 #define MENUS_ELEMENTOS_MENU_H
 
-#include <juego/estructuras_comunes.h>
-#include "datos/texturas.h"
-#include "sistema/bucle_principal.h"
+#include <game/estructuras_comunes.h>
+#include "data/texturas.h"
+#include "system/bucle_principal.h"
 
 extern u32 _course_mario_raceway_dl_mio0SegmentRomStart[];
 

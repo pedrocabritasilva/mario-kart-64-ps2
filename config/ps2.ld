@@ -37,29 +37,29 @@ SECTIONS {
 	/* Datos del segmento "racing" y "ending" */
 	.racing_data ALIGN(128): {
 		_inicio_datos_carreras = . ;
-		*src/carrera/logica_carrera.o(.data .data.*)
-		*src/graficos/dibujar_pistas.o(.data .data.*)
-		*src/carrera/actores.o(.data .data.*)
-		*src/graficos/cielo_y_pantalla_dividida.o(.data .data.*)
-		*src/memoria/memoria_carrera.o(.data .data.*)
-		*src/carrera/colision.o(.data .data.*)
-		*src/carrera/actores_extendidos.o(.data .data.*)
-		*src/sistema/matematicas.o(.data .data.*)
-		*src/carrera/ia/caminos_vehiculos.o(.data .data.*)
-		*src/datos/tabla_pistas.o(.data .data.*)
+		*src/racing/logica_carrera.o(.data .data.*)
+		*src/graphics/dibujar_pistas.o(.data .data.*)
+		*src/racing/actores.o(.data .data.*)
+		*src/graphics/cielo_y_pantalla_dividida.o(.data .data.*)
+		*src/memory/memoria_carrera.o(.data .data.*)
+		*src/racing/colision.o(.data .data.*)
+		*src/racing/actores_extendidos.o(.data .data.*)
+		*src/system/matematicas.o(.data .data.*)
+		*src/racing/ai/caminos_vehiculos.o(.data .data.*)
+		*src/data/tabla_pistas.o(.data .data.*)
 		. = ALIGN(16);
 		_fin_datos_carreras = . ;
 	}
 	.ending_data ALIGN(128): {
 		_inicio_datos_final = . ;
-		*src/ceremonia/bucle_creditos.o(.data .data.*)
-		*src/ceremonia/actores_podio.o(.data .data.*)
-		*src/ceremonia/camara_ceremonia.o(.data .data.*)
-		*src/ceremonia/carga_ceremonia.o(.data .data.*)
-		*src/ceremonia/dibujar_podio.o(.data .data.*)
-		*src/ceremonia/ceremonia_y_creditos.o(.data .data.*)
-		*src/ceremonia/inicio_rdp_ceremonia.o(.data .data.*)
-		*src/ceremonia/creditos.o(.data .data.*)
+		*src/ending/bucle_creditos.o(.data .data.*)
+		*src/ending/actores_podio.o(.data .data.*)
+		*src/ending/camara_ceremonia.o(.data .data.*)
+		*src/ending/carga_ceremonia.o(.data .data.*)
+		*src/ending/dibujar_podio.o(.data .data.*)
+		*src/ending/ceremonia_y_creditos.o(.data .data.*)
+		*src/ending/inicio_rdp_ceremonia.o(.data .data.*)
+		*src/ending/creditos.o(.data .data.*)
 		. = ALIGN(16);
 		_fin_datos_final = . ;
 	}
@@ -68,7 +68,7 @@ SECTIONS {
 	.trig_tables ALIGN(128): {
 		_trigTablesSegmentStart = . ;
 		_trigTablesSegmentRomStart = . ;
-		*src/memoria/tablas_trigonometricas.o(.data .data.*)
+		*src/memory/tablas_trigonometricas.o(.data .data.*)
 		. = ALIGN(16);
 		_trigTablesSegmentEnd = . ;
 		_trigTablesSegmentRomEnd = . ;
@@ -115,29 +115,29 @@ SECTIONS {
 
 	.racing_bss ALIGN(128) (NOLOAD) : {
 		_inicio_bss_carreras = . ;
-		*src/carrera/logica_carrera.o(.bss .bss.* COMMON)
-		*src/graficos/dibujar_pistas.o(.bss .bss.* COMMON)
-		*src/carrera/actores.o(.bss .bss.* COMMON)
-		*src/graficos/cielo_y_pantalla_dividida.o(.bss .bss.* COMMON)
-		*src/memoria/memoria_carrera.o(.bss .bss.* COMMON)
-		*src/carrera/colision.o(.bss .bss.* COMMON)
-		*src/carrera/actores_extendidos.o(.bss .bss.* COMMON)
-		*src/sistema/matematicas.o(.bss .bss.* COMMON)
-		*src/carrera/ia/caminos_vehiculos.o(.bss .bss.* COMMON)
-		*src/memoria/aleatorio.o(.bss .bss.* COMMON)
+		*src/racing/logica_carrera.o(.bss .bss.* COMMON)
+		*src/graphics/dibujar_pistas.o(.bss .bss.* COMMON)
+		*src/racing/actores.o(.bss .bss.* COMMON)
+		*src/graphics/cielo_y_pantalla_dividida.o(.bss .bss.* COMMON)
+		*src/memory/memoria_carrera.o(.bss .bss.* COMMON)
+		*src/racing/colision.o(.bss .bss.* COMMON)
+		*src/racing/actores_extendidos.o(.bss .bss.* COMMON)
+		*src/system/matematicas.o(.bss .bss.* COMMON)
+		*src/racing/ai/caminos_vehiculos.o(.bss .bss.* COMMON)
+		*src/memory/aleatorio.o(.bss .bss.* COMMON)
 		. = ALIGN(16);
 		_fin_bss_carreras = . ;
 	}
 	.ending_bss ALIGN(128) (NOLOAD) : {
 		_inicio_bss_final = . ;
-		*src/ceremonia/bucle_creditos.o(.bss .bss.* COMMON)
-		*src/ceremonia/actores_podio.o(.bss .bss.* COMMON)
-		*src/ceremonia/camara_ceremonia.o(.bss .bss.* COMMON)
-		*src/ceremonia/carga_ceremonia.o(.bss .bss.* COMMON)
-		*src/ceremonia/dibujar_podio.o(.bss .bss.* COMMON)
-		*src/ceremonia/ceremonia_y_creditos.o(.bss .bss.* COMMON)
-		*src/ceremonia/inicio_rdp_ceremonia.o(.bss .bss.* COMMON)
-		*src/ceremonia/creditos.o(.bss .bss.* COMMON)
+		*src/ending/bucle_creditos.o(.bss .bss.* COMMON)
+		*src/ending/actores_podio.o(.bss .bss.* COMMON)
+		*src/ending/camara_ceremonia.o(.bss .bss.* COMMON)
+		*src/ending/carga_ceremonia.o(.bss .bss.* COMMON)
+		*src/ending/dibujar_podio.o(.bss .bss.* COMMON)
+		*src/ending/ceremonia_y_creditos.o(.bss .bss.* COMMON)
+		*src/ending/inicio_rdp_ceremonia.o(.bss .bss.* COMMON)
+		*src/ending/creditos.o(.bss .bss.* COMMON)
 		. = ALIGN(16);
 		_fin_bss_final = . ;
 	}
@@ -145,7 +145,7 @@ SECTIONS {
 	/* El heap del juego, con la misma forma que en N64 */
 	.memory_pool ALIGN(128) (NOLOAD) : {
 		_memoryPoolSegmentNoloadStart = . ;
-		KEEP(*src/memoria/pool_memoria.o(.bss .bss.* COMMON))
+		KEEP(*src/memory/pool_memoria.o(.bss .bss.* COMMON))
 		. = ALIGN(16);
 		_memoryPoolSegmentNoloadEnd = . ;
 		_endingSegmentStart = . ;

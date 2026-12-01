@@ -21,40 +21,40 @@ def segments(b):
     lo que va en el ELF y lo que se carga del disco en segundo plano."""
     head = [
         ('data_segment2', '0x02000000',
-         ['%s/src/datos/texturas.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b,
-          '%s/src/datos/segmento_datos_2.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, None),
+         ['%s/src/data/texturas.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b,
+          '%s/src/data/segmento_datos_2.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, None),
         ('common_textures', '0x0D000000',
-         ['%s/assets/comunes/datos_comunes.mio0.o(.data)' % b], 0x10, None),
+         ['%s/assets/common/datos_comunes.mio0.o(.data)' % b], 0x10, None),
         ('startupLogo', '0x06000000',
-         ['%s/assets/logo_inicio/logo_inicio.mio0.o(.data)' % b], 0x10, None),
-        ('audio_banks', '0x0', ['%s/sonido/bancos_instrumentos.o(.data)' % b], 0, None),
-        ('sequences', '0x25FD00', ['%s/src/datos/secuencias_musica.o(.data)' % b], 0x40, None),
-        ('instrument_sets', '.', ['%s/src/datos/conjuntos_instrumentos.o(.data)' % b], 0, None),
+         ['%s/assets/startup_logo/logo_inicio.mio0.o(.data)' % b], 0x10, None),
+        ('audio_banks', '0x0', ['%s/sound/bancos_instrumentos.o(.data)' % b], 0, None),
+        ('sequences', '0x25FD00', ['%s/src/data/secuencias_musica.o(.data)' % b], 0x40, None),
+        ('instrument_sets', '.', ['%s/src/data/conjuntos_instrumentos.o(.data)' % b], 0, None),
     ]
     stream = [
-        ('audio_tables', '0x13840', ['%s/sonido/muestras_audio.o(.data)' % b], 0, None),
+        ('audio_tables', '0x13840', ['%s/sound/muestras_audio.o(.data)' % b], 0, None),
         ('other_textures', '0x0F000000',
-         ['%s/src/datos/otras_texturas.o(.data)' % b], 0x10, None),
+         ['%s/src/data/otras_texturas.o(.data)' % b], 0x10, None),
         ('textures_0a', '0x0A000000',
-         ['%s/src/datos/texturas_seleccion.o(.data)' % b,
-          '%s/src/datos/texturas_fuentes.o(.data)' % b], 0x10, None),
+         ['%s/src/data/texturas_seleccion.o(.data)' % b,
+          '%s/src/data/texturas_fuentes.o(.data)' % b], 0x10, None),
         ('textures_0b', '0x0B000000',
-         ['%s/src/datos/texturas_tkmk00.o(.data)' % b], 0x10, None),
+         ['%s/src/data/texturas_tkmk00.o(.data)' % b], 0x10, None),
         ('kart_textures', '0x0F000000',
-         ['%s/src/datos/karts/kart_%s.o(.data)' % (b, k) for k in KARTS] +
-         ['%s/assets/pistas/fantasmas_personal.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, '0x10'),
+         ['%s/src/data/karts/kart_%s.o(.data)' % (b, k) for k in KARTS] +
+         ['%s/assets/courses/fantasmas_personal.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, '0x10'),
         ('ceremonyData', '0x0B000000',
-         ['%s/assets/ceremonia/datos_ceremonia.mio0.o(.data)' % b], 0x10, None),
+         ['%s/assets/ending/datos_ceremonia.mio0.o(.data)' % b], 0x10, None),
     ]
     for c in COURSES:
         stream.append(('course_%s_dl_mio0' % c, '0x06000000',
-                       ['%s/assets/pistas/%s/datos_pista.mio0.o(.data)' % (b, c)], 0x10, None))
+                       ['%s/assets/courses/%s/datos_pista.mio0.o(.data)' % (b, c)], 0x10, None))
     for c in COURSES:
         stream.append(('course_%s_offsets' % c, '0x09000000',
-                       ['%s/assets/pistas/%s/desplazamientos.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % (b, c)], 0x10, None))
+                       ['%s/assets/courses/%s/desplazamientos.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % (b, c)], 0x10, None))
     for c in COURSES:
         stream.append(('%s_vertex' % c, '0x0F000000',
-                       ['%s/assets/pistas/%s/geografia.mio0.o(.data)' % (b, c)], 0x10, None))
+                       ['%s/assets/courses/%s/geografia.mio0.o(.data)' % (b, c)], 0x10, None))
     return head, stream
 
 

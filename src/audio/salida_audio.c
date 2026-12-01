@@ -9,11 +9,11 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "sistema/sistema_ps2.h"
+#include "system/sistema_ps2.h"
 #include "audio/salida_audio.h"
 #include "audio/microcodigo_audio.h"
 #ifdef SMK64_MEDIDOR
-#include "depuracion/medidor_rendimiento.h"
+#include "debug/medidor_rendimiento.h"
 #endif
 
 /* Modulos del IOP embebidos (ver Makefile). */

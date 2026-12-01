@@ -1,0 +1,26 @@
+#include <ultra64.h>
+#include <game/macros.h>
+#include <game/estructuras_comunes.h>
+#include <game/definiciones.h>
+#include <game/mk64.h>
+#include <game/pista.h>
+
+#include "racing/preparacion_carrera.h"
+#include "racing/camara.h"
+#include "system/matematicas.h"
+#include "system/matematicas_2.h"
+#include "system/bucle_principal.h"
+#include "game/decodificacion.h"
+#include "graphics/texturas_kart.h"
+#include "game/objetos.h"
+#include "graphics/dibujar_jugador.h"
+#include "racing/objetos_y_efectos.h"
+#include "racing/efectos.h"
+#include "memory/buffers.h"
+#include "game/camino.h"
+#include "racing/control_jugador.h"
+#include "graphics/dibujar_objetos.h"
+#include <assets/datos_comunes.h>
+#include "graphics/cielo_y_pantalla_dividida.h"
+#include "draw_player/preparar_jugadores.inc.c"
+#include "draw_player/dibujar_kart_y_sombra.inc.c"

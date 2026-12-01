@@ -2,8 +2,8 @@
 #define RECURSOS_DATOS_CEREMONIA_H
 
 #include <ultra64.h>
-#include <juego/estructuras_comunes.h>
-#include <juego/camino.h>
+#include <game/estructuras_comunes.h>
+#include <game/camino.h>
 
 extern Vtx ceremonia_datos_seg11_vtx_0[];
 extern Vtx ceremonia_datos_seg11_vtx_160[];

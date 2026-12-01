@@ -1,0 +1,21 @@
+#include <ultra64.h>
+#include <game/macros.h>
+#include <game/mk64.h>
+#include <game/estructuras_comunes.h>
+#include <game/definiciones.h>
+#include <game/pista.h>
+
+#include "graphics/dibujar_pistas.h"
+#include "racing/preparacion_carrera.h"
+#include "system/bucle_principal.h"
+#include "racing/actores.h"
+#include "system/matematicas.h"
+#include "memory/memoria_carrera.h"
+#include "ending/carga_ceremonia.h"
+#include "racing/colision.h"
+#include "graphics/cielo_y_pantalla_dividida.h"
+#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/todas_listas_empaquetadas.h"
+#include "assets/courses/todos_desplazamientos_pistas.h"
+#include "draw_courses/pistas_mario_a_moo_moo.inc.c"
+#include "draw_courses/pistas_toads_a_big_donut.inc.c"

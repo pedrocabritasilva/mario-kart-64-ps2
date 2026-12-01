@@ -2,7 +2,7 @@
 #define _LIBULTRA_INTERNAL_H_
 #include <ultra64.h>
 #include <PR/os_thread.h>
-#include "juego/macros.h"
+#include "game/macros.h"
 
 typedef struct __OSEventState {
     OSMesgQueue* messageQueue;

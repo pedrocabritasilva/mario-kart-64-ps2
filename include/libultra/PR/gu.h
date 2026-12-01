@@ -3,7 +3,7 @@
 
 #include <PR/mbi.h>
 #include <PR/ultratypes.h>
-#include <juego/estructuras_comunes.h>
+#include <game/estructuras_comunes.h>
 
 #define GU_PI 3.1415926
 

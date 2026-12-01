@@ -1,5 +1,5 @@
 #include <ultra64.h>
-#include <juego/macros.h>
+#include <game/macros.h>
 
 #include "audio/carga.h"
 #include "audio/datos.h"
@@ -9,7 +9,7 @@
 #include "audio/sintesis.h"
 #include "audio/reproductor_secuencias.h"
 #include "audio/puerto_eu.h"
-#include "memoria/buffer_salida_graficos.h"
+#include "memory/buffer_salida_graficos.h"
 
 #define ALIGN16(val) (((val) + 0xF) & ~0xF)
 

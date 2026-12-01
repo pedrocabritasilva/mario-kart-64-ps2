@@ -70,13 +70,13 @@ endif
 # Panel de rendimiento en pantalla (L3 + R3)
 MEDIDOR ?= 1
 ifeq ($(MEDIDOR),1)
-  EXTRA_SRC += src/depuracion/medidor_rendimiento.c \
-               src/depuracion/estadisticas_memoria.c
+  EXTRA_SRC += src/debug/medidor_rendimiento.c \
+               src/debug/estadisticas_memoria.c
   DEFINES += -DSMK64_MEDIDOR=1
 endif
 # Los guiones de prueba (DEV) registran la memoria con la orden "memoria"
 ifeq ($(DEV)$(MEDIDOR),10)
-  EXTRA_SRC += src/depuracion/estadisticas_memoria.c
+  EXTRA_SRC += src/debug/estadisticas_memoria.c
 endif
 
 # build/ps2/be primero: texturas u16 con los bytes invertidos
@@ -111,65 +111,65 @@ LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -
 # --- Codigo (en este orden de enlace) ------------------------------------------------
 
 JUEGO_SRC := \
-  src/sistema/bucle_principal.c src/carrera/preparacion_carrera.c src/sistema/perfilador.c \
-  src/sistema/pantalla_fallo.c src/carrera/animacion.c src/carrera/repeticiones.c \
-  src/carrera/camara.c src/graficos/dibujar_jugador.c src/graficos/texturas_kart.c \
-  src/carrera/control_jugador.c src/carrera/aparicion_jugadores.c src/carrera/fisica_superficie.c \
-  src/graficos/macros_gbi.c src/sistema/matematicas_2.c src/graficos/dibujar_objetos.c \
-  src/carrera/objetos_y_efectos.c src/carrera/variables_objetos.c src/carrera/inicio_hud_y_objetos.c \
-  src/carrera/actualizar_objetos.c src/carrera/utilidades_objetos.c src/carrera/efectos.c \
-  src/carrera/camara_espectador.c src/graficos/vertices_luces_800AF9B0.c src/menus/menus.c \
-  src/sistema/guardado.c \
+  src/system/bucle_principal.c src/racing/preparacion_carrera.c src/system/perfilador.c \
+  src/system/pantalla_fallo.c src/racing/animacion.c src/racing/repeticiones.c \
+  src/racing/camara.c src/graphics/dibujar_jugador.c src/graphics/texturas_kart.c \
+  src/racing/control_jugador.c src/racing/aparicion_jugadores.c src/racing/fisica_superficie.c \
+  src/graphics/macros_gbi.c src/system/matematicas_2.c src/graphics/dibujar_objetos.c \
+  src/racing/objetos_y_efectos.c src/racing/variables_objetos.c src/racing/inicio_hud_y_objetos.c \
+  src/racing/actualizar_objetos.c src/racing/utilidades_objetos.c src/racing/efectos.c \
+  src/racing/camara_espectador.c src/graphics/vertices_luces_800AF9B0.c src/menus/menus.c \
+  src/system/guardado.c \
   src/audio/sintesis.c src/audio/monton.c src/audio/carga.c src/audio/reproduccion.c \
   src/audio/efectos.c src/audio/reproductor_secuencias.c src/audio/externo.c \
   src/audio/puerto_eu.c src/audio/datos.c src/audio/ajustes_sesion.c \
-  src/datos/metadatos_caminos.c src/datos/atributos_kart.c src/datos/vertices_jugadores_y_listas.c \
-  src/datos/luces_800E45C0.c src/datos/vertices_800E8700.c \
-  src/memoria/pool_memoria.c src/memoria/aleatorio.c src/memoria/buffers.c \
-  src/memoria/buffer_salida_graficos.c src/memoria/monton_audio.c src/memoria/tablas_trigonometricas.c \
-  src/carrera/logica_carrera.c src/graficos/dibujar_pistas.c src/carrera/actores.c \
-  src/graficos/cielo_y_pantalla_dividida.c src/memoria/memoria_carrera.c src/carrera/colision.c \
-  src/carrera/actores_extendidos.c src/sistema/matematicas.c \
-  src/datos/tabla_pistas.c \
-  src/ceremonia/bucle_creditos.c src/ceremonia/actores_podio.c src/ceremonia/camara_ceremonia.c \
-  src/ceremonia/carga_ceremonia.c src/ceremonia/dibujar_podio.c src/ceremonia/ceremonia_y_creditos.c \
-  src/ceremonia/inicio_rdp_ceremonia.c
+  src/data/metadatos_caminos.c src/data/atributos_kart.c src/data/vertices_jugadores_y_listas.c \
+  src/data/luces_800E45C0.c src/data/vertices_800E8700.c \
+  src/memory/pool_memoria.c src/memory/aleatorio.c src/memory/buffers.c \
+  src/memory/buffer_salida_graficos.c src/memory/monton_audio.c src/memory/tablas_trigonometricas.c \
+  src/racing/logica_carrera.c src/graphics/dibujar_pistas.c src/racing/actores.c \
+  src/graphics/cielo_y_pantalla_dividida.c src/memory/memoria_carrera.c src/racing/colision.c \
+  src/racing/actores_extendidos.c src/system/matematicas.c \
+  src/data/tabla_pistas.c \
+  src/ending/bucle_creditos.c src/ending/actores_podio.c src/ending/camara_ceremonia.c \
+  src/ending/carga_ceremonia.c src/ending/dibujar_podio.c src/ending/ceremonia_y_creditos.c \
+  src/ending/inicio_rdp_ceremonia.c
 
 # Texto japones: el juego lo espera en EUC-JP (tambien sus partes .inc.c)
-JP_SRC := src/carrera/ia/ia_vehiculos_y_camara.c src/menus/elementos_menu.c src/ceremonia/creditos.c
+JP_SRC := src/racing/ai/ia_vehiculos_y_camara.c src/menus/elementos_menu.c src/ending/creditos.c
 JP_PARTES := $(foreach f,$(JP_SRC),$(wildcard $(basename $(f))/*.inc.c))
 
 # libultra portable (matematicas, printf, cadenas, tablas)
 LIBULTRA_SRC := \
-  src/sistema/libultra/guOrthoF.c src/sistema/libultra/guRotateF.c src/sistema/libultra/guScaleF.c \
-  src/sistema/libultra/guPerspectiveF.c src/sistema/libultra/guLookAtF.c \
-  src/sistema/libultra/guTranslateF.c src/sistema/libultra/guMtxCatL.c src/sistema/libultra/guMtxF2L.c \
-  src/sistema/libultra/guNormalize.c src/sistema/libultra/guMtxCatF.c \
-  src/sistema/libultra/math/sinf.c src/sistema/libultra/math/cosf.c src/sistema/libultra/_Printf.c \
-  src/sistema/libultra/sprintf.c src/sistema/libultra/string.c src/sistema/libultra/_Litob.c \
-  src/sistema/libultra/_Ldtob.c src/sistema/libultra/ldiv.c src/sistema/libultra/crc.c \
-  src/sistema/libultra/osViTable.c src/sistema/libultra/osViData.c
+  src/system/libultra/guOrthoF.c src/system/libultra/guRotateF.c src/system/libultra/guScaleF.c \
+  src/system/libultra/guPerspectiveF.c src/system/libultra/guLookAtF.c \
+  src/system/libultra/guTranslateF.c src/system/libultra/guMtxCatL.c src/system/libultra/guMtxF2L.c \
+  src/system/libultra/guNormalize.c src/system/libultra/guMtxCatF.c \
+  src/system/libultra/math/sinf.c src/system/libultra/math/cosf.c src/system/libultra/_Printf.c \
+  src/system/libultra/sprintf.c src/system/libultra/string.c src/system/libultra/_Litob.c \
+  src/system/libultra/_Ldtob.c src/system/libultra/ldiv.c src/system/libultra/crc.c \
+  src/system/libultra/osViTable.c src/system/libultra/osViData.c
 
 # Capa de PS2: lo que en la N64 hacia el hardware
 PS2_SRC := \
-  src/audio/salida_audio.c src/audio/microcodigo_audio.c src/depuracion/depuracion_audio.c \
-  src/depuracion/monitor_audio.c src/depuracion/guiones_prueba.c src/graficos/combinador_color.c \
-  src/depuracion/depuracion.c src/sistema/descompresion.c src/graficos/interprete_f3dex.c \
-  src/graficos/sintetizador_gs.c src/entrada/mandos.c src/entrada/multitap.c src/entrada/vibracion.c src/sistema/arranque_ps2.c \
-  src/sistema/memory_card.c src/sistema/hardware.c src/sistema/hilos.c \
-  src/sistema/retrazo_vertical.c src/sistema/ritmo_fisica.c src/sistema/carga_rom.c \
-  src/sistema/tareas_rsp.c src/depuracion/muestreo_cpu.c src/sistema/guardado_ps2.c \
-  src/sistema/segmentos.c src/sistema/doble_precision.c src/sistema/cronometro_fases.c \
-  src/graficos/memoria_texturas.c src/graficos/pantallas_gigantes.c src/graficos/menu_video_ps2.c src/depuracion/texto_pantalla.c \
-  src/carrera/ia/caminos_vehiculos.c \
-  src/sistema/descompresion_tkmk00.c src/sistema/descompresion_mio0.c $(EXTRA_SRC)
+  src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/depuracion_audio.c \
+  src/debug/monitor_audio.c src/debug/guiones_prueba.c src/graphics/combinador_color.c \
+  src/debug/depuracion.c src/system/descompresion.c src/graphics/interprete_f3dex.c \
+  src/graphics/sintetizador_gs.c src/input/mandos.c src/input/multitap.c src/input/vibracion.c src/system/arranque_ps2.c \
+  src/system/memory_card.c src/system/hardware.c src/system/hilos.c \
+  src/system/retrazo_vertical.c src/system/ritmo_fisica.c src/system/carga_rom.c \
+  src/system/tareas_rsp.c src/debug/muestreo_cpu.c src/system/guardado_ps2.c \
+  src/system/segmentos.c src/system/doble_precision.c src/system/cronometro_fases.c \
+  src/graphics/memoria_texturas.c src/graphics/pantallas_gigantes.c src/graphics/menu_video_ps2.c src/debug/texto_pantalla.c \
+  src/racing/ai/caminos_vehiculos.c \
+  src/system/descompresion_tkmk00.c src/system/descompresion_mio0.c $(EXTRA_SRC)
 
 # Caminos 2D del tren y del barco, calculados al compilar
 CAMINOS := $(BUILD)/tabla_caminos_vehiculos.h
-CAMINOS_SRC := assets/pistas/kalimari_desert/datos_pista.c assets/pistas/dks_jungle_parkway/datos_pista.c
+CAMINOS_SRC := assets/courses/kalimari_desert/datos_pista.c assets/courses/dks_jungle_parkway/datos_pista.c
 
 CODE_OBJS := $(addprefix $(OBJDIR)/,$(JUEGO_SRC:.c=.o) $(LIBULTRA_SRC:.c=.o) $(PS2_SRC:.c=.o)) \
-             $(OBJDIR)/src/datos/datos_embebidos.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
+             $(OBJDIR)/src/data/datos_embebidos.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
 
 # --- Datos de la ROM --------------------------------------------------------------
 
@@ -179,24 +179,24 @@ PISTAS := mario_raceway choco_mountain bowsers_castle banshee_boardwalk yoshi_va
 
 KARTS := luigi mario yoshi peach wario toad donkey_kong bowser
 
-ROM_ASM := $(addprefix src/datos/karts/kart_,$(addsuffix .s,$(KARTS))) \
-           src/datos/otras_texturas.s src/datos/texturas_seleccion.s src/datos/texturas_fuentes.s \
-           src/datos/texturas_tkmk00.s src/datos/secuencias_musica.s src/datos/conjuntos_instrumentos.s
-ROM_C    := src/datos/texturas.c src/datos/segmento_datos_2.c assets/pistas/fantasmas_personal.c \
-            $(foreach p,$(PISTAS),assets/pistas/$(p)/desplazamientos.c)
+ROM_ASM := $(addprefix src/data/karts/kart_,$(addsuffix .s,$(KARTS))) \
+           src/data/otras_texturas.s src/data/texturas_seleccion.s src/data/texturas_fuentes.s \
+           src/data/texturas_tkmk00.s src/data/secuencias_musica.s src/data/conjuntos_instrumentos.s
+ROM_C    := src/data/texturas.c src/data/segmento_datos_2.c assets/courses/fantasmas_personal.c \
+            $(foreach p,$(PISTAS),assets/courses/$(p)/desplazamientos.c)
 
-MIO0_ELFS := $(BUILD)/assets/comunes/datos_comunes.elf \
-             $(BUILD)/assets/ceremonia/datos_ceremonia.elf \
-             $(BUILD)/assets/logo_inicio/logo_inicio.elf \
-             $(foreach p,$(PISTAS),$(BUILD)/assets/pistas/$(p)/datos_pista.elf)
+MIO0_ELFS := $(BUILD)/assets/common/datos_comunes.elf \
+             $(BUILD)/assets/ending/datos_ceremonia.elf \
+             $(BUILD)/assets/startup_logo/logo_inicio.elf \
+             $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/datos_pista.elf)
 
 ROM_OBJS := $(addprefix $(BUILD)/,$(ROM_ASM:.s=.o) $(ROM_C:.c=.o)) \
-            $(BUILD)/sonido/bancos_instrumentos.o $(BUILD)/sonido/muestras_audio.o \
-            $(BUILD)/assets/comunes/datos_comunes.mio0.o \
-            $(BUILD)/assets/ceremonia/datos_ceremonia.mio0.o \
-            $(BUILD)/assets/logo_inicio/logo_inicio.mio0.o \
-            $(foreach p,$(PISTAS),$(BUILD)/assets/pistas/$(p)/datos_pista.mio0.o \
-                                  $(BUILD)/assets/pistas/$(p)/geografia.mio0.o)
+            $(BUILD)/sound/bancos_instrumentos.o $(BUILD)/sound/muestras_audio.o \
+            $(BUILD)/assets/common/datos_comunes.mio0.o \
+            $(BUILD)/assets/ending/datos_ceremonia.mio0.o \
+            $(BUILD)/assets/startup_logo/logo_inicio.mio0.o \
+            $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/datos_pista.mio0.o \
+                                  $(BUILD)/assets/courses/$(p)/geografia.mio0.o)
 
 SWAP_STAMP := $(BUILD)/be/.stamp
 # Cambiar las opciones recompila el src
@@ -216,7 +216,7 @@ elf: $(ELF)
 ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(shell git rev-parse --short HEAD)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
 ISO_NAME     := releases/$(ISO_BASE)
 ISO_STAGE    := $(OBJDIR)/iso
-ISO_OPL      := releases/disco/OPL/CD
+ISO_OPL      := releases/disc/OPL/CD
 iso: $(ELF)
 	@echo "  ISO     $(ISO_NAME)"
 	$(V)rm -rf $(ISO_STAGE) && cp -r assets/disco $(ISO_STAGE)
@@ -236,17 +236,17 @@ PRUEBAS := $(BUILD)/pruebas
 test: $(CAMINOS)
 	@mkdir -p $(PRUEBAS)
 	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iinclude -Iinclude/libultra \
-	    -o $(PRUEBAS)/prueba_combinador tools/pruebas/prueba_combinador.c src/graficos/combinador_color.c -lm
+	    -o $(PRUEBAS)/prueba_combinador tools/tests/prueba_combinador.c src/graphics/combinador_color.c -lm
 	$(V)$(PRUEBAS)/prueba_combinador
 	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
-	    -o $(PRUEBAS)/prueba_caminos_vehiculos tools/pruebas/prueba_caminos_vehiculos.c -lm
+	    -o $(PRUEBAS)/prueba_caminos_vehiculos tools/tests/prueba_caminos_vehiculos.c -lm
 	$(V)$(PRUEBAS)/prueba_caminos_vehiculos
 
 # --- Herramientas del PC ------------------------------------------------------------
 
 HOST_CFLAGS := -Iinclude -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -s
 
-$(MIO0TOOL): src/sistema/descompresion_mio0.c include/sistema/descompresion_mio0.h
+$(MIO0TOOL): src/system/descompresion_mio0.c include/system/descompresion_mio0.h
 	@mkdir -p $(dir $@)
 	$(V)gcc $(HOST_CFLAGS) -DMIO0_STANDALONE $< -o $@
 
@@ -299,7 +299,7 @@ $(BUILD)/icono_partida.ico: tools/crear_icono.py
 	@mkdir -p $(dir $@)
 	$(V)$(PYTHON) $< $@
 
-$(OBJDIR)/src/datos/datos_embebidos.o: src/datos/datos_embebidos.s $(BUILD)/icono_partida.ico
+$(OBJDIR)/src/data/datos_embebidos.o: src/data/datos_embebidos.s $(BUILD)/icono_partida.ico
 	@mkdir -p $(dir $@)
 	$(V)$(AS) $(ASFLAGS) -I$(PS2SDK)/iop/irx -I$(BUILD) --MD $(@:.o=.d) -o $@ $<
 
@@ -307,7 +307,7 @@ $(CAMINOS): tools/generar_caminos_vehiculos.py $(CAMINOS_SRC)
 	@mkdir -p $(dir $@)
 	@echo "  GEN     $@"
 	$(V)$(PYTHON) tools/generar_caminos_vehiculos.py $@
-$(OBJDIR)/src/carrera/ia/caminos_vehiculos.o: $(CAMINOS)
+$(OBJDIR)/src/racing/ai/caminos_vehiculos.o: $(CAMINOS)
 
 $(BUILD)/%.o: %.s
 	@mkdir -p $(dir $@)
@@ -332,26 +332,26 @@ define SEG_ELF
 	$(V)$(LD) -e 0 -T config/segmento_datos.ld --section-start=.data=$(1) $(2) -o $@ $< --no-check-sections
 endef
 
-$(BUILD)/assets/comunes/datos_comunes.elf: $(BUILD)/assets/comunes/datos_comunes.data.o
+$(BUILD)/assets/common/datos_comunes.elf: $(BUILD)/assets/common/datos_comunes.data.o
 	$(call SEG_ELF,0x0D000000,)
-$(BUILD)/assets/ceremonia/datos_ceremonia.elf: $(BUILD)/assets/ceremonia/datos_ceremonia.data.o
+$(BUILD)/assets/ending/datos_ceremonia.elf: $(BUILD)/assets/ending/datos_ceremonia.data.o
 	$(call SEG_ELF,0x0B000000,)
-$(BUILD)/assets/logo_inicio/logo_inicio.elf: $(BUILD)/assets/logo_inicio/logo_inicio.data.o
+$(BUILD)/assets/startup_logo/logo_inicio.elf: $(BUILD)/assets/startup_logo/logo_inicio.data.o
 	$(call SEG_ELF,0x06000000,)
 
-$(BUILD)/assets/pistas/%/texturas.linkonly.elf: $(BUILD)/assets/pistas/%/texturas.linkonly.data.o
+$(BUILD)/assets/courses/%/texturas.linkonly.elf: $(BUILD)/assets/courses/%/texturas.linkonly.data.o
 	$(call SEG_ELF,0x05000000,)
-$(BUILD)/assets/pistas/%/listas_dibujo.inc.elf: $(BUILD)/assets/pistas/%/listas_dibujo.inc.data.o \
-                                                  $(BUILD)/assets/pistas/%/texturas.linkonly.elf
-	$(call SEG_ELF,0x07000000,-R $(BUILD)/assets/pistas/$*/texturas.linkonly.elf)
-$(BUILD)/assets/pistas/%/vertices.inc.elf: $(BUILD)/assets/pistas/%/vertices.inc.data.o
+$(BUILD)/assets/courses/%/listas_dibujo.inc.elf: $(BUILD)/assets/courses/%/listas_dibujo.inc.data.o \
+                                                  $(BUILD)/assets/courses/%/texturas.linkonly.elf
+	$(call SEG_ELF,0x07000000,-R $(BUILD)/assets/courses/$*/texturas.linkonly.elf)
+$(BUILD)/assets/courses/%/vertices.inc.elf: $(BUILD)/assets/courses/%/vertices.inc.data.o
 	$(call SEG_ELF,0x0F000000,)
-$(BUILD)/assets/pistas/%/datos_pista.elf: $(BUILD)/assets/pistas/%/datos_pista.data.o \
-                                            $(BUILD)/assets/pistas/%/listas_dibujo.inc.elf
-	$(call SEG_ELF,0x06000000,-R $(BUILD)/assets/pistas/$*/listas_dibujo.inc.elf)
+$(BUILD)/assets/courses/%/datos_pista.elf: $(BUILD)/assets/courses/%/datos_pista.data.o \
+                                            $(BUILD)/assets/courses/%/listas_dibujo.inc.elf
+	$(call SEG_ELF,0x06000000,-R $(BUILD)/assets/courses/$*/listas_dibujo.inc.elf)
 
 # Los .inc.c de cada pista se compilan como unidad propia
-$(BUILD)/assets/pistas/%.inc.data.o: assets/pistas/%.inc.c $(SWAP_STAMP)
+$(BUILD)/assets/courses/%.inc.data.o: assets/courses/%.inc.c $(SWAP_STAMP)
 	@mkdir -p $(dir $@)
 	@echo "  CC(dat) $<"
 	$(V)$(CC) $(DATAFLAGS) -MMD -MP -c -x c $< -o $@
@@ -363,23 +363,23 @@ $(BUILD)/assets/pistas/%.inc.data.o: assets/pistas/%.inc.c $(SWAP_STAMP)
 	$(V)$(MIO0TOOL) -c $< $@ > /dev/null
 
 # Listas de dibujo de las pistas: formato empaquetado de MK64
-$(BUILD)/assets/pistas/%/listas_empaquetadas.inc.bin: $(BUILD)/assets/pistas/%/listas_dibujo.inc.bin $(DLPACKER)
+$(BUILD)/assets/courses/%/listas_empaquetadas.inc.bin: $(BUILD)/assets/courses/%/listas_dibujo.inc.bin $(DLPACKER)
 	$(V)$(DLPACKER) -le $< $@ > /dev/null
 
-$(BUILD)/assets/pistas/%/geografia.mio0.s: $(BUILD)/assets/pistas/%/vertices.inc.mio0 \
-                                             $(BUILD)/assets/pistas/%/listas_empaquetadas.inc.bin
-	$(V)printf '.include "macros.inc"\n.section .data\n.balign 4\nglabel d_circuito_$*_vertice\n.incbin "$(BUILD)/assets/pistas/$*/vertices.inc.mio0"\n.balign 4\nglabel d_circuito_$*_empaquetado\n.incbin "$(BUILD)/assets/pistas/$*/listas_empaquetadas.inc.bin"\n.balign 0x10\n' > $@
+$(BUILD)/assets/courses/%/geografia.mio0.s: $(BUILD)/assets/courses/%/vertices.inc.mio0 \
+                                             $(BUILD)/assets/courses/%/listas_empaquetadas.inc.bin
+	$(V)printf '.include "macros.inc"\n.section .data\n.balign 4\nglabel d_circuito_$*_vertice\n.incbin "$(BUILD)/assets/courses/$*/vertices.inc.mio0"\n.balign 4\nglabel d_circuito_$*_empaquetado\n.incbin "$(BUILD)/assets/courses/$*/listas_empaquetadas.inc.bin"\n.balign 0x10\n' > $@
 
-$(BUILD)/assets/pistas/%/datos_pista.mio0.s: $(BUILD)/assets/pistas/%/datos_pista.mio0
+$(BUILD)/assets/courses/%/datos_pista.mio0.s: $(BUILD)/assets/courses/%/datos_pista.mio0
 	$(V)printf '.section .data\n.balign 4\n.incbin "$<"\n' > $@
 
-$(BUILD)/assets/ceremonia/datos_ceremonia.mio0.s: $(BUILD)/assets/ceremonia/datos_ceremonia.mio0
+$(BUILD)/assets/ending/datos_ceremonia.mio0.s: $(BUILD)/assets/ending/datos_ceremonia.mio0
 	$(V)printf '.include "macros.inc"\n.data\n.balign 4\nglabel datos_ceremonia\n.incbin "$<"\n.balign 16\nglabel fin_datos_ceremonia\n' > $@
 
-$(BUILD)/assets/logo_inicio/logo_inicio.mio0.s: $(BUILD)/assets/logo_inicio/logo_inicio.mio0
+$(BUILD)/assets/startup_logo/logo_inicio.mio0.s: $(BUILD)/assets/startup_logo/logo_inicio.mio0
 	$(V)printf '.include "macros.inc"\n.data\n.balign 4\nglabel logo_inicio\n.incbin "$<"\n.balign 16\nglabel fin_logo_inicio\n' > $@
 
-$(BUILD)/assets/comunes/datos_comunes.mio0.s: $(BUILD)/assets/comunes/datos_comunes.mio0
+$(BUILD)/assets/common/datos_comunes.mio0.s: $(BUILD)/assets/common/datos_comunes.mio0
 	$(V)printf '.section .data\n.balign 4\n.incbin "$<"\n' > $@
 
 $(BUILD)/%.mio0.o: $(BUILD)/%.mio0.s
@@ -387,13 +387,13 @@ $(BUILD)/%.mio0.o: $(BUILD)/%.mio0.s
 
 # --- Audio: bancos pasados a little-endian --------------------------------------------
 
-$(BUILD)/sonido/bancos_instrumentos.le.bin $(BUILD)/sonido/muestras_audio.le.bin &: \
-        assets/sonido/bancos_instrumentos.bin assets/sonido/muestras_audio.bin tools/invertir_audio.py
+$(BUILD)/sound/bancos_instrumentos.le.bin $(BUILD)/sound/muestras_audio.le.bin &: \
+        assets/sound/bancos_instrumentos.bin assets/sound/muestras_audio.bin tools/invertir_audio.py
 	@mkdir -p $(BUILD)/sonido
-	$(V)$(PYTHON) tools/invertir_audio.py assets/sonido/bancos_instrumentos.bin assets/sonido/muestras_audio.bin \
-	    $(BUILD)/sonido/bancos_instrumentos.le.bin $(BUILD)/sonido/muestras_audio.le.bin
+	$(V)$(PYTHON) tools/invertir_audio.py assets/sound/bancos_instrumentos.bin assets/sound/muestras_audio.bin \
+	    $(BUILD)/sound/bancos_instrumentos.le.bin $(BUILD)/sound/muestras_audio.le.bin
 
-$(BUILD)/sonido/%.o: $(BUILD)/sonido/%.le.bin
+$(BUILD)/sound/%.o: $(BUILD)/sound/%.le.bin
 	$(V)printf '.section .data\n.incbin "$<"\n' | $(AS) $(ASFLAGS) -o $@ -
 
 # --- La ROM ------------------------------------------------------------------------------
@@ -448,4 +448,4 @@ $(ELF): $(CODE_OBJS) $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf config/ps
 print-%:
 	@echo $($*)
 
-$(OBJDIR)/src/graficos/menu_video_ps2.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"
+$(OBJDIR)/src/graphics/menu_video_ps2.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"

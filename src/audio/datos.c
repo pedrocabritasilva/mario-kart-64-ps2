@@ -1,6 +1,6 @@
 #include <PR/ultratypes.h>
-#include <juego/macros.h>
-#include <juego/mk64.h>
+#include <game/macros.h>
+#include <game/mk64.h>
 
 #include "audio/datos.h"
 #include "audio/efectos.h"

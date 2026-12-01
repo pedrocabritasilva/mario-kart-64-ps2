@@ -3,7 +3,7 @@
 
 #include <PR/gbi.h>
 #include <ultra64.h>
-#include <juego/estructuras_comunes.h>
+#include <game/estructuras_comunes.h>
 
 extern u16 tlut_comun_linea_meta_cartel[];
 extern u16 comun_textura_particula_fuego[];

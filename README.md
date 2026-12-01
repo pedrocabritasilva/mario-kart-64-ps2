@@ -56,7 +56,7 @@ make iso
 
 - **PCSX2**: abrir la ISO de `releases/`.
 - **OPL**: copiar la ISO a la carpeta `CD/` del USB, HDD o SMB. `make iso` deja
-  una copia con el nombre que espera OPL en `releases/disco/OPL/CD/`.
+  una copia con el nombre que espera OPL en `releases/disc/OPL/CD/`.
   Lanzado desde OPL, el juego no reinicia el IOP (OPL ya lo dejó listo), lo que
   ahorra volver a montar el USB, el HDD o la red. A cambio no hay VMC, PADEMU ni
   IGR de OPL: la partida se guarda en la Memory Card física.
@@ -95,21 +95,21 @@ los trae, el juego carga SIO2MAN y PADMAN y funciona con dos mandos.
 
 | Carpeta | Contenido |
 |---|---|
-| `src/sistema/` | Arranque, bucle principal, hilos, retrazo, carga de la ROM, guardado, descompresión |
-| `src/sistema/libultra/` | Parte portable de libultra (conserva sus nombres originales) |
-| `src/graficos/` | Intérprete de listas de dibujo, memoria de texturas, combinador de color, salida al GS, dibujo de jugadores, objetos y pistas |
+| `src/system/` | Arranque, bucle principal, hilos, retrazo, carga de la ROM, guardado, descompresión |
+| `src/system/libultra/` | Parte portable de libultra (conserva sus nombres originales) |
+| `src/graphics/` | Intérprete de listas de dibujo, memoria de texturas, combinador de color, salida al GS, dibujo de jugadores, objetos y pistas |
 | `src/audio/` | Motor de sonido del juego, microcódigo de audio en C y salida por audsrv |
-| `src/carrera/` | Lógica de carrera, física, colisiones, cámara, objetos, actores e IA |
-| `src/menus/`, `src/ceremonia/` | Menús; podio y créditos |
-| `src/entrada/` | Mandos |
-| `src/memoria/` | Pools, buffers y tablas |
-| `src/depuracion/` | Registro, guiones de prueba y panel de rendimiento (DEBUG/DEV) |
-| `src/datos/` | Tablas del juego y listas de assets binarios (`.s`) |
+| `src/racing/` | Lógica de carrera, física, colisiones, cámara, objetos, actores e IA |
+| `src/menus/`, `src/ending/` | Menús; podio y créditos |
+| `src/input/` | Mandos |
+| `src/memory/` | Pools, buffers y tablas |
+| `src/debug/` | Registro, guiones de prueba y panel de rendimiento (DEBUG/DEV) |
+| `src/data/` | Tablas del juego y listas de assets binarios (`.s`) |
 | `include/` | Cabeceras por área. `include/libultra/` es la API de la N64, sin traducir |
-| `assets/pistas/` | Las 20 pistas: modelos, listas de dibujo, vértices y metadatos |
-| `assets/texturas/` | Karts, personajes, Lakitu, objetos, menús, HUD y texturas de pistas |
-| `assets/sonido/` | Bancos de instrumentos, muestras y la música (`musica/*.m64`) |
-| `assets/comunes/`, `assets/ceremonia/`, `assets/logo_inicio/` | Bloques de datos que la ROM guarda comprimidos |
+| `assets/courses/` | Las 20 pistas: modelos, listas de dibujo, vértices y metadatos |
+| `assets/textures/` | Karts, personajes, Lakitu, objetos, menús, HUD y texturas de pistas |
+| `assets/sound/` | Bancos de instrumentos, muestras y la música (`sequences/*.m64`) |
+| `assets/common/`, `assets/ending/`, `assets/startup_logo/` | Bloques de datos que la ROM guarda comprimidos |
 | `config/` | Scripts del enlazador |
 | `tools/` | Scripts del build (ROM, ISO, texturas, audio), compresor y pruebas |
 
