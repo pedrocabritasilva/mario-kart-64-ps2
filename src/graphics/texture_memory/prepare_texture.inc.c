@@ -45,7 +45,7 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
         }
     }
 
-    if (ci_tbp != 0 && tile->siz == G_IM_SIZ_8b && (tile->fmt == G_IM_FMT_CI || tlut_modo != 0) && !mir_s && !mir_t &&
+    if (ci_tbp != 0 && ((tile->siz == G_IM_SIZ_8b && (tile->fmt == G_IM_FMT_CI || tlut_modo != 0)) || (tile->siz == G_IM_SIZ_4b && (tile->fmt == G_IM_FMT_CI || tile->fmt == G_IM_FMT_I || tile->fmt == G_IM_FMT_IA))) && !mir_s && !mir_t &&
         decrementar_w <= 64 && decrementar_h <= 32 && (decrementar_w & 7) == 0 && decrementar_h > 0 && tile->line * 8 >= decrementar_w &&
         preparar_ci(tile, tlut_modo, banderas, decrementar_w, decrementar_h, limitar_s, limitar_t, salida)) {
         return 1;

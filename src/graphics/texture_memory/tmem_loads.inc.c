@@ -217,7 +217,7 @@ static struct {
     uintptr_t start, end;
 } bloque[MAX_BLOQUE];
 static volatile int cantidad_bloque;
-static uintptr_t inicio_perm, fin_perm;
+static uintptr_t inicio_perm[4], fin_perm[4]; static int cantidad_perm;
 
 void ps2_tmem_estatico_rango(const void *empezar, u32 size)
 {
@@ -241,9 +241,10 @@ void ps2_tmem_estatico_bloque(const void *empezar, u32 size, int permanente)
     int intr = DI();
 
     gen_estatico++;
-    if (permanente) {
-        inicio_perm = a;
-        fin_perm = a + size;
+    if (permanente && cantidad_perm < 4) {
+        inicio_perm[cantidad_perm] = a;
+        fin_perm[cantidad_perm] = a + size;
+        cantidad_perm++;
     } else if (cantidad_bloque > 0 && bloque[cantidad_bloque - 1].end == a) {
         bloque[cantidad_bloque - 1].end = a + size;
     } else if (cantidad_bloque < MAX_BLOQUE) {
@@ -263,9 +264,7 @@ static int bloque_estatico(uintptr_t a, u32 largo)
 {
     int i;
 
-    if (a >= inicio_perm && a + largo <= fin_perm) {
-        return 2;
-    }
+    for (i = 0; i < cantidad_perm; i++) { if (a >= inicio_perm[i] && a + largo <= fin_perm[i]) return 2; }
     for (i = 0; i < cantidad_bloque; i++) {
         if (a >= bloque[i].start && a + largo <= bloque[i].end) {
             return 1;
@@ -290,7 +289,7 @@ int estatico_origen_tmem(const void *orig_, u32 largo, u32 *generar)
 void escribir_ram_tmem_ps2(const void *dst, u32 size)
 {
     uintptr_t a = (uintptr_t) dst;
-    int golpear = (a < fin_estatico && a + size > inicio_estatico) || (a < fin_perm && a + size > inicio_perm);
+    int golpear = (a < fin_estatico && a + size > inicio_estatico) || (cantidad_perm > 0 && a < fin_perm[0] && a + size > inicio_perm[0]);
     int i;
 
     for (i = 0; i < cantidad_bloque && !golpear; i++) {

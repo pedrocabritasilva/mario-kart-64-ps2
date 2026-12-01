@@ -893,8 +893,8 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
     }
     clave_idx_2 = decrementar_w | (decrementar_h << 8) | ((u32) tile->line << 16);
     clave_idx = clave_contenido(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
-    clave_pal_2 = (u32) tlut_modo | (blanco ? 0x100u : 0);
-    clave_pal = clave_paleta(tile, 0x434C5554u ^ clave_pal_2);
+    clave_pal_2 = (u32) tlut_modo | ((u32) tile->fmt << 4) | ((u32) tile->siz << 7) | ((u32) tile->palette << 9) | (blanco ? 0x2000u : 0);
+    clave_pal = (tile->fmt == G_IM_FMT_CI) ? clave_paleta(tile, 0x434C5554u ^ clave_pal_2) : (0x49413400u ^ clave_pal_2);
 
     ii = ranura_ci(ci_idx, RANURAS_IDX_CI, clave_idx, clave_idx_2, &nuevo_i);
     if (ii >= 0 && nuevo_i && de_pendiente) {
@@ -925,15 +925,26 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
         u32 y;
 
         aplicar_cargas_pendientes();
-        for (y = 0; y < decrementar_h; y++) {
-            u32 palabra = (tile->tmem * 8 + y * tile->line * 8) >> 3;
-            u64 *dst = (u64 *) &ci_buf[y * decrementar_w];
-            u32 s;
-
-            for (s = 0; s < decrementar_w; s += 8, palabra++) {
-                u64 v = tmem_64[palabra & (PALABRAS_TMEM - 1)];
-
-                dst[s / 8] = (y & 1) ? intercambiar_mitades(v) : v;
+        if (tile->siz == G_IM_SIZ_8b) {
+            for (y = 0; y < decrementar_h; y++) {
+                u32 palabra = (tile->tmem * 8 + y * tile->line * 8) >> 3;
+                u64 *dst = (u64 *) &ci_buf[y * decrementar_w];
+                u32 s;
+                for (s = 0; s < decrementar_w; s += 8, palabra++) {
+                    u64 v = tmem_64[palabra & (PALABRAS_TMEM - 1)];
+                    dst[s / 8] = (y & 1) ? intercambiar_mitades(v) : v;
+                }
+            }
+        } else {
+            for (y = 0; y < decrementar_h; y++) {
+                u32 base = tile->tmem * 8 + y * tile->line * 8;
+                u32 sw = (y & 1) ? 4 : 0;
+                u8 *dst = &ci_buf[y * decrementar_w];
+                u32 s;
+                for (s = 0; s < decrementar_w; s += 2) {
+                    u8 n = s_tmem[((base + (s >> 1)) ^ sw) & 0xFFF];
+                    dst[s] = n >> 4; dst[s + 1] = n & 0xF;
+                }
             }
         }
         gs_upload_image(ci_tbp + ii * 8, 2, GS_PSM_T8, 0, 0, ci_buf, decrementar_w, decrementar_h, decrementar_w * decrementar_h);
@@ -947,11 +958,21 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
         u32 x;
 
         aplicar_cargas_que_tocan(256, 256);
-        for (x = 0; x < 256; x++) {
-            u32 e = tmem16((256 + x) * 8);
+        memset(ci_clut_buf, 0, sizeof(ci_clut_buf));
+        for (x = 0; x < (tile->siz == G_IM_SIZ_4b ? 16u : 256u); x++) {
             u32 pos = (x & ~0x18u) | ((x & 0x08u) << 1) | ((x & 0x10u) >> 1);
-
-            ci_clut_buf[pos] = ((tlut_modo == 3) ? from_ia16(e) : desde_rgba16(e)) | blanco;
+            if (tile->fmt == G_IM_FMT_CI) {
+                u32 idx = (tile->siz == G_IM_SIZ_4b) ? (tile->palette * 16u + x) : x;
+                u32 e = tmem16((256 + idx) * 8);
+                ci_clut_buf[pos] = ((tlut_modo == 3) ? from_ia16(e) : desde_rgba16(e)) | blanco;
+            } else if (tile->fmt == G_IM_FMT_I) {
+                u32 v = (x << 4) | x;
+                ci_clut_buf[pos] = (v | (v << 8) | (v << 16) | (alpha_gs[v] << 24)) | blanco;
+            } else {
+                u32 v = ((x >> 1) * 255u) / 7u;
+                u32 a = (x & 1u) ? 0x80u : 0x00u;
+                ci_clut_buf[pos] = (v | (v << 8) | (v << 16) | (a << 24)) | blanco;
+            }
         }
         gs_upload_image(ci_tbp + CI_CLUT_BASE + ci * 4, 1, GS_PSM_CT32, 0, 0, ci_clut_buf, 16, 16, 1024);
         ci_clut[ci].key = clave_pal;
