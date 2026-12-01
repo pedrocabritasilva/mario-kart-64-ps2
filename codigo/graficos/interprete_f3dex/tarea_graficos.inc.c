@@ -25,7 +25,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         ultimo_vblank_tarea = vb;
     }
     s_disp = gs_displayed_buffer();
-    candidato = ps2_video_menu_is_open() ? 0 : candidato_interp();
+    { extern s32 estado_juego; candidato = (ps2_video_menu_is_open() || estado_juego != 4) ? 0 : candidato_interp(); }
     interp_planned = interp_decide();
     serie_tarea++;
 

@@ -87,7 +87,9 @@ static const struct VideoMode video_modes[GS_NUM_VIDEO_MODES] = {
     { "fake480p-704", GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 452, 0 },
 #if !defined(VERSION_EU)
     { "480i",  GS_MODE_NTSC,      GS_INTERLACED,    GS_FIELD,  704, 452, 0 },
-    { "480p",  GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 452, 0 },
+    { "480p",          GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  704, 452, 0 },
+    { "480p-640",      GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  640, 452, 0 },
+    { "480p-848",      GS_MODE_DTV_480P,  GS_NONINTERLACED, GS_FRAME,  848, 452, 0 },
 #else
     { "576i",  GS_MODE_PAL,       GS_INTERLACED,    GS_FIELD,  704, 536, 0 },
     { "576p",  GS_MODE_DTV_576P,  GS_NONINTERLACED, GS_FRAME,  704, 536, 0 },

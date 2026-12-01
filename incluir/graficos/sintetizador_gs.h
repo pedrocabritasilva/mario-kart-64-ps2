@@ -11,7 +11,9 @@ enum {
     GS_VIDEO_FAKE_480P_320,
     GS_VIDEO_FAKE_480P_704,
     GS_VIDEO_480I, /* 576i in PAL builds */
-    GS_VIDEO_480P, /* 576p in PAL builds */
+    GS_VIDEO_480P,
+    GS_VIDEO_480P_640,
+    GS_VIDEO_480P_848, /* 576p in PAL builds */
     GS_VIDEO_FAKE_720P_1280,
     GS_VIDEO_720P,
     GS_VIDEO_FAKE_1080I_960,
