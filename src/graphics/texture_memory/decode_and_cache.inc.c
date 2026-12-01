@@ -146,7 +146,7 @@ static u32 ci_tbp;      /* 0: sin reserva */
 static u32 bg320_tbp;   /* 0: sin reserva (160 KB: 320x240 CT16S o PSMT8+CLUT) */
 static u32 bg320_hash;  /* firma del fondo 320x240 actual */
 static int bg320_es_ci8;
-static u16 bg320_buf[320 * 240] __attribute__((aligned(16)));
+static u32 bg320_buf[320 * 240] __attribute__((aligned(16)));
 static u32 bg320_clut[256] __attribute__((aligned(16)));
 static u32 renglones_atlas;  /* filas utiles */
 static u32 atlas_th;
@@ -217,7 +217,7 @@ void tmem_empezar_frame(void)
         atlas_tbp = base / 256;
         renglones_atlas = renglones > ATLAS_MAX_H ? ATLAS_MAX_H : renglones;
         if (renglones_atlas >= 256) {
-            renglones_atlas -= 64;
+            renglones_atlas -= 96;
             bg320_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
         }
@@ -1027,15 +1027,11 @@ static int preparar_bg_320x240(InfoTextura *salida) {
     h = palabras_hash((const u32 *) src, (320 * 240) / 2, 0x320240u);
     if (h == 0) h = 1;
     if (h != bg320_hash) {
-        for (i = 0; i < 320 * 240; i++) {
-            u16 c = src[i];
-            u32 r = (c >> 10) & 0x1F, g = (c >> 5) & 0x1F, b = c & 0x1F, a = (c >> 15) & 1;
-            bg320_buf[i] = (u16) ((a << 15) | (b << 10) | (g << 5) | r);
-        }
-        gs_upload_image(bg320_tbp, 5, GS_PSM_CT16S, 0, 0, bg320_buf, 320, 240, 320 * 240 * 2);
+        for (i = 0; i < 320 * 240; i++) bg320_buf[i] = desde_rgba16(src[i]);
+        gs_upload_image(bg320_tbp, 5, GS_PSM_CT32, 0, 0, bg320_buf, 320, 240, 320 * 240 * 4);
         bg320_hash = h;
     }
-    salida->tex0 = GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_CT16S, 9, 8, 1, 0, 0, 0, 0, 0, 0);
+    salida->tex0 = GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_CT32, 9, 8, 1, 0, 0, 0, 0, 0, 0);
     salida->clamp = GS_SETREG_CLAMP(2, 2, 0, 319, 0, 239);
     salida->width = 320; salida->height = 240;
     salida->maceta_w = 512.0f; salida->maceta_h = 256.0f;
