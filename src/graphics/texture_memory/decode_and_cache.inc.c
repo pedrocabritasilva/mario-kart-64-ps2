@@ -977,8 +977,12 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
                 u32 e = tmem16((256 + idx) * 8);
                 ci_clut_buf[pos] = ((tlut_modo == 3) ? from_ia16(e) : desde_rgba16(e)) | blanco;
             } else if (tile->fmt == G_IM_FMT_I) {
-                u32 v = (x << 4) | x;
+                u32 v = (tile->siz == G_IM_SIZ_8b) ? x : ((x << 4) | x);
                 ci_clut_buf[pos] = (v | (v << 8) | (v << 16) | (alpha_gs[v] << 24)) | blanco;
+            } else if (tile->siz == G_IM_SIZ_8b) {
+                u32 v = ((x >> 4) << 4) | (x >> 4);
+                u32 a = ((x & 0xFu) << 4) | (x & 0xFu);
+                ci_clut_buf[pos] = (v | (v << 8) | (v << 16) | (alpha_gs[a] << 24)) | blanco;
             } else {
                 u32 v = ((x >> 1) * 255u) / 7u;
                 u32 a = (x & 1u) ? 0x80u : 0x00u;
@@ -1017,13 +1021,18 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
 
 static int preparar_bg_320x240(InfoTextura *salida) {
     const u16 *src;
-    u32 h;
+    u32 h, i;
     if (bg320_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_16b || s_timg.width != 320) return 0;
     src = (const u16 *) s_timg.addr;
     h = palabras_hash((const u32 *) src, (320 * 240) / 2, 0x320240u);
     if (h == 0) h = 1;
     if (h != bg320_hash) {
-        gs_upload_image(bg320_tbp, 5, GS_PSM_CT16S, 0, 0, src, 320, 240, 320 * 240 * 2);
+        for (i = 0; i < 320 * 240; i++) {
+            u16 c = src[i];
+            u32 r = (c >> 10) & 0x1F, g = (c >> 5) & 0x1F, b = c & 0x1F, a = (c >> 15) & 1;
+            bg320_buf[i] = (u16) ((a << 15) | (b << 10) | (g << 5) | r);
+        }
+        gs_upload_image(bg320_tbp, 5, GS_PSM_CT16S, 0, 0, bg320_buf, 320, 240, 320 * 240 * 2);
         bg320_hash = h;
     }
     salida->tex0 = GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_CT16S, 9, 8, 1, 0, 0, 0, 0, 0, 0);
