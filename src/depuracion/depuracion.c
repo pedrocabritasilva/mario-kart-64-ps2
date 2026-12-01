@@ -505,7 +505,7 @@ static void informe_excepcion(void)
     u32 src = (s_exc[0] >> 2) & 0x1F;
 
     snprintf(mens, sizeof(mens), "excepcion %s (%u) en PC %08x dir %08x RA %08x SP %08x hilo %d",
-             src < 16 ? nombres_causa[codigo] : "?", (unsigned) codigo, (unsigned) s_exc[1], (unsigned) s_exc[2],
+             codigo < 16 ? nombres_causa[codigo] : "?", (unsigned) codigo, (unsigned) s_exc[1], (unsigned) s_exc[2],
              (unsigned) s_exc[3], (unsigned) s_exc[4], (int) s_exc[5]);
     detener_por_error(mens);
 }
