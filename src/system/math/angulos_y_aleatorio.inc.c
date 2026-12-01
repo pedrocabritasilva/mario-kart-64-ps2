@@ -12,7 +12,7 @@ SIN_USO f32 funcion_802B79F0(f32 parametro0, f32 parametro1) {
 
     variable_f16 = parametro0 / parametro1;
     variable_v0 = 0;
-    if (fabs(parametro1) < fabs(parametro0)) {
+    if (fabsf(parametro1) < fabsf(parametro0)) {
         variable_v0 = 1;
     }
     if (variable_v0 != 0) {
