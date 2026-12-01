@@ -518,7 +518,7 @@ void preparar_memoria_juego(void) {
     osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
 
     MARCAR_PUNTO_CONTROL("sgm: load_data seg2");
-    { uintptr_t seg2 = cargar_datos(INICIO_DATOS_SEG, FIN_DATOS_SEG); fijar_direccion_base_segmento(2, (void*) seg2); extern void ps2_tmem_estatico_bloque(const void*, u32, int); ps2_tmem_estatico_bloque((void*) seg2, (u32)(FIN_DATOS_SEG - INICIO_DATOS_SEG), 1); }
+    { uintptr_t seg2 = cargar_datos(INICIO_DATOS_SEG, FIN_DATOS_SEG); fijar_direccion_base_segmento(2, (void*) seg2); extern void ps2_tmem_estatico_bloque(const void*, u32, int); ps2_tmem_estatico_bloque((void*) seg2, (u32)(siguiente_libre_memoria_direccion - seg2), 1); }
 
     comun_circuito_datos_tamanio = TAMANIO_TEXTURAS_COMUN;
     comun_circuito_datos_tamanio = ALIGN16(comun_circuito_datos_tamanio);

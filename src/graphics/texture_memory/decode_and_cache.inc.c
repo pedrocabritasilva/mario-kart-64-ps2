@@ -106,12 +106,13 @@ static EntradaCache s_cache[TAMANIO_CACHE];
 static u32 decodificacion[MAX_DECODIFICACION] __attribute__((aligned(16)));
 
 /* Memo de las ultimas preparaciones */
-#define TAMANIO_MEMO 32
+#define TAMANIO_MEMO 256
 
 typedef struct {
     u32 version;
     u32 k0, seed;
     EntradaCache *e;
+    const u8 *orig;
     u32 ek0, ek1;
 } MemoPrep;
 
