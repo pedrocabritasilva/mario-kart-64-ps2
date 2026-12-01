@@ -22,7 +22,7 @@ void guPerspectiveF(float mf[4][4], u16* perspNorm, float fovy, float aspect, fl
         if (near + far <= 2.0f) {
             *perspNorm = 65535;
         } else {
-            *perspNorm = (double) (1 << 17) / (near + far);
+            *perspNorm = 131072.0f / (near + far);
             if (*perspNorm <= 0) {
                 *perspNorm = 1;
             }
