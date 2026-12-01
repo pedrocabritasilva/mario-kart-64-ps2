@@ -14,15 +14,15 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
     f32 zero = 0;
     SIN_USO s32 relleno3;
     s32 variable_a0;
-    f32 sp44[156] = { 0.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7,
-                      0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6,
-                      0.5, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.7,
-                      0.7, 0.7, 0.6, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7,
-                      0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7,
-                      0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7,
-                      0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8,
-                      0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8,
-                      0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8 };
+    f32 sp44[156] = { 0.0f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f,
+                      0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f,
+                      0.5f, 0.5f, 0.5f, 0.5f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.7f, 0.7f, 0.7f, 0.7f,
+                      0.7f, 0.7f, 0.6f, 0.6f, 0.6f, 0.6f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f,
+                      0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f,
+                      0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f, 0.7f,
+                      0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f,
+                      0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f,
+                      0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.8f };
 
     if (
          (
@@ -116,17 +116,17 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
         }
     }
     if ((jugador->oob_props & BAJO_OOB_O_NIVEL_FLUIDO) == BAJO_OOB_O_NIVEL_FLUIDO) {
-        girar_giro_grande_resistencia *= 1.5;
-        girar_giro_chico_resistencia *= 1.5;
+        girar_giro_grande_resistencia *= 1.5f;
+        girar_giro_chico_resistencia *= 1.5f;
     } else {
         if ((jugador->oob_props & OOB_PASADA_O_NIVEL_FLUIDO) == OOB_PASADA_O_NIVEL_FLUIDO) {
-            girar_giro_grande_resistencia *= 1.2;
-            girar_giro_chico_resistencia *= 1.2;
+            girar_giro_grande_resistencia *= 1.2f;
+            girar_giro_chico_resistencia *= 1.2f;
         }
-        if ((((f64) (dato_801652A0[indice_jugador] - jugador->ruedas[IZQUIERDA_ATRAS].altura_base)) >= 3.5) ||
-            (((f64) (dato_801652A0[indice_jugador] - jugador->ruedas[DERECHA_ATRAS].altura_base)) >= 3.5)) {
-            girar_giro_grande_resistencia *= 1.05;
-            girar_giro_chico_resistencia *= 1.05;
+        if ((((f32) (dato_801652A0[indice_jugador] - jugador->ruedas[IZQUIERDA_ATRAS].altura_base)) >= 3.5f) ||
+            (((f32) (dato_801652A0[indice_jugador] - jugador->ruedas[DERECHA_ATRAS].altura_base)) >= 3.5f)) {
+            girar_giro_grande_resistencia *= 1.05f;
+            girar_giro_chico_resistencia *= 1.05f;
         }
     }
 
@@ -258,7 +258,7 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
             if ((jugador->efectos & EFECTO_FRENADO) != EFECTO_FRENADO) {
                 if (((jugador->posicion_giro >> 16) >= 45) || ((jugador->posicion_giro >> 16) <= -45)) {
                     jugador->desconocido_078 = ((jugador->posicion_giro >> 16) * (variable_f2_2 + (variable_f2_2 * variable_f12))) *
-                                      (0.15 + tabla_manejo_kart[jugador->id_personaje]);
+                                      (0.15f + tabla_manejo_kart[jugador->id_personaje]);
                 } else {
                     jugador->desconocido_078 = ((jugador->posicion_giro >> 16) * (variable_f2_2 + (variable_f2_2 * variable_f12))) *
                                       tabla_manejo_kart[jugador->id_personaje];
@@ -268,10 +268,10 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
                     jugador->desconocido_078 = (jugador->posicion_giro >> 16) * (variable_f2_2 + (variable_f2_2 * variable_f12));
                 }
                 if ((((jugador->speed / 18.0f) * 216.0f) >= 8.0f) && (((jugador->speed / 18.0f) * 216.0f) < 65.0f)) {
-                    jugador->desconocido_078 = (jugador->posicion_giro >> 16) * ((variable_f2_2 + 1.5) + (variable_f2_2 * variable_f12));
+                    jugador->desconocido_078 = (jugador->posicion_giro >> 16) * ((variable_f2_2 + 1.5f) + (variable_f2_2 * variable_f12));
                 }
                 if (((jugador->speed / 18.0f) * 216.0f) >= 65.0f) {
-                    jugador->desconocido_078 = (jugador->posicion_giro >> 16) * ((variable_f2_2 + 1.6) + (variable_f2_2 * variable_f12));
+                    jugador->desconocido_078 = (jugador->posicion_giro >> 16) * ((variable_f2_2 + 1.6f) + (variable_f2_2 * variable_f12));
                 }
             }
             jugador->contador_estado_derrape = 0;
@@ -306,12 +306,12 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
             jugador->desconocido_078 = variable_s1_2 * ((variable_f2_2 + 3) + (variable_f2_2 * variable_f12));
         }
         if (((jugador->speed / 18.0f) * 216.0f) >= 65.0f) {
-            jugador->desconocido_078 = variable_s1_2 * ((((f64) variable_f2_2) + 3.5) + (variable_f2_2 * variable_f12));
+            jugador->desconocido_078 = variable_s1_2 * ((((f32) variable_f2_2) + 3.5f) + (variable_f2_2 * variable_f12));
         }
         if ((jugador->efectos & EFECTO_FUERA_DERRAPE) == EFECTO_FUERA_DERRAPE) {
-            jugador->desconocido_078 *= 0.9;
+            jugador->desconocido_078 *= 0.9f;
         } else {
-            jugador->desconocido_078 *= 0.65;
+            jugador->desconocido_078 *= 0.65f;
         }
     } else {
         variable_s1_2 = jugador->posicion_giro >> 16;
@@ -325,7 +325,7 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
         }
     }
     if (seleccion_modo == BATALLA) {
-        jugador->desconocido_078 *= 1.7;
+        jugador->desconocido_078 *= 1.7f;
     }
 }
 
@@ -382,7 +382,7 @@ void aplicar_giro_cpu(Jugador* jugador, s16 angulo_objetivo) {
                     if ((jugador->efectos & EFECTO_FRENADO) != EFECTO_FRENADO) {
                         jugador->desconocido_078 = (jugador->posicion_giro >> 16) * variable_f0;
                     } else {
-                        jugador->desconocido_078 = (jugador->posicion_giro >> 16) * (variable_f0 + 1.5);
+                        jugador->desconocido_078 = (jugador->posicion_giro >> 16) * (variable_f0 + 1.5f);
                     }
                 } else if ((jugador->efectos & EFECTO_EN_EL_AIRE) != EFECTO_EN_EL_AIRE) {
                     if (((s16) jugador->desconocido_0C0 / GRADOS(1)) > 0) {
@@ -390,8 +390,8 @@ void aplicar_giro_cpu(Jugador* jugador, s16 angulo_objetivo) {
                     } else {
                         variable_v0 = jugador->posicion_giro >> 16;
                     }
-                    jugador->desconocido_078 = variable_v0 * (variable_f0 + 3.0);
-                    jugador->desconocido_078 *= 0.8;
+                    jugador->desconocido_078 = variable_v0 * (variable_f0 + 3.0f);
+                    jugador->desconocido_078 *= 0.8f;
                 } else {
                     variable_v0 = (s16) ((s32) jugador->posicion_giro >> 16);
                     if (angulo_objetivo == 0) {
@@ -463,19 +463,19 @@ void funcion_80036DB4(Jugador* jugador, Vec3f parametro1, Vec3f parametro2) {
             if ((girar_posicion <= 20) && (girar_posicion >= -20)) {
                 if (girar_delta_posicion < 20) {
                     variable_f18 = (jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) / 3.0f)) +
-                              (-jugador->actual_rapidez * 0.02) + (-jugador->desconocido_20C * 50.0f);
+                              (-jugador->actual_rapidez * 0.02f) + (-jugador->desconocido_20C * 50.0f);
                 } else {
                     variable_f18 = (jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) / 3.0f)) +
-                              ((girar_posicion * 0.01) + (-jugador->actual_rapidez * 0.05)) + (-jugador->desconocido_20C * 50.0f);
+                              ((girar_posicion * 0.01f) + (-jugador->actual_rapidez * 0.05f)) + (-jugador->desconocido_20C * 50.0f);
                 }
             } else {
                 variable_f18 = (jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) / 3.0f)) +
-                          ((girar_posicion * 0.1) + (-jugador->actual_rapidez * 0.15)) + (-jugador->desconocido_20C * 50.0f);
+                          ((girar_posicion * 0.1f) + (-jugador->actual_rapidez * 0.15f)) + (-jugador->desconocido_20C * 50.0f);
             }
             sp20 = jugador->desconocido_084;
         } else {
-            variable_f18 = jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) * 1.5) +
-                      (((jugador->posicion_giro >> 16) * 0.1) + (-jugador->actual_rapidez * 0.05)) + (-jugador->desconocido_20C * 50.0f);
+            variable_f18 = jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) * 1.5f) +
+                      (((jugador->posicion_giro >> 16) * 0.1f) + (-jugador->actual_rapidez * 0.05f)) + (-jugador->desconocido_20C * 50.0f);
             sp20 = jugador->desconocido_084;
         }
         if ((jugador->efectos & EFECTO_ESTRELLA) == EFECTO_ESTRELLA) {
@@ -524,21 +524,21 @@ void funcion_800371F4(Jugador* jugador, Vec3f parametro1, Vec3f parametro2) {
             if ((girar_posicion <= 20) && (girar_posicion >= -20)) {
                 if (girar_delta_posicion < 20) {
                     variable_f18 = (jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) / 3.0f)) +
-                              (-jugador->actual_rapidez * 0.02) + (-jugador->desconocido_20C * 50.0f);
+                              (-jugador->actual_rapidez * 0.02f) + (-jugador->desconocido_20C * 50.0f);
                 } else {
                     variable_f18 = ((jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) / 3.0f)) -
-                               ((girar_posicion * 0.01) + (jugador->actual_rapidez * 0.05))) +
+                               ((girar_posicion * 0.01f) + (jugador->actual_rapidez * 0.05f))) +
                               (-jugador->desconocido_20C * 50.0f);
                 }
             } else {
                 variable_f18 = ((jugador->desconocido_208 + ((-(jugador->speed / 18.0f) * 216.0f) / 3.0f)) -
-                           ((girar_posicion * 0.1) + (jugador->actual_rapidez * 0.15))) +
+                           ((girar_posicion * 0.1f) + (jugador->actual_rapidez * 0.15f))) +
                           (-jugador->desconocido_20C * 50.0f);
             }
             sp20 = jugador->desconocido_084;
         } else {
-            variable_f18 = ((jugador->desconocido_208 + ((f64) (-(jugador->speed / 18.0f) * 216.0f) * 1.5)) -
-                       (((jugador->posicion_giro >> 0x10) * 0.1) + (jugador->actual_rapidez * 0.05))) +
+            variable_f18 = ((jugador->desconocido_208 + ((f32) (-(jugador->speed / 18.0f) * 216.0f) * 1.5f)) -
+                       (((jugador->posicion_giro >> 0x10) * 0.1f) + (jugador->actual_rapidez * 0.05f))) +
                       (-jugador->desconocido_20C * 50.0f);
             sp20 = jugador->desconocido_084;
         }

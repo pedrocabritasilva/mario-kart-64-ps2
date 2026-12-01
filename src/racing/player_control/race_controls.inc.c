@@ -183,10 +183,10 @@ void funcion_80038BE4(Jugador* jugador, s16 parametro1) {
 }
 
 void funcion_80038C6C(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, s8 id_jugador) {
-    Vec3f sp114 = { 0.0, 0.0, 1.0 };
-    Vec3f sp108 = { 0.0, 0.0, 0.0 };
-    Vec3f sp_fc = { 0.0, 0.0, 0.0 };
-    Vec3f sp_f0 = { 0.0, 0.0, 0.0 };
+    Vec3f sp114 = { 0.0f, 0.0f, 1.0f };
+    Vec3f sp108 = { 0.0f, 0.0f, 0.0f };
+    Vec3f sp_fc = { 0.0f, 0.0f, 0.0f };
+    Vec3f sp_f0 = { 0.0f, 0.0f, 0.0f };
     f32 siguiente_x;
     f32 siguiente_y;
     f32 siguiente_z;
@@ -232,9 +232,9 @@ void funcion_80038C6C(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, 
     velocidad_nuevo[1] = jugador->velocidad[1];
     velocidad_nuevo[2] = jugador->velocidad[2];
 
-    velocidad_nuevo[0] += ((((((sp114[0] + sp_a4) + sp_f0[0])) - (velocidad_nuevo[0] * (0.12 * (jugador->friccion_kart)))) / 6000.0) / 1);
-    velocidad_nuevo[2] += ((((((sp114[2] + sp9_c) + sp_f0[2])) - (velocidad_nuevo[2] * (0.12 * (jugador->friccion_kart)))) / 6000.0) / 1);
-    velocidad_nuevo[1] += ((((((sp114[1] + sp_a0) + sp_f0[1])) - (velocidad_nuevo[1] * (0.12 * (jugador->friccion_kart)))) / 6000.0) / 1);
+    velocidad_nuevo[0] += ((((((sp114[0] + sp_a4) + sp_f0[0])) - (velocidad_nuevo[0] * (0.12f * (jugador->friccion_kart)))) / 6000.0f) / 1);
+    velocidad_nuevo[2] += ((((((sp114[2] + sp9_c) + sp_f0[2])) - (velocidad_nuevo[2] * (0.12f * (jugador->friccion_kart)))) / 6000.0f) / 1);
+    velocidad_nuevo[1] += ((((((sp114[1] + sp_a0) + sp_f0[1])) - (velocidad_nuevo[1] * (0.12f * (jugador->friccion_kart)))) / 6000.0f) / 1);
     if ((jugador->kart_props & CARRERA_GP_PERDER) == CARRERA_GP_PERDER) {
         jugador->kart_props &= ~CARRERA_GP_PERDER;
     }
@@ -252,7 +252,7 @@ void funcion_80038C6C(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, 
     siguiente_z = pos_z + jugador->velocidad[2];
     funcion_8002AAC0(jugador);
     siguiente_y += jugador->velocidad_salto_kart;
-    siguiente_y -= 0.02;
+    siguiente_y -= 0.02f;
     colision_terreno_actor(&jugador->colision, jugador->tamanio_caja_envolvente, siguiente_x, siguiente_y, siguiente_z, jugador->pos_viejo[0],
                             jugador->pos_viejo[1], jugador->pos_viejo[2]);
     jugador->desconocido_058 = 0;

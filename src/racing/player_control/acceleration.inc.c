@@ -5,95 +5,95 @@ void alternativo_acelerar_jugador(Jugador* jugador) {
 
     jugador_indice = obtener_indice_jugador_para_jugador(jugador);
     if (es_jugador_triple_a_boton_combo[jugador_indice] == false) {
-        if ((0.0 <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1))) {
+        if ((0.0f <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][0] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][0] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.1) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2))) {
+        if (((jugador->arriba_rapidez * 0.1f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][1] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][1] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.2) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3))) {
+        if (((jugador->arriba_rapidez * 0.2f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][2] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][2] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.3) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4))) {
+        if (((jugador->arriba_rapidez * 0.3f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][3] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][3] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.4) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5))) {
+        if (((jugador->arriba_rapidez * 0.4f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][4] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][4] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.5) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6))) {
+        if (((jugador->arriba_rapidez * 0.5f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][5] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][5] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.6) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7))) {
+        if (((jugador->arriba_rapidez * 0.6f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][6] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][6] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.7) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8))) {
+        if (((jugador->arriba_rapidez * 0.7f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][7] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][7] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.8) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9))) {
+        if (((jugador->arriba_rapidez * 0.8f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][8] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][8] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
-        if (((jugador->arriba_rapidez * 0.9) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= (jugador->arriba_rapidez * 1.0))) {
+        if (((jugador->arriba_rapidez * 0.9f) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= (jugador->arriba_rapidez * 1.0f))) {
             jugador->actual_rapidez +=
-                tablas_aceleracion_kart[jugador->id_personaje][9] + (0.05 * (jugador->acel_pendiente / GRADOS(1)));
+                tablas_aceleracion_kart[jugador->id_personaje][9] + (0.05f * (jugador->acel_pendiente / GRADOS(1)));
         }
     } else {
-        if ((0.0 <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1))) {
+        if ((0.0f <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][0] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][0] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.1) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2))) {
+        if (((jugador->arriba_rapidez * 0.1f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][1] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][1] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.2) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3))) {
+        if (((jugador->arriba_rapidez * 0.2f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][2] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][2] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.3) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4))) {
+        if (((jugador->arriba_rapidez * 0.3f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][3] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][3] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.4) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5))) {
+        if (((jugador->arriba_rapidez * 0.4f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][4] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][4] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.5) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6))) {
+        if (((jugador->arriba_rapidez * 0.5f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][5] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][5] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.6) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7))) {
+        if (((jugador->arriba_rapidez * 0.6f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][6] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][6] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.7) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8))) {
+        if (((jugador->arriba_rapidez * 0.7f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][7] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][7] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.8) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9))) {
+        if (((jugador->arriba_rapidez * 0.8f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][8] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][8] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
-        if (((jugador->arriba_rapidez * 0.9) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= (jugador->arriba_rapidez * 1.0))) {
+        if (((jugador->arriba_rapidez * 0.9f) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= (jugador->arriba_rapidez * 1.0f))) {
             jugador->actual_rapidez +=
-                (tablas_aceleracion_kart[jugador->id_personaje][9] + (0.05 * (jugador->acel_pendiente / GRADOS(1)))) *
+                (tablas_aceleracion_kart[jugador->id_personaje][9] + (0.05f * (jugador->acel_pendiente / GRADOS(1)))) *
                 impulso_triple_a_kart[jugador->id_personaje];
         }
     }
@@ -121,7 +121,7 @@ void alternativo_desacelerar_jugador(Jugador* jugador, f32 rapidez) {
     if (jugador->actual_rapidez <= 0.0f) {
         jugador->actual_rapidez = 0.0f;
     }
-    if (jugador->speed < 0.2) {
+    if (jugador->speed < 0.2f) {
         jugador->desconocido_08C = 0.0f;
     }
     if (jugador->arriba_rapidez <= jugador->actual_rapidez) {
@@ -304,7 +304,7 @@ void funcion_800323E4(Jugador* jugador) {
         if (probar <= 0.0f) {
             jugador->desconocido_20C = 0.0f;
         } else {
-            jugador->desconocido_20C += 0.02;
+            jugador->desconocido_20C += 0.02f;
             if (jugador->desconocido_20C >= 2.0f) {
                 jugador->desconocido_20C = 2.0f;
             }
@@ -320,9 +320,9 @@ void funcion_800323E4(Jugador* jugador) {
                 alternativo_desacelerar_jugador(jugador, (1.0f - variable_f2) * 4.0f);
             }
             if (jugador->desconocido_20C >= 2.0f) {
-                alternativo_desacelerar_jugador(jugador, (1.0f - variable_f2) * 2.5);
+                alternativo_desacelerar_jugador(jugador, (1.0f - variable_f2) * 2.5f);
             } else {
-                alternativo_desacelerar_jugador(jugador, (1.0f - variable_f2) * 1.2);
+                alternativo_desacelerar_jugador(jugador, (1.0f - variable_f2) * 1.2f);
             }
         }
     }
@@ -334,35 +334,35 @@ void empezar_secuencia_acelerar_jugador_durante(Jugador* jugador) {
     s32 delta_tiempo;
 
     indice_jugador = obtener_indice_jugador_para_jugador(jugador);
-    if ((jugador->actual_rapidez >= 0.0) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][0] * 3.0;
+    if ((jugador->actual_rapidez >= 0.0f) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][0] * 3.0f;
     }
-    if (((jugador->arriba_rapidez * 0.1) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][1] * 3.0;
+    if (((jugador->arriba_rapidez * 0.1f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][1] * 3.0f;
     }
-    if (((jugador->arriba_rapidez * 0.2) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][2] * 3.0;
+    if (((jugador->arriba_rapidez * 0.2f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][2] * 3.0f;
     }
-    if (((jugador->arriba_rapidez * 0.3) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][3] * 3.0;
+    if (((jugador->arriba_rapidez * 0.3f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][3] * 3.0f;
     }
-    if (((jugador->arriba_rapidez * 0.4) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][4] * 3.0;
+    if (((jugador->arriba_rapidez * 0.4f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][4] * 3.0f;
     }
-    if (((jugador->arriba_rapidez * 0.5) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][5] * 3.0;
+    if (((jugador->arriba_rapidez * 0.5f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][5] * 3.0f;
     }
-    if (((jugador->arriba_rapidez * 0.6) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][6] * 2.5;
+    if (((jugador->arriba_rapidez * 0.6f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][6] * 2.5f;
     }
-    if (((jugador->arriba_rapidez * 0.7) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][7] * 2.5;
+    if (((jugador->arriba_rapidez * 0.7f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][7] * 2.5f;
     }
-    if (((jugador->arriba_rapidez * 0.8) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][8] * 2.5;
+    if (((jugador->arriba_rapidez * 0.8f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][8] * 2.5f;
     }
-    if (((jugador->arriba_rapidez * 0.9) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= jugador->arriba_rapidez * 1.0)) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][9] * 2.5;
+    if (((jugador->arriba_rapidez * 0.9f) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= jugador->arriba_rapidez * 1.0f)) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][9] * 2.5f;
     }
     if (dato_801656F0 == 1) {
         delta_tiempo = contador_frame_carrera - dato_801652E0[indice_jugador];
@@ -389,13 +389,13 @@ void empezar_secuencia_desacelerar_jugador_durante(Jugador* jugador, f32 reducci
     if (jugador->actual_rapidez <= 0.0f) {
         jugador->actual_rapidez = 0.0f;
     }
-    if (jugador->speed < 0.2) {
+    if (jugador->speed < 0.2f) {
         jugador->desconocido_08C = 0.0f;
     }
     if (jugador->arriba_rapidez <= jugador->actual_rapidez) {
         jugador->actual_rapidez = jugador->arriba_rapidez;
     }
-    if ((f64) jugador->actual_rapidez <= (jugador->arriba_rapidez * 0.7)) {
+    if ((f32) jugador->actual_rapidez <= (jugador->arriba_rapidez * 0.7f)) {
         jugador->disparadores &= ~DISPARADOR_TROMPO_INICIO;
     }
     jugador->disparadores &= ~DISPARADOR_IMPULSO_INICIO;
@@ -407,35 +407,35 @@ void acelerar_jugador(Jugador* jugador) {
     SIN_USO s32 jugador_indice;
 
     jugador_indice = obtener_indice_jugador_para_jugador(jugador);
-    if ((0.0 <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][0] * 3.2;
+    if ((0.0f <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.1f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][0] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.1) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][1] * 3.2;
+    if (((jugador->arriba_rapidez * 0.1f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.2f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][1] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.2) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][2] * 3.2;
+    if (((jugador->arriba_rapidez * 0.2f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.3f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][2] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.3) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][3] * 3.2;
+    if (((jugador->arriba_rapidez * 0.3f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.4f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][3] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.4) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][4] * 3.2;
+    if (((jugador->arriba_rapidez * 0.4f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.5f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][4] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.5) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][5] * 3.2;
+    if (((jugador->arriba_rapidez * 0.5f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.6f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][5] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.6) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][6] * 3.2;
+    if (((jugador->arriba_rapidez * 0.6f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.7f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][6] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.7) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][7] * 2.8;
+    if (((jugador->arriba_rapidez * 0.7f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.8f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][7] * 2.8f;
     }
-    if (((jugador->arriba_rapidez * 0.8) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][8] * 2.8;
+    if (((jugador->arriba_rapidez * 0.8f) <= jugador->actual_rapidez) && (jugador->actual_rapidez < (jugador->arriba_rapidez * 0.9f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][8] * 2.8f;
     }
-    if (((jugador->arriba_rapidez * 0.9) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= (jugador->arriba_rapidez * 1.0))) {
-        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][9] * 2.8;
+    if (((jugador->arriba_rapidez * 0.9f) <= jugador->actual_rapidez) && (jugador->actual_rapidez <= (jugador->arriba_rapidez * 1.0f))) {
+        jugador->actual_rapidez += tablas_aceleracion_kart[jugador->id_personaje][9] * 2.8f;
     }
     if (jugador->actual_rapidez < 0.0f) {
         jugador->actual_rapidez = 0.0f;
@@ -455,39 +455,39 @@ void desacelerar_jugador(Jugador* jugador, f32 reduccion_rapidez) {
 }
 
 void global_acelerar_jugador(Jugador* jugador, s32 indice_jugador) {
-    if ((jugador_actual_rapidez[indice_jugador] >= 0.0) && (jugador_actual_rapidez[indice_jugador] < ((f64) jugador->arriba_rapidez * 0.1))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][0] * 3.2;
+    if ((jugador_actual_rapidez[indice_jugador] >= 0.0f) && (jugador_actual_rapidez[indice_jugador] < ((f32) jugador->arriba_rapidez * 0.1f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][0] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.1) <= jugador_actual_rapidez[indice_jugador]) &&
-        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.2))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][1] * 3.2;
+    if (((jugador->arriba_rapidez * 0.1f) <= jugador_actual_rapidez[indice_jugador]) &&
+        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.2f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][1] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.2) <= jugador_actual_rapidez[indice_jugador]) &&
-        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.3))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][2] * 3.2;
+    if (((jugador->arriba_rapidez * 0.2f) <= jugador_actual_rapidez[indice_jugador]) &&
+        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.3f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][2] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.3) <= jugador_actual_rapidez[indice_jugador]) &&
-        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.4))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][3] * 3.2;
+    if (((jugador->arriba_rapidez * 0.3f) <= jugador_actual_rapidez[indice_jugador]) &&
+        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.4f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][3] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.4) <= jugador_actual_rapidez[indice_jugador]) &&
-        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.5))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][4] * 3.2;
+    if (((jugador->arriba_rapidez * 0.4f) <= jugador_actual_rapidez[indice_jugador]) &&
+        (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.5f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][4] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.5) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.6))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][5] * 3.2;
+    if (((jugador->arriba_rapidez * 0.5f) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.6f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][5] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.6) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.7))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][6] * 3.2;
+    if (((jugador->arriba_rapidez * 0.6f) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.7f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][6] * 3.2f;
     }
-    if (((jugador->arriba_rapidez * 0.7) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.8))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][7] * 2.8;
+    if (((jugador->arriba_rapidez * 0.7f) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.8f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][7] * 2.8f;
     }
-    if (((jugador->arriba_rapidez * 0.8) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.9))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][8] * 2.8;
+    if (((jugador->arriba_rapidez * 0.8f) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] < (jugador->arriba_rapidez * 0.9f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][8] * 2.8f;
     }
-    if (((jugador->arriba_rapidez * 0.9) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] <= (jugador->arriba_rapidez * 1.0))) {
-        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][9] * 2.8;
+    if (((jugador->arriba_rapidez * 0.9f) <= jugador_actual_rapidez[indice_jugador]) && (jugador_actual_rapidez[indice_jugador] <= (jugador->arriba_rapidez * 1.0f))) {
+        jugador_actual_rapidez[indice_jugador] += tablas_aceleracion_kart[jugador->id_personaje][9] * 2.8f;
     }
     jugador->kart_props |= ACELERADOR;
     if (jugador_actual_rapidez[indice_jugador] < 0.0f) {

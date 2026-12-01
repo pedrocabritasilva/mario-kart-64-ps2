@@ -15,13 +15,13 @@ void funcion_80029B4C(Jugador* jugador, SIN_USO f32 parametro1, f32 parametro2, 
     f32 variable_f12;
 
     if ((jugador->efectos & EFECTO_RAYO) == EFECTO_RAYO) {
-        variable_f12 = 18.0f * ((((tamanio_personaje[jugador->id_personaje] / 2)) * ((jugador->size) * 1.5)));
+        variable_f12 = 18.0f * ((((tamanio_personaje[jugador->id_personaje] / 2)) * ((jugador->size) * 1.5f)));
     } else {
         variable_f12 = 18.0f * (tamanio_personaje[jugador->id_personaje] / 2);
     }
 
     calcular_matriz_orientacion(sp5_c, 0.0f, 1.0f, 0.0f, (jugador->rotacion[1] + jugador->desconocido_0C0));
-    sp8_c[0] = variable_f12 - 3.6;
+    sp8_c[0] = variable_f12 - 3.6f;
     sp8_c[1] = -jugador->tamanio_caja_envolvente;
     sp8_c[2] = variable_f12 - 2.0f;
     transformar_mat3_vec3f_mtxf(sp8_c, sp5_c);
@@ -32,7 +32,7 @@ void funcion_80029B4C(Jugador* jugador, SIN_USO f32 parametro1, f32 parametro2, 
     jugador->ruedas[IZQUIERDA_FRENTE].pos[1] = jugador->pos[1] + sp8_c[1];
     jugador->ruedas[IZQUIERDA_FRENTE].pos[2] = jugador->pos[2] + sp8_c[2];
     colision_terreno_jugador(jugador, &jugador->ruedas[IZQUIERDA_FRENTE], sp80[0], sp80[1], sp80[2]);
-    sp8_c[0] = (-variable_f12) + 3.6;
+    sp8_c[0] = (-variable_f12) + 3.6f;
     sp8_c[1] = -jugador->tamanio_caja_envolvente;
     sp8_c[2] = variable_f12 - 2.0f;
     transformar_mat3_vec3f_mtxf(sp8_c, sp5_c);
@@ -43,7 +43,7 @@ void funcion_80029B4C(Jugador* jugador, SIN_USO f32 parametro1, f32 parametro2, 
     jugador->ruedas[DERECHA_FRENTE].pos[1] = jugador->pos[1] + sp8_c[1];
     jugador->ruedas[DERECHA_FRENTE].pos[2] = jugador->pos[2] + sp8_c[2];
     colision_terreno_jugador(jugador, &jugador->ruedas[DERECHA_FRENTE], sp80[0], sp80[1], sp80[2]);
-    sp8_c[0] = variable_f12 - 2.6;
+    sp8_c[0] = variable_f12 - 2.6f;
     sp8_c[1] = -jugador->tamanio_caja_envolvente;
     sp8_c[2] = (-variable_f12) + 4.0f;
     transformar_mat3_vec3f_mtxf(sp8_c, sp5_c);
@@ -54,7 +54,7 @@ void funcion_80029B4C(Jugador* jugador, SIN_USO f32 parametro1, f32 parametro2, 
     jugador->ruedas[IZQUIERDA_ATRAS].pos[1] = jugador->pos[1] + sp8_c[1];
     jugador->ruedas[IZQUIERDA_ATRAS].pos[2] = jugador->pos[2] + sp8_c[2];
     colision_terreno_jugador(jugador, &jugador->ruedas[IZQUIERDA_ATRAS], sp80[0], sp80[1], sp80[2]);
-    sp8_c[0] = (-variable_f12) + 2.6;
+    sp8_c[0] = (-variable_f12) + 2.6f;
     sp8_c[1] = -jugador->tamanio_caja_envolvente;
     sp8_c[2] = (-variable_f12) + 4.0f;
     transformar_mat3_vec3f_mtxf(sp8_c, sp5_c);
@@ -128,7 +128,7 @@ void funcion_8002A194(Jugador* jugador, f32 x, f32 y, f32 z) {
 
     temporal_v1 = -jugador->rotacion[1] - jugador->desconocido_0C0;
     if ((jugador->efectos & EFECTO_RAYO) == EFECTO_RAYO) {
-        variable_f20 = (((tamanio_personaje[jugador->id_personaje] * 18) / 2) * (jugador->size * 1.5)) - 1;
+        variable_f20 = (((tamanio_personaje[jugador->id_personaje] * 18) / 2) * (jugador->size * 1.5f)) - 1;
     } else {
         variable_f20 = (((tamanio_personaje[jugador->id_personaje] * 18) / 2) * jugador->size) - 1;
     }
@@ -677,7 +677,7 @@ void funcion_8002B9CC(Jugador* jugador, s8 indice_jugador, SIN_USO s32 parametro
         temporal_f0 = dato_8018CE10[indice_jugador].desconocido_04[0];
         temporal_f2 = 0;
         temporal_f14 = dato_8018CE10[indice_jugador].desconocido_04[2];
-        if (sqrtf((temporal_f0 * temporal_f0) + (temporal_f2 * temporal_f2) + (temporal_f14 * temporal_f14)) >= 6.5) {
+        if (sqrtf((temporal_f0 * temporal_f0) + (temporal_f2 * temporal_f2) + (temporal_f14 * temporal_f14)) >= 6.5f) {
             jugador->desconocido_08C /= 4;
             jugador->actual_rapidez /= 4;
             if (!(jugador->efectos & EFECTO_TROMPO_BANANA) && !(jugador->efectos & EFECTO_TROMPO_CONDUCIENDO)) {
@@ -688,7 +688,7 @@ void funcion_8002B9CC(Jugador* jugador, s8 indice_jugador, SIN_USO s32 parametro
         temporal_f0 = velocidad_ultimo_jugador[indice_jugador][0] - jugador->velocidad[0];
         temporal_f2 = velocidad_ultimo_jugador[indice_jugador][1] - jugador->velocidad[1];
         temporal_f14 = velocidad_ultimo_jugador[indice_jugador][2] - jugador->velocidad[2];
-        if (sqrtf((temporal_f0 * temporal_f0) + (temporal_f2 * temporal_f2) + (temporal_f14 * temporal_f14)) >= 4.2) {
+        if (sqrtf((temporal_f0 * temporal_f0) + (temporal_f2 * temporal_f2) + (temporal_f14 * temporal_f14)) >= 4.2f) {
             jugador->desconocido_08C /= 4;
             jugador->actual_rapidez /= 4;
             if (!(jugador->efectos & EFECTO_TROMPO_BANANA) && !(jugador->efectos & EFECTO_TROMPO_CONDUCIENDO)) {

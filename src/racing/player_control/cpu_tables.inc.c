@@ -717,7 +717,7 @@ void funcion_8002934C(Jugador* jugador, Camara* camara, s8 id_pantalla, s8 id_ju
     temporal_f0 = jugador->desconocido_230 - jugador->desconocido_23C;
     if ((jugador->efectos & EFECTO_EN_EL_AIRE) != EFECTO_EN_EL_AIRE) {
         if ((jugador->efectos & EFECTO_RAYO) == EFECTO_RAYO) {
-            jugador->desconocido_0CC[id_pantalla] = (s16) ((s32) (((f64) atan1s(temporal_f0 / temporal_f2)) * 1.6));
+            jugador->desconocido_0CC[id_pantalla] = (s16) ((s32) (((f32) atan1s(temporal_f0 / temporal_f2)) * 1.6f));
         } else {
             jugador->desconocido_0CC[id_pantalla] = atan1s(temporal_f0 / temporal_f2) * 2;
         }
@@ -727,14 +727,14 @@ void funcion_8002934C(Jugador* jugador, Camara* camara, s8 id_pantalla, s8 id_ju
     }
     if ((jugador->efectos & EFECTO_EN_EL_AIRE) != EFECTO_EN_EL_AIRE) {
         temporal_f0 = jugador->desconocido_1F8 - jugador->desconocido_1FC;
-        jugador->desconocido_0D4[id_pantalla] = (((atan1s(temporal_f0 / temporal_f2)) * 0.9));
+        jugador->desconocido_0D4[id_pantalla] = (((atan1s(temporal_f0 / temporal_f2)) * 0.9f));
     } else {
         if (((jugador->anim_frame_selector[id_pantalla]) >= 0) && ((jugador->anim_frame_selector[id_pantalla]) < 0x101)) {
             variable_f0 = jugador->pos_viejo[1] - jugador->pos[1];
         } else {
             variable_f0 = jugador->pos[1] - jugador->pos_viejo[1];
         }
-        jugador->desconocido_0D4[id_pantalla] = (s16) ((s32) (((f64) atan1s(variable_f0 / temporal_f2)) * 0.5));
+        jugador->desconocido_0D4[id_pantalla] = (s16) ((s32) (((f32) atan1s(variable_f0 / temporal_f2)) * 0.5f));
     }
     if ((jugador->efectos & EFECTO_APLASTAMIENTO) == EFECTO_APLASTAMIENTO) {
         jugador->desconocido_0D4[id_pantalla] = (s16) ((s32) jugador->desconocido_D9C);

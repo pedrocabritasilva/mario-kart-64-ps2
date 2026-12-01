@@ -41,10 +41,10 @@ void funcion_8002E594(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, 
          ((jugador->efectos & EFECTO_TROMPO_CONDUCIENDO) == EFECTO_TROMPO_CONDUCIENDO)) ||
         ((jugador->efectos & EFECTO_GOLPE_RAYO) == EFECTO_GOLPE_RAYO)) {
         gravedad_x =
-            -1 * (jugador->desconocido_064[0]) + (((-jugador->colision.vector_orientacion[0]) * jugador->gravedad_kart) * 0.1);
+            -1 * (jugador->desconocido_064[0]) + (((-jugador->colision.vector_orientacion[0]) * jugador->gravedad_kart) * 0.1f);
         gravedad_y = (-jugador->colision.vector_orientacion[1]) * jugador->gravedad_kart;
         gravedad_z =
-            -1 * (jugador->desconocido_064[2]) + (((-jugador->colision.vector_orientacion[2]) * jugador->gravedad_kart) * 0.1);
+            -1 * (jugador->desconocido_064[2]) + (((-jugador->colision.vector_orientacion[2]) * jugador->gravedad_kart) * 0.1f);
     } else {
         gravedad_x = -1 * jugador->desconocido_064[0];
         gravedad_y = -1 * jugador->gravedad_kart;
@@ -74,20 +74,20 @@ void funcion_8002E594(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, 
         ((jugador->efectos & EFECTO_ERROR_EXPLOSION) != EFECTO_ERROR_EXPLOSION) &&
         ((jugador->efectos & GOLPE_POR_EFECTO_ESTRELLA) != GOLPE_POR_EFECTO_ESTRELLA)) {
         velocidad_nuevo[0] +=
-            (((((sp_ec[0] + gravedad_x) + sp_d4[0])) - (velocidad_nuevo[0] * (0.12 * jugador->friccion_kart))) / 6000) /
+            (((((sp_ec[0] + gravedad_x) + sp_d4[0])) - (velocidad_nuevo[0] * (0.12f * jugador->friccion_kart))) / 6000) /
             ((jugador->desconocido_20C * 5.0f) + 1.0f);
         velocidad_nuevo[2] +=
-            (((((sp_ec[2] + gravedad_z) + sp_d4[2])) - (velocidad_nuevo[2] * (0.12 * jugador->friccion_kart))) / 6000) /
+            (((((sp_ec[2] + gravedad_z) + sp_d4[2])) - (velocidad_nuevo[2] * (0.12f * jugador->friccion_kart))) / 6000) /
             ((jugador->desconocido_20C * 5.0f) + 1.0f);
     } else {
         velocidad_nuevo[0] +=
-            ((((f64) (sp_ec[0] + gravedad_x + sp_d4[0]) - (velocidad_nuevo[0] * (0.2 * (f64) jugador->friccion_kart))) / 6000) *
-             0.08);
+            ((((f32) (sp_ec[0] + gravedad_x + sp_d4[0]) - (velocidad_nuevo[0] * (0.2f * (f32) jugador->friccion_kart))) / 6000) *
+             0.08f);
         velocidad_nuevo[2] +=
-            ((((f64) (sp_ec[2] + gravedad_z + sp_d4[2]) - (velocidad_nuevo[2] * (0.2 * (f64) jugador->friccion_kart))) / 6000) *
-             0.08);
+            ((((f32) (sp_ec[2] + gravedad_z + sp_d4[2]) - (velocidad_nuevo[2] * (0.2f * (f32) jugador->friccion_kart))) / 6000) *
+             0.08f);
     }
-    velocidad_nuevo[1] += (((((sp_ec[1] + gravedad_y) + sp_d4[1])) - (velocidad_nuevo[1] * (0.12 * jugador->friccion_kart))) / 6000) /
+    velocidad_nuevo[1] += (((((sp_ec[1] + gravedad_y) + sp_d4[1])) - (velocidad_nuevo[1] * (0.12f * jugador->friccion_kart))) / 6000) /
                       jugador->desconocido_dac;
 
     if (((jugador->lakitu_props & MANTENIDO_POR_LAKITU) == MANTENIDO_POR_LAKITU) ||
@@ -164,11 +164,11 @@ void funcion_8002E594(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, 
                     jugador->desconocido_0C2 = 0x0014;
                 }
                 if ((jugador->efectos & GOLPE_POR_CAPARAZON_VERDE_EFECTO) == GOLPE_POR_CAPARAZON_VERDE_EFECTO) {
-                    jugador->desconocido_0C2 /= 6.5;
+                    jugador->desconocido_0C2 /= 6.5f;
                     jugador->tiron_salto_kart = 0.06f;
                     jugador->aceleracion_salto_kart = 0.0f;
                 } else {
-                    jugador->desconocido_0C2 /= 7.5;
+                    jugador->desconocido_0C2 /= 7.5f;
                     jugador->tiron_salto_kart = 0.06f;
                     jugador->aceleracion_salto_kart = 0.0f;
                     if ((jugador->type & HUMANO_JUGADOR) == HUMANO_JUGADOR) {
@@ -233,9 +233,9 @@ void funcion_8002E594(Jugador* jugador, SIN_USO Camara* camara, s8 id_pantalla, 
     jugador->anterior_rapidez = jugador->speed;
     jugador->speed = sqrtf(temporal_);
     if ((((jugador->efectos & GOLPE_POR_CAPARAZON_VERDE_EFECTO) != GOLPE_POR_CAPARAZON_VERDE_EFECTO) && (jugador->desconocido_08C <= 0) &&
-         (jugador->speed < 0.13)) ||
+         (jugador->speed < 0.13f)) ||
         (((jugador->efectos & GOLPE_POR_CAPARAZON_VERDE_EFECTO) != GOLPE_POR_CAPARAZON_VERDE_EFECTO) && (jugador->desconocido_08C <= 0) &&
-         (jugador->speed < 0.20) && ((jugador->efectos & EFECTO_FRENADO) == EFECTO_FRENADO))) {
+         (jugador->speed < 0.20f) && ((jugador->efectos & EFECTO_FRENADO) == EFECTO_FRENADO))) {
         velocidad_nuevo[0] = velocidad_nuevo[0] + (-1 * velocidad_nuevo[0]);
         velocidad_nuevo[2] = velocidad_nuevo[2] + (-1 * velocidad_nuevo[2]);
     } else {
@@ -295,8 +295,8 @@ void movimiento_cpu_control(Jugador* jugador, SIN_USO Camara* camara, s8 id_pant
     velocidad_nuevo[0] = jugador->velocidad[0];
     velocidad_nuevo[1] = 0;
     velocidad_nuevo[2] = jugador->velocidad[2];
-    velocidad_nuevo[0] += (((sp_f4[0] + sp84) + sp_d0[0]) - (velocidad_nuevo[0] * (0.12 * jugador->friccion_kart))) / 6000.0;
-    velocidad_nuevo[2] += (((sp_f4[2] + sp7_c) + sp_d0[2]) - (velocidad_nuevo[2] * (0.12 * jugador->friccion_kart))) / 6000.0;
+    velocidad_nuevo[0] += (((sp_f4[0] + sp84) + sp_d0[0]) - (velocidad_nuevo[0] * (0.12f * jugador->friccion_kart))) / 6000.0f;
+    velocidad_nuevo[2] += (((sp_f4[2] + sp7_c) + sp_d0[2]) - (velocidad_nuevo[2] * (0.12f * jugador->friccion_kart))) / 6000.0f;
     jugador->pos_viejo[0] = jugador->pos[0];
     jugador->pos_viejo[1] = siguiente_y;
     jugador->pos_viejo[2] = jugador->pos[2];
@@ -370,9 +370,9 @@ void funcion_8002F730(Jugador* jugador, SIN_USO Camara* camara, SIN_USO s8 id_pa
     velocidad_nuevo[1] = jugador->velocidad[1];
     velocidad_nuevo[2] = jugador->velocidad[2];
 
-    velocidad_nuevo[0] += (((f64) (sp_f4[0] + sp84) - (velocidad_nuevo[0] * 780.0)) / 6500.0);
-    velocidad_nuevo[2] += (((f64) (sp_f4[2] + sp7_c) - (velocidad_nuevo[2] * 780.0)) / 6500.0);
-    velocidad_nuevo[1] += (((f64) (sp_f4[1] + -1100.0f) - (velocidad_nuevo[1] * 780.0)) / 6500.0);
+    velocidad_nuevo[0] += (((f32) (sp_f4[0] + sp84) - (velocidad_nuevo[0] * 780.0f)) / 6500.0f);
+    velocidad_nuevo[2] += (((f32) (sp_f4[2] + sp7_c) - (velocidad_nuevo[2] * 780.0f)) / 6500.0f);
+    velocidad_nuevo[1] += (((f32) (sp_f4[1] + -1100.0f) - (velocidad_nuevo[1] * 780.0f)) / 6500.0f);
 
     pos_x = jugador->pos[0];
     pos_y = jugador->pos[1];
@@ -413,8 +413,8 @@ void funcion_8002F730(Jugador* jugador, SIN_USO Camara* camara, SIN_USO s8 id_pa
     sqrt = (velocidad_nuevo[0] * velocidad_nuevo[0]) + (velocidad_nuevo[1] * velocidad_nuevo[1]) + (velocidad_nuevo[2] * velocidad_nuevo[2]);
     jugador->anterior_rapidez = jugador->speed;
     jugador->speed = sqrtf(sqrt);
-    if (((jugador->desconocido_08C <= 0.0f) && ((f64) jugador->speed < 0.13)) ||
-        ((jugador->desconocido_08C <= 0.0f) && ((f64) jugador->speed < 0.2) &&
+    if (((jugador->desconocido_08C <= 0.0f) && ((f32) jugador->speed < 0.13f)) ||
+        ((jugador->desconocido_08C <= 0.0f) && ((f32) jugador->speed < 0.2f) &&
          ((jugador->efectos & EFECTO_FRENADO) == EFECTO_FRENADO))) {
         velocidad_nuevo[0] = velocidad_nuevo[0] + (velocidad_nuevo[0] * -1.0f);
         velocidad_nuevo[2] = velocidad_nuevo[2] + (velocidad_nuevo[2] * -1.0f);
@@ -422,7 +422,7 @@ void funcion_8002F730(Jugador* jugador, SIN_USO Camara* camara, SIN_USO s8 id_pa
         jugador->pos[0] = siguiente_x;
         jugador->pos[2] = siguiente_z;
     }
-    jugador->pos[1] = siguiente_y - 0.018;
+    jugador->pos[1] = siguiente_y - 0.018f;
 
     jugador->desconocido_064[0] = sp_e8[0];
     jugador->desconocido_064[2] = sp_e8[2];
@@ -475,7 +475,7 @@ void funcion_8002FCA8(Jugador* jugador, s8 indice_jugador) {
     if ((jugador->actual_rapidez >= 200.0f) && (variable_v1 == 2)) {
         temporal_lo = (s16) jugador->desconocido_0C0 / GRADOS(1);
         if ((temporal_lo > 0xF) || (temporal_lo < -0xF)) {
-            variable_f0 += 1.0;
+            variable_f0 += 1.0f;
         }
     }
     if (((jugador->efectos & EFECTO_RAPIDO_CPU) == EFECTO_RAPIDO_CPU) && ((jugador->type & HUMANO_JUGADOR) != HUMANO_JUGADOR)) {
@@ -497,12 +497,12 @@ void funcion_8002FE84(Jugador* jugador, f32 parametro1) {
     s32 probar;
 
     if ((jugador->efectos & TEMPRANO_INICIO_TROMPO_EFECTO) == TEMPRANO_INICIO_TROMPO_EFECTO) {
-        jugador->desconocido_098 = ((jugador->actual_rapidez * jugador->actual_rapidez) / 25.0f) * 1.1;
+        jugador->desconocido_098 = ((jugador->actual_rapidez * jugador->actual_rapidez) / 25.0f) * 1.1f;
         return;
     }
 
     if (((jugador->efectos & TODOS_EFECTOS) & EFECTO_EN_EL_AIRE) == EFECTO_EN_EL_AIRE) {
-        jugador->desconocido_098 = ((jugador->actual_rapidez * jugador->actual_rapidez) / 25.0f) * 1.1;
+        jugador->desconocido_098 = ((jugador->actual_rapidez * jugador->actual_rapidez) / 25.0f) * 1.1f;
         return;
     }
 
@@ -510,24 +510,24 @@ void funcion_8002FE84(Jugador* jugador, f32 parametro1) {
     jugador->desconocido_098 = parametro1;
     temporal_lo = jugador->acel_pendiente / GRADOS(1);
     if ((temporal_lo > 0x11) || (temporal_lo < -0x11)) {
-        variable_f0 += (temporal_lo * 0.0125) / 1.2;
+        variable_f0 += (temporal_lo * 0.0125f) / 1.2f;
     } else {
-        variable_f0 += (temporal_lo * 0.025) / 1.2;
+        variable_f0 += (temporal_lo * 0.025f) / 1.2f;
     }
     jugador->desconocido_098 = parametro1 * (1.0f - variable_f0);
     if (jugador->ruedas[DERECHA_ATRAS].tipo_superficie == PASTO) {
-        variable_f0 += dato_800E2E90[jugador->id_personaje][jugador->ruedas[DERECHA_ATRAS].tipo_superficie] * 0.7;
+        variable_f0 += dato_800E2E90[jugador->id_personaje][jugador->ruedas[DERECHA_ATRAS].tipo_superficie] * 0.7f;
     }
     if (jugador->ruedas[IZQUIERDA_ATRAS].tipo_superficie == PASTO) {
-        variable_f0 += dato_800E2E90[jugador->id_personaje][jugador->ruedas[IZQUIERDA_ATRAS].tipo_superficie] * (0.7 * 1.0);
+        variable_f0 += dato_800E2E90[jugador->id_personaje][jugador->ruedas[IZQUIERDA_ATRAS].tipo_superficie] * (0.7f * 1.0f);
     }
     probar = jugador->desconocido_0C0 / GRADOS(1);
     if (probar < 0) {
-        variable_f0 += -probar * 0.004;
+        variable_f0 += -probar * 0.004f;
     } else {
-        variable_f0 += probar * 0.004;
+        variable_f0 += probar * 0.004f;
     }
-    jugador->desconocido_098 = parametro1 * (1.0 + (variable_f0 * 0.7));
+    jugador->desconocido_098 = parametro1 * (1.0f + (variable_f0 * 0.7f));
     if ((jugador->efectos & EFECTO_GIRO_AB) == EFECTO_GIRO_AB) {
         temporal_f0_3 = jugador->actual_rapidez + 180.0f;
         jugador->desconocido_098 = (temporal_f0_3 * temporal_f0_3) / 25.0f;
@@ -567,55 +567,55 @@ f32 funcion_80030150(Jugador* jugador, s8 indice_jugador) {
             temporal_lo = jugador->acel_pendiente / GRADOS(1);
             if (variable_f2 >= 20.0f) {
                 if ((temporal_lo > 0x11) || (temporal_lo < -0x11)) {
-                    variable_f0 -= ((temporal_lo * 0.0126) / 3.0);
+                    variable_f0 -= ((temporal_lo * 0.0126f) / 3.0f);
                 } else {
-                    variable_f0 -= ((temporal_lo * 0.026) / 3.0);
+                    variable_f0 -= ((temporal_lo * 0.026f) / 3.0f);
                 }
             } else {
-                variable_f0 += -0.2;
+                variable_f0 += -0.2f;
                 if ((jugador->efectos & EFECTO_RAYO) == EFECTO_RAYO) {
-                    variable_f0 += -0.55;
+                    variable_f0 += -0.55f;
                 }
             }
             if (((jugador->efectos & EFECTO_DERRAPANDO) == EFECTO_DERRAPANDO) || (jugador->duracion_derrape > 0)) {
                 variable_v0 = (s16) jugador->desconocido_0C0 / GRADOS(1);
                 if (variable_v0 < 0) {
-                    variable_f0 += -variable_v0 * 0.004;
+                    variable_f0 += -variable_v0 * 0.004f;
                 } else {
-                    variable_f0 += variable_v0 * 0.004;
+                    variable_f0 += variable_v0 * 0.004f;
                 }
             } else {
                 variable_v0 = (s16) jugador->desconocido_0C0 / GRADOS(1);
                 if (variable_v0 < 0) {
-                    variable_f0 += -variable_v0 * (0.01 + kart_giro_rapidez_reduccion_tabla_0[jugador->id_personaje]);
+                    variable_f0 += -variable_v0 * (0.01f + kart_giro_rapidez_reduccion_tabla_0[jugador->id_personaje]);
                 } else {
-                    variable_f0 += variable_v0 * (0.01 + kart_giro_rapidez_reduccion_tabla_0[jugador->id_personaje]);
+                    variable_f0 += variable_v0 * (0.01f + kart_giro_rapidez_reduccion_tabla_0[jugador->id_personaje]);
                 }
             }
             if (((jugador->efectos & EFECTO_FUERA_DERRAPE) == EFECTO_FUERA_DERRAPE) && (jugador->contador_estado_derrape < 10)) {
                 if (variable_v0 < 0) {
-                    variable_f0 += -variable_v0 * 0.008;
+                    variable_f0 += -variable_v0 * 0.008f;
                 } else {
-                    variable_f0 += variable_v0 * 0.008;
+                    variable_f0 += variable_v0 * 0.008f;
                 }
             }
             if ((jugador->efectos & EFECTO_ESTRELLA) == EFECTO_ESTRELLA) {
-                variable_f0 += -0.25;
+                variable_f0 += -0.25f;
             }
         }
         if ((jugador->oob_props & BAJO_OOB_O_NIVEL_FLUIDO) == BAJO_OOB_O_NIVEL_FLUIDO) {
-            variable_f0 += 0.3;
+            variable_f0 += 0.3f;
         } else {
             if ((jugador->oob_props & OOB_PASADA_O_NIVEL_FLUIDO) == OOB_PASADA_O_NIVEL_FLUIDO) {
-                variable_f0 += 0.15;
+                variable_f0 += 0.15f;
             }
-            if (((dato_801652A0[indice_jugador] - jugador->ruedas[IZQUIERDA_ATRAS].altura_base) >= 3.5) ||
-                ((dato_801652A0[indice_jugador] - jugador->ruedas[DERECHA_ATRAS].altura_base) >= 3.5)) {
-                variable_f0 += 0.05;
+            if (((dato_801652A0[indice_jugador] - jugador->ruedas[IZQUIERDA_ATRAS].altura_base) >= 3.5f) ||
+                ((dato_801652A0[indice_jugador] - jugador->ruedas[DERECHA_ATRAS].altura_base) >= 3.5f)) {
+                variable_f0 += 0.05f;
             }
         }
         if ((jugador->efectos & EFECTO_EN_EL_AIRE) != 0) {
-            mover_f32_hacia(&jugador->desconocido_0A0, jugador->desconocido_08C * 0.04, 0.15f);
+            mover_f32_hacia(&jugador->desconocido_0A0, jugador->desconocido_08C * 0.04f, 0.15f);
         } else {
             mover_f32_hacia(&jugador->desconocido_0A0, 0.0f, 0.1f);
         }
@@ -623,9 +623,9 @@ f32 funcion_80030150(Jugador* jugador, s8 indice_jugador) {
         jugador->desconocido_0A0 = 0.0f;
         jugador->desconocido_0E8 = 0.0f;
         if (((s16) jugador->acel_pendiente / GRADOS(1)) < 0) {
-            variable_f0 += -0.85;
+            variable_f0 += -0.85f;
             if (jugador->efectos & EFECTO_RAYO) {
-                variable_f0 += -0.55;
+                variable_f0 += -0.55f;
             }
         }
     }
@@ -649,7 +649,7 @@ f32 funcion_80030150(Jugador* jugador, s8 indice_jugador) {
             mover_f32_hacia(&jugador->desconocido_0E4, 0.0f, 0.01f);
         }
     }
-    mover_f32_hacia(&jugador->desconocido_104, variable_f0, kart_giro_rapidez_reduccion_tabla_1[jugador->id_personaje] + 0.05);
+    mover_f32_hacia(&jugador->desconocido_104, variable_f0, kart_giro_rapidez_reduccion_tabla_1[jugador->id_personaje] + 0.05f);
     variable_f2 = (jugador->desconocido_08C + jugador->desconocido_0E8 + jugador->potencia_impulso + jugador->desconocido_0E4) - jugador->desconocido_0A0;
     if (variable_f2 < 0.0f) {
         variable_f2 = 0.0f;
@@ -715,7 +715,7 @@ void funcion_80030A34(Jugador* jugador) {
             variable_f2 = 0.0f;
         }
         jugador->desconocido_07A += 1;
-        jugador->desconocido_108 = (jugador->desconocido_07A * variable_f0) - (0.5 * variable_f2 * (jugador->desconocido_07A * jugador->desconocido_07A));
+        jugador->desconocido_108 = (jugador->desconocido_07A * variable_f0) - (0.5f * variable_f2 * (jugador->desconocido_07A * jugador->desconocido_07A));
         if ((jugador->desconocido_07A != 0) && (jugador->desconocido_108 < 0.0f)) {
             jugador->desconocido_07A = 0;
         }
