@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #include <PR/gbi.h>
 
-#include "graphics/combinador_color.h"
+#include "graphics/color_combiner.h"
 
 void combinador_decodificar(Combinador *cc, u32 combinar0, u32 combinar1, u32 om_h)
 {

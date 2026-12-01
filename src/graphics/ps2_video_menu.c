@@ -2,9 +2,9 @@
 #include <string.h>
 #include <libpad.h>
 #include <gsKit.h>
-#include "graphics/sintetizador_gs.h"
-#include "graphics/interprete_f3dex.h"
-#include "graphics/menu_video_ps2.h"
+#include "graphics/gs_renderer.h"
+#include "graphics/f3dex_interpreter.h"
+#include "graphics/ps2_video_menu.h"
 #include "debug/screen_text.h"
 #include "debug/perf_meter.h"
 #ifndef SMK64_BUILD_ID

@@ -2,9 +2,9 @@
 #include <game/macros.h>
 #include <game/definiciones.h>
 
-#include "graphics/vertices_luces_800AF9B0.h"
+#include "graphics/lights_vertices_800AF9B0.h"
 
-#include "menus/elementos_menu.h"
+#include "menus/menu_items.h"
 #include "memory/memory.h"
 #include "system/main.h"
 #include "system/math_util.h"

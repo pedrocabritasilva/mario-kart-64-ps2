@@ -3,7 +3,7 @@
 #include <PR/sptask.h>
 
 #include "system/ps2_system.h"
-#include "graphics/interprete_f3dex.h"
+#include "graphics/f3dex_interpreter.h"
 #include "audio/salida_audio.h"
 #include "system/profiling.h"
 

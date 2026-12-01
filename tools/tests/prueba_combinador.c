@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include <PR/gbi.h>
 
-#include "graphics/combinador_color.h"
+#include "graphics/color_combiner.h"
 
 static int s_fails, s_checks;
 

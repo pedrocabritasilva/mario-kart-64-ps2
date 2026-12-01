@@ -14,14 +14,14 @@
 #include "system/math_util.h"
 #include "system/math_util_2.h"
 #include "racing/ia_vehiculos_y_camara.h"
-#include "graphics/dibujar_jugador.h"
-#include "graphics/dibujar_objetos.h"
+#include "graphics/draw_player.h"
+#include "graphics/draw_objects.h"
 #include "racing/inicio_hud_y_objetos.h"
 #include "racing/actualizar_objetos.h"
 #include "racing/utilidades_objetos.h"
 #include "racing/efectos.h"
 #include <assets/vertices_800E8700.h>
-#include "graphics/cielo_y_pantalla_dividida.h"
+#include "graphics/sky_and_splitscreen.h"
 #include <assets/common_data.h>
 #include "audio/externo.h"
 #include "game/objetos.h"

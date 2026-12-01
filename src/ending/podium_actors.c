@@ -7,14 +7,14 @@
 #include "system/main.h"
 #include "memory/memory.h"
 #include <assets/common_data.h>
-#include "graphics/dibujar_jugador.h"
-#include "graphics/dibujar_objetos.h"
-#include "ending/actores_podio.h"
-#include "ending/camara_ceremonia.h"
+#include "graphics/draw_player.h"
+#include "graphics/draw_objects.h"
+#include "ending/podium_actors.h"
+#include "ending/ceremony_camera.h"
 #include "racing/control_jugador.h"
 #include "racing/objetos_y_efectos.h"
 #include "racing/ia_vehiculos_y_camara.h"
-#include "ending/dibujar_podio.h"
+#include "ending/draw_podium.h"
 #include "system/math_util.h"
 
 s32 color_cono_fuego_artificial[] = {

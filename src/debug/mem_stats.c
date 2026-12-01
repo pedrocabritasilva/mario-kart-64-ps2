@@ -7,7 +7,7 @@
 #include "audio/datos.h"
 #include "audio/monton.h"
 #include "racing/preparacion_carrera.h"
-#include "graphics/memoria_texturas.h"
+#include "graphics/texture_memory.h"
 #include "debug/mem_stats.h"
 
 void consultar_memoria(EstadisticasMemoria *e)

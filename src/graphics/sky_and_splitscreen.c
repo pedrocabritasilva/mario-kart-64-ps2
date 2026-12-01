@@ -4,17 +4,17 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "graphics/cielo_y_pantalla_dividida.h"
+#include "graphics/sky_and_splitscreen.h"
 #include "racing/preparacion_carrera.h"
 #include <game/estructuras_comunes.h>
 #include "memory/memory.h"
 #include "racing/camara.h"
 #include <assets/common_data.h>
-#include "graphics/dibujar_jugador.h"
+#include "graphics/draw_player.h"
 #include "racing/objetos_y_efectos.h"
-#include "menus/elementos_menu.h"
+#include "menus/menu_items.h"
 #include "racing/actores.h"
-#include "graphics/dibujar_pistas.h"
+#include "graphics/draw_courses.h"
 #include "system/math_util.h"
 #include "system/main.h"
 #include "menus/menus.h"

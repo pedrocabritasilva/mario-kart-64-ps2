@@ -10,8 +10,8 @@
 #include "system/ps2_system.h"
 #include "input/multitap.h"
 #include "input/rumble.h"
-#include "graphics/interprete_f3dex.h"
-#include "graphics/menu_video_ps2.h"
+#include "graphics/f3dex_interpreter.h"
+#include "graphics/ps2_video_menu.h"
 extern s32 estado_juego;
 #include "debug/test_scripts.h"
 #ifdef SMK64_MEDIDOR

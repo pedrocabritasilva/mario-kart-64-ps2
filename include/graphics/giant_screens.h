@@ -1,7 +1,7 @@
 #ifndef GRAFICOS_PANTALLAS_GIGANTES_H
 #define GRAFICOS_PANTALLAS_GIGANTES_H
 
-#include "memoria_texturas.h"
+#include "texture_memory.h"
 
 void copiar_pantalla_gigante(int x, int y, int w, int h, const void *objetivo);
 void reiniciar_pantallas_gigantes(void);

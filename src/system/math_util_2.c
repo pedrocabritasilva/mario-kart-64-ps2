@@ -8,7 +8,7 @@
 
 #include "memory/memory.h"
 #include "racing/colision.h"
-#include "graphics/dibujar_jugador.h"
+#include "graphics/draw_player.h"
 #include "racing/objetos_y_efectos.h"
 #include "game/definiciones.h"
 #include "racing/camara.h"

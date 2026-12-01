@@ -15,8 +15,8 @@
 #include "audio/salida_audio.h"
 #include "audio/microcodigo_audio.h"
 #include "debug/test_scripts.h"
-#include "graphics/interprete_f3dex.h"
-#include "menus/elementos_menu.h"
+#include "graphics/f3dex_interpreter.h"
+#include "menus/menu_items.h"
 #include "racing/camara.h"
 #include "debug/mem_stats.h"
 

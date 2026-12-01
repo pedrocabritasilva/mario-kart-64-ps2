@@ -5,15 +5,15 @@
 #include <game/definiciones.h>
 #include <game/pista.h>
 
-#include "graphics/dibujar_pistas.h"
+#include "graphics/draw_courses.h"
 #include "racing/preparacion_carrera.h"
 #include "system/main.h"
 #include "racing/actores.h"
 #include "system/math_util.h"
 #include "memory/memory.h"
-#include "ending/carga_ceremonia.h"
+#include "ending/ceremony_load.h"
 #include "racing/colision.h"
-#include "graphics/cielo_y_pantalla_dividida.h"
+#include "graphics/sky_and_splitscreen.h"
 #include "assets/courses/todos_datos_pistas.h"
 #include "assets/courses/todas_listas_empaquetadas.h"
 #include "assets/courses/todos_desplazamientos_pistas.h"

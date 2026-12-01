@@ -10,8 +10,8 @@
 
 #include <ultra64.h>
 
-#include "graphics/interprete_f3dex.h"
-#include "graphics/sintetizador_gs.h"
+#include "graphics/f3dex_interpreter.h"
+#include "graphics/gs_renderer.h"
 #include "system/ps2_system.h"
 #include "system/phase_timer.h"
 

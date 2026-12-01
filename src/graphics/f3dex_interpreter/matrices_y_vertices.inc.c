@@ -31,7 +31,7 @@ extern s32 estado_juego;
 
 typedef float Mat4[4][4];
 
-/* Vertice ya proyectado, como lo recibe el GS (sintetizador_gs.h). */
+/* Vertice ya proyectado, como lo recibe el GS (gs_renderer.h). */
 typedef struct {
     /* x..w los escribe la VU0 de una vez (sqc2): alineados a 16. */
     float x __attribute__((aligned(16)));

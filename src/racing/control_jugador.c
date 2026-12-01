@@ -9,7 +9,7 @@
 #include "game/atributos_kart.h"
 #include "memory/memory.h"
 #include "system/math_util.h"
-#include "graphics/dibujar_jugador.h"
+#include "graphics/draw_player.h"
 #include "racing/efectos.h"
 #include "racing/colision.h"
 #include "game/camino.h"

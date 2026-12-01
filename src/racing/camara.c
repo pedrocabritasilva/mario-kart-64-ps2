@@ -10,7 +10,7 @@
 #include "system/math_util.h"
 #include "memory/memory.h"
 #include "game/camino.h"
-#include "graphics/dibujar_jugador.h"
+#include "graphics/draw_player.h"
 #include "racing/colision.h"
 #include "racing/objetos_y_efectos.h"
 #include "racing/ia_vehiculos_y_camara.h"

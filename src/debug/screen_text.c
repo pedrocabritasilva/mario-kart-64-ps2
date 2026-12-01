@@ -2,7 +2,7 @@
 
 #include <gsKit.h>
 
-#include "graphics/sintetizador_gs.h"
+#include "graphics/gs_renderer.h"
 #include "debug/screen_text.h"
 
 #define PRIMER_CARACTER ' '

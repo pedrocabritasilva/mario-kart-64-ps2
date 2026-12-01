@@ -1,4 +1,4 @@
-#include "ending/creditos.h"
+#include "ending/credits.h"
 #include "game/definiciones.h"
 
 InfoRenderCreditos creditos_texto_render_info[] = {

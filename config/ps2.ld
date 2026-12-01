@@ -47,9 +47,9 @@ SECTIONS {
 	.racing_data ALIGN(128): {
 		_inicio_datos_carreras = . ;
 		*src/racing/logica_carrera.o(.data .data.*)
-		*src/graphics/dibujar_pistas.o(.data .data.*)
+		*src/graphics/draw_courses.o(.data .data.*)
 		*src/racing/actores.o(.data .data.*)
-		*src/graphics/cielo_y_pantalla_dividida.o(.data .data.*)
+		*src/graphics/sky_and_splitscreen.o(.data .data.*)
 		*src/memory/memory.o(.data .data.*)
 		*src/racing/colision.o(.data .data.*)
 		*src/racing/actores_extendidos.o(.data .data.*)
@@ -61,14 +61,14 @@ SECTIONS {
 	}
 	.ending_data ALIGN(128): {
 		_inicio_datos_final = . ;
-		*src/ending/bucle_creditos.o(.data .data.*)
-		*src/ending/actores_podio.o(.data .data.*)
-		*src/ending/camara_ceremonia.o(.data .data.*)
-		*src/ending/carga_ceremonia.o(.data .data.*)
-		*src/ending/dibujar_podio.o(.data .data.*)
-		*src/ending/ceremonia_y_creditos.o(.data .data.*)
-		*src/ending/inicio_rdp_ceremonia.o(.data .data.*)
-		*src/ending/creditos.o(.data .data.*)
+		*src/ending/credits_loop.o(.data .data.*)
+		*src/ending/podium_actors.o(.data .data.*)
+		*src/ending/ceremony_camera.o(.data .data.*)
+		*src/ending/ceremony_load.o(.data .data.*)
+		*src/ending/draw_podium.o(.data .data.*)
+		*src/ending/ceremony_and_credits.o(.data .data.*)
+		*src/ending/ceremony_rdp_init.o(.data .data.*)
+		*src/ending/credits.o(.data .data.*)
 		. = ALIGN(16);
 		_fin_datos_final = . ;
 	}
@@ -125,9 +125,9 @@ SECTIONS {
 	.racing_bss ALIGN(128) (NOLOAD) : {
 		_inicio_bss_carreras = . ;
 		*src/racing/logica_carrera.o(.bss .bss.* COMMON)
-		*src/graphics/dibujar_pistas.o(.bss .bss.* COMMON)
+		*src/graphics/draw_courses.o(.bss .bss.* COMMON)
 		*src/racing/actores.o(.bss .bss.* COMMON)
-		*src/graphics/cielo_y_pantalla_dividida.o(.bss .bss.* COMMON)
+		*src/graphics/sky_and_splitscreen.o(.bss .bss.* COMMON)
 		*src/memory/memory.o(.bss .bss.* COMMON)
 		*src/racing/colision.o(.bss .bss.* COMMON)
 		*src/racing/actores_extendidos.o(.bss .bss.* COMMON)
@@ -139,14 +139,14 @@ SECTIONS {
 	}
 	.ending_bss ALIGN(128) (NOLOAD) : {
 		_inicio_bss_final = . ;
-		*src/ending/bucle_creditos.o(.bss .bss.* COMMON)
-		*src/ending/actores_podio.o(.bss .bss.* COMMON)
-		*src/ending/camara_ceremonia.o(.bss .bss.* COMMON)
-		*src/ending/carga_ceremonia.o(.bss .bss.* COMMON)
-		*src/ending/dibujar_podio.o(.bss .bss.* COMMON)
-		*src/ending/ceremonia_y_creditos.o(.bss .bss.* COMMON)
-		*src/ending/inicio_rdp_ceremonia.o(.bss .bss.* COMMON)
-		*src/ending/creditos.o(.bss .bss.* COMMON)
+		*src/ending/credits_loop.o(.bss .bss.* COMMON)
+		*src/ending/podium_actors.o(.bss .bss.* COMMON)
+		*src/ending/ceremony_camera.o(.bss .bss.* COMMON)
+		*src/ending/ceremony_load.o(.bss .bss.* COMMON)
+		*src/ending/draw_podium.o(.bss .bss.* COMMON)
+		*src/ending/ceremony_and_credits.o(.bss .bss.* COMMON)
+		*src/ending/ceremony_rdp_init.o(.bss .bss.* COMMON)
+		*src/ending/credits.o(.bss .bss.* COMMON)
 		. = ALIGN(16);
 		_fin_bss_final = . ;
 	}

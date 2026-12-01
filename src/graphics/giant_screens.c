@@ -3,8 +3,8 @@
 #include <ultra64.h>
 #include <gsKit.h>
 
-#include "graphics/sintetizador_gs.h"
-#include "graphics/pantallas_gigantes.h"
+#include "graphics/gs_renderer.h"
+#include "graphics/giant_screens.h"
 
 #define RANURAS_MAX  8
 #define BYTES_RANURA 8192 /* una pagina CT32: 64x32 */

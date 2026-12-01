@@ -12,9 +12,9 @@
 #include "system/save.h"
 #include "racing/repeticiones.h"
 #include "racing/inicio_hud_y_objetos.h"
-#include "menus/elementos_menu.h"
+#include "menus/menu_items.h"
 #include "racing/objetos_y_efectos.h"
-#include "graphics/texturas_kart.h"
+#include "graphics/kart_textures.h"
 
 extern s32 mio0encode(s32 entrada, s32, s32);
 extern s32 funcion_80040174(void*, s32, s32);

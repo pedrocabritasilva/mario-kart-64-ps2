@@ -7,13 +7,13 @@
 #include <PR/gbi.h>
 #include <gsKit.h>
 
-#include "graphics/combinador_color.h"
-#include "graphics/interprete_f3dex.h"
-#include "graphics/sintetizador_gs.h"
+#include "graphics/color_combiner.h"
+#include "graphics/f3dex_interpreter.h"
+#include "graphics/gs_renderer.h"
 #include "system/ps2_system.h"
-#include "graphics/memoria_texturas.h"
-#include "graphics/pantallas_gigantes.h"
-#include "graphics/menu_video_ps2.h"
+#include "graphics/texture_memory.h"
+#include "graphics/giant_screens.h"
+#include "graphics/ps2_video_menu.h"
 #include "system/profiling.h"
 #include "system/phase_timer.h"
 #include <game/definiciones.h>

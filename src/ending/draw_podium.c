@@ -3,17 +3,17 @@
 #include <game/macros.h>
 #include <game/pista.h>
 
-#include "ending/dibujar_podio.h"
+#include "ending/draw_podium.h"
 #include "system/main.h"
 #include "system/math_util.h"
-#include "graphics/cielo_y_pantalla_dividida.h"
-#include "graphics/dibujar_objetos.h"
+#include "graphics/sky_and_splitscreen.h"
+#include "graphics/draw_objects.h"
 #include "racing/objetos_y_efectos.h"
-#include "menus/elementos_menu.h"
-#include "ending/actores_podio.h"
-#include "ending/ceremonia_y_creditos.h"
-#include "ending/actores_podio.h"
-#include "graphics/dibujar_jugador.h"
+#include "menus/menu_items.h"
+#include "ending/podium_actors.h"
+#include "ending/ceremony_and_credits.h"
+#include "ending/podium_actors.h"
+#include "graphics/draw_player.h"
 #include "game/definiciones.h"
 
 struct StructDesconocido80287560 {

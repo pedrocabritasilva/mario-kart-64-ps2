@@ -3,7 +3,7 @@
 #include "system/main.h"
 #include "memory/buffers.h"
 #include <game/estructuras_comunes.h>
-#include "graphics/texturas_kart.h"
+#include "graphics/kart_textures.h"
 #include "game/definiciones.h"
 #include <game/decodificacion.h>
 

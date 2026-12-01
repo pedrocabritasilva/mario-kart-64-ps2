@@ -5,22 +5,22 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "ending/carga_ceremonia.h"
+#include "ending/ceremony_load.h"
 #include "memory/memory.h"
 #include "racing/camara.h"
-#include "ending/camara_ceremonia.h"
+#include "ending/ceremony_camera.h"
 #include "racing/aparicion_jugadores.h"
-#include "graphics/cielo_y_pantalla_dividida.h"
+#include "graphics/sky_and_splitscreen.h"
 #include "racing/inicio_hud_y_objetos.h"
-#include "ending/actores_podio.h"
+#include "ending/podium_actors.h"
 #include "racing/ia_vehiculos_y_camara.h"
 #include "racing/colision.h"
-#include "ending/dibujar_podio.h"
+#include "ending/draw_podium.h"
 #include "racing/preparacion_carrera.h"
-#include "menus/elementos_menu.h"
+#include "menus/menu_items.h"
 #include "system/main.h"
 #include "menus/menus.h"
-#include "graphics/dibujar_pistas.h"
+#include "graphics/draw_courses.h"
 
 u8 ids_personaje_predeterminado[] = { 1, 2, 3, 4, 5, 6, 7, 0 };
 

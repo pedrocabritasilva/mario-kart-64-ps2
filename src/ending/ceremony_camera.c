@@ -3,10 +3,10 @@
 #include <game/pista.h>
 #include <game/estructuras_comunes.h>
 
-#include "ending/camara_ceremonia.h"
+#include "ending/ceremony_camera.h"
 #include "racing/camara.h"
 #include "system/math_util.h"
-#include "ending/ceremonia_y_creditos.h"
+#include "ending/ceremony_and_credits.h"
 #include "system/main.h"
 
 void actualizar_ceremonia_podio_camara(void) {

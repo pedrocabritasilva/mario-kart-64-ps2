@@ -113,12 +113,12 @@ LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -
 JUEGO_SRC := \
   src/system/main.c src/racing/preparacion_carrera.c src/system/profiler.c \
   src/system/crash_screen.c src/racing/animacion.c src/racing/repeticiones.c \
-  src/racing/camara.c src/graphics/dibujar_jugador.c src/graphics/texturas_kart.c \
+  src/racing/camara.c src/graphics/draw_player.c src/graphics/kart_textures.c \
   src/racing/control_jugador.c src/racing/aparicion_jugadores.c src/racing/fisica_superficie.c \
-  src/graphics/macros_gbi.c src/system/math_util_2.c src/graphics/dibujar_objetos.c \
+  src/graphics/gbi_macros.c src/system/math_util_2.c src/graphics/draw_objects.c \
   src/racing/objetos_y_efectos.c src/racing/variables_objetos.c src/racing/inicio_hud_y_objetos.c \
   src/racing/actualizar_objetos.c src/racing/utilidades_objetos.c src/racing/efectos.c \
-  src/racing/camara_espectador.c src/graphics/vertices_luces_800AF9B0.c src/menus/menus.c \
+  src/racing/camara_espectador.c src/graphics/lights_vertices_800AF9B0.c src/menus/menus.c \
   src/system/save.c \
   src/audio/sintesis.c src/audio/monton.c src/audio/carga.c src/audio/reproduccion.c \
   src/audio/efectos.c src/audio/reproductor_secuencias.c src/audio/externo.c \
@@ -127,16 +127,16 @@ JUEGO_SRC := \
   src/data/lights_800E45C0.c src/data/vertices_800E8700.c \
   src/memory/memory_pool.c src/memory/random.c src/memory/buffers.c \
   src/memory/gfx_output_buffer.c src/memory/audio_heap.c src/memory/trig_tables.c \
-  src/racing/logica_carrera.c src/graphics/dibujar_pistas.c src/racing/actores.c \
-  src/graphics/cielo_y_pantalla_dividida.c src/memory/memory.c src/racing/colision.c \
+  src/racing/logica_carrera.c src/graphics/draw_courses.c src/racing/actores.c \
+  src/graphics/sky_and_splitscreen.c src/memory/memory.c src/racing/colision.c \
   src/racing/actores_extendidos.c src/system/math_util.c \
   src/data/tabla_pistas.c \
-  src/ending/bucle_creditos.c src/ending/actores_podio.c src/ending/camara_ceremonia.c \
-  src/ending/carga_ceremonia.c src/ending/dibujar_podio.c src/ending/ceremonia_y_creditos.c \
-  src/ending/inicio_rdp_ceremonia.c
+  src/ending/credits_loop.c src/ending/podium_actors.c src/ending/ceremony_camera.c \
+  src/ending/ceremony_load.c src/ending/draw_podium.c src/ending/ceremony_and_credits.c \
+  src/ending/ceremony_rdp_init.c
 
 # Texto japones: el juego lo espera en EUC-JP (tambien sus partes .inc.c)
-JP_SRC := src/racing/ai/ia_vehiculos_y_camara.c src/menus/elementos_menu.c src/ending/creditos.c
+JP_SRC := src/racing/ai/ia_vehiculos_y_camara.c src/menus/menu_items.c src/ending/credits.c
 JP_PARTES := $(foreach f,$(JP_SRC),$(wildcard $(basename $(f))/*.inc.c))
 
 # libultra portable (matematicas, printf, cadenas, tablas)
@@ -153,14 +153,14 @@ LIBULTRA_SRC := \
 # Capa de PS2: lo que en la N64 hacia el hardware
 PS2_SRC := \
   src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/audio_debug.c \
-  src/debug/audio_monitor.c src/debug/test_scripts.c src/graphics/combinador_color.c \
-  src/debug/debug.c src/system/decompress.c src/graphics/interprete_f3dex.c \
-  src/graphics/sintetizador_gs.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/ps2_boot.c \
+  src/debug/audio_monitor.c src/debug/test_scripts.c src/graphics/color_combiner.c \
+  src/debug/debug.c src/system/decompress.c src/graphics/f3dex_interpreter.c \
+  src/graphics/gs_renderer.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/ps2_boot.c \
   src/system/memory_card.c src/system/hardware.c src/system/threads.c \
   src/system/vi.c src/system/physics_timing.c src/system/rom_loader.c \
   src/system/rsp_tasks.c src/debug/cpu_sampler.c src/system/ps2_save.c \
   src/system/segments.c src/system/double_precision.c src/system/phase_timer.c \
-  src/graphics/memoria_texturas.c src/graphics/pantallas_gigantes.c src/graphics/menu_video_ps2.c src/debug/screen_text.c \
+  src/graphics/texture_memory.c src/graphics/giant_screens.c src/graphics/ps2_video_menu.c src/debug/screen_text.c \
   src/racing/ai/caminos_vehiculos.c \
   src/system/tkmk00.c src/system/mio0.c $(EXTRA_SRC)
 
@@ -236,7 +236,7 @@ PRUEBAS := $(BUILD)/pruebas
 test: $(CAMINOS)
 	@mkdir -p $(PRUEBAS)
 	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iinclude -Iinclude/libultra \
-	    -o $(PRUEBAS)/prueba_combinador tools/tests/prueba_combinador.c src/graphics/combinador_color.c -lm
+	    -o $(PRUEBAS)/prueba_combinador tools/tests/prueba_combinador.c src/graphics/color_combiner.c -lm
 	$(V)$(PRUEBAS)/prueba_combinador
 	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
 	    -o $(PRUEBAS)/prueba_caminos_vehiculos tools/tests/prueba_caminos_vehiculos.c -lm
@@ -448,4 +448,4 @@ $(ELF): $(CODE_OBJS) $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf config/ps
 print-%:
 	@echo $($*)
 
-$(OBJDIR)/src/graphics/menu_video_ps2.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"
+$(OBJDIR)/src/graphics/ps2_video_menu.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"
