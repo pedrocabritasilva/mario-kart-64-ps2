@@ -105,12 +105,12 @@ void funcion_8007D070(void) {
 
 void funcion_8007D360(s32 indice_objeto, s32 parametro1) {
     if (parametro1 == 1) {
-        lista_objeto[indice_objeto].pos_origen[0] = (f32) ((-1775.0 - int_aleatorio(0x001EU)) * (f64) orientacion_x);
-        lista_objeto[indice_objeto].pos_origen[1] = (f32) (int_aleatorio(0x0019U) + 25.0);
-        lista_objeto[indice_objeto].pos_origen[2] = (f32) (int_aleatorio(0x001EU) + 130.0);
-        lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f64) orientacion_x * -2500.0);
+        lista_objeto[indice_objeto].pos_origen[0] = (f32) ((-1775.0f - int_aleatorio(0x001EU)) * (f32) orientacion_x);
+        lista_objeto[indice_objeto].pos_origen[1] = (f32) (int_aleatorio(0x0019U) + 25.0f);
+        lista_objeto[indice_objeto].pos_origen[2] = (f32) (int_aleatorio(0x001EU) + 130.0f);
+        lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f32) orientacion_x * -2500.0f);
         lista_objeto[indice_objeto].desconocido_01C[1] = 0.0f;
-        lista_objeto[indice_objeto].desconocido_01C[2] = (f32) (220.0 - int_aleatorio(0x0096U));
+        lista_objeto[indice_objeto].desconocido_01C[2] = (f32) (220.0f - int_aleatorio(0x0096U));
         lista_objeto[indice_objeto].angulo_sentido[0] = 0xDC00;
         lista_objeto[indice_objeto].desconocido_0C6 = 0x0800;
     }
@@ -118,9 +118,9 @@ void funcion_8007D360(s32 indice_objeto, s32 parametro1) {
         lista_objeto[indice_objeto].pos_origen[0] = (f32) (-0x55B - int_aleatorio(0x001EU)) * orientacion_x;
         lista_objeto[indice_objeto].pos_origen[1] = (f32) (int_aleatorio(0x0019U) + 0xF);
         lista_objeto[indice_objeto].pos_origen[2] = (f32) (int_aleatorio(0x001EU) - 0xE8);
-        lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f64) orientacion_x * -2100.0);
+        lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f32) orientacion_x * -2100.0f);
         lista_objeto[indice_objeto].desconocido_01C[1] = 0.0f;
-        lista_objeto[indice_objeto].desconocido_01C[2] = (f32) (int_aleatorio(0x00C8U) + -290.0);
+        lista_objeto[indice_objeto].desconocido_01C[2] = (f32) (int_aleatorio(0x00C8U) + -290.0f);
         lista_objeto[indice_objeto].angulo_sentido[0] = 0;
         lista_objeto[indice_objeto].desconocido_0C6 = 0;
     }
@@ -131,9 +131,9 @@ void funcion_8007D360(s32 indice_objeto, s32 parametro1) {
     fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, 0.0f, 0.0f);
     lista_objeto[indice_objeto].desconocido_0B0 = 0;
     if (seleccion_cc < CC_150) {
-        lista_objeto[indice_objeto].desconocido_034 = (int_aleatorio(4U) + 4.0);
+        lista_objeto[indice_objeto].desconocido_034 = (int_aleatorio(4U) + 4.0f);
     } else {
-        lista_objeto[indice_objeto].desconocido_034 = (int_aleatorio(4U) + 5.0);
+        lista_objeto[indice_objeto].desconocido_034 = (int_aleatorio(4U) + 5.0f);
     }
 }
 
@@ -202,18 +202,18 @@ void funcion_8007D8D4(s32 indice_objeto, s32 parametro1) {
             }
             if (parametro1 == 1) {
                 if (es_modo_espejo != 0) {
-                    if (lista_objeto[indice_objeto].pos[0] >= 2540.0) {
+                    if (lista_objeto[indice_objeto].pos[0] >= 2540.0f) {
                         funcion_80072428(indice_objeto);
                     }
-                } else if (lista_objeto[indice_objeto].pos[0] <= -2540.0) {
+                } else if (lista_objeto[indice_objeto].pos[0] <= -2540.0f) {
                     funcion_80072428(indice_objeto);
                 }
             } else if (es_modo_espejo != 0) {
-                if (lista_objeto[indice_objeto].pos[0] >= 2150.0) {
+                if (lista_objeto[indice_objeto].pos[0] >= 2150.0f) {
                     funcion_80072428(indice_objeto);
                 }
             } else {
-                if (lista_objeto[indice_objeto].pos[0] <= -2150.0) {
+                if (lista_objeto[indice_objeto].pos[0] <= -2150.0f) {
                     funcion_80072428(indice_objeto);
                 }
             }
@@ -568,7 +568,7 @@ s32 funcion_8007E59C(s32 indice_objeto) {
 void funcion_8007E63C(s32 indice_objeto) {
     switch (lista_objeto[indice_objeto].state) { /* irregular */
         case 0x32:
-            if (arriba_paso_f32_hacia(&lista_objeto[indice_objeto].offset[1], lista_objeto[indice_objeto].desconocido_01C[1] + 15.0,
+            if (arriba_paso_f32_hacia(&lista_objeto[indice_objeto].offset[1], lista_objeto[indice_objeto].desconocido_01C[1] + 15.0f,
                                     1.5f) != 0) {
                 fijar_objeto_bandera_situacion_true(indice_objeto, 0x00000200);
                 funcion_800722A4(indice_objeto, 1);
@@ -797,7 +797,7 @@ void funcion_8007EFBC(s32 indice_objeto) {
     switch (lista_objeto[indice_objeto].desconocido_0AE) {
         case 1:
             if (funcion_80073E18(indice_objeto, (u16*) &lista_objeto[indice_objeto].orientacion[1], 0x0800U, 0x00008000) != 0) {
-                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f64) orientacion_x * 200.0);
+                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f32) orientacion_x * 200.0f);
                 funcion_80086FD4(indice_objeto);
             }
             break;

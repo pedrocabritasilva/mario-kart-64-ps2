@@ -4,7 +4,7 @@ void funcion_8007F280(s32 indice_objeto) {
     switch (lista_objeto[indice_objeto].desconocido_0AE) {
         case 1:
             if (funcion_80073E18(indice_objeto, (u16*) &lista_objeto[indice_objeto].orientacion[1], 0x0400U, 0x00010000) != 0) {
-                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f64) orientacion_x * -200.0);
+                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) ((f32) orientacion_x * -200.0f);
                 funcion_80086FD4(indice_objeto);
             }
             break;
@@ -237,7 +237,7 @@ void funcion_8007FB48(s32 indice_objeto) {
             funcion_80086FD4(indice_objeto);
             break;
         case 2:
-            lista_objeto[indice_objeto].velocidad[0] = jugador->speed * orientacion_x * 1.25;
+            lista_objeto[indice_objeto].velocidad[0] = jugador->speed * orientacion_x * 1.25f;
             if (lista_objeto[indice_objeto].desconocido_048 >= lista_objeto[indice_objeto].desconocido_0B0) {
                 if (lista_objeto[indice_objeto].desconocido_0B0 == lista_objeto[indice_objeto].desconocido_048) {
                     if (dato_8018D400 & 1) {
@@ -246,11 +246,11 @@ void funcion_8007FB48(s32 indice_objeto) {
                         lista_objeto[indice_objeto].velocidad[2] = -1.5f;
                     }
                 }
-                if (lista_objeto[indice_objeto].velocidad[2] >= 0.0) {
-                    if (lista_objeto[indice_objeto].offset[2] >= 40.0) {
+                if (lista_objeto[indice_objeto].velocidad[2] >= 0.0f) {
+                    if (lista_objeto[indice_objeto].offset[2] >= 40.0f) {
                         lista_objeto[indice_objeto].velocidad[2] = -1.5f;
                     }
-                } else if ((f64) lista_objeto[indice_objeto].offset[2] <= -40.0) {
+                } else if ((f32) lista_objeto[indice_objeto].offset[2] <= -40.0f) {
                     lista_objeto[indice_objeto].velocidad[2] = 1.5f;
                 }
             }
@@ -264,10 +264,10 @@ void funcion_8007FB48(s32 indice_objeto) {
             }
             variable_v0 = 0;
             if (es_modo_espejo != 0) {
-                if (lista_objeto[indice_objeto].offset[0] <= -1000.0) {
+                if (lista_objeto[indice_objeto].offset[0] <= -1000.0f) {
                     variable_v0 = 1;
                 }
-            } else if (lista_objeto[indice_objeto].offset[0] >= 1000.0) {
+            } else if (lista_objeto[indice_objeto].offset[0] >= 1000.0f) {
                 variable_v0 = 1;
             }
             lista_objeto[indice_objeto].desconocido_0B0--;
@@ -280,7 +280,7 @@ void funcion_8007FB48(s32 indice_objeto) {
         case 4:
             paso_f32_hacia(&lista_objeto[indice_objeto].offset[2], 0.0f, 2.0f);
             paso_f32_hacia(lista_objeto[indice_objeto].offset, 0.0f, 5.0f);
-            if ((lista_objeto[indice_objeto].offset[0] + lista_objeto[indice_objeto].offset[2]) == 0.0) {
+            if ((lista_objeto[indice_objeto].offset[0] + lista_objeto[indice_objeto].offset[2]) == 0.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
@@ -629,7 +629,7 @@ void funcion_80080B28(s32 indice_objeto, s32 id_jugador) {
     if (es_obj_bandera_situacion_activo(indice_objeto, 0x00000200) != 0) {
         if (!(temporal_s0->disparadores & THWOMP_DISPARADOR_APLASTAMIENTO)) {
             temporal_f0 = funcion_80088F54(indice_objeto, temporal_s0);
-            if ((temporal_f0 <= 9.0) && !(temporal_s0->efectos & EFECTO_APLASTAMIENTO) &&
+            if ((temporal_f0 <= 9.0f) && !(temporal_s0->efectos & EFECTO_APLASTAMIENTO) &&
                 (tiene_horizontalmente_chocado_con_jugador(indice_objeto, temporal_s0) != 0)) {
                 if ((temporal_s0->type & EXISTE_JUGADOR) && !(temporal_s0->type & INVISIBLE_JUGADOR_O_BOMBA)) {
                     if (!(temporal_s0->efectos & EFECTO_ESTRELLA)) {
@@ -648,8 +648,8 @@ void funcion_80080B28(s32 indice_objeto, s32 id_jugador) {
                         funcion_800726CC(indice_objeto, 0x000000C8);
                     }
                 }
-            } else if ((temporal_f0 <= 17.5) && (funcion_80072320(indice_objeto, 1) != 0) &&
-                       (es_dentro_distancia_horizontal_de_jugador(indice_objeto, temporal_s0, (temporal_s0->speed * 0.5) + 7.0) !=
+            } else if ((temporal_f0 <= 17.5f) && (funcion_80072320(indice_objeto, 1) != 0) &&
+                       (es_dentro_distancia_horizontal_de_jugador(indice_objeto, temporal_s0, (temporal_s0->speed * 0.5f) + 7.0f) !=
                         0)) {
                 if ((temporal_s0->type & EXISTE_JUGADOR) && !(temporal_s0->type & INVISIBLE_JUGADOR_O_BOMBA)) {
                     if (es_obj_bandera_situacion_activo(indice_objeto, 0x04000000) != 0) {
@@ -692,11 +692,11 @@ void funcion_80080E8C(s32 indice_objeto_1, s32 indice_objeto_2, s32 parametro2) 
     cosa1 = funcion_800416D8(dato_800E594C[parametro2 * 2 + 1], dato_800E594C[parametro2 * 2 + 0], un_angulo);
     cosa0 = funcion_80041724(dato_800E594C[parametro2 * 2 + 1], dato_800E594C[parametro2 * 2 + 0], un_angulo);
     lista_objeto[indice_objeto_1].pos_origen[0] = lista_objeto[indice_objeto_2].pos[0] + cosa0;
-    lista_objeto[indice_objeto_1].pos_origen[1] = lista_objeto[indice_objeto_2].altura_superficie - 9.0;
+    lista_objeto[indice_objeto_1].pos_origen[1] = lista_objeto[indice_objeto_2].altura_superficie - 9.0f;
     lista_objeto[indice_objeto_1].pos_origen[2] = lista_objeto[indice_objeto_2].pos[2] + cosa1;
     un_angulo = lista_objeto[indice_objeto_2].angulo_sentido[1] + dato_800E597C[parametro2];
-    lista_objeto[indice_objeto_1].velocidad[0] = senos(un_angulo) * 0.6;
-    lista_objeto[indice_objeto_1].velocidad[2] = coss(un_angulo) * 0.6;
+    lista_objeto[indice_objeto_1].velocidad[0] = senos(un_angulo) * 0.6f;
+    lista_objeto[indice_objeto_1].velocidad[2] = coss(un_angulo) * 0.6f;
 }
 
 void funcion_80080FEC(s32 parametro0) {
@@ -862,12 +862,12 @@ void funcion_8008153C(s32 indice_objeto) {
             lista_objeto[indice_objeto_bucle].tlut_lista = d_circuito_moo_moo_farm_tierra_topo;
             lista_objeto[indice_objeto_bucle].escalado_tamanio = 0.15f;
             lista_objeto[indice_objeto_bucle].velocidad[1] = int_aleatorio(0x000AU);
-            lista_objeto[indice_objeto_bucle].velocidad[1] = (lista_objeto[indice_objeto_bucle].velocidad[1] * 0.1) + 4.8;
+            lista_objeto[indice_objeto_bucle].velocidad[1] = (lista_objeto[indice_objeto_bucle].velocidad[1] * 0.1f) + 4.8f;
             lista_objeto[indice_objeto_bucle].desconocido_034 = int_aleatorio(5U);
-            lista_objeto[indice_objeto_bucle].desconocido_034 = (lista_objeto[indice_objeto_bucle].desconocido_034 * 0.01) + 0.8;
+            lista_objeto[indice_objeto_bucle].desconocido_034 = (lista_objeto[indice_objeto_bucle].desconocido_034 * 0.01f) + 0.8f;
             lista_objeto[indice_objeto_bucle].orientacion[1] = (0x10000 / sp70) * variable_s1;
             lista_objeto[indice_objeto_bucle].pos_origen[0] = lista_objeto[indice_objeto].pos_origen[0];
-            lista_objeto[indice_objeto_bucle].pos_origen[1] = lista_objeto[indice_objeto].pos_origen[1] - 13.0;
+            lista_objeto[indice_objeto_bucle].pos_origen[1] = lista_objeto[indice_objeto].pos_origen[1] - 13.0f;
             lista_objeto[indice_objeto_bucle].pos_origen[2] = lista_objeto[indice_objeto].pos_origen[2];
             break;
         }

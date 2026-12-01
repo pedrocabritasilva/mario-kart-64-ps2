@@ -149,7 +149,7 @@ void actualizar_nubes_circuito(s32 parametro0) {
 
         dato_8018D208 = ((dato_8018D200 / 2) * GRADOS(1)) + GRADOS(10);
         dato_8018D210 = (-(dato_8018D200 / 2) * GRADOS(1)) - GRADOS(10);
-        dato_8018D1E8 = 1.7578125 / dato_8018D200;
+        dato_8018D1E8 = 1.7578125f / dato_8018D200;
         dato_8018D218 = 0xA0;
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
         switch (id_circuito_actual) {
@@ -574,7 +574,7 @@ void actualizar_objeto_lakitu_pesca2(s32 indice_objeto, s32 id_jugador) {
             break;
         case 3:
             if ((jugador->tipo_superficie == HIELO) && !(jugador->lakitu_props & LAKITU_RECUPERACION) &&
-                ((f64) jugador->colision.distancia_superficie[2] <= 30.0)) {
+                ((f32) jugador->colision.distancia_superficie[2] <= 30.0f)) {
                 funcion_800722A4(indice_objeto, 8);
             }
             if (!(jugador->lakitu_props & MANTENIDO_POR_LAKITU)) {

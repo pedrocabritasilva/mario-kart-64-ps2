@@ -65,7 +65,7 @@ void funcion_80076194(s32 indice_objeto, Vec3f parametro1, f32 parametro2, s32 p
     objeto->type = 0x00FF;
     objeto->desconocido_0A2 = 0x00FF;
     objeto->desconocido_048 = parametro3 * 2;
-    objeto->desconocido_034 = parametro2 * 8.0;
+    objeto->desconocido_034 = parametro2 * 8.0f;
 }
 
 s32 funcion_80076278(Vec3f parametro0, f32 parametro1, s32 parametro2) {
@@ -467,14 +467,14 @@ void funcion_80077138(s32 indice_objeto, Vec3f parametro1, s32 parametro2) {
     switch (parametro2) {
         case 0:
             lista_objeto[indice_objeto].velocidad[1] = -1.0f;
-            lista_objeto[indice_objeto].desconocido_034 = (f32) ((int_aleatorio(0x004BU) * 0.01) + 0.25);
+            lista_objeto[indice_objeto].desconocido_034 = (f32) ((int_aleatorio(0x004BU) * 0.01f) + 0.25f);
             lista_objeto[indice_objeto].angulo_sentido[1] = int_aleatorio(0x0040U) << 0xA;
             funcion_8008751C(indice_objeto);
             lista_objeto[indice_objeto].desconocido_084[5] = 0x001E;
             break;
         case 1:
             lista_objeto[indice_objeto].velocidad[1] = 1.5f;
-            lista_objeto[indice_objeto].desconocido_034 = (f32) ((int_aleatorio(0x0064U) * 0.01) + 0.5);
+            lista_objeto[indice_objeto].desconocido_034 = (f32) ((int_aleatorio(0x0064U) * 0.01f) + 0.5f);
             lista_objeto[indice_objeto].angulo_sentido[1] = int_aleatorio(0x0040U) << 0xA;
             funcion_8008751C(indice_objeto);
             lista_objeto[indice_objeto].desconocido_084[5] = 0x0032;
@@ -552,8 +552,8 @@ void funcion_80077584(s32 indice_objeto) {
 
     objeto = &lista_objeto[indice_objeto];
     if ((objeto->desconocido_0AE != 0) && (objeto->desconocido_0AE == 1) && ((u8) objeto->desconocido_0D8 != 0)) {
-        if (objeto->velocidad[1] >= -0.5) {
-            objeto->velocidad[1] -= 0.15;
+        if (objeto->velocidad[1] >= -0.5f) {
+            objeto->velocidad[1] -= 0.15f;
         } else {
             objeto->velocidad[2] = 0.0f;
             objeto->velocidad[0] = 0.0f;
@@ -599,22 +599,22 @@ void inicializar_particula_hoja_objeto(s32 indice_objeto, Vec3f parametro1, s32 
     lista_objeto[indice_objeto].altura_superficie = parametro1[1];
     switch (id_circuito_actual) {
         case CIRCUITO_MARIO_RACEWAY:
-            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 25.0, parametro1[2], 0x14, 0x1E, 0x14);
+            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 25.0f, parametro1[2], 0x14, 0x1E, 0x14);
             lista_objeto[indice_objeto].desconocido_034 = 1.5f;
             lista_objeto[indice_objeto].velocidad[1] = 1.5f;
             break;
         case CIRCUITO_YOSHI_VALLEY:
-            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 25.0, parametro1[2], 0x14, 0x1E, 0x14);
+            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 25.0f, parametro1[2], 0x14, 0x1E, 0x14);
             lista_objeto[indice_objeto].desconocido_034 = 2.0f;
             lista_objeto[indice_objeto].velocidad[1] = 2.0f;
             break;
         case CIRCUITO_ROYAL_RACEWAY:
-            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 30.0, parametro1[2], 0x10, 0x28, 0x10);
+            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 30.0f, parametro1[2], 0x10, 0x28, 0x10);
             lista_objeto[indice_objeto].desconocido_034 = 2.0f;
             lista_objeto[indice_objeto].velocidad[1] = 2.0f;
             break;
         case CIRCUITO_LUIGI_RACEWAY:
-            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 25.0, parametro1[2], 0x14, 0x1E, 0x14);
+            objeto_origen_pos_aleatorizar_alrededor_xyz(indice_objeto, parametro1[0], parametro1[1] + 25.0f, parametro1[2], 0x14, 0x1E, 0x14);
             lista_objeto[indice_objeto].desconocido_034 = 1.5f;
             lista_objeto[indice_objeto].velocidad[1] = 1.0f;
             break;
@@ -768,7 +768,7 @@ void funcion_80077F64(s32 indice_objeto, Camara* camara) {
             objeto_origen_pos_aleatorizar_alrededor_y(indice_objeto, 0x00B4, 0x0014U);
             rand = int_aleatorio(0x0064U);
 
-            lista_objeto[indice_objeto].velocidad[1] = (f32) (-0.75 - (f64) (f32) (rand * 0.01));
+            lista_objeto[indice_objeto].velocidad[1] = (f32) (-0.75f - (f32) (f32) (rand * 0.01f));
             lista_objeto[indice_objeto].offset[0] = 0.0f;
             lista_objeto[indice_objeto].offset[1] = 0.0f;
             funcion_80086FD4(indice_objeto);
@@ -854,8 +854,8 @@ void funcion_80078288(s32 indice_objeto) {
                 lista_objeto[indice_objeto].pos_origen[1] = sp3_e + copia_jugador_uno->desconocido_074;
                 lista_objeto[indice_objeto].pos_origen[2] = copia_jugador_uno->pos[2] + (coss(temporal_t6) * sp3_c);
                 lista_objeto[indice_objeto].desconocido_0C4 = int_aleatorio(0x0400U) + 0x100;
-                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) (((f32) int_aleatorio(0x0064U) * 0.03) + 2.0);
-                lista_objeto[indice_objeto].velocidad[1] = (f32) (-0.3 - (f64) (f32) (int_aleatorio(0x0032U) * 0.01));
+                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) (((f32) int_aleatorio(0x0064U) * 0.03f) + 2.0f);
+                lista_objeto[indice_objeto].velocidad[1] = (f32) (-0.3f - (f32) (f32) (int_aleatorio(0x0032U) * 0.01f));
                 lista_objeto[indice_objeto].offset[0] = 0.0f;
                 lista_objeto[indice_objeto].offset[1] = 0.0f;
                 funcion_80086FD4(indice_objeto);
@@ -863,11 +863,11 @@ void funcion_80078288(s32 indice_objeto) {
                 sp3_c = int_aleatorio(0x0064U) + 0x28;
                 temporal_t6 = camara1->rot[1] + int_aleatorio(0x3000U) - 0x1800;
                 lista_objeto[indice_objeto].pos_origen[0] = camara1->pos[0] + (senos(temporal_t6) * sp3_c);
-                lista_objeto[indice_objeto].pos_origen[1] = camara1->pos[1] + 45.0;
+                lista_objeto[indice_objeto].pos_origen[1] = camara1->pos[1] + 45.0f;
                 lista_objeto[indice_objeto].pos_origen[2] = camara1->pos[2] + (coss(temporal_t6) * sp3_c);
                 lista_objeto[indice_objeto].desconocido_0C4 = int_aleatorio(0x0400U) + 0x100;
-                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) (((f32) int_aleatorio(0x0064U) * 0.03) + 2.0);
-                lista_objeto[indice_objeto].velocidad[1] = (f32) (-0.6 - (f64) (f32) (int_aleatorio(0x0032U) * 0.01));
+                lista_objeto[indice_objeto].desconocido_01C[0] = (f32) (((f32) int_aleatorio(0x0064U) * 0.03f) + 2.0f);
+                lista_objeto[indice_objeto].velocidad[1] = (f32) (-0.6f - (f32) (f32) (int_aleatorio(0x0032U) * 0.01f));
                 lista_objeto[indice_objeto].offset[0] = 0.0f;
                 lista_objeto[indice_objeto].offset[1] = 0.0f;
                 funcion_80086FD4(indice_objeto);
@@ -879,7 +879,7 @@ void funcion_80078288(s32 indice_objeto) {
             lista_objeto[indice_objeto].offset[0] =
                 senos(lista_objeto[indice_objeto].angulo_sentido[0]) * lista_objeto[indice_objeto].desconocido_01C[0];
             calcular_desplazamiento_pos_nuevo_objeto(indice_objeto);
-            if ((f64) lista_objeto[indice_objeto].pos[1] <= 0.0) {
+            if ((f32) lista_objeto[indice_objeto].pos[1] <= 0.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             lista_objeto[indice_objeto].orientacion[1] = angulo_entre_camara_objeto(indice_objeto, camara1);

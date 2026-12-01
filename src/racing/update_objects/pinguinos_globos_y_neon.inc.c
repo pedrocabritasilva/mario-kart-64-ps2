@@ -40,7 +40,7 @@ void funcion_80084430(s32 indice_objeto, SIN_USO s32 parametro1) {
     objeto->escalado_tamanio = 0.2f;
     objeto->tamanio_caja_envolvente = 0x000C;
     objeto->desconocido_09C = 1;
-    fijar_pos_origen_obj(indice_objeto, orientacion_x * -383.0, 2.0f, -690.0f);
+    fijar_pos_origen_obj(indice_objeto, orientacion_x * -383.0f, 2.0f, -690.0f);
     fijar_angulo_sentido_obj(indice_objeto, 0U, 0U, 0U);
     objeto->desconocido_0DD = 1;
     funcion_80086EF0(indice_objeto);
@@ -78,19 +78,19 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
     fijar_objeto_bandera_situacion_true(indice_objeto, 0x04000220);
     if ((parametro1 > 0) && (parametro1 < 9)) {
         if ((parametro1 == 1) || (parametro1 == 2)) {
-            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2960.0, -80.0f, 1521.0f);
+            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2960.0f, -80.0f, 1521.0f);
             objeto->desconocido_0C6 = 0x0150;
             objeto->desconocido_01C[1] = 100.0f;
         } else if ((parametro1 == 3) || (parametro1 == 4)) {
-            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2490.0, -80.0f, 1612.0f);
+            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2490.0f, -80.0f, 1612.0f);
             objeto->desconocido_0C6 = 0x0100;
             objeto->desconocido_01C[1] = 80.0f;
         } else if ((parametro1 == 5) || (parametro1 == 6)) {
-            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2098.0, -80.0f, 1624.0f);
+            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2098.0f, -80.0f, 1624.0f);
             objeto->desconocido_0C6 = 0xFF00;
             objeto->desconocido_01C[1] = 80.0f;
         } else if ((parametro1 == 7) || (parametro1 == 8)) {
-            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2080.0, -80.0f, 1171.0f);
+            fijar_pos_origen_obj(indice_objeto, orientacion_x * -2080.0f, -80.0f, 1171.0f);
             objeto->desconocido_0C6 = 0x0150;
             objeto->desconocido_01C[1] = 80.0f;
         }
@@ -103,9 +103,9 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
         switch (parametro1) { /* irregular */
             case 9:
                 if (estado_juego != 9) {
-                    fijar_pos_origen_obj(indice_objeto, orientacion_x * 146.0, 0.0f, -380.0f);
+                    fijar_pos_origen_obj(indice_objeto, orientacion_x * 146.0f, 0.0f, -380.0f);
                 } else {
-                    fijar_pos_origen_obj(indice_objeto, orientacion_x * 380.0, 0.0f, -535.0f);
+                    fijar_pos_origen_obj(indice_objeto, orientacion_x * 380.0f, 0.0f, -535.0f);
                     objeto->escalado_tamanio = 0.15f;
                 }
                 objeto->desconocido_0C6 = 0x9000;
@@ -115,7 +115,7 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
                 objeto->desconocido_0DD = 3;
                 break;
             case 10:
-                fijar_pos_origen_obj(indice_objeto, orientacion_x * 380.0, 0.0f, -766.0f);
+                fijar_pos_origen_obj(indice_objeto, orientacion_x * 380.0f, 0.0f, -766.0f);
                 objeto->desconocido_0C6 = 0x5000;
                 if (es_modo_espejo != 0) {
                     objeto->desconocido_0C6 += 0x8000;
@@ -123,7 +123,7 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
                 objeto->desconocido_0DD = 4;
                 break;
             case 11:
-                fijar_pos_origen_obj(indice_objeto, orientacion_x * -2300.0, 0.0f, -210.0f);
+                fijar_pos_origen_obj(indice_objeto, orientacion_x * -2300.0f, 0.0f, -210.0f);
                 objeto->desconocido_0C6 = 0xC000;
                 objeto->desconocido_0DD = 6;
                 if (es_modo_espejo != 0) {
@@ -131,7 +131,7 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
                 }
                 break;
             case 12:
-                fijar_pos_origen_obj(indice_objeto, orientacion_x * -2500.0, 0.0f, -250.0f);
+                fijar_pos_origen_obj(indice_objeto, orientacion_x * -2500.0f, 0.0f, -250.0f);
                 objeto->desconocido_0C6 = 0x4000;
                 objeto->desconocido_0DD = 6;
                 if (es_modo_espejo != 0) {
@@ -139,7 +139,7 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
                 }
                 break;
             case 13:
-                fijar_pos_origen_obj(indice_objeto, orientacion_x * -535.0, 0.0f, 875.0f);
+                fijar_pos_origen_obj(indice_objeto, orientacion_x * -535.0f, 0.0f, 875.0f);
                 objeto->desconocido_0C6 = 0x8000;
                 objeto->desconocido_0DD = 6;
                 if (es_modo_espejo != 0) {
@@ -147,7 +147,7 @@ void funcion_800845C8(s32 indice_objeto, s32 parametro1) {
                 }
                 break;
             case 14:
-                fijar_pos_origen_obj(indice_objeto, orientacion_x * -250.0, 0.0f, 953.0f);
+                fijar_pos_origen_obj(indice_objeto, orientacion_x * -250.0f, 0.0f, 953.0f);
                 objeto->desconocido_0C6 = 0x9000;
                 objeto->desconocido_0DD = 6;
                 if (es_modo_espejo != 0) {
@@ -395,10 +395,10 @@ void inicializar_globo_aerostatico(s32 indice_objeto) {
     lista_objeto[indice_objeto].escalado_tamanio = 1.0f;
     lista_objeto[indice_objeto].model = d_circuito_luigi_raceway_dl_F960;
     if (estado_juego != 9) {
-        fijar_pos_origen_obj(indice_objeto, orientacion_x * -176.0, 0.0f, -2323.0f);
+        fijar_pos_origen_obj(indice_objeto, orientacion_x * -176.0f, 0.0f, -2323.0f);
         fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, 300.0f, 0.0f);
     } else {
-        fijar_pos_origen_obj(indice_objeto, orientacion_x * -1250.0, 0.0f, 1110.0f);
+        fijar_pos_origen_obj(indice_objeto, orientacion_x * -1250.0f, 0.0f, 1110.0f);
         fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, 300.0f, 0.0f);
     }
     funcion_8008B844(indice_objeto);
@@ -412,13 +412,13 @@ void inicializar_globo_aerostatico(s32 indice_objeto) {
 void funcion_80085534(s32 indice_objeto) {
     switch (lista_objeto[indice_objeto].desconocido_0AE) {
         case 1:
-            if (lista_objeto[indice_objeto].offset[1] <= 18.0) {
+            if (lista_objeto[indice_objeto].offset[1] <= 18.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
         case 2:
             paso_f32_hacia(&lista_objeto[indice_objeto].velocidad[1], 0.0f, 0.05f);
-            if (lista_objeto[indice_objeto].velocidad[1] == 0.0) {
+            if (lista_objeto[indice_objeto].velocidad[1] == 0.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
@@ -427,7 +427,7 @@ void funcion_80085534(s32 indice_objeto) {
             break;
         case 4:
             paso_f32_hacia(&lista_objeto[indice_objeto].velocidad[1], 1.0f, 0.05f);
-            if (lista_objeto[indice_objeto].velocidad[1] == 1.0) {
+            if (lista_objeto[indice_objeto].velocidad[1] == 1.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
@@ -436,13 +436,13 @@ void funcion_80085534(s32 indice_objeto) {
             break;
         case 6:
             paso_f32_hacia(&lista_objeto[indice_objeto].velocidad[1], 0.0f, 0.05f);
-            if (lista_objeto[indice_objeto].velocidad[1] == 0.0) {
+            if (lista_objeto[indice_objeto].velocidad[1] == 0.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
         case 7:
             paso_f32_hacia(&lista_objeto[indice_objeto].velocidad[1], -1.0f, 0.05f);
-            if (lista_objeto[indice_objeto].velocidad[1] == -1.0) {
+            if (lista_objeto[indice_objeto].velocidad[1] == -1.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
@@ -481,7 +481,7 @@ void actualizar_globo_aerostatico(void) {
         calcular_desplazamiento_pos_nuevo_objeto(indice_objeto);
         if (lista_objeto[indice_objeto].state >= 2) {
             actor_globo_aerostatico_caja_item->pos[0] = lista_objeto[indice_objeto].pos[0];
-            actor_globo_aerostatico_caja_item->pos[1] = lista_objeto[indice_objeto].pos[1] - 10.0;
+            actor_globo_aerostatico_caja_item->pos[1] = lista_objeto[indice_objeto].pos[1] - 10.0f;
             actor_globo_aerostatico_caja_item->pos[2] = lista_objeto[indice_objeto].pos[2];
         }
     }
@@ -555,7 +555,7 @@ void funcion_80085BB4(s32 indice_objeto) {
 }
 
 void inicializar_hongo_neon_obj(s32 indice_objeto) {
-    fijar_pos_origen_obj(indice_objeto, orientacion_x * -1431.0, 827.0f, -2957.0f);
+    fijar_pos_origen_obj(indice_objeto, orientacion_x * -1431.0f, 827.0f, -2957.0f);
     inicializar_objeto_textura(indice_objeto, (u8*) d_circuito_rainbow_road_neon_hongo_tlut_lista,
                         d_circuito_rainbow_road_hongo_neon, 0x40U, (u16) 0x00000040);
     funcion_80085BB4(indice_objeto);
@@ -594,7 +594,7 @@ void funcion_80085CA0(s32 indice_objeto) {
 }
 
 void funcion_80085DB8(s32 indice_objeto) {
-    fijar_pos_origen_obj(indice_objeto, orientacion_x * 799.0, 1193.0f, -5891.0f);
+    fijar_pos_origen_obj(indice_objeto, orientacion_x * 799.0f, 1193.0f, -5891.0f);
     inicializar_objeto_textura(indice_objeto, (u8*) d_circuito_rainbow_road_neon_mario_lista_tlut, d_circuito_rainbow_road_neon_mario,
                         0x40U, (u16) 0x00000040);
     funcion_80085BB4(indice_objeto);
@@ -624,7 +624,7 @@ void funcion_80085E38(s32 indice_objeto) {
 }
 
 void funcion_80085EF8(s32 indice_objeto) {
-    fijar_pos_origen_obj(indice_objeto, orientacion_x * -2013.0, 555.0f, 0.0f);
+    fijar_pos_origen_obj(indice_objeto, orientacion_x * -2013.0f, 555.0f, 0.0f);
     inicializar_objeto_textura(indice_objeto, (u8*) d_circuito_rainbow_road_neon_boo_lista_tlut, d_circuito_rainbow_road_neon_boo,
                         0x40U, (u16) 0x00000040);
     funcion_80085BB4(indice_objeto);
@@ -730,7 +730,7 @@ void funcion_8008629C(s32 indice_objeto, s32 parametro1) {
             break;
     }
     lista_objeto[indice_objeto].escalado_tamanio = 1.0f;
-    fijar_pos_origen_obj(indice_objeto, dato_800E634C[0][0] - 1.5, dato_800E634C[0][1], dato_800E634C[0][2]);
+    fijar_pos_origen_obj(indice_objeto, dato_800E634C[0][0] - 1.5f, dato_800E634C[0][1], dato_800E634C[0][2]);
     fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, -10.0f, 0.0f);
     fijar_angulo_sentido_obj(indice_objeto, 0U, 0xF8E4U, 0U);
     lista_objeto[indice_objeto].desconocido_048 = 0;
@@ -746,11 +746,11 @@ void funcion_80086424(s32 indice_objeto) {
             funcion_80086FD4(indice_objeto);
             break;
         case 2:
-            if (lista_objeto[indice_objeto].offset[1] >= -2.0) {
-                lista_objeto[indice_objeto].velocidad[1] -= 0.1;
+            if (lista_objeto[indice_objeto].offset[1] >= -2.0f) {
+                lista_objeto[indice_objeto].velocidad[1] -= 0.1f;
             }
             agregar_desplazamiento_y_velocidad_objeto(indice_objeto);
-            if (lista_objeto[indice_objeto].offset[1] >= 0.0) {
+            if (lista_objeto[indice_objeto].offset[1] >= 0.0f) {
                 lista_objeto[indice_objeto].offset[1] = 0.0f;
                 lista_objeto[indice_objeto].velocidad[1] = 0.0f;
                 funcion_80086F60(indice_objeto);
@@ -837,7 +837,7 @@ void funcion_80086700(s32 indice_objeto) {
     }
     lista_objeto[indice_objeto].escalado_tamanio = 0.005f;
     fijar_pos_origen_obj(indice_objeto, lista_objeto[lista_objeto_indice_2[0]].pos[0],
-                       lista_objeto[lista_objeto_indice_2[0]].pos[1] + 16.0, lista_objeto[lista_objeto_indice_2[0]].pos[2]);
+                       lista_objeto[lista_objeto_indice_2[0]].pos[1] + 16.0f, lista_objeto[lista_objeto_indice_2[0]].pos[2]);
     fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, 0.0f, 0.0f);
     fijar_angulo_sentido_obj(indice_objeto, 0U, 0U, 0U);
     lista_objeto[indice_objeto].desconocido_084[1] = 0x0200;
@@ -858,7 +858,7 @@ void funcion_80086940(s32 indice_objeto) {
         case 2:
             paso_f32_hacia(&objeto->escalado_tamanio, 0.025f, 0.001f);
             funcion_80087C48(indice_objeto, 6.0f, 0.1f, 0x000000C8);
-            if ((f64) objeto->velocidad[1] <= 0.0) {
+            if ((f32) objeto->velocidad[1] <= 0.0f) {
                 funcion_8008701C(indice_objeto, 3);
             }
             break;
@@ -873,21 +873,21 @@ void funcion_80086940(s32 indice_objeto) {
             objeto->offset[1] = 60.0f;
             switch (dato_802874D8.desconocido_1d) {
                 case 1:
-                    objeto->pos_origen[0] -= 3.0;
-                    objeto->pos_origen[2] += 15.0;
+                    objeto->pos_origen[0] -= 3.0f;
+                    objeto->pos_origen[2] += 15.0f;
                     break;
                 case 2:
-                    objeto->pos_origen[0] -= 2.0;
-                    objeto->pos_origen[2] -= 15.0;
+                    objeto->pos_origen[0] -= 2.0f;
+                    objeto->pos_origen[2] -= 15.0f;
                     break;
             }
             break;
         case 5:
-            if ((f64) objeto->offset[1] <= 8.0) {
+            if ((f32) objeto->offset[1] <= 8.0f) {
                 paso_f32_hacia(&objeto->velocidad[1], -0.1f, -0.01f);
             }
             agregar_desplazamiento_y_velocidad_objeto(indice_objeto);
-            if ((f64) objeto->offset[1] <= 0.0) {
+            if ((f32) objeto->offset[1] <= 0.0f) {
                 funcion_80086FD4(indice_objeto);
             }
             break;
@@ -931,9 +931,9 @@ void funcion_80086C6C(s32 indice_objeto) {
     sp24[0] = (lista_objeto[indice_objeto].pos[0] - 5.0f) + int_aleatorio(0x000AU);
     sp24[2] = (lista_objeto[indice_objeto].pos[2] - 5.0f) + int_aleatorio(0x000AU);
     if (dato_801658F4 != 0) {
-        sp24[1] = lista_objeto[indice_objeto].pos[1] + 14.0;
+        sp24[1] = lista_objeto[indice_objeto].pos[1] + 14.0f;
     } else {
-        sp24[1] = lista_objeto[indice_objeto].pos[1] - 2.0;
+        sp24[1] = lista_objeto[indice_objeto].pos[1] - 2.0f;
     }
     funcion_800773D8(sp24, (s32) dato_801658F4);
 }

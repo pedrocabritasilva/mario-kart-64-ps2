@@ -467,7 +467,7 @@ void funcion_8007BD04(s32 id_jugador) {
     if (lista_objeto[indice_objeto].state == 0) {
         if (((s32) punto_camino_mas_cercano_por_id_jugador[id_jugador] >= 0xA0) &&
             ((s32) punto_camino_mas_cercano_por_id_jugador[id_jugador] < 0xAB)) {
-            fijar_pos_origen_obj(indice_objeto, orientacion_x * -1650.0, -200.0f, -1650.0f);
+            fijar_pos_origen_obj(indice_objeto, orientacion_x * -1650.0f, -200.0f, -1650.0f);
             inicializar_objeto(indice_objeto, 1);
         }
     }
@@ -492,7 +492,7 @@ void inicializar_variable_cheep_cheep(s32 indice_objeto) {
     objeto->model = d_circuito_banshee_boardwalk_dl_cheep_cheep;
     objeto->escalado_tamanio = 0.2f;
     estado_siguiente_objeto(indice_objeto);
-    fijar_pos_origen_obj(indice_objeto, dato_800E634C[0][0], dato_800E634C[0][1] + 55.0, dato_800E634C[0][2]);
+    fijar_pos_origen_obj(indice_objeto, dato_800E634C[0][0], dato_800E634C[0][1] + 55.0f, dato_800E634C[0][2]);
     fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, 30.0f, 0.0f);
     fijar_angulo_sentido_obj(indice_objeto, 0U, 0x3800U, 0U);
 }
@@ -541,7 +541,7 @@ void funcion_8007BFB0(s32 indice_objeto) {
             break;
         case 1:
             objeto->velocidad[1] = -0.2f;
-            if ((f64) objeto->offset[1] <= 0.0) {
+            if ((f32) objeto->offset[1] <= 0.0f) {
                 objeto->offset[1] = 0.0f;
                 objeto->velocidad[1] = 0.0f;
                 funcion_80086F60(indice_objeto);
@@ -553,7 +553,7 @@ void funcion_8007BFB0(s32 indice_objeto) {
             }
             break;
         case 3:
-            objeto->escalado_tamanio = (f32) ((f64) objeto->escalado_tamanio - 0.0015);
+            objeto->escalado_tamanio = (f32) ((f32) objeto->escalado_tamanio - 0.0015f);
             if ((s32) objeto->angulo_sentido[0] >= 0xA01) {
                 objeto->desconocido_084[7] -= 4;
             }
@@ -562,14 +562,14 @@ void funcion_8007BFB0(s32 indice_objeto) {
             }
             break;
         case 4:
-            objeto->escalado_tamanio = (f32) ((f64) objeto->escalado_tamanio - 0.0015);
+            objeto->escalado_tamanio = (f32) ((f32) objeto->escalado_tamanio - 0.0015f);
             objeto->desconocido_034 = 0.001f;
             funcion_80086FD4(indice_objeto);
             objeto->desconocido_084[7] = 0;
             break;
         case 5:
-            if (objeto->desconocido_034 <= 0.004) {
-                objeto->desconocido_034 += 0.0002;
+            if (objeto->desconocido_034 <= 0.004f) {
+                objeto->desconocido_034 += 0.0002f;
             }
             objeto->escalado_tamanio += objeto->desconocido_034;
             arriba_paso_s16_hacia(&objeto->desconocido_084[7], 0x0100, 0x0010);
@@ -585,8 +585,8 @@ void funcion_8007BFB0(s32 indice_objeto) {
             }
             break;
         case 7:
-            objeto->escalado_tamanio = (f32) ((f64) objeto->escalado_tamanio - 0.05);
-            if ((f64) objeto->escalado_tamanio <= 0.01) {
+            objeto->escalado_tamanio = (f32) ((f32) objeto->escalado_tamanio - 0.05f);
+            if ((f32) objeto->escalado_tamanio <= 0.01f) {
                 fijar_objeto_bandera_situacion_false(indice_objeto, 0x00000010);
                 objeto->escalado_tamanio = 0.000001f;
                 funcion_80086FD4(indice_objeto);
@@ -866,7 +866,7 @@ void actualizar_boos(void) {
             temporal_t4 = (0x8000 - camara->rot[1]);
             objeto->pos[0] = jugador->pos[0] + (coss(temporal_t4) * (objeto->pos_origen[0] + objeto->offset[0])) -
                              (senos(temporal_t4) * (objeto->pos_origen[2] + objeto->offset[2]));
-            objeto->pos[1] = 6.5 + jugador->desconocido_074 + objeto->pos_origen[1] + objeto->offset[1];
+            objeto->pos[1] = 6.5f + jugador->desconocido_074 + objeto->pos_origen[1] + objeto->offset[1];
             objeto->pos[2] = jugador->pos[2] + (senos(temporal_t4) * (objeto->pos_origen[0] + objeto->offset[0])) +
                              (coss(temporal_t4) * (objeto->pos_origen[2] + objeto->offset[2]));
             funcion_8007C550(indice_objeto);

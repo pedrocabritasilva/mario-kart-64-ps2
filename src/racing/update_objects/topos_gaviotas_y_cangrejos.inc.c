@@ -37,10 +37,10 @@ void funcion_80081924(s32 indice_objeto) {
             break;
         case 10:
             lista_objeto[indice_objeto].orientacion[2] += 0x1000;
-            lista_objeto[indice_objeto].velocidad[1] -= 0.184;
+            lista_objeto[indice_objeto].velocidad[1] -= 0.184f;
             funcion_8008751C(indice_objeto);
             agregar_desplazamiento_xyz_velocidad_objeto(indice_objeto);
-            if (lista_objeto[indice_objeto].pos[1] <= -10.0) {
+            if (lista_objeto[indice_objeto].pos[1] <= -10.0f) {
                 funcion_80086F60(indice_objeto);
             }
             break;
@@ -153,12 +153,12 @@ void funcion_80081D34(s32 indice_objeto) {
                     jugador->disparadores |= DISPARADOR_VUELCO_ALTO;
                 }
                 objeto->angulo_sentido[1] = variable_s4->rot[1];
-                objeto->velocidad[1] = (jugador->speed / 2) + 3.0;
-                objeto->desconocido_034 = jugador->speed + 1.0;
-                if (objeto->velocidad[1] >= 5.0) {
+                objeto->velocidad[1] = (jugador->speed / 2) + 3.0f;
+                objeto->desconocido_034 = jugador->speed + 1.0f;
+                if (objeto->velocidad[1] >= 5.0f) {
                     objeto->velocidad[1] = 5.0f;
                 }
-                if (objeto->desconocido_034 >= 4.0) {
+                if (objeto->desconocido_034 >= 4.0f) {
                     objeto->velocidad[1] = 4.0f;
                 }
             }
@@ -217,7 +217,7 @@ void funcion_80081FF4(s32 indice_objeto, s32 parametro1) {
         }
     }
     lista_objeto[indice_objeto].pos_origen[0] = apariciones_topo.como_lista_plano[desplazamiento + (variable_v1 * 3) + 0] * orientacion_x;
-    lista_objeto[indice_objeto].pos_origen[1] = apariciones_topo.como_lista_plano[desplazamiento + (variable_v1 * 3) + 1] - 9.0;
+    lista_objeto[indice_objeto].pos_origen[1] = apariciones_topo.como_lista_plano[desplazamiento + (variable_v1 * 3) + 1] - 9.0f;
     lista_objeto[indice_objeto].pos_origen[2] = apariciones_topo.como_lista_plano[desplazamiento + (variable_v1 * 3) + 2];
 }
 
@@ -286,15 +286,15 @@ void funcion_8008241C(s32 indice_objeto, s32 parametro1) {
     lista_objeto[indice_objeto].vertice = (Vtx*) d_circuito_koopa_troopa_beach_datos5_desconocido;
     lista_objeto[indice_objeto].escalado_tamanio = 0.2f;
     lista_objeto[indice_objeto].desconocido_0DD = 1;
-    sp22 = int_aleatorio(0x00C8) + -100.0;
+    sp22 = int_aleatorio(0x00C8) + -100.0f;
     sp20 = int_aleatorio(0x0014);
-    temporal_f4 = int_aleatorio(0x00C8) + -100.0;
+    temporal_f4 = int_aleatorio(0x00C8) + -100.0f;
     if (estado_juego == 9) {
-        fijar_pos_origen_obj(indice_objeto, sp22 + -360.0, sp20 + 60.0, temporal_f4 + -1300.0);
+        fijar_pos_origen_obj(indice_objeto, sp22 + -360.0f, sp20 + 60.0f, temporal_f4 + -1300.0f);
     } else if (lista_objeto[indice_objeto].desconocido_0D5 != 0) {
-        fijar_pos_origen_obj(indice_objeto, (sp22 + 328.0) * orientacion_x, sp20 + 20.0, temporal_f4 + 2541.0);
+        fijar_pos_origen_obj(indice_objeto, (sp22 + 328.0f) * orientacion_x, sp20 + 20.0f, temporal_f4 + 2541.0f);
     } else {
-        fijar_pos_origen_obj(indice_objeto, (sp22 + -985.0) * orientacion_x, sp20 + 15.0, temporal_f4 + 1200.0);
+        fijar_pos_origen_obj(indice_objeto, (sp22 + -985.0f) * orientacion_x, sp20 + 15.0f, temporal_f4 + 1200.0f);
     }
     fijar_angulo_sentido_obj(indice_objeto, 0U, 0U, 0U);
     lista_objeto[indice_objeto].desconocido_034 = 1.0f;
@@ -327,9 +327,9 @@ void funcion_8008275C(s32 indice_objeto) {
             copiar_vec3f(lista_objeto[indice_objeto].desconocido_01C, lista_objeto[indice_objeto].pos);
             funcion_8000D940(lista_objeto[indice_objeto].pos_origen, (s16*) &lista_objeto[indice_objeto].desconocido_0C6,
                           lista_objeto[indice_objeto].desconocido_034, 0.0f, 0);
-            lista_objeto[indice_objeto].offset[0] *= 2.0;
-            lista_objeto[indice_objeto].offset[1] *= 2.5;
-            lista_objeto[indice_objeto].offset[2] *= 2.0;
+            lista_objeto[indice_objeto].offset[0] *= 2.0f;
+            lista_objeto[indice_objeto].offset[1] *= 2.5f;
+            lista_objeto[indice_objeto].offset[2] *= 2.0f;
             calcular_desplazamiento_pos_nuevo_objeto(indice_objeto);
             lista_objeto[indice_objeto].angulo_sentido[1] =
                 obtener_angulo_xz_entre_puntos(lista_objeto[indice_objeto].desconocido_01C, lista_objeto[indice_objeto].pos);
@@ -463,7 +463,7 @@ void funcion_80082C30(s32 indice_objeto) {
     calcular_desplazamiento_pos_nuevo_objeto(indice_objeto);
     if (es_obj_bandera_situacion_activo(indice_objeto, VISIBLE) != 0) {
         funcion_80088538(indice_objeto);
-        lista_objeto[indice_objeto].pos[1] = (f32) (lista_objeto[indice_objeto].altura_superficie + 2.5);
+        lista_objeto[indice_objeto].pos[1] = (f32) (lista_objeto[indice_objeto].altura_superficie + 2.5f);
     }
 }
 
@@ -540,7 +540,7 @@ void funcion_8008311C(s32 indice_objeto, s32 parametro1) {
     estado_siguiente_objeto(indice_objeto);
     fijar_desplazamiento_origen_obj(indice_objeto, 0.0f, 0.0f, 0.0f);
     fijar_orientacion_obj(indice_objeto, 0U, 0U, 0x8000U);
-    objeto->desconocido_034 = ((parametro1 % 6) * 0.1) + 0.5;
+    objeto->desconocido_034 = ((parametro1 % 6) * 0.1f) + 0.5f;
     funcion_80086E70(indice_objeto);
     fijar_objeto_bandera_situacion_true(indice_objeto, 0x04000600);
     objeto->tamanio_caja_envolvente = 2;
@@ -576,7 +576,7 @@ void funcion_80083248(s32 indice_objeto) {
         if (es_obj_bandera_situacion_activo(indice_objeto, 0x00400000) != 0) {
             funcion_8008861C(indice_objeto);
         }
-        lista_objeto[indice_objeto].pos[1] = lista_objeto[indice_objeto].altura_superficie + 6.0;
+        lista_objeto[indice_objeto].pos[1] = lista_objeto[indice_objeto].altura_superficie + 6.0f;
     }
 }
 
@@ -627,11 +627,11 @@ void funcion_80083538(s32 indice_objeto, Vec3f parametro1, s32 parametro2, s32 p
     objeto->t_lut_activo = d_circuito_frappe_snowland_tlut_nieve;
     objeto->tlut_lista = d_circuito_frappe_snowland_tlut_nieve;
     objeto->escalado_tamanio = int_aleatorio(0x0064U);
-    objeto->escalado_tamanio = (objeto->escalado_tamanio * 0.001) + 0.05;
+    objeto->escalado_tamanio = (objeto->escalado_tamanio * 0.001f) + 0.05f;
     objeto->velocidad[1] = int_aleatorio(0x0014U);
-    objeto->velocidad[1] = (objeto->velocidad[1] * 0.5) + 2.6;
+    objeto->velocidad[1] = (objeto->velocidad[1] * 0.5f) + 2.6f;
     objeto->desconocido_034 = int_aleatorio(0x000AU);
-    objeto->desconocido_034 = (objeto->desconocido_034 * 0.1) + 4.5;
+    objeto->desconocido_034 = (objeto->desconocido_034 * 0.1f) + 4.5f;
     objeto->angulo_sentido[1] = (parametro2 << 0x10) / parametro3;
     objeto->pos_origen[0] = parametro1[0];
     objeto->pos_origen[1] = parametro1[1];
@@ -873,12 +873,12 @@ void funcion_80083FD0(s32 indice_objeto, s32 parametro1, s32 id_jugador) {
     inicializar_objeto(indice_objeto, 0);
     objeto->t_lut_activo = d_circuito_sherbet_land_hielo;
     objeto->tlut_lista = d_circuito_sherbet_land_hielo;
-    objeto->escalado_tamanio = ((f32) int_aleatorio(0x01F4U) * 0.0002) + 0.04;
-    objeto->velocidad[1] = ((f32) int_aleatorio(0x0032U) * 0.05) + 1.0;
-    objeto->desconocido_034 = ((f32) int_aleatorio(0x000AU) * 0.1) + 1.0;
+    objeto->escalado_tamanio = ((f32) int_aleatorio(0x01F4U) * 0.0002f) + 0.04f;
+    objeto->velocidad[1] = ((f32) int_aleatorio(0x0032U) * 0.05f) + 1.0f;
+    objeto->desconocido_034 = ((f32) int_aleatorio(0x000AU) * 0.1f) + 1.0f;
     objeto->angulo_sentido[1] = dato_801657A2 * parametro1;
     objeto->pos_origen[0] = (sp20->pos[0] + int_aleatorio(0x0014U)) - 10.0f;
-    objeto->pos_origen[1] = (sp20->pos[1] - 10.0) + int_aleatorio(0x000AU);
+    objeto->pos_origen[1] = (sp20->pos[1] - 10.0f) + int_aleatorio(0x000AU);
     objeto->pos_origen[2] = (sp20->pos[2] + int_aleatorio(0x0014U)) - 10.0f;
 }
 
