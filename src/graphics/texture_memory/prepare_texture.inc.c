@@ -18,6 +18,9 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
 
     eje(tile->uls, tile->lrs, tile->masks, tile->cms, &tamanio_s, &decrementar_w, &mir_s, &limitar_s);
     eje(tile->ult, tile->lrt, tile->maskt, tile->cmt, &tamanio_t, &decrementar_h, &mir_t, &limitar_t);
+    if (decrementar_w == 320 && decrementar_h == 240 && preparar_bg_320x240(salida)) {
+        return 1;
+    }
     if (decrementar_w * decrementar_h > MAX_DECODIFICACION) {
         return 0;
     }

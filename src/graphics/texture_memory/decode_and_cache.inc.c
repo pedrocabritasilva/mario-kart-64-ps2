@@ -143,6 +143,11 @@ static u32 atlas_tbp;   /* bloque de 256 bytes donde empieza */
 #define RANURAS_CLUT_CI  64  /* CLUT CT32 de 256 colores: 4 bloques */
 #define CI_CLUT_BASE   (RANURAS_IDX_CI * 8)
 static u32 ci_tbp;      /* 0: sin reserva */
+static u32 bg320_tbp;   /* 0: sin reserva (160 KB: 320x240 CT16S o PSMT8+CLUT) */
+static u32 bg320_hash;  /* firma del fondo 320x240 actual */
+static int bg320_es_ci8;
+static u16 bg320_buf[320 * 240] __attribute__((aligned(16)));
+static u32 bg320_clut[256] __attribute__((aligned(16)));
 static u32 renglones_atlas;  /* filas utiles */
 static u32 atlas_th;
 static u32 anillo_y, anillo_c; /* ultima franja abierta: fila y columna siguiente */
@@ -211,6 +216,11 @@ void tmem_empezar_frame(void)
 
         atlas_tbp = base / 256;
         renglones_atlas = renglones > ATLAS_MAX_H ? ATLAS_MAX_H : renglones;
+        if (renglones_atlas >= 256) {
+            renglones_atlas -= 64;
+            bg320_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
+            bg320_hash = 0;
+        }
 #ifndef SMK64_SIN_CLUT
         /* Texturas con paleta nativas (ver preparar_ci) */
         if (renglones >= renglones_atlas + RENGLONES_POOL_CI) {
@@ -1002,6 +1012,60 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
     salida->origen_t = 0.0f;
     salida->envoltura_s = (u8) envolver_s;
     salida->envoltura_t = (u8) envolver_t;
+    return 1;
+}
+
+static int preparar_bg_320x240(InfoTextura *salida) {
+    const u16 *src;
+    u32 h, x, y, n_col = 0;
+    u16 pal16[256];
+    u8 *idx8 = (u8 *) bg320_buf;
+    if (bg320_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_16b || s_timg.width != 320) return 0;
+    src = (const u16 *) s_timg.addr;
+    h = palabras_hash((const u32 *) src, (320 * 240) / 2, 0x320240u);
+    if (h == 0) h = 1;
+    if (h != bg320_hash) {
+        for (y = 0; y < 240 && n_col <= 256; y++) {
+            const u16 *row = src + y * 320;
+            for (x = 0; x < 320; x++) {
+                u16 c = row[x];
+                u32 k;
+                for (k = 0; k < n_col; k++) if (pal16[k] == c) break;
+                if (k == n_col) { if (n_col == 256) { n_col = 257; break; } pal16[n_col++] = c; }
+                idx8[y * 320 + x] = (u8) k;
+            }
+        }
+        if (n_col <= 256) {
+            memset(bg320_clut, 0, sizeof(bg320_clut));
+            for (x = 0; x < n_col; x++) {
+                u32 pos = (x & ~0x18u) | ((x & 0x08u) << 1) | ((x & 0x10u) >> 1);
+                bg320_clut[pos] = desde_rgba16(pal16[x]);
+            }
+            gs_upload_image(bg320_tbp, 5, GS_PSM_T8, 0, 0, idx8, 320, 240, 320 * 240);
+            gs_upload_image(bg320_tbp + 320, 1, GS_PSM_CT32, 0, 0, bg320_clut, 16, 16, 1024);
+            bg320_es_ci8 = 1;
+        } else {
+            for (y = 0; y < 240; y++) {
+                const u16 *row = src + y * 320;
+                u16 *dst = &bg320_buf[y * 320];
+                for (x = 0; x < 320; x++) {
+                    u16 c = row[x];
+                    u32 r = (c >> 11) & 0x1F, g = (c >> 6) & 0x1F, b = (c >> 1) & 0x1F, a = c & 1;
+                    dst[x] = (u16) ((a << 15) | (b << 10) | (g << 5) | r);
+                }
+            }
+            gs_upload_image(bg320_tbp, 5, GS_PSM_CT16S, 0, 0, bg320_buf, 320, 240, 320 * 240 * 2);
+            bg320_es_ci8 = 0;
+        }
+        bg320_hash = h;
+    }
+    salida->tex0 = bg320_es_ci8 ? GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_T8, 9, 8, 1, 0, bg320_tbp + 320, GS_PSM_CT32, 0, 0, 1) : GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_CT16S, 9, 8, 1, 0, 0, 0, 0, 0, 0);
+    salida->clamp = GS_SETREG_CLAMP(2, 2, 0, 319, 0, 239);
+    salida->width = 320; salida->height = 240;
+    salida->maceta_w = 512.0f; salida->maceta_h = 256.0f;
+    salida->maceta_w_inv = 1.0f / 512.0f; salida->maceta_h_inv = 1.0f / 256.0f;
+    salida->origen_s = 0.0f; salida->origen_t = 0.0f;
+    salida->envoltura_s = 0; salida->envoltura_t = 0;
     return 1;
 }
 
