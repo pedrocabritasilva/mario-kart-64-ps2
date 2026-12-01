@@ -95,7 +95,7 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
 OPT      ?= -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only
 CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
-ASFLAGS  := -G0 -msingle-float -march=r5900 -I include/juego -I . -I $(BUILD) --defsym VERSION_US=1
+ASFLAGS  := -G0 -msingle-float -march=r5900 -I include/game -I . -I $(BUILD) --defsym VERSION_US=1
 
 LDFLAGS  := -T config/ps2.ld -L$(BUILD) -L$(PS2SDK)/ee/lib -L$(PS2DEV)/gsKit/lib \
             -Wl,-zmax-page-size=128 -Wl,--gc-sections -Wl,-Map,$(OBJDIR)/smk64.map
