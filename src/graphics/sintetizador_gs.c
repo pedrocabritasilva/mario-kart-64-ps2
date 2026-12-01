@@ -1043,6 +1043,7 @@ void gs_begin_packet(int packet, int buffer, int flags)
     ad(GSR_DTHE, 0);
     ad(GSR_TEXA, GS_SETREG_TEXA(0, 0, 0x80));
     ad(GSR_FBA_1, 0);
+    ad(0x22, ((current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) && ps2_scanline_alpha >= 0x80) ? 2ULL : 0ULL);
     if (hires) {
         /* The band held the previous pass's Z-buffer: clear colour and Z before drawing */
         begin_ad(&tag, 5);
@@ -1058,14 +1059,17 @@ void gs_finish_packet(int black)
 {
     Qword *tag;
 
-    if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) && ps2_scanline_alpha > 0) {
-        GsState st = state; GsVertex a, b; int y;
-        st.textured = 0; st.dither = 0; st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-        st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
-        gs_apply_state(&st);
-        memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
-        ps2_drawing_scanlines = 1; for (y = 1; y < GS_HEIGHT; y += 2) { a.y = (float) y; b.y = (float) (y + 1); gs_sprite(&a, &b); } ps2_drawing_scanlines = 0;
-        flush_prims();
+    if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) && ps2_scanline_alpha > 0 && ps2_scanline_alpha < 0x80 && (s_pkt + PACKET_QWORDS - cur) > 320) {
+        int y, n = GS_HEIGHT / 2; u64 x0 = (u64)(XYOFFSET_X << 4), x1 = (u64)((XYOFFSET_X + GS_WIDTH) << 4), col = ((u64)(u8)ps2_scanline_alpha) << 24;
+        begin_ad(&tag, 5);
+        ad(GSR_ZBUF_1, gs_zbuf_value(0));
+        ad(GSR_SCISSOR_1, GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1));
+        ad(GSR_TEST_1, GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+        ad(GSR_ALPHA_1, GS_SETREG_ALPHA(0, 1, 0, 1, 0));
+        ad(GSR_PRIM, 0x46);
+        cur->d[0] = giftag_lo(n, 1, 0, 0, GSKIT_GIF_FLG_REGLIST, 3); cur->d[1] = (u64)GSR_RGBAQ | ((u64)GSR_XYZ2 << 4) | ((u64)GSR_XYZ2 << 8); cur++;
+        for (y = 1; y < GS_HEIGHT; y += 2) { u64 ya = (u64)((XYOFFSET_Y + y) << 4), yb = (u64)((XYOFFSET_Y + y + 1) << 4); cur->d[0] = col; cur->d[1] = x0 | (ya << 16); cur++; cur->d[0] = x1 | (yb << 16); cur->d[1] = 0; cur++; }
+        state_valid = 0;
     }
     if (black) {
         gs_fill_rect(0, 0, GS_WIDTH, GS_HEIGHT, 0, 0, 0);
