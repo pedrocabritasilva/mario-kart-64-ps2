@@ -41,7 +41,7 @@ SECTIONS {
 		*src/graphics/dibujar_pistas.o(.data .data.*)
 		*src/racing/actores.o(.data .data.*)
 		*src/graphics/cielo_y_pantalla_dividida.o(.data .data.*)
-		*src/memory/memoria_carrera.o(.data .data.*)
+		*src/memory/memory.o(.data .data.*)
 		*src/racing/colision.o(.data .data.*)
 		*src/racing/actores_extendidos.o(.data .data.*)
 		*src/system/matematicas.o(.data .data.*)
@@ -68,7 +68,7 @@ SECTIONS {
 	.trig_tables ALIGN(128): {
 		_trigTablesSegmentStart = . ;
 		_trigTablesSegmentRomStart = . ;
-		*src/memory/tablas_trigonometricas.o(.data .data.*)
+		*src/memory/trig_tables.o(.data .data.*)
 		. = ALIGN(16);
 		_trigTablesSegmentEnd = . ;
 		_trigTablesSegmentRomEnd = . ;
@@ -119,12 +119,12 @@ SECTIONS {
 		*src/graphics/dibujar_pistas.o(.bss .bss.* COMMON)
 		*src/racing/actores.o(.bss .bss.* COMMON)
 		*src/graphics/cielo_y_pantalla_dividida.o(.bss .bss.* COMMON)
-		*src/memory/memoria_carrera.o(.bss .bss.* COMMON)
+		*src/memory/memory.o(.bss .bss.* COMMON)
 		*src/racing/colision.o(.bss .bss.* COMMON)
 		*src/racing/actores_extendidos.o(.bss .bss.* COMMON)
 		*src/system/matematicas.o(.bss .bss.* COMMON)
 		*src/racing/ai/caminos_vehiculos.o(.bss .bss.* COMMON)
-		*src/memory/aleatorio.o(.bss .bss.* COMMON)
+		*src/memory/random.o(.bss .bss.* COMMON)
 		. = ALIGN(16);
 		_fin_bss_carreras = . ;
 	}
@@ -145,7 +145,7 @@ SECTIONS {
 	/* El heap del juego, con la misma forma que en N64 */
 	.memory_pool ALIGN(128) (NOLOAD) : {
 		_memoryPoolSegmentNoloadStart = . ;
-		KEEP(*src/memory/pool_memoria.o(.bss .bss.* COMMON))
+		KEEP(*src/memory/memory_pool.o(.bss .bss.* COMMON))
 		. = ALIGN(16);
 		_memoryPoolSegmentNoloadEnd = . ;
 		_endingSegmentStart = . ;
