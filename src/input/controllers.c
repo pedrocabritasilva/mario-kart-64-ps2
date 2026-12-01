@@ -13,9 +13,9 @@
 #include "graphics/interprete_f3dex.h"
 #include "graphics/menu_video_ps2.h"
 extern s32 estado_juego;
-#include "debug/guiones_prueba.h"
+#include "debug/test_scripts.h"
 #ifdef SMK64_MEDIDOR
-#include "debug/medidor_rendimiento.h"
+#include "debug/perf_meter.h"
 #endif
 
 enum { PUERTO_CERRADO, ESTABLE_ESPERA_PUERTO, MODO_ESPERA_PUERTO, MOTORES_ESPERA_PUERTO, LISTO_PUERTO };

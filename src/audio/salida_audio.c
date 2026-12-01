@@ -13,7 +13,7 @@
 #include "audio/salida_audio.h"
 #include "audio/microcodigo_audio.h"
 #ifdef SMK64_MEDIDOR
-#include "debug/medidor_rendimiento.h"
+#include "debug/perf_meter.h"
 #endif
 
 /* Modulos del IOP embebidos (ver Makefile). */

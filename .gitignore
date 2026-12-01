@@ -4,3 +4,7 @@ build/
 releases/
 .DS_Store
 build
+# User-supplied N64 ROMs (never commit)
+*.z64
+*.n64
+*.v64

@@ -14,11 +14,11 @@
 #include "system/perfilado.h"
 #include "audio/salida_audio.h"
 #include "audio/microcodigo_audio.h"
-#include "debug/guiones_prueba.h"
+#include "debug/test_scripts.h"
 #include "graphics/interprete_f3dex.h"
 #include "menus/elementos_menu.h"
 #include "racing/camara.h"
-#include "debug/estadisticas_memoria.h"
+#include "debug/mem_stats.h"
 
 extern s32 estado_juego;
 extern s32 siguiente_estado_juego;

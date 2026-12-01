@@ -15,7 +15,7 @@
 #include "graphics/pantallas_gigantes.h"
 #include "system/perfilado.h"
 #ifdef SMK64_MEDIDOR
-#include "debug/medidor_rendimiento.h"
+#include "debug/perf_meter.h"
 #endif
 
 #define PACKET_QWORDS 0xFFF0 /* almost 1 MB: a single normal DMA transfer (16-bit QWC) */

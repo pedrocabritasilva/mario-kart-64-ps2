@@ -8,9 +8,9 @@
 #include "system/perfilado.h"
 #include "system/cronometro_fases.h"
 #include "graphics/memoria_texturas.h"
-#include "debug/estadisticas_memoria.h"
-#include "debug/texto_pantalla.h"
-#include "debug/medidor_rendimiento.h"
+#include "debug/mem_stats.h"
+#include "debug/screen_text.h"
+#include "debug/perf_meter.h"
 
 #define VBLANKS_POR_VENTANA 60
 #define VBLANKS_POR_SEGUNDO_X100 5994u
@@ -27,7 +27,7 @@
 /* PANEL_PERFIL: the hottest code addresses (sampled at 1 kHz), to look up in the ELF's symbols */
 enum { PANEL_OCULTO, PANEL_LINEA, PANEL_COMPLETO, PANEL_PERFIL, PANEL_AUDIO };
 #ifdef SMK64_DEBUG_AUDIO
-#include "debug/monitor_audio.h"
+#include "debug/audio_monitor.h"
 #define PANEL_ULTIMO PANEL_AUDIO
 #else
 #define PANEL_ULTIMO PANEL_PERFIL

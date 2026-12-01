@@ -18,9 +18,9 @@
 #include "system/cronometro_fases.h"
 #include <game/definiciones.h>
 #include "system/bucle_principal.h" /* struct GfxPool: direcciones del pool de graficos */
-#include "debug/guiones_prueba.h"
+#include "debug/test_scripts.h"
 #ifdef SMK64_MEDIDOR
-#include "debug/medidor_rendimiento.h"
+#include "debug/perf_meter.h"
 #endif
 /* Diagnostico del combinador (diagnostico_cc.inc.c) */
 #ifdef SMK64_DIAG_CC

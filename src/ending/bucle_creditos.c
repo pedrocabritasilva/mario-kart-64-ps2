@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/definiciones.h>
-#include <debug/depuracion_juego.h>
+#include <debug/game_debug.h>
 #include <PR/gu.h>
 #include <game/mk64.h>
 #include <game/pista.h>

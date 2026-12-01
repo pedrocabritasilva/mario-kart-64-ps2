@@ -8,7 +8,7 @@
 
 #include "system/sistema_ps2.h"
 #include "audio/salida_audio.h"
-#include "debug/monitor_audio.h"
+#include "debug/audio_monitor.h"
 
 extern u8 dato_800EA188[][6];
 extern u8 dato_800EA1C0;

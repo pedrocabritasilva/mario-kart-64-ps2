@@ -36,7 +36,7 @@
 #include "graphics/dibujar_pistas.h"
 #include "racing/actores.h"
 #include "racing/repeticiones.h"
-#include <debug/depuracion_juego.h>
+#include <debug/game_debug.h>
 #include "system/pantalla_fallo.h"
 #include "memory/buffer_salida_graficos.h"
 #ifdef TARGET_PS2

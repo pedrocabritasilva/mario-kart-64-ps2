@@ -5,8 +5,8 @@
 #include "graphics/sintetizador_gs.h"
 #include "graphics/interprete_f3dex.h"
 #include "graphics/menu_video_ps2.h"
-#include "debug/texto_pantalla.h"
-#include "debug/medidor_rendimiento.h"
+#include "debug/screen_text.h"
+#include "debug/perf_meter.h"
 #ifndef SMK64_BUILD_ID
 #define SMK64_BUILD_ID "dev"
 #endif

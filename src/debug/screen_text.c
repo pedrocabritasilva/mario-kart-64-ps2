@@ -3,7 +3,7 @@
 #include <gsKit.h>
 
 #include "graphics/sintetizador_gs.h"
-#include "debug/texto_pantalla.h"
+#include "debug/screen_text.h"
 
 #define PRIMER_CARACTER ' '
 #define ULTIMO_CARACTER 'Z'

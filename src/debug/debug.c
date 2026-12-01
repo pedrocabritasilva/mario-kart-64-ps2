@@ -1,5 +1,5 @@
 #include <kernel.h>
-#include <debug/depuracion_juego.h>
+#include <debug/game_debug.h>
 #include <ee_debug.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -97,7 +97,7 @@ static void escribir_host(const char *line)
     if (n > 0) {
         largo_host += (n < lugar) ? n : lugar - 1; /* snprintf da la longitud sin recortar */
     }
-    if (en_panico_ps2 || strstr(line, "PANIC") != NULL || strstr(line, "cuelgue") != NULL ||
+    if (en_panico_ps2 || strstr(line, "PANIC") != NULL || strstr(line, "hang") != NULL ||
         strstr(line, "GIF") != NULL || contador_vblank() - host_vaciado >= 60) {
         vaciar_host();
     }
@@ -180,14 +180,14 @@ void fijar_vigilancia(void *direccion)
     direccion_vigilancia = (volatile u32 *) direccion;
     valor_vigilancia = *direccion_vigilancia;
     vigilancia_disparado = 0;
-    registrar("vigilando %p = %08x", direccion, (unsigned) valor_vigilancia);
+    registrar("watching %p = %08x", direccion, (unsigned) valor_vigilancia);
 }
 
 void rango_vigilancia_ps2(const void *dst, u32 size, void *llamador)
 {
     if (direccion_vigilancia != NULL && (const u8 *) direccion_vigilancia >= (const u8 *) dst &&
         (const u8 *) direccion_vigilancia < (const u8 *) dst + size) {
-        registrar("DMA sobre la direccion vigilada: destino %p +%x (llamante %p)", dst, (unsigned) size, llamador);
+        registrar("DMA over watched address: dst %p +%x (caller %p)", dst, (unsigned) size, llamador);
     }
 }
 
@@ -197,11 +197,11 @@ void comprobar_vigilancia(const char *where, void *llamador)
         int i;
 
         vigilancia_disparado = 1;
-        registrar("VIGILANCIA: %p cambio %08x -> %08x, visto en %s (llamante %p, hilo %d)", (void *) direccion_vigilancia,
+        registrar("WATCH: %p changed %08x -> %08x, seen at %s (caller %p, thread %d)", (void *) direccion_vigilancia,
                 (unsigned) valor_vigilancia, (unsigned) *direccion_vigilancia, where, llamador, (int) GetThreadId());
         for (i = 0; i < RANURAS_CKPT; i++) {
             if (punto_control[i] != NULL) {
-                registrar("  hilo %d: %s", i, punto_control[i]);
+                registrar("  thread %d: %s", i, punto_control[i]);
             }
         }
     }
@@ -218,17 +218,17 @@ void marcar_punto_control(const char *where)
     cantidad_punto_control++;
 #ifdef SMK64_TRAZA
     if (contador_vblank() >= SMK64_TRAZA) {
-        registrar("traza cuelgue hilo %d: %s", (int) id, where);
+        registrar("hang trace thread %d: %s", (int) id, where);
     }
 #endif
 #ifdef SMK64_DEV_TRACE
-    registrar("ckpt %d hilo %d: %s", cantidad_punto_control, (int) id, where);
+    registrar("ckpt %d thread %d: %s", cantidad_punto_control, (int) id, where);
 #endif
 #ifdef SMK64_CKPT_STOP
     if (cantidad_punto_control == SMK64_CKPT_STOP) {
         ChangeThreadPriority(id, 0);
-        registrar("parada en punto de control %d: %s", cantidad_punto_control, where);
-        mostrar_pantalla("PARADA DE DIAGNOSTICO");
+        registrar("stopped at checkpoint %d: %s", cantidad_punto_control, where);
+        mostrar_pantalla("DIAGNOSTIC STOP");
         for (;;) {
         }
     }
@@ -251,7 +251,7 @@ static void rescate_gif(void)
     if (!(*chcr & 0x100)) {
         return;
     }
-    snprintf(estado_gif, sizeof(estado_gif), "GIF atascado: D2_CHCR %08x MADR %08x QWC %x GIF_STAT %08x",
+    snprintf(estado_gif, sizeof(estado_gif), "GIF stalled: D2_CHCR %08x MADR %08x QWC %x GIF_STAT %08x",
              (unsigned) *chcr, (unsigned) *madr, (unsigned) *qwc, (unsigned) *est_gif);
     gs_log_gif_stall(); /* before the reset below: what the GS stopped on */
     *activar_w = *activar_r | 0x10000; /* suspende el DMA */
@@ -275,7 +275,7 @@ static int linea_hilo(int id, char *salida, int size)
     if (ts.waitType == TSW_SEMA) {
         snprintf(wait, sizeof(wait), "sem%d", (int) ts.waitId);
     } else if (ts.waitType == TSW_SLEEP) {
-        snprintf(wait, sizeof(wait), "dorm");
+        snprintf(wait, sizeof(wait), "sleep");
     } else {
         snprintf(wait, sizeof(wait), "-");
     }
@@ -316,21 +316,21 @@ static void mostrar_pantalla(const char *titulo)
         linea_pantalla(&renglon, estado_gif);
     }
     if (group != NULL) {
-        snprintf(line, sizeof(line), " Fase: %s, despues de: %s", group, ps2_tiempos_ultimo_paso());
+        snprintf(line, sizeof(line), " Phase: %s, after: %s", group, ps2_tiempos_ultimo_paso());
         linea_pantalla(&renglon, line);
     }
     if (ps2_gfx_cuelgue_info(line, sizeof(line))) {
         linea_pantalla(&renglon, line);
     }
     linea_pantalla(&renglon, "");
-    linea_pantalla(&renglon, "id pri estado espera pc       ultimo punto de control");
+    linea_pantalla(&renglon, "id pri state  wait   pc       last checkpoint");
     for (i = 1; i < 64 && renglon < RENGLONES_PANTALLA - 6; i++) {
         if (linea_hilo(i, line, sizeof(line))) {
             linea_pantalla(&renglon, line);
         }
     }
     linea_pantalla(&renglon, "");
-    linea_pantalla(&renglon, "Registro (lo mas reciente al final):");
+    linea_pantalla(&renglon, "Log (most recent last):");
     /* Las ultimas lineas del registro que quepan. */
     registrar_renglones = RENGLONES_PANTALLA - renglon;
     cantidad = 0;
@@ -363,7 +363,7 @@ static void ps2_depuracion_informe_hilos(void)
 
     for (i = 1; i < 64; i++) {
         if (linea_hilo(i, line, sizeof(line))) {
-            registrar("  hilo %s", line);
+            registrar("  thread %s", line);
         }
     }
 }
@@ -454,7 +454,7 @@ static void hilo_perro(void *parametro)
         WaitSema(sema_perro);
 #ifdef SMK64_THREAD_DUMP
         if (++segundos % SMK64_THREAD_DUMP == 0) {
-            rend_registro_ps2("hilos (VBlank %u, frames %u):", (unsigned) contador_vblank(), (unsigned) alimentacion);
+            rend_registro_ps2("threads (VBlank %u, frames %u):", (unsigned) contador_vblank(), (unsigned) alimentacion);
             {
                 char line[ANCHO_REGISTRO];
                 int i;
@@ -477,10 +477,10 @@ static void hilo_perro(void *parametro)
             char titulo[48];
 
             en_panico_ps2 = 1;
-            snprintf(titulo, sizeof(titulo), "CUELGUE (sin frames en %d s)", limite);
+            snprintf(titulo, sizeof(titulo), "HANG (no frames in %d s)", limite);
             mostrar_pantalla(titulo);
             freeze_others();
-            registrar("sin frames en %d s: cuelgue", limite);
+            registrar("no frames in %d s: hang", limite);
             if (estado_gif[0] != '\0') {
                 registrar("%s", estado_gif);
             }
@@ -492,10 +492,10 @@ static void hilo_perro(void *parametro)
     }
 }
 
-static const char *const nombres_causa[16] = { "INT",  "TLB mod", "TLB carga", "TLB escritura", "direccion (carga)",
-                                             "direccion (escritura)", "bus (instr.)", "bus (datos)", "syscall",
-                                             "break", "instruccion reservada", "coprocesador",
-                                             "desbordamiento", "trap", "?", "?" };
+static const char *const nombres_causa[16] = { "INT",  "TLB mod", "TLB load", "TLB store", "address (load)",
+                                             "address (store)", "bus (instr.)", "bus (data)", "syscall",
+                                             "break", "reserved instruction", "coprocessor",
+                                             "overflow", "trap", "?", "?" };
 static volatile u32 s_exc[7];
 static u8 pila_exc[16 * 1024] __attribute__((aligned(16)));
 
@@ -504,7 +504,7 @@ static void informe_excepcion(void)
     char mens[ANCHO_REGISTRO];
     u32 codigo = (s_exc[0] >> 2) & 0x1F;
 
-    snprintf(mens, sizeof(mens), "excepcion %s (%u) en PC %08x dir %08x RA %08x SP %08x hilo %d",
+    snprintf(mens, sizeof(mens), "exception %s (%u) at PC %08x addr %08x RA %08x SP %08x thread %d",
              codigo < 16 ? nombres_causa[codigo] : "?", (unsigned) codigo, (unsigned) s_exc[1], (unsigned) s_exc[2],
              (unsigned) s_exc[3], (unsigned) s_exc[4], (int) s_exc[5]);
     detener_por_error(mens);
@@ -530,7 +530,7 @@ static void instalar_manejadores_excepcion(void)
     unsigned i;
 
     if (ee_dbg_install(1) != 0) {
-        registrar("ee_dbg_install fallo: sin manejador de excepciones");
+        registrar("ee_dbg_install failed: no exception handler");
         return;
     }
     for (i = 0; i < sizeof(causas) / sizeof(causas[0]); i++) {

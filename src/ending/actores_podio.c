@@ -2,7 +2,7 @@
 #include <game/macros.h>
 #include <PR/gu.h>
 #include <game/mk64.h>
-#include <debug/depuracion_juego.h>
+#include <debug/game_debug.h>
 #include <game/estructuras_comunes.h>
 #include "system/bucle_principal.h"
 #include "memory/memoria_carrera.h"

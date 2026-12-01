@@ -70,13 +70,13 @@ endif
 # Panel de rendimiento en pantalla (L3 + R3)
 MEDIDOR ?= 1
 ifeq ($(MEDIDOR),1)
-  EXTRA_SRC += src/debug/medidor_rendimiento.c \
-               src/debug/estadisticas_memoria.c
+  EXTRA_SRC += src/debug/perf_meter.c \
+               src/debug/mem_stats.c
   DEFINES += -DSMK64_MEDIDOR=1
 endif
 # Los guiones de prueba (DEV) registran la memoria con la orden "memoria"
 ifeq ($(DEV)$(MEDIDOR),10)
-  EXTRA_SRC += src/debug/estadisticas_memoria.c
+  EXTRA_SRC += src/debug/mem_stats.c
 endif
 
 # build/ps2/be primero: texturas u16 con los bytes invertidos
@@ -152,15 +152,15 @@ LIBULTRA_SRC := \
 
 # Capa de PS2: lo que en la N64 hacia el hardware
 PS2_SRC := \
-  src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/depuracion_audio.c \
-  src/debug/monitor_audio.c src/debug/guiones_prueba.c src/graphics/combinador_color.c \
-  src/debug/depuracion.c src/system/descompresion.c src/graphics/interprete_f3dex.c \
+  src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/audio_debug.c \
+  src/debug/audio_monitor.c src/debug/test_scripts.c src/graphics/combinador_color.c \
+  src/debug/debug.c src/system/descompresion.c src/graphics/interprete_f3dex.c \
   src/graphics/sintetizador_gs.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/arranque_ps2.c \
   src/system/memory_card.c src/system/hardware.c src/system/hilos.c \
   src/system/retrazo_vertical.c src/system/ritmo_fisica.c src/system/carga_rom.c \
-  src/system/tareas_rsp.c src/debug/muestreo_cpu.c src/system/guardado_ps2.c \
+  src/system/tareas_rsp.c src/debug/cpu_sampler.c src/system/guardado_ps2.c \
   src/system/segmentos.c src/system/doble_precision.c src/system/cronometro_fases.c \
-  src/graphics/memoria_texturas.c src/graphics/pantallas_gigantes.c src/graphics/menu_video_ps2.c src/debug/texto_pantalla.c \
+  src/graphics/memoria_texturas.c src/graphics/pantallas_gigantes.c src/graphics/menu_video_ps2.c src/debug/screen_text.c \
   src/racing/ai/caminos_vehiculos.c \
   src/system/descompresion_tkmk00.c src/system/descompresion_mio0.c $(EXTRA_SRC)
 

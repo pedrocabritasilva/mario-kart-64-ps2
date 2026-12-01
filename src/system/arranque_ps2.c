@@ -21,7 +21,7 @@ extern void funcion_principal(void);
 #define PRIORIDAD_HILO_PRINCIPAL 126
 
 #ifdef SMK64_BOOT_STOP
-#include <debug/depuracion_juego.h>
+#include <debug/game_debug.h>
 static void detener_arranque(int etapa)
 {
     if (etapa == SMK64_BOOT_STOP) {
