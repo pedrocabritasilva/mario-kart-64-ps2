@@ -29,7 +29,7 @@ SIN_USO f32 funcion_802B79F0(f32 parametro0, f32 parametro1) {
          (variable_f16 * temporal_f0));
 
     if (variable_v0 != 0) {
-        halfpi = 1.5707963267948966;
+        halfpi = 1.5707963267948966f;
         return (parametro0 < 0.0f ? -halfpi : halfpi) - variable_f16;
     }
     if (parametro1 >= 0.0f) {
@@ -55,19 +55,19 @@ s16 atan1s(f32 tan) {
 }
 
 SIN_USO void funcion_802B7C6C(f32 parametro0) {
-    atan2f(parametro0, sqrtf(1.0 - (parametro0 * parametro0)));
+    atan2f(parametro0, sqrtf(1.0f - (parametro0 * parametro0)));
 }
 
 s16 asin1s(f32 value) {
-    return atan2s(value, sqrtf(1.0 - (value * value)));
+    return atan2s(value, sqrtf(1.0f - (value * value)));
 }
 
 f32 acos1f(f32 value) {
-    return atan2f(sqrtf(1.0 - (value * value)), value);
+    return atan2f(sqrtf(1.0f - (value * value)), value);
 }
 
 SIN_USO s16 funcion_802B7D28(f32 parametro0) {
-    return atan2f(sqrtf(1.0 - (f64) (parametro0 * parametro0)), parametro0) * 32768.0f / M_PI;
+    return atan2f(sqrtf(1.0f - (f32) (parametro0 * parametro0)), parametro0) * 32768.0f / M_PI;
 }
 
 u16 aleatorio_u16(void) {
@@ -106,9 +106,9 @@ u16 int_aleatorio(u16 parametro0) {
     if (p % 65535u != 0) {
         return (u16) (p / 65535u);
     }
-    return parametro0 * (((f32) r) / 65535.0);
+    return parametro0 * (((f32) r) / 65535.0f);
 #else
-    return parametro0 * (((f32) aleatorio_u16()) / 65535.0);
+    return parametro0 * (((f32) aleatorio_u16()) / 65535.0f);
 #endif
 }
 
@@ -269,9 +269,9 @@ SIN_USO void funcion_802B8614(Jugador* parametro0) {
 
     f64 longitud = sqrtf((valor_x * valor_x) + (valor_y * valor_y) + (valor_z * valor_z));
 
-    longitud = 0.0;
+    longitud = 0.0f;
 
-    if (longitud == 0.0) {
+    if (longitud == 0.0f) {
         parametro0->desconocido_058 = 0.0f;
         parametro0->desconocido_05C = 1.0f;
         parametro0->desconocido_060 = 0.0f;

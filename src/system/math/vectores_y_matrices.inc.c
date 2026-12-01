@@ -188,7 +188,7 @@ void proyeccion_mtxf(Mat4 mtx_proy, u16* parametro1, f32 vert_fov, f32 proporcio
     f32 medio_cot;
     s32 idx_renglon, col_idx;
     identidad_mtxf(mtx_proy);
-    vert_fov *= 0.017453292222222222;
+    vert_fov *= 0.017453292222222222f;
     medio_cot = cosf(vert_fov / 2) / sinf(vert_fov / 2);
     mtx_proy[0][0] = medio_cot / proporcion_aspecto;
     mtx_proy[1][1] = medio_cot;
@@ -204,10 +204,10 @@ void proyeccion_mtxf(Mat4 mtx_proy, u16* parametro1, f32 vert_fov, f32 proporcio
     }
 
     if (parametro1 != 0) {
-        if ((cerca + lejos) <= 2.0) {
+        if ((cerca + lejos) <= 2.0f) {
             *parametro1 = 0xFFFF;
         } else {
-            *parametro1 = 131072.0 / (cerca + lejos);
+            *parametro1 = 131072.0f / (cerca + lejos);
             if (*parametro1 <= 0) {
                 *parametro1 = 1;
             }
@@ -236,7 +236,7 @@ void mirada_mtxf(Mat4 mtx, Vec3f from, Vec3f to) {
     adelante_y = to[1] - from[1];
     adelante_z = to[2] - from[2];
 
-    longitud_inv = -1.0 / sqrtf(adelante_x * adelante_x + adelante_y * adelante_y + adelante_z * adelante_z);
+    longitud_inv = -1.0f / sqrtf(adelante_x * adelante_x + adelante_y * adelante_y + adelante_z * adelante_z);
     adelante_x *= longitud_inv;
     adelante_y *= longitud_inv;
     adelante_z *= longitud_inv;
@@ -245,7 +245,7 @@ void mirada_mtxf(Mat4 mtx, Vec3f from, Vec3f to) {
     derecha_y = arriba_z * adelante_x - arriba_x * adelante_z;
     derecha_z = arriba_x * adelante_y - arriba_y * adelante_x;
 
-    longitud_inv = 1.0 / sqrtf(derecha_x * derecha_x + derecha_y * derecha_y + derecha_z * derecha_z);
+    longitud_inv = 1.0f / sqrtf(derecha_x * derecha_x + derecha_y * derecha_y + derecha_z * derecha_z);
 
     derecha_x *= longitud_inv;
     derecha_y *= longitud_inv;
@@ -255,7 +255,7 @@ void mirada_mtxf(Mat4 mtx, Vec3f from, Vec3f to) {
     arriba_y = adelante_z * derecha_x - adelante_x * derecha_z;
     arriba_z = adelante_x * derecha_y - adelante_y * derecha_x;
 
-    longitud_inv = 1.0 / sqrtf(arriba_x * arriba_x + arriba_y * arriba_y + arriba_z * arriba_z);
+    longitud_inv = 1.0f / sqrtf(arriba_x * arriba_x + arriba_y * arriba_y + arriba_z * arriba_z);
     arriba_x *= longitud_inv;
     arriba_y *= longitud_inv;
     arriba_z *= longitud_inv;
@@ -598,7 +598,7 @@ void calcular_matriz_orientacion(Mat3 dest, f32 eje_z, f32 eje_y_cos, f32 eje_x,
         mtx_rot_xz[1][1] = -1;
 
     } else {
-        a = (f32) - (360.0 - ((f64) (acos1f(eje_y_cos) * 180.0f) / M_PI));
+        a = (f32) - (360.0f - ((f32) (acos1f(eje_y_cos) * 180.0f) / M_PI));
         eje_normalizado_x = -eje_x / sqrtf((eje_z * eje_z) + (eje_x * eje_x));
         eje_normalizado_z = eje_z / sqrtf((eje_z * eje_z) + (eje_x * eje_x));
         calcular_matriz_rotacion(mtx_rot_xz, a, eje_normalizado_x, 0,
@@ -639,7 +639,7 @@ SIN_USO void funcion_802B68F8(Mat3 matriz, f32 parametro1, f32 parametro2, f32 p
         }
         matriz[1][1] = -1.0f;
     } else {
-        a = (f32) - (360.0 - ((f64) (acos1f(parametro2) * 180.0f) / M_PI));
+        a = (f32) - (360.0f - ((f32) (acos1f(parametro2) * 180.0f) / M_PI));
         b = -parametro3 / sqrtf((parametro1 * parametro1) + (parametro3 * parametro3));
         c = 0;
         d = parametro1 / sqrtf((parametro1 * parametro1) + (parametro3 * parametro3));
