@@ -835,7 +835,7 @@ void gs_on_vblank(void)
         return; /* the crash screen is what is showing: do not change DISPFB */
     }
     since_flip++;
-    if (pending_flip >= 0 && (*CSR & 2)) {
+    if (pending_flip >= 0 && ((*CSR & 2) || since_flip >= 2)) {
         *CSR = 2;
         gs_stats.flips++;
         /* How long the image being replaced was on screen. */

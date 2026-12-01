@@ -18,7 +18,7 @@
 #include "racing/aparicion_jugadores.h"
 #include "audio/externo.h"
 #include "racing/logica_carrera.h"
-#include "input/vibracion.h"
+#include "input/rumble.h"
 #include "graphics/cielo_y_pantalla_dividida.h"
 #include "system/matematicas_2.h"
 #include "racing/efectos.h"

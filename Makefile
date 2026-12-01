@@ -155,7 +155,7 @@ PS2_SRC := \
   src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/depuracion_audio.c \
   src/debug/monitor_audio.c src/debug/guiones_prueba.c src/graphics/combinador_color.c \
   src/debug/depuracion.c src/system/descompresion.c src/graphics/interprete_f3dex.c \
-  src/graphics/sintetizador_gs.c src/input/mandos.c src/input/multitap.c src/input/vibracion.c src/system/arranque_ps2.c \
+  src/graphics/sintetizador_gs.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/arranque_ps2.c \
   src/system/memory_card.c src/system/hardware.c src/system/hilos.c \
   src/system/retrazo_vertical.c src/system/ritmo_fisica.c src/system/carga_rom.c \
   src/system/tareas_rsp.c src/debug/muestreo_cpu.c src/system/guardado_ps2.c \

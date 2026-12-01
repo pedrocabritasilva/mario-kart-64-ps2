@@ -5,7 +5,7 @@
 #include <game/definiciones.h>
 #include "system/bucle_principal.h"
 #include "racing/preparacion_carrera.h"
-#include "input/vibracion.h"
+#include "input/rumble.h"
 
 /* Un golpe de vibracion: al activarse alguno de los efectos, los motores se encienden unos frames. */
 typedef struct {
