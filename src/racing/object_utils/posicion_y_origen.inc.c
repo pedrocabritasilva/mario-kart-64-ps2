@@ -40,7 +40,7 @@ void funcion_80089474(s32 indice_objeto, s32 id_jugador, f32 parametro2, f32 par
     if (es_obj_bandera_situacion_activo(indice_objeto, 0x04000000) != 0) {
         funcion_80072180();
     }
-    if ((funcion_8008933C(jugador, indice_objeto, parametro2, parametro3) >= 4.0) && ((jugador->type & CPU_JUGADOR) != CPU_JUGADOR)) {
+    if ((funcion_8008933C(jugador, indice_objeto, parametro2, parametro3) >= 4.0f) && ((jugador->type & CPU_JUGADOR) != CPU_JUGADOR)) {
         funcion_800C9060(id_jugador, sonido_bits);
     }
 }
@@ -50,7 +50,7 @@ void funcion_80089538(s32 indice_objeto, s32 id_jugador, f32 parametro2, f32 par
     Jugador* jugador;
 
     jugador = &jugador_uno[id_jugador];
-    if ((funcion_8008933C(jugador, indice_objeto, parametro2, parametro3) >= 4.0) && ((jugador->type & CPU_JUGADOR) != CPU_JUGADOR)) {
+    if ((funcion_8008933C(jugador, indice_objeto, parametro2, parametro3) >= 4.0f) && ((jugador->type & CPU_JUGADOR) != CPU_JUGADOR)) {
         funcion_800C9060((u8) id_jugador, sonido_bits);
     }
 }
@@ -85,7 +85,7 @@ void funcion_800896D4(s32 indice_objeto, f32 parametro1, f32 parametro2) {
         for (indice_jugador = 0; indice_jugador < dato_8018D158; indice_jugador++, jugador++) {
             if ((lista_objeto[indice_objeto].state != 0) && !(jugador->efectos & (EFECTO_ESTRELLA | BOO_EFECTO)) &&
                 (tiene_horizontalmente_chocado_con_jugador(indice_objeto, jugador) != 0)) {
-                funcion_8008933C(jugador, indice_objeto, parametro1, parametro2 * 1.1);
+                funcion_8008933C(jugador, indice_objeto, parametro1, parametro2 * 1.1f);
                 if (es_obj_bandera_situacion_activo(indice_objeto, 0x04000000) != 0) {
                     funcion_80072180();
                 }
@@ -111,7 +111,7 @@ void funcion_80089820(s32 indice_objeto, f32 parametro1, f32 parametro2, u32 par
                         if (es_obj_bandera_situacion_activo(indice_objeto, 0x04000000) != 0) {
                             funcion_80072180();
                         }
-                        if ((funcion_8008933C(jugador, indice_objeto, parametro1, parametro2 * 1.1) >= 4.0) &&
+                        if ((funcion_8008933C(jugador, indice_objeto, parametro1, parametro2 * 1.1f) >= 4.0f) &&
                             ((jugador->type & CPU_JUGADOR) != CPU_JUGADOR)) {
                             funcion_800C9060(indice_jugador, parametro3);
                         }
@@ -131,7 +131,7 @@ void funcion_80089A04(s32 indice_objeto, f32 parametro1, f32 parametro2) {
         for (indice_jugador = 0; indice_jugador < dato_8018D158; indice_jugador++, jugador++) {
             if ((lista_objeto[indice_objeto].state != 0) && !(jugador->efectos & (BOO_EFECTO | EFECTO_ESTRELLA)) &&
                 (tiene_chocado_con_jugador(indice_objeto, jugador) != 0)) {
-                funcion_8008933C(jugador, indice_objeto, parametro1, parametro2 * 1.1);
+                funcion_8008933C(jugador, indice_objeto, parametro1, parametro2 * 1.1f);
                 if (es_obj_bandera_situacion_activo(indice_objeto, 0x04000000) != 0) {
                     funcion_80072180();
                 }
@@ -404,7 +404,7 @@ void funcion_8008A6DC(s32 indice_objeto, f32 parametro1) {
         if ((lista_objeto[indice_objeto].state != 0) &&
             (es_dentro_distancia_horizontal_a_camara(indice_objeto, camara, parametro1) != 0)) {
             fijar_objeto_bandera_situacion_true(indice_objeto, 0x00020000);
-            if (parametro1 <= 500.0) {
+            if (parametro1 <= 500.0f) {
                 variable_a2 = 0x4000;
             } else {
                 variable_a2 = 0x2AAB;
@@ -547,10 +547,10 @@ SIN_USO void funcion_8008ACD8(void) {
 }
 
 void funcion_8008ACE0(f32 parametro0[], f32 parametro1) {
-    parametro0[0] = (f32) ((f64) ((f32) (1.0 - parametro1) * (f32) (1.0 - parametro1) * (f32) (1.0 - parametro1)) / 6.0);
-    parametro0[1] = (f32) ((((f64) (parametro1 * parametro1 * parametro1) * 0.5) - parametro1 * parametro1) + 0.6666666666666666);
-    parametro0[2] = (f32) (((f64) (parametro1 * parametro1 * parametro1) * -0.5) + (0.5 * (parametro1 * parametro1)) + (0.5 * parametro1) + 0.16666666666666666);
-    parametro0[3] = (f32) ((f64) (parametro1 * parametro1 * parametro1) / 6.0);
+    parametro0[0] = (f32) ((f32) ((f32) (1.0f - parametro1) * (f32) (1.0f - parametro1) * (f32) (1.0f - parametro1)) / 6.0f);
+    parametro0[1] = (f32) ((((f32) (parametro1 * parametro1 * parametro1) * 0.5f) - parametro1 * parametro1) + 0.6666666666666666f);
+    parametro0[2] = (f32) (((f32) (parametro1 * parametro1 * parametro1) * -0.5f) + (0.5f * (parametro1 * parametro1)) + (0.5f * parametro1) + 0.16666666666666666f);
+    parametro0[3] = (f32) ((f32) (parametro1 * parametro1 * parametro1) / 6.0f);
 }
 
 SIN_USO void funcion_8008ADC0(void) {
@@ -560,10 +560,10 @@ SIN_USO void funcion_8008ADC8(void) {
 }
 
 void funcion_8008ADD0(f32 parametro0[], f32 parametro1) {
-    parametro0[0] = (f32) (1.0 - parametro1) * -0.5 * (f32) (1.0 - parametro1);
-    parametro0[1] = parametro1 * parametro1 * 1.5 - 2.0 * parametro1;
-    parametro0[2] = (parametro1 * parametro1 * 3.0 - 2.0 * parametro1 - (f32) 1.0) * -0.5;
-    parametro0[3] = parametro1 * parametro1 * 0.5;
+    parametro0[0] = (f32) (1.0f - parametro1) * -0.5f * (f32) (1.0f - parametro1);
+    parametro0[1] = parametro1 * parametro1 * 1.5f - 2.0f * parametro1;
+    parametro0[2] = (parametro1 * parametro1 * 3.0f - 2.0f * parametro1 - (f32) 1.0f) * -0.5f;
+    parametro0[3] = parametro1 * parametro1 * 0.5f;
 }
 
 SIN_USO void funcion_8008AE8C(void) {
@@ -707,7 +707,7 @@ void funcion_8008B478(s32 indice_objeto, s32 parametro1) {
         funcion_8008B1D4(indice_objeto);
     }
 
-    sp34 = ((f32) lista_objeto[indice_objeto].temporizador_animacion / 10000.0);
+    sp34 = ((f32) lista_objeto[indice_objeto].temporizador_animacion / 10000.0f);
     funcion_8008B17C(indice_objeto, sp34);
     if (es_obj_bandera_situacion_activo(indice_objeto, 0x800) != 0) {
         funcion_8008AFE0(indice_objeto, sp34);
@@ -716,7 +716,7 @@ void funcion_8008B478(s32 indice_objeto, s32 parametro1) {
     variable_f6 = lista_objeto[indice_objeto].puntos_control[0].velocidad;
     temporal_ = lista_objeto[indice_objeto].puntos_control[1].velocidad;
 
-    lista_objeto[indice_objeto].desconocido_09A = 10000.0 / (((temporal_ - variable_f6) * sp34) + variable_f6);
+    lista_objeto[indice_objeto].desconocido_09A = 10000.0f / (((temporal_ - variable_f6) * sp34) + variable_f6);
     lista_objeto[indice_objeto].temporizador_animacion += lista_objeto[indice_objeto].desconocido_09A;
 }
 

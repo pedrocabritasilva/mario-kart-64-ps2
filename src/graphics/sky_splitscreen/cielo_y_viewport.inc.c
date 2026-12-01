@@ -229,6 +229,7 @@ SIN_USO s32 fijar_viewport2(void) {
     gSPClearGeometryMode(display_list_cabeza++, G_LIMPIEZA_TODOS_MODOS);
     gSPSetGeometryMode(display_list_cabeza++,
                        G_ZBUFFER | G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH | G_CLIPPING);
+    return 0;
 }
 
 void fijar_viewport(void) {

@@ -735,6 +735,7 @@ SIN_USO s32 detectar_colision_rueda(RuedaKart* rueda) {
     }
     rueda->altura_base = rueda_y;
     rueda->tipo_superficie = 0;
+    return 0;
 }
 
 s32 es_chocando_con_superficie_conducible(Colision* colision, f32 tamanio_caja_envolvente, f32 nuevo_x, f32 nuevo_y, f32 nuevo_z,

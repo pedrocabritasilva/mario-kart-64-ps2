@@ -390,6 +390,7 @@ void* borrar_framebuffer(s32 color) {
     gDPPipeSync(display_list_cabeza++);
 
     gDPSetCycleType(display_list_cabeza++, G_CYC_1CYCLE);
+    return 0;
 }
 
 void inicializar_renderizado(void) {
