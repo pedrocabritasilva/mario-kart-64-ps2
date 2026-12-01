@@ -11,7 +11,7 @@ void funcion_80050320(void) {
         for (variable_s0 = 0; variable_s0 < 4; variable_s0++) {
             variable_a0 = 0;
             if (dato_8018D050[variable_s0] >= 0.0f) {
-                if (dato_8018D078[variable_s0] < 0.0) {
+                if (dato_8018D078[variable_s0] < 0.0f) {
                     variable_a0 = 1;
                 }
                 temporal_v0 = gp_actual_carrera_jugador_id_por_puesto[variable_s0];
@@ -30,7 +30,7 @@ void funcion_80050320(void) {
         for (variable_s0 = 0; variable_s0 < 8; variable_s0++) {
             variable_a0 = 0;
             if (dato_8018D050[variable_s0] >= 0.0f) {
-                if (dato_8018D078[variable_s0] <= 0.0) {
+                if (dato_8018D078[variable_s0] <= 0.0f) {
                     variable_a0 = 1;
                 }
                 temporal_v0 = gp_actual_carrera_jugador_id_por_puesto[variable_s0];
@@ -724,7 +724,7 @@ void funcion_80052D70(s32 id_jugador) {
     probar = indice_lakitu_lista[id_jugador];
     if (funcion_80072320(probar, 8) != 0) {
         dato_80183E40[0] = temporal_v1->pos[0];
-        dato_80183E40[1] = temporal_v1->desconocido_074 - 6.5;
+        dato_80183E40[1] = temporal_v1->desconocido_074 - 6.5f;
         dato_80183E40[2] = temporal_v1->pos[2];
         funcion_800435A0(dato_80183E40, (u16*) dato_80183E80, 0.02f, d_circuito_sherbet_land_bloque_hielo_dl, 0x000000FF);
     }
@@ -846,7 +846,7 @@ void renderizar_lakitu(s32 id_camara) {
             if (variable_f2 < 0.0f) {
                 variable_f2 = -variable_f2;
             }
-            if ((variable_f0 + variable_f2) <= 200.0) {
+            if ((variable_f0 + variable_f2) <= 200.0f) {
                 funcion_8004A630(&dato_8018C0B0[id_camara], objeto->pos, 0.35f);
             }
         }

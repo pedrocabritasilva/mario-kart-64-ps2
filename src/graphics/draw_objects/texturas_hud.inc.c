@@ -340,7 +340,7 @@ SIN_USO void funcion_8004A5E4(Vec3f parametro0, Vec3su parametro1, f32 parametro
 void funcion_8004A630(Colision* parametro0, Vec3f parametro1, f32 parametro2) {
     if (funcion_80041924(parametro0, parametro1) != 0) {
         dato_80183E50[0] = parametro1[0];
-        dato_80183E50[1] = calcular_altura_superficie(parametro1[0], 0.0f, parametro1[2], parametro0->indice_zx_malla) + 0.8;
+        dato_80183E50[1] = calcular_altura_superficie(parametro1[0], 0.0f, parametro1[2], parametro0->indice_zx_malla) + 0.8f;
         dato_80183E50[2] = parametro1[2];
         fijar_matriz_trasl_rot_escala_rsp(dato_80183E50, parametro0->vector_orientacion, parametro2);
         gSPDisplayList(display_list_cabeza++, dato_0D007B98);
@@ -354,7 +354,7 @@ void funcion_8004A6EC(s32 indice_objeto, f32 escalar) {
         (es_obj_bandera_situacion_activo(indice_objeto, 0x00800000) != 0)) {
         objeto = &lista_objeto[indice_objeto];
         dato_80183E50[0] = objeto->pos[0];
-        dato_80183E50[1] = objeto->altura_superficie + 0.8;
+        dato_80183E50[1] = objeto->altura_superficie + 0.8f;
         dato_80183E50[2] = objeto->pos[2];
         fijar_transformacion_matriz_rsp(dato_80183E50, objeto->desconocido_0B8, escalar);
         gSPDisplayList(display_list_cabeza++, dato_0D007B20);
@@ -367,7 +367,7 @@ void funcion_8004A7AC(s32 indice_objeto, f32 parametro1) {
     if (es_obj_bandera_situacion_activo(indice_objeto, 0x00000020) != 0) {
         objeto = &lista_objeto[indice_objeto];
         dato_80183E50[0] = objeto->pos[0];
-        dato_80183E50[1] = objeto->altura_superficie + 0.8;
+        dato_80183E50[1] = objeto->altura_superficie + 0.8f;
         dato_80183E50[2] = objeto->pos[2];
         dato_80183E98[0] = 0x4000;
         dato_80183E98[1] = 0;
@@ -385,7 +385,7 @@ void funcion_8004A870(s32 indice_objeto, f32 parametro1) {
         (es_obj_bandera_situacion_activo(indice_objeto, 0x00800000) != 0)) {
         objeto = &lista_objeto[indice_objeto];
         dato_80183E50[0] = objeto->pos[0];
-        dato_80183E50[1] = objeto->altura_superficie + 0.8;
+        dato_80183E50[1] = objeto->altura_superficie + 0.8f;
         dato_80183E50[2] = objeto->pos[2];
         transformar_matriz_conjunto(sp30, objeto->desconocido_01C, dato_80183E50, 0U, parametro1);
         convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], sp30);
@@ -682,8 +682,8 @@ void funcion_8004BB3C(s32 parametro0, s32 parametro1, s32 parametro2, s32 parame
     SIN_USO s32 cosa0;
     SIN_USO s32 cosa1;
 
-    variable_t0 = (parametro2 * 4 * parametro4) + 0.5;
-    variable_t1 = (parametro3 * 4 * parametro4) + 0.5;
+    variable_t0 = (parametro2 * 4 * parametro4) + 0.5f;
+    variable_t1 = (parametro3 * 4 * parametro4) + 0.5f;
     xl = (parametro0 * 4) - (variable_t0 / 2);
     yl = (parametro1 * 4) - (variable_t1 / 2);
     if (-variable_t0 < xl) {
@@ -700,7 +700,7 @@ void funcion_8004BB3C(s32 parametro0, s32 parametro1, s32 parametro2, s32 parame
                 t = (-yl * 8) / parametro4;
                 yl = 0;
             }
-            temporal_t9 = (1024.0f / parametro4) + 0.5;
+            temporal_t9 = (1024.0f / parametro4) + 0.5f;
             gSPTextureRectangle(display_list_cabeza++, xl, yl, xl + variable_t0, yl + variable_t1, 0, s, t, temporal_t9, temporal_t9);
         }
     }

@@ -364,7 +364,7 @@ void funcion_80054E10(s32 indice_objeto) {
     if (lista_objeto[indice_objeto].state > 0) {
         if (es_obj_bandera_situacion_activo(indice_objeto, 0x00800000) != 0) {
             dato_80183E50[0] = lista_objeto[indice_objeto].pos[0];
-            dato_80183E50[1] = lista_objeto[indice_objeto].altura_superficie + 0.8;
+            dato_80183E50[1] = lista_objeto[indice_objeto].altura_superficie + 0.8f;
             dato_80183E50[2] = lista_objeto[indice_objeto].pos[2];
             dato_80183E70[0] = lista_objeto[indice_objeto].velocidad[0];
             dato_80183E70[1] = lista_objeto[indice_objeto].velocidad[1];
@@ -563,7 +563,7 @@ void funcion_800557B4(s32 indice_objeto, u32 parametro1, u32 parametro2) {
             if (funcion_80072320(indice_objeto, 4) != 0) {
                 if (parametro2 >= parametro1) {
                     sp34[0] = objeto->pos[0];
-                    sp34[1] = objeto->pos[1] - 1.0;
+                    sp34[1] = objeto->pos[1] - 1.0f;
                     sp34[2] = objeto->pos[2];
                     fijar_matriz_transformacion_invertido_x_y_orientacion_rsp(sp34, objeto->orientacion,
                                                                            objeto->escalado_tamanio);
@@ -633,7 +633,7 @@ void funcion_80055AB8(s32 indice_objeto, s32 id_camara) {
     if (lista_objeto[indice_objeto].state >= 2) {
         if (es_obj_bandera_situacion_activo(indice_objeto, 0x00100000) != 0) {
             dato_80183E40[0] = lista_objeto[indice_objeto].pos[0];
-            dato_80183E40[1] = lista_objeto[indice_objeto].pos[1] + 16.0;
+            dato_80183E40[1] = lista_objeto[indice_objeto].pos[1] + 16.0f;
             dato_80183E40[2] = lista_objeto[indice_objeto].pos[2];
             dato_80183E80[0] = 0;
             dato_80183E80[1] =
@@ -674,7 +674,7 @@ void funcion_80055CCC(s32 indice_objeto, s32 id_camara) {
     if (lista_objeto[indice_objeto].state >= 2) {
         funcion_8008A454(indice_objeto, id_camara, 0x0000012C);
         probar = lista_objeto[indice_objeto].pos[1] - lista_objeto[indice_objeto].altura_superficie;
-        funcion_8004A6EC(indice_objeto, (20.0 / probar) + 0.5);
+        funcion_8004A6EC(indice_objeto, (20.0f / probar) + 0.5f);
         if (es_obj_indice_bandera_situacion_inactivo(indice_objeto, 0x00100000) != 0) {
             funcion_80043328(lista_objeto[indice_objeto].pos, (u16*) lista_objeto[indice_objeto].angulo_sentido,
                           lista_objeto[indice_objeto].escalado_tamanio, d_circuito_luigi_raceway_dl_F960);
@@ -798,7 +798,7 @@ void funcion_800563DC(s32 indice_objeto, s32 id_camara, s32 parametro2) {
     objeto = &lista_objeto[indice_objeto];
     residuo = dato_801655CC % 4U;
     dato_80183E40[0] = objeto->pos[0];
-    dato_80183E40[1] = objeto->pos[1] + 1.0;
+    dato_80183E40[1] = objeto->pos[1] + 1.0f;
     dato_80183E40[2] = objeto->pos[2];
     dato_80183E80[0] = 0;
     dato_80183E80[1] = funcion_800418AC(objeto->pos[0], objeto->pos[2], camara->pos);
@@ -811,7 +811,7 @@ void funcion_800563DC(s32 indice_objeto, s32 id_camara, s32 parametro2) {
     temporal_s0 = dato_8018D400;
     gSPDisplayList(display_list_cabeza++, dato_0D007B00);
     funcion_8004B414(0, 0, 0, parametro2);
-    dato_80183E40[1] = dato_80183E40[1] + 4.0;
+    dato_80183E40[1] = dato_80183E40[1] + 4.0f;
     dato_80183E80[2] = 0;
     funcion_800562E4(temporal_s0 % 3, temporal_s0 % 4, parametro2);
     temporal_v0 = temporal_s0 + 1;
@@ -827,18 +827,18 @@ void funcion_8005669C(s32 indice_objeto, SIN_USO s32 parametro1, s32 parametro2)
     gSPDisplayList(display_list_cabeza++, dato_0D0079E8);
     funcion_8004B310(parametro2);
     cargar_textura_bloque_rgba16_espejo((u8*) dato_0D02AA58, 0x00000010, 0x00000010);
-    dato_80183E40[1] = lista_objeto[indice_objeto].pos[1] - 2.0;
-    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] + 2.0;
-    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] + 2.0;
+    dato_80183E40[1] = lista_objeto[indice_objeto].pos[1] - 2.0f;
+    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] + 2.0f;
+    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] + 2.0f;
     funcion_800431B0(dato_80183E40, dato_80183E80, 0.15f, rectangulo_vtx_comun);
-    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] + 2.0;
-    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] - 2.0;
+    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] + 2.0f;
+    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] - 2.0f;
     funcion_800431B0(dato_80183E40, dato_80183E80, 0.15f, rectangulo_vtx_comun);
-    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] - 2.0;
-    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] - 2.0;
+    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] - 2.0f;
+    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] - 2.0f;
     funcion_800431B0(dato_80183E40, dato_80183E80, 0.15f, rectangulo_vtx_comun);
-    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] - 2.0;
-    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] + 2.0;
+    dato_80183E40[0] = lista_objeto[indice_objeto].pos[0] - 2.0f;
+    dato_80183E40[2] = lista_objeto[indice_objeto].pos[2] + 2.0f;
     funcion_800431B0(dato_80183E40, dato_80183E80, 0.15f, rectangulo_vtx_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
 }
@@ -849,7 +849,7 @@ void funcion_800568A0(s32 indice_objeto, s32 id_jugador) {
 
     jugador = &jugador_uno[id_jugador];
     dato_80183E50[0] = lista_objeto[indice_objeto].pos[0];
-    dato_80183E50[1] = lista_objeto[indice_objeto].altura_superficie + 0.8;
+    dato_80183E50[1] = lista_objeto[indice_objeto].altura_superficie + 0.8f;
     dato_80183E50[2] = lista_objeto[indice_objeto].pos[2];
     transformar_matriz_conjunto(sp30, jugador->colision.vector_orientacion, dato_80183E50, 0U, 0.5f);
     convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], sp30);

@@ -14,7 +14,7 @@ void renderizar_objeto_kart_bomba(s32 id_camara) {
             temporal_s1 = objeto->prim_alpha;
             temporal_v0 = &jugador_uno[jugador_id];
             objeto->pos[0] = temporal_v0->pos[0];
-            objeto->pos[1] = temporal_v0->pos[1] - 2.0;
+            objeto->pos[1] = temporal_v0->pos[1] - 2.0f;
             objeto->pos[2] = temporal_v0->pos[2];
             objeto->altura_superficie = temporal_v0->desconocido_074;
             funcion_800563DC(temporal_s0, id_camara, temporal_s1);
@@ -36,14 +36,14 @@ void funcion_80056BF0(s32 indice_bomba) {
     cosa = dato_800E471C[temporal_v0];
     frame_bomba = bomba_textura_comun[cosa];
     dato_80183E40[0] = sp40.pos_bomba[0];
-    dato_80183E40[1] = sp40.pos_bomba[1] + 1.0;
+    dato_80183E40[1] = sp40.pos_bomba[1] + 1.0f;
     dato_80183E40[2] = sp40.pos_bomba[2];
     dibujar_2d_textura_en(dato_80183E40, dato_80183E80, 0.25f, (u8*) bomba_tlut_comun, frame_bomba, dato_0D005AE0, 0x20, 0x20, 0x20,
                        0x20);
     temporal_s0 = dato_8018D400;
     gSPDisplayList(display_list_cabeza++, dato_0D007B00);
     funcion_8004B414(0, 0, 0, 0xFF);
-    dato_80183E40[1] = sp40.pos_bomba[1] + 5.0;
+    dato_80183E40[1] = sp40.pos_bomba[1] + 5.0f;
     dato_80183E80[2] = 0;
     funcion_800562E4((s32) temporal_s0 % 3, temporal_s0 % 4, 0xFFU);
     temporal_v0 = temporal_s0 + 1;
@@ -79,7 +79,7 @@ void funcion_80056FCC(s32 indice_bomba) {
 
     temporal_v0 = &karts_bomba[indice_bomba];
     dato_80183E50[0] = temporal_v0->pos_bomba[0];
-    dato_80183E50[1] = temporal_v0->y_pos + 1.0;
+    dato_80183E50[1] = temporal_v0->y_pos + 1.0f;
     dato_80183E50[2] = temporal_v0->pos_bomba[2];
     transformar_matriz_conjunto(mat, dato_80164038[indice_bomba].vector_orientacion, dato_80183E50, 0U, 0.5f);
     convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], mat);
