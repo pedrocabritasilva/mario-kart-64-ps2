@@ -26,7 +26,7 @@ static void detener_arranque(int etapa)
 {
     if (etapa == SMK64_BOOT_STOP) {
         init_scr();
-        scr_printf("\n  SMK64 PS2: parada de diagnostico en la etapa %d\n", etapa);
+        scr_printf("\n  MK64 PS2: diagnostic halt at stage %d\n", etapa);
         for (;;) {
             SleepThread();
         }
@@ -48,13 +48,13 @@ static void reiniciar_iop(void)
     SifInitRpc(0);
     for (ms = 0; !SifIopReset("", 0); ms++) {
         if (ms >= MS_REINICIO_IOP) {
-            detener_por_error("el IOP no acepto el reinicio");
+            detener_por_error("IOP refused reset");
         }
         DelayThread(1000);
     }
     for (ms = 0; !SifIopSync(); ms++) {
         if (ms >= MS_REINICIO_IOP) {
-            detener_por_error("el IOP no termino de reiniciarse");
+            detener_por_error("IOP failed to finish reset");
         }
         DelayThread(1000);
     }
@@ -102,7 +102,7 @@ int cargar_modulo_iop(const char *camino)
     int id = SifLoadStartModule(camino, 0, NULL, &resultado);
 
     if (id < 0 || (resultado & 3) == MODULO_NO_RESIDENTE) {
-        registrar("IOP: %s no quedo cargado (id %d, resultado %d)", camino, id, resultado);
+        registrar("IOP: failed to load %s (id %d, result %d)", camino, id, resultado);
         return 0;
     }
     return 1;
@@ -114,7 +114,7 @@ int ejecutar_modulo_iop(const char *nombre, void *irx, u32 tamanio)
     int id = SifExecModuleBuffer(irx, tamanio, 0, NULL, &resultado);
 
     if (id < 0 || (resultado & 3) == MODULO_NO_RESIDENTE) {
-        registrar("IOP: %s no quedo cargado (id %d, resultado %d)", nombre, id, resultado);
+        registrar("IOP: failed to load %s (id %d, result %d)", nombre, id, resultado);
         return 0;
     }
     return 1;
@@ -131,7 +131,7 @@ int main(int argc, char *argv[])
 #ifndef SMK64_NO_IOP_RESET
     if (lanzado_por_opl(argc > 0 ? argv[0] : NULL)) {
         preparar_iop_sin_reinicio();
-        registrar("arranque: lanzado por OPL, sin reiniciar el IOP");
+        registrar("boot: launched via OPL, keeping IOP");
     } else {
         reiniciar_iop();
     }
@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
     ChangeThreadPriority(GetThreadId(), PRIORIDAD_HILO_PRINCIPAL);
     ETAPA(1);
     ETAPA(2);
-    registrar("arranque: ROM %u KB en %p", (unsigned) ((__rom_end - __rom_start) / 1024), __rom_start);
+    registrar("boot: ROM %u KB at %p", (unsigned) ((__rom_end - __rom_start) / 1024), __rom_start);
     if (!inicializar_rom_ps2(argc > 0 ? argv[0] : NULL)) {
         detener_por_error("missing MK64ROM.BIN: use the full ISO (or monolithic ELF via uLaunchELF)");
     }
@@ -166,7 +166,7 @@ int main(int argc, char *argv[])
     inicializar_retrazo();
     ETAPA(6);
 
-    registrar("entrando en main_func");
+    registrar("entering main_func");
     funcion_principal();
 
     for (;;) {

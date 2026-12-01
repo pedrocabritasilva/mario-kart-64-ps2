@@ -28,7 +28,7 @@ static volatile u32 cantidad_cargado;
 static volatile int todos_cargado = 1;
 static volatile s32 buscado = -1;   /* trozo que alguien espera */
 static volatile int fatal;
-volatile int esperando_rom_ps2;        /* alguien espera datos del disco (perro guardian) */
+volatile int esperando_rom_ps2;        /* alguien espera datos ddisc (perro guardian) */
 
 static int desde_disc;
 static u32 s_lsn;                    /* primer sector de MK64ROM.BIN */
@@ -74,7 +74,7 @@ static int leer_trozos(u32 primer, u32 cantidad)
                 if (esperar_cd(MS_LECTURA_CD) && sceCdGetError() == SCECdErNO) {
                     return 1;
                 }
-                registrar("ROM: lectura del trozo %u sin terminar o con error %d (intento %d)", (unsigned) primer,
+                registrar("ROM: chunk %u read incomplete or failed %d (attempt %d)", (unsigned) primer,
                           sceCdGetError(), intentos + 1);
             }
             DelayThread(20000);
@@ -117,7 +117,7 @@ static void hilo_cargador(void *parametro)
         }
         if (!leer_trozos(primer, cantidad)) {
             fatal = 1;
-            registrar("ROM: no se pudo leer MK64ROM.BIN (trozo %u)", (unsigned) primer);
+            registrar("ROM: failed to read MK64ROM.BIN (chunk %u)", (unsigned) primer);
             detener_por_error("failed to read MK64ROM.BIN from disc");
         }
         {
@@ -134,7 +134,7 @@ static void hilo_cargador(void *parametro)
         fclose(archivo_host);
         archivo_host = NULL;
     }
-    registrar("ROM: %u KB cargados en segundo plano en %u VBlanks; %u esperas del juego (%u VBlanks en total)",
+    registrar("ROM: %u KB loaded in background in %u VBlanks; %u game stalls (%u VBlanks total)",
             (unsigned) (trozos * TROZO / 1024), (unsigned) (contador_vblank() - vblank_inicio), (unsigned) s_waits,
             (unsigned) vblanks_espera);
     ExitDeleteThread();
@@ -153,26 +153,26 @@ int inicializar_rom_ps2(const char *camino_arranque)
     trozos = (bytes_flujo + TROZO - 1) / TROZO;
     bytes_flujo = trozos * TROZO; /* el fichero va rellenado a trozos enteros */
     if (trozos > TROZOS_MAX) {
-        detener_por_error("ROM: MK64ROM.BIN mas grande de lo previsto");
+        detener_por_error("ROM: MK64ROM.BIN larger than expected");
     }
 
     /* Arrancado desde disco (OPL, disco, PCSX2 con ISO) */
     desde_disc = camino_arranque != NULL && strncmp(camino_arranque, "cdrom", 5) == 0;
     if (!desde_disc) {
         archivo_host = fopen(HOST_ARCHIVO_ROM, "rb");
-        desde_disc = archivo_host == NULL; /* ultimo intento: el disco */
+        desde_disc = archivo_host == NULL; /* ultimo intento: disc */
     }
     if (desde_disc) {
         sceCdlFILE archivo;
 
         sceCdInit(SCECdINoD);
         if (!sceCdSearchFile(&archivo, DISC_ARCHIVO_ROM)) {
-            registrar("ROM: no se encontro %s en el disco (arranque: %s)", DISC_ARCHIVO_ROM,
+            registrar("ROM: %s not found on disc (boot: %s)", DISC_ARCHIVO_ROM,
                     camino_arranque != NULL ? camino_arranque : "?");
             return 0;
         }
         if (archivo.size < bytes_flujo) {
-            registrar("ROM: %s mide %u y deberia medir %u", DISC_ARCHIVO_ROM, (unsigned) archivo.size, (unsigned) bytes_flujo);
+            registrar("ROM: %s size is %u, expected %u", DISC_ARCHIVO_ROM, (unsigned) archivo.size, (unsigned) bytes_flujo);
             return 0;
         }
         s_lsn = archivo.lsn;
@@ -194,8 +194,8 @@ int inicializar_rom_ps2(const char *camino_arranque)
         return 0;
     }
     StartThread(id, NULL);
-    registrar("ROM: cargando %u KB de %s en segundo plano", (unsigned) (bytes_flujo / 1024),
-            desde_disc ? "el disco" : HOST_ARCHIVO_ROM);
+    registrar("ROM: streaming %u KB from %s in background", (unsigned) (bytes_flujo / 1024),
+            desde_disc ? "disc" : HOST_ARCHIVO_ROM);
     return 1;
 }
 

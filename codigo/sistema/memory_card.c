@@ -75,7 +75,7 @@ static int resultado_llamar_mc(void)
         if (ms >= MS_ESPERA_ORDEN_MC) {
             /* libmc atiende una orden a la vez: si esta no vuelve, las siguientes tampoco. */
             mc_ok = 0;
-            registrar("memcard: la tarjeta no contesto en %d ms; se deja de usar", ms);
+            registrar("memcard: card did not respond in %d ms; disabling", ms);
             return -1;
         }
         DelayThread(1000);
@@ -178,7 +178,7 @@ static int escribir_archivos_icono(void)
     memcpy(icono.lightDir, dir_luz, sizeof(dir_luz));
     memcpy(icono.lightCol, col_luz, sizeof(col_luz));
     memcpy(icono.lightAmbient, ambiente, sizeof(ambiente));
-    titulo_sjis((u8 *) icono.title, "SMK64 PS2Partida", 16);
+    titulo_sjis((u8 *) icono.title, "MK64 PS2Save", 16);
     strcpy((char *) icono.view, "SMK64.ICO");
     strcpy((char *) icono.copy, "SMK64.ICO");
     strcpy((char *) icono.del, "SMK64.ICO");
@@ -231,7 +231,7 @@ void cargar_partida(void)
     int tiene_a, tiene_b, primer;
 
     if (!mc_ok || !listo_tarjeta_mc()) {
-        registrar("memcard: sin tarjeta en la ranura 1; la partida no se guardara hasta insertarla");
+        registrar("memcard: no card in slot 1; progress will not save until inserted");
         return;
     }
     tiene_a = leer_cabecera(ARCHIVO_A_GUARDADO, &generar_a);
@@ -247,15 +247,15 @@ void cargar_partida(void)
         ranura_siguiente = 0;
         archivos_legacy = 1;
         if (publish(&copia_escritura)) {
-            registrar("memcard: partida de un build anterior (generacion %u)", (unsigned) copia_escritura.generacion);
+            registrar("memcard: save from older build (generation %u)", (unsigned) copia_escritura.generacion);
         }
         return;
     } else {
-        registrar("memcard: sin partida guardada (se crea al guardar)");
+        registrar("memcard: no save data found (will create on save)");
         return;
     }
     if (publish(&copia_escritura)) {
-        registrar("memcard: partida cargada (copia %c, generacion %u)", ranura_siguiente ? 'A' : 'B',
+        registrar("memcard: save loaded (copy %c, generation %u)", ranura_siguiente ? 'A' : 'B',
                 (unsigned) copia_escritura.generacion);
     }
 }
@@ -280,9 +280,9 @@ void esperar_cargado_memcard_ps2(void)
         EI();
     }
     if (estado_carga == CARGA_ABANDONED && ms > 0) {
-        registrar("memcard: la tarjeta no contesto en %d ms; se sigue sin la partida y sin guardar", ms);
+        registrar("memcard: card did not respond in %d ms; continuing without save", ms);
     } else if (ms > 0) {
-        registrar("memcard: el juego espero la lectura %d ms", ms);
+        registrar("memcard: game waited %d ms for read", ms);
     }
 }
 
@@ -302,7 +302,7 @@ static int guardar_ahora(void)
     r = resultado_llamar_mc();
     if (r == 0) { /* directorio nuevo: primera vez en esta tarjeta */
         if (escribir_archivos_icono() != 0) {
-            registrar("memcard: no se pudo escribir el icono");
+            registrar("memcard: failed to write icon");
         }
     } else if (r != -4) {
         return -2;
@@ -346,7 +346,7 @@ static void guardar_hilo(void *parametro)
     if (intr) {
         EI();
     }
-    registrar("memcard: lectura en segundo plano %u ms", (unsigned) ((ciclos_ps2() - t0) / 294912));
+    registrar("memcard: background read %u ms", (unsigned) ((ciclos_ps2() - t0) / 294912));
     ChangeThreadPriority(GetThreadId(), PRIORIDAD_HILO_GUARDADO);
 
     for (;;) {
@@ -369,9 +369,9 @@ static void guardar_hilo(void *parametro)
         }
         r = guardar_ahora();
         if (r == 0) {
-            registrar("memcard: partida guardada (generacion %u)", (unsigned) generar);
+            registrar("memcard: save written (generation %u)", (unsigned) generar);
         } else {
-            registrar("memcard: no se pudo guardar (%d); se reintentara", r);
+            registrar("memcard: save failed (%d); will retry", r);
             marcar_partida_modificada_sin_aviso();
         }
     }
@@ -396,7 +396,7 @@ void inicializar_memory_card(void)
     /* SIO2MAN (o XSIO2MAN) ya lo cargo inicializar_mandos_ps2(); MCMAN tiene que ser de la misma familia. */
     if (!cargar_modulo_iop(x ? "rom0:XMCMAN" : "rom0:MCMAN") || !cargar_modulo_iop(x ? "rom0:XMCSERV" : "rom0:MCSERV") ||
         (devuelto = mcInit(x ? MC_TYPE_XMC : MC_TYPE_MC)) < 0) {
-        registrar("memcard: no se pudo iniciar libmc; se juega sin guardar");
+        registrar("memcard: failed to init libmc; playing without saves");
     } else {
         mc_ok = 1;
     }
@@ -420,6 +420,6 @@ void inicializar_memory_card(void)
         StartThread(tid, NULL);
     } else {
         estado_carga = HECHO_CARGA; /* sin hilo no hay lectura: imagen vacia */
-        registrar("memcard: no se pudo crear el hilo de guardado");
+        registrar("memcard: failed to create save thread");
     }
 }
