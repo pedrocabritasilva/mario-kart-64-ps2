@@ -107,6 +107,7 @@ static volatile int pending_video_mode = -1;
 static const struct VideoMode *video_mode = &video_modes[GS_VIDEO_MODE];
 int gs_width, gs_height;
 int ps2_scanline_alpha = 0;
+static int ps2_drawing_scanlines = 0;
 float gs_scale_x, gs_scale_y;
 static int screen_tex_th; /* log2 of the texture height that covers the framebuffer (TEX0.TH) */
 static int z_shift;       /* XYZ2 Z is 24-bit; the hires Z-buffer is 16-bit */
@@ -1063,7 +1064,7 @@ void gs_finish_packet(int black)
         st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
         gs_apply_state(&st);
         memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
-        for (y = 0; y < GS_HEIGHT; y += 2) { a.y = (float) y + 0.5f; b.y = a.y + 1.0f; gs_sprite(&a, &b); }
+        ps2_drawing_scanlines = 1; for (y = 1; y < GS_HEIGHT; y += 2) { a.y = (float) y; b.y = (float) (y + 1); gs_sprite(&a, &b); } ps2_drawing_scanlines = 0;
         flush_prims();
     }
     if (black) {
@@ -1346,7 +1347,7 @@ static inline void emit_vertex(const GsVertex *v)
     /* Signed */
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) y &= ~0x1Fu;
+    if (!ps2_drawing_scanlines && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280)) y &= ~0x1Fu;
 
     if (prim_regs == 3) {
         cur->f[0] = v->s;
@@ -1372,7 +1373,7 @@ void gs_pack_vertex(const GsVertex *v, u128 out[3])
     Qword *q = (Qword *) out;
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) y &= ~0x1Fu;
+    if (!ps2_drawing_scanlines && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280)) y &= ~0x1Fu;
 
     q[0].f[0] = v->s;
     q[0].f[1] = v->t;
