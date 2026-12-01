@@ -389,7 +389,7 @@ $(BUILD)/%.mio0.o: $(BUILD)/%.mio0.s
 
 $(BUILD)/sound/bancos_instrumentos.le.bin $(BUILD)/sound/muestras_audio.le.bin &: \
         assets/sound/bancos_instrumentos.bin assets/sound/muestras_audio.bin tools/invertir_audio.py
-	@mkdir -p $(BUILD)/sonido
+	@mkdir -p $(BUILD)/sound
 	$(V)$(PYTHON) tools/invertir_audio.py assets/sound/bancos_instrumentos.bin assets/sound/muestras_audio.bin \
 	    $(BUILD)/sound/bancos_instrumentos.le.bin $(BUILD)/sound/muestras_audio.le.bin
 
