@@ -2,7 +2,7 @@
 
 #ifndef NON_MATCHING
 SIN_USO f32 funcion_802B79F0(f32 parametro0, f32 parametro1) {
-    f64 halfpi;
+    f32 halfpi;
     f32 temporal_f0;
     SIN_USO f32 relleno;
     f32 temporal_f2;
@@ -44,7 +44,7 @@ SIN_USO f32 funcion_802B79F0(f32 parametro0, f32 parametro1) {
 #endif
 
 SIN_USO u16 funcion_802B7B50(f32 parametro0, f32 parametro1) {
-    return ((atan2f(parametro0, parametro1) * 32768.0f) / M_PI);
+    return ((atan2f(parametro0, parametro1) * 32768.0f) / 3.14159265f);
 }
 
 SIN_USO void funcion_802B7C18(f32 parametro0) {
@@ -67,7 +67,7 @@ f32 acos1f(f32 value) {
 }
 
 SIN_USO s16 funcion_802B7D28(f32 parametro0) {
-    return atan2f(sqrtf(1.0f - (f32) (parametro0 * parametro0)), parametro0) * 32768.0f / M_PI;
+    return atan2f(sqrtf(1.0f - (f32) (parametro0 * parametro0)), parametro0) * 32768.0f / 3.14159265f;
 }
 
 u16 aleatorio_u16(void) {
@@ -247,27 +247,27 @@ SIN_USO void funcion_802B8414(uintptr_t direccion, Mat4 parametro1, s16 parametr
 }
 
 SIN_USO void funcion_802B8614(Jugador* parametro0) {
-    SIN_USO f64 relleno[4];
-    f64 pos_x_esquina_1 = parametro0->ruedas[DERECHA_FRENTE].pos[0];
-    f64 pos_y_esquina_1 = parametro0->ruedas[DERECHA_FRENTE].altura_base;
-    f64 pos_z_esquina_1 = parametro0->ruedas[DERECHA_FRENTE].pos[2];
+    SIN_USO f32 relleno[4];
+    f32 pos_x_esquina_1 = parametro0->ruedas[DERECHA_FRENTE].pos[0];
+    f32 pos_y_esquina_1 = parametro0->ruedas[DERECHA_FRENTE].altura_base;
+    f32 pos_z_esquina_1 = parametro0->ruedas[DERECHA_FRENTE].pos[2];
 
-    f64 pos_x_esquina_0 = parametro0->ruedas[IZQUIERDA_FRENTE].pos[0];
-    f64 pos_y_esquina_0 = parametro0->ruedas[IZQUIERDA_FRENTE].altura_base;
-    f64 pos_z_esquina_0 = parametro0->ruedas[IZQUIERDA_FRENTE].pos[2];
+    f32 pos_x_esquina_0 = parametro0->ruedas[IZQUIERDA_FRENTE].pos[0];
+    f32 pos_y_esquina_0 = parametro0->ruedas[IZQUIERDA_FRENTE].altura_base;
+    f32 pos_z_esquina_0 = parametro0->ruedas[IZQUIERDA_FRENTE].pos[2];
 
-    f64 pos_x_esquina_3 = parametro0->ruedas[DERECHA_ATRAS].pos[0];
-    f64 pos_y_esquina_3 = parametro0->ruedas[DERECHA_ATRAS].altura_base;
-    f64 pos_z_esquina_3 = parametro0->ruedas[DERECHA_ATRAS].pos[2];
+    f32 pos_x_esquina_3 = parametro0->ruedas[DERECHA_ATRAS].pos[0];
+    f32 pos_y_esquina_3 = parametro0->ruedas[DERECHA_ATRAS].altura_base;
+    f32 pos_z_esquina_3 = parametro0->ruedas[DERECHA_ATRAS].pos[2];
 
-    f64 valor_x = (pos_y_esquina_0 - pos_y_esquina_1) * (pos_z_esquina_3 - pos_z_esquina_0) -
+    f32 valor_x = (pos_y_esquina_0 - pos_y_esquina_1) * (pos_z_esquina_3 - pos_z_esquina_0) -
                  (pos_z_esquina_0 - pos_z_esquina_1) * (pos_y_esquina_3 - pos_y_esquina_0);
-    f64 valor_y = (pos_z_esquina_0 - pos_z_esquina_1) * (pos_x_esquina_3 - pos_x_esquina_0) -
+    f32 valor_y = (pos_z_esquina_0 - pos_z_esquina_1) * (pos_x_esquina_3 - pos_x_esquina_0) -
                  (pos_x_esquina_0 - pos_x_esquina_1) * (pos_z_esquina_3 - pos_z_esquina_0);
-    f64 valor_z = (pos_x_esquina_0 - pos_x_esquina_1) * (pos_y_esquina_3 - pos_y_esquina_0) -
+    f32 valor_z = (pos_x_esquina_0 - pos_x_esquina_1) * (pos_y_esquina_3 - pos_y_esquina_0) -
                  (pos_y_esquina_0 - pos_y_esquina_1) * (pos_x_esquina_3 - pos_x_esquina_0);
 
-    f64 longitud = sqrtf((valor_x * valor_x) + (valor_y * valor_y) + (valor_z * valor_z));
+    f32 longitud = sqrtf((valor_x * valor_x) + (valor_y * valor_y) + (valor_z * valor_z));
 
     longitud = 0.0f;
 

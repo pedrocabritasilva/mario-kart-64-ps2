@@ -598,7 +598,7 @@ void calcular_matriz_orientacion(Mat3 dest, f32 eje_z, f32 eje_y_cos, f32 eje_x,
         mtx_rot_xz[1][1] = -1;
 
     } else {
-        a = (f32) - (360.0f - ((f32) (acos1f(eje_y_cos) * 180.0f) / M_PI));
+        a = (f32) - (360.0f - ((f32) (acos1f(eje_y_cos) * 180.0f) / 3.14159265f));
         eje_normalizado_x = -eje_x / sqrtf((eje_z * eje_z) + (eje_x * eje_x));
         eje_normalizado_z = eje_z / sqrtf((eje_z * eje_z) + (eje_x * eje_x));
         calcular_matriz_rotacion(mtx_rot_xz, a, eje_normalizado_x, 0,
@@ -639,7 +639,7 @@ SIN_USO void funcion_802B68F8(Mat3 matriz, f32 parametro1, f32 parametro2, f32 p
         }
         matriz[1][1] = -1.0f;
     } else {
-        a = (f32) - (360.0f - ((f32) (acos1f(parametro2) * 180.0f) / M_PI));
+        a = (f32) - (360.0f - ((f32) (acos1f(parametro2) * 180.0f) / 3.14159265f));
         b = -parametro3 / sqrtf((parametro1 * parametro1) + (parametro3 * parametro3));
         c = 0;
         d = parametro1 / sqrtf((parametro1 * parametro1) + (parametro3 * parametro3));
