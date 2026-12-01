@@ -1,6 +1,6 @@
 # MK64PS2 Behaviour & Architecture Notes
 
-## GS VRAM Layout & Video Mode Switching (`codigo/graficos/sintetizador_gs.c`)
+## GS VRAM Layout & Video Mode Switching (`src/graficos/sintetizador_gs.c`)
 
 - **Total GS VRAM:** 4,096 KB (`0x000000` – `0x400000`).
 - **Fixed High-VRAM Partition (`0x280000+`):**

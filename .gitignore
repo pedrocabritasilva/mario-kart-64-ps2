@@ -1,6 +1,6 @@
 # Cache de Python
 __pycache__/
 build/
-compilaciones/
+releases/
 .DS_Store
 build

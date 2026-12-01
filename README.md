@@ -33,13 +33,13 @@ Probado en PCSX2 (con BIOS real) y en Play!. Todavía sin probar en una PS2 real
 ## Compilar
 
 ```bash
-. herramientas/entorno.sh
+. tools/entorno.sh
 make -j8
 make iso
 ```
 
 `make` deja `build/ps2/SLUS_999.99` y `build/ps2/SMK64ROM.BIN`. `make iso` deja
-`compilaciones/SLUS_999.99.SuperMarioKart64.iso`.
+`releases/SLUS_999.99.SuperMarioKart64.iso`.
 
 | Comando | Qué hace |
 |---|---|
@@ -54,9 +54,9 @@ make iso
 
 ## Ejecutar
 
-- **PCSX2**: abrir la ISO de `compilaciones/`.
+- **PCSX2**: abrir la ISO de `releases/`.
 - **OPL**: copiar la ISO a la carpeta `CD/` del USB, HDD o SMB. `make iso` deja
-  una copia con el nombre que espera OPL en `compilaciones/disco/OPL/CD/`.
+  una copia con el nombre que espera OPL en `releases/disco/OPL/CD/`.
   Lanzado desde OPL, el juego no reinicia el IOP (OPL ya lo dejó listo), lo que
   ahorra volver a montar el USB, el HDD o la red. A cambio no hay VMC, PADEMU ni
   IGR de OPL: la partida se guarda en la Memory Card física.
@@ -95,23 +95,23 @@ los trae, el juego carga SIO2MAN y PADMAN y funciona con dos mandos.
 
 | Carpeta | Contenido |
 |---|---|
-| `codigo/sistema/` | Arranque, bucle principal, hilos, retrazo, carga de la ROM, guardado, descompresión |
-| `codigo/sistema/libultra/` | Parte portable de libultra (conserva sus nombres originales) |
-| `codigo/graficos/` | Intérprete de listas de dibujo, memoria de texturas, combinador de color, salida al GS, dibujo de jugadores, objetos y pistas |
-| `codigo/audio/` | Motor de sonido del juego, microcódigo de audio en C y salida por audsrv |
-| `codigo/carrera/` | Lógica de carrera, física, colisiones, cámara, objetos, actores e IA |
-| `codigo/menus/`, `codigo/ceremonia/` | Menús; podio y créditos |
-| `codigo/entrada/` | Mandos |
-| `codigo/memoria/` | Pools, buffers y tablas |
-| `codigo/depuracion/` | Registro, guiones de prueba y panel de rendimiento (DEBUG/DEV) |
-| `codigo/datos/` | Tablas del juego y listas de recursos binarios (`.s`) |
-| `incluir/` | Cabeceras por área. `incluir/libultra/` es la API de la N64, sin traducir |
-| `recursos/pistas/` | Las 20 pistas: modelos, listas de dibujo, vértices y metadatos |
-| `recursos/texturas/` | Karts, personajes, Lakitu, objetos, menús, HUD y texturas de pistas |
-| `recursos/sonido/` | Bancos de instrumentos, muestras y la música (`musica/*.m64`) |
-| `recursos/comunes/`, `recursos/ceremonia/`, `recursos/logo_inicio/` | Bloques de datos que la ROM guarda comprimidos |
-| `compilacion/` | Scripts del enlazador |
-| `herramientas/` | Scripts del build (ROM, ISO, texturas, audio), compresor y pruebas |
+| `src/sistema/` | Arranque, bucle principal, hilos, retrazo, carga de la ROM, guardado, descompresión |
+| `src/sistema/libultra/` | Parte portable de libultra (conserva sus nombres originales) |
+| `src/graficos/` | Intérprete de listas de dibujo, memoria de texturas, combinador de color, salida al GS, dibujo de jugadores, objetos y pistas |
+| `src/audio/` | Motor de sonido del juego, microcódigo de audio en C y salida por audsrv |
+| `src/carrera/` | Lógica de carrera, física, colisiones, cámara, objetos, actores e IA |
+| `src/menus/`, `src/ceremonia/` | Menús; podio y créditos |
+| `src/entrada/` | Mandos |
+| `src/memoria/` | Pools, buffers y tablas |
+| `src/depuracion/` | Registro, guiones de prueba y panel de rendimiento (DEBUG/DEV) |
+| `src/datos/` | Tablas del juego y listas de recursos binarios (`.s`) |
+| `include/` | Cabeceras por área. `include/libultra/` es la API de la N64, sin traducir |
+| `assets/pistas/` | Las 20 pistas: modelos, listas de dibujo, vértices y metadatos |
+| `assets/texturas/` | Karts, personajes, Lakitu, objetos, menús, HUD y texturas de pistas |
+| `assets/sonido/` | Bancos de instrumentos, muestras y la música (`musica/*.m64`) |
+| `assets/comunes/`, `assets/ceremonia/`, `assets/logo_inicio/` | Bloques de datos que la ROM guarda comprimidos |
+| `config/` | Scripts del enlazador |
+| `tools/` | Scripts del build (ROM, ISO, texturas, audio), compresor y pruebas |
 
 El código se enlaza en RAM como en la N64. La "ROM" se arma aparte: cada bloque
 de datos se enlaza en su dirección segmentada, se comprime con MIO0 y se guarda
