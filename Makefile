@@ -212,14 +212,14 @@ all: elf
 
 elf: $(ELF)
 
-# ISO: assets/disco (SYSTEM.CNF) + ELF + ROM, empaquetado con mkisofs
+# ISO: assets/disc (SYSTEM.CNF) + ELF + ROM, empaquetado con mkisofs
 ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(shell git rev-parse --short HEAD)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
 ISO_NAME     := releases/$(ISO_BASE)
 ISO_STAGE    := $(OBJDIR)/iso
 ISO_OPL      := releases/disc/OPL/CD
 iso: $(ELF)
 	@echo "  ISO     $(ISO_NAME)"
-	$(V)rm -rf $(ISO_STAGE) && cp -r assets/disco $(ISO_STAGE)
+	$(V)rm -rf $(ISO_STAGE) && cp -r assets/disc $(ISO_STAGE)
 	$(V)cp $(OBJDIR)/SLUS_999.99 $(ISO_STAGE)/SLUS_999.99
 	$(if $(filter 1,$(ROM_STREAM)),$(V)cp $(OBJDIR)/MK64ROM.BIN $(ISO_STAGE)/MK64ROM.BIN)
 	$(V)mkdir -p $(ISO_OPL)
