@@ -23,7 +23,7 @@ NM      := $(PREFIX)nm
 STRIP   := $(PREFIX)strip
 PYTHON  ?= python3
 
-HERRAMIENTAS := build/herramientas
+HERRAMIENTAS := build/tools
 MIO0TOOL     := $(HERRAMIENTAS)/mio0
 DLPACKER     := $(HERRAMIENTAS)/empaquetador_listas
 
@@ -199,13 +199,13 @@ ROM_OBJS := $(addprefix $(BUILD)/,$(ROM_ASM:.s=.o) $(ROM_C:.c=.o)) \
                                   $(BUILD)/assets/pistas/$(p)/geografia.mio0.o)
 
 SWAP_STAMP := $(BUILD)/be/.stamp
-# Cambiar las opciones recompila el codigo
+# Cambiar las opciones recompila el src
 FLAGS_STAMP := $(OBJDIR)/.cflags_$(shell echo '$(CFLAGS)' | md5sum | cut -c1-12)
 ELF        := $(OBJDIR)/mk64.elf
 
 # --- Objetivos --------------------------------------------------------------------
 
-.PHONY: all elf iso clean herramientas test
+.PHONY: all elf iso clean tools test
 .NOTINTERMEDIATE:
 
 all: elf
@@ -226,7 +226,7 @@ iso: $(ELF)
 	$(V)mkisofs -quiet -o $(ISO_NAME) -iso-level 2 -V SMK64_PS2 $(ISO_STAGE)/
 	$(V)cp $(ISO_NAME) $(ISO_OPL)/$(ISO_BASE)
 
-herramientas: $(MIO0TOOL) $(DLPACKER)
+tools: $(MIO0TOOL) $(DLPACKER)
 
 clean:
 	rm -rf $(BUILD) $(HERRAMIENTAS)
@@ -256,10 +256,10 @@ $(DLPACKER): tools/empaquetador_listas.c
 
 # --- Texturas u16 con los bytes invertidos -------------------------------------------
 
-SWAP_SOURCES := $(shell find codigo recursos -name '*.c' 2>/dev/null)
+SWAP_SOURCES := $(shell find src assets -name '*.c' 2>/dev/null)
 $(SWAP_STAMP): tools/invertir_texturas.py $(SWAP_SOURCES)
 	@mkdir -p $(dir $@)
-	$(V)$(PYTHON) tools/invertir_texturas.py --stamp $@ $(BUILD)/be codigo recursos
+	$(V)$(PYTHON) tools/invertir_texturas.py --stamp $@ $(BUILD)/be src assets
 
 # --- Compilacion ----------------------------------------------------------------------
 
