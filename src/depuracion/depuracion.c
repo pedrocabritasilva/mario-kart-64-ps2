@@ -502,7 +502,7 @@ static u8 pila_exc[16 * 1024] __attribute__((aligned(16)));
 static void informe_excepcion(void)
 {
     char mens[ANCHO_REGISTRO];
-    u32 src = (s_exc[0] >> 2) & 0x1F;
+    u32 codigo = (s_exc[0] >> 2) & 0x1F;
 
     snprintf(mens, sizeof(mens), "excepcion %s (%u) en PC %08x dir %08x RA %08x SP %08x hilo %d",
              codigo < 16 ? nombres_causa[codigo] : "?", (unsigned) codigo, (unsigned) s_exc[1], (unsigned) s_exc[2],
