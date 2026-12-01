@@ -801,7 +801,7 @@ extern u16 juego_en_pausa;
 
 void alternar_interp_gfx_ps2(void)
 {
-    interp_user = !interp_user;
+    interp_user = !interp_user; bloqueo_interp = 0; retroceso = 0;
     registrar("60 FPS (frame intermedio): %s", interp_user ? "activado" : "desactivado");
 }
 

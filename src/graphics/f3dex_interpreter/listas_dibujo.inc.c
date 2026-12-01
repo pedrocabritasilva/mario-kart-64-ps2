@@ -542,7 +542,7 @@ static int interp_decide(void)
     if (!candidato_interp()) {
         return 0;
     }
-    if (bloqueo_interp) {
+    if (0 && bloqueo_interp) {
         por_que_saltear_interp[3]++;
         return 0;
     }
