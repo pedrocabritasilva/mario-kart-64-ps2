@@ -1,4 +1,4 @@
-#include <assets/datos_ceremonia.h>
+#include <assets/ceremony_data.h>
 
 Vtx ceremonia_datos_seg11_vtx_0[] = {
     {{{   203,   -400,      0}, 0, {     0,      0}, { 40,   0,   0, 255}}},

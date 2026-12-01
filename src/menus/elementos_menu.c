@@ -22,13 +22,13 @@
 #include "audio/externo.h"
 #include "graphics/dibujar_objetos.h"
 #include "racing/repeticiones.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "data/texturas.h"
 #include "system/matematicas.h"
 #include "game/datos_guardado.h"
 #include "ending/actores_podio.h"
 #include "graphics/cielo_y_pantalla_dividida.h"
-#include <assets/logo_inicio.h>
+#include <assets/startup_logo.h>
 #include "memory/buffers.h"
 #include "racing/logica_carrera.h"
 #include "ending/dibujar_podio.h"

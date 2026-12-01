@@ -9,7 +9,7 @@
 #include <game/estructuras_comunes.h>
 #include "memory/memoria_carrera.h"
 #include "racing/camara.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "graphics/dibujar_jugador.h"
 #include "racing/objetos_y_efectos.h"
 #include "menus/elementos_menu.h"

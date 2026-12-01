@@ -1,6 +1,6 @@
 #include <game/macros.h>
 #include <game/definiciones.h>
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 
 u16 tlut_comun_linea_meta_cartel[] = {
 	#include "assets/common/textures/tlut_linea_meta_cartel.rgba16.inc.c"

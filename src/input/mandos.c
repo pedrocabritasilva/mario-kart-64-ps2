@@ -31,6 +31,7 @@ static OSContPad s_rellenos[MAXCONTROLLERS];
 static int rellenos_inicializado;
 static int padman_ok;
 
+int smk64_pad_preset = 0;
 u8 __osContLastCmd;
 u8 __osMaxControllers = MAXCONTROLLERS;
 
@@ -61,20 +62,31 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
     s8 sx = 0;
     s8 sy = 0;
 
-    if (b & PAD_CROSS)    n |= A_BUTTON;
-    if (b & PAD_SQUARE)   n |= B_BUTTON;
-    if (estado_juego == 4) {
-        /* In-race: L1/L2 = Z (item), R1/R2 = R (hop/drift), decoupled from L_TRIG */
-        if (b & (PAD_L1 | PAD_L2)) n |= Z_TRIG;
-        if (b & (PAD_R1 | PAD_R2)) n |= R_TRIG;
+    if (estado_juego == 4 && smk64_pad_preset == 1) {
+        if (b & (PAD_R2 | PAD_CROSS))  n |= A_BUTTON;
+        if (b & (PAD_L2 | PAD_SQUARE)) n |= B_BUTTON;
+        if (b & (PAD_L1 | PAD_CIRCLE)) n |= Z_TRIG;
+        if (b & PAD_R1)                n |= R_TRIG;
+    } else if (estado_juego == 4 && smk64_pad_preset == 2) {
+        if (b & PAD_CROSS)             n |= A_BUTTON;
+        if (b & PAD_SQUARE)            n |= B_BUTTON;
+        if (b & (PAD_L2 | PAD_CIRCLE)) n |= Z_TRIG;
+        if (b & PAD_R1)                n |= R_TRIG;
+        if (b & PAD_L1)                n |= L_TRIG;
     } else {
-        /* Menus: L1/L2 = L button ([L] OPTION), R1 = R */
-        if (b & (PAD_L1 | PAD_L2)) n |= L_TRIG;
-        if (b & PAD_R1)            n |= R_TRIG;
+        if (b & PAD_CROSS)    n |= A_BUTTON;
+        if (b & PAD_SQUARE)   n |= B_BUTTON;
+        if (estado_juego == 4) {
+            if (b & (PAD_L1 | PAD_L2)) n |= Z_TRIG;
+            if (b & (PAD_R1 | PAD_R2)) n |= R_TRIG;
+        } else {
+            if (b & (PAD_L1 | PAD_L2)) n |= L_TRIG;
+            if (b & PAD_R1)            n |= R_TRIG;
+        }
     }
     if (b & PAD_START)    n |= START_BUTTON;
     if (b & PAD_TRIANGLE) n |= U_CBUTTONS;
-    if (b & PAD_CIRCLE)   n |= L_CBUTTONS;
+    if (b & PAD_CIRCLE && !(estado_juego == 4 && smk64_pad_preset != 0)) n |= L_CBUTTONS;
     if (b & PAD_UP)       n |= U_JPAD;
     if (b & PAD_DOWN)     n |= D_JPAD;
     if (b & PAD_LEFT)     n |= L_JPAD;

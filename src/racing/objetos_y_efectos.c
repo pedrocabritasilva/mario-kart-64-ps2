@@ -22,7 +22,7 @@
 #include "racing/efectos.h"
 #include <assets/vertices_800E8700.h>
 #include "graphics/cielo_y_pantalla_dividida.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "audio/externo.h"
 #include "game/objetos.h"
 #include "game/kart_bomba.h"

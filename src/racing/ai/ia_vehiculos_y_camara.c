@@ -24,7 +24,7 @@
 #include "racing/objetos_y_efectos.h"
 #include "game/kart_bomba.h"
 #include "assets/courses/todos_datos_pistas.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include <game/estructuras_comunes.h>
 #include "system/bucle_principal.h"
 #include "menus/menus.h"

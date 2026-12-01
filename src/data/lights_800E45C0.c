@@ -1,4 +1,4 @@
-#include <assets/luces_800E45C0.h>
+#include <assets/lights_800E45C0.h>
 
 /* Valores de la ROM (data_800E45C0 de la descompilacion). */
 

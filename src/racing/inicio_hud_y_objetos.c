@@ -13,7 +13,7 @@
 #include "game/objetos.h"
 #include "game/kart_bomba.h"
 #include "system/guardado.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include <game/sonidos.h>
 #include <game/decodificacion.h>
 #include "audio/externo.h"

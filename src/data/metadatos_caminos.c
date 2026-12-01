@@ -1,6 +1,6 @@
 #include "data/metadatos_caminos.h"
 #include "assets/courses/todos_datos_pistas.h"
-#include <assets/datos_ceremonia.h>
+#include <assets/ceremony_data.h>
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
 ComportamientoCPU* cpu_comportamiento_lut[] = {

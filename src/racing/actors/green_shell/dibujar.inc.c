@@ -1,7 +1,7 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/bucle_principal.h>
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 
 void renderizar_actor_caparazon_verde(Camara* camara, Mat4 matriz, struct ActorCaparazon* caparazon) {
     gDPLoadTLUT_pal256(display_list_cabeza++, tlut_comun_caparazon_verde);

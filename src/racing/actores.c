@@ -21,7 +21,7 @@
 #include "racing/efectos.h"
 #include "racing/colision.h"
 #include "audio/externo.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "assets/courses/todos_datos_pistas.h"
 #include "system/bucle_principal.h"
 #include "data/otras_texturas.h"

@@ -20,7 +20,7 @@
 #include "game/camino.h"
 #include "racing/control_jugador.h"
 #include "graphics/dibujar_objetos.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "graphics/cielo_y_pantalla_dividida.h"
 #include "draw_player/preparar_jugadores.inc.c"
 #include "draw_player/dibujar_kart_y_sombra.inc.c"

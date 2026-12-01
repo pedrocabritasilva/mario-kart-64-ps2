@@ -1,4 +1,4 @@
-#include <assets/logo_inicio.h>
+#include <assets/startup_logo.h>
 
 Vtx inicio_logo_seg6_vtx_0[] = {
     {{{   482,   -124,     50}, 0, {     0,      0}, {201, 151,   0, 255}}},
@@ -763,7 +763,7 @@ Vtx inicio_logo_seg6_vtx_2940[] = {
     {{{   910,     63,    -50}, 0, {     0,      0}, {  0, 120,   0, 255}}},
 };
 
-Gfx dl_logo_inicio[] = {
+Gfx dl_startup_logo[] = {
     gsSPVertex(inicio_logo_seg6_vtx_0, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -815,7 +815,7 @@ Gfx dl_logo_inicio[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl2[] = {
+Gfx startup_logo_dl2[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_6A0, 30, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -844,7 +844,7 @@ Gfx logo_inicio_dl2[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl3[] = {
+Gfx startup_logo_dl3[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_9E0, 30, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -904,7 +904,7 @@ Gfx logo_inicio_dl3[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl4[] = {
+Gfx startup_logo_dl4[] = {
     gsSPVertex(inicio_logo_seg6_vtx_1120, 30, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -933,7 +933,7 @@ Gfx logo_inicio_dl4[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl5[] = {
+Gfx startup_logo_dl5[] = {
     gsSPVertex(inicio_logo_seg6_vtx_1460, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -986,7 +986,7 @@ Gfx logo_inicio_dl5[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl6[] = {
+Gfx startup_logo_dl6[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_1B40, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -1038,7 +1038,7 @@ Gfx logo_inicio_dl6[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl7[] = {
+Gfx startup_logo_dl7[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_21C0, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -1067,7 +1067,7 @@ Gfx logo_inicio_dl7[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl8[] = {
+Gfx startup_logo_dl8[] = {
     gsSPVertex(inicio_logo_seg6_vtx_2540, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 1, 0, 0),
@@ -2324,7 +2324,7 @@ Vtx inicio_logo_seg_6_vtx_77A8[] = {
     {{{   520,    -74,    -50}, 0, {     0,      0}, {  0,   0,   0, 255}}},
 };
 
-Gfx logo_inicio_dl9[] = {
+Gfx startup_logo_dl9[] = {
     gsSPVertex(inicio_logo_seg6_vtx_3538, 32, 0),
     gsSP1Triangle(0, 1, 2, 0),
     gsSP1Triangle(0, 3, 1, 0),
@@ -2409,7 +2409,7 @@ Gfx logo_inicio_dl9[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl10[] = {
+Gfx startup_logo_dl10[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_3F48, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 6, 7, 0),
@@ -2438,7 +2438,7 @@ Gfx logo_inicio_dl10[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl11[] = {
+Gfx startup_logo_dl11[] = {
     gsSPVertex(inicio_logo_seg6_vtx_4438, 32, 0),
     gsSP1Triangle(0, 1, 2, 0),
     gsSP1Triangle(0, 2, 3, 0),
@@ -2486,7 +2486,7 @@ Gfx logo_inicio_dl11[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl12[] = {
+Gfx startup_logo_dl12[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_49C8, 24, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 6, 7, 0),
@@ -2497,7 +2497,7 @@ Gfx logo_inicio_dl12[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl13[] = {
+Gfx startup_logo_dl13[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_4B48, 24, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 5, 6, 7, 0),
@@ -2508,7 +2508,7 @@ Gfx logo_inicio_dl13[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl14[] = {
+Gfx startup_logo_dl14[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_4CC8, 32, 0),
     gsSP1Quadrangle(0, 3, 1, 2, 0),
     gsSP1Quadrangle(4, 5, 6, 7, 0),
@@ -2534,7 +2534,7 @@ Gfx logo_inicio_dl14[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl15[] = {
+Gfx startup_logo_dl15[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_50D8, 32, 0),
     gsSP1Triangle(0, 1, 2, 0),
     gsSP1Triangle(0, 2, 3, 0),
@@ -2582,7 +2582,7 @@ Gfx logo_inicio_dl15[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl16[] = {
+Gfx startup_logo_dl16[] = {
     gsSPVertex(inicio_logo_seg6_vtx_5668, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 0, 3, 5, 0),
@@ -2629,7 +2629,7 @@ Gfx logo_inicio_dl16[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl17[] = {
+Gfx startup_logo_dl17[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_5BE8, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Triangle(3, 4, 0, 0),
@@ -2679,7 +2679,7 @@ Gfx logo_inicio_dl17[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl18[] = {
+Gfx startup_logo_dl18[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_62F8, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Quadrangle(4, 0, 3, 5, 0),
@@ -2730,7 +2730,7 @@ Gfx logo_inicio_dl18[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl19[] = {
+Gfx startup_logo_dl19[] = {
     gsSPVertex(inicio_logo_seg_6_vtx_68F8, 32, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Triangle(0, 3, 4, 0),
@@ -2808,7 +2808,7 @@ Gfx logo_inicio_dl19[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx logo_inicio_dl20[] = {
+Gfx startup_logo_dl20[] = {
     gsSPVertex(inicio_logo_seg6_vtx_7008, 29, 0),
     gsSP1Quadrangle(0, 1, 2, 3, 0),
     gsSP1Triangle(4, 0, 3, 0),
@@ -2907,14 +2907,14 @@ Gfx textura_inicio_dl1[] = {
     gsSPTexture(0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_ON),
     gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
     gsDPSetCombineMode(G_CC_DECALRGB, G_CC_DECALRGB),
-    gsSPDisplayList(logo_inicio_dl8),
-    gsSPDisplayList(logo_inicio_dl7),
-    gsSPDisplayList(logo_inicio_dl6),
-    gsSPDisplayList(logo_inicio_dl5),
-    gsSPDisplayList(logo_inicio_dl4),
-    gsSPDisplayList(logo_inicio_dl3),
-    gsSPDisplayList(logo_inicio_dl2),
-    gsSPDisplayList(dl_logo_inicio),
+    gsSPDisplayList(startup_logo_dl8),
+    gsSPDisplayList(startup_logo_dl7),
+    gsSPDisplayList(startup_logo_dl6),
+    gsSPDisplayList(startup_logo_dl5),
+    gsSPDisplayList(startup_logo_dl4),
+    gsSPDisplayList(startup_logo_dl3),
+    gsSPDisplayList(startup_logo_dl2),
+    gsSPDisplayList(dl_startup_logo),
     gsDPPipeSync(),
     gsSPTexture(0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_OFF),
     gsSPClearGeometryMode(G_TEXTURE_GEN),
@@ -2933,18 +2933,18 @@ Gfx textura_inicio_dl2[] = {
     gsSPTexture(0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_ON),
     gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
     gsDPSetCombineMode(G_CC_DECALRGB, G_CC_DECALRGB),
-    gsSPDisplayList(logo_inicio_dl20),
-    gsSPDisplayList(logo_inicio_dl19),
-    gsSPDisplayList(logo_inicio_dl18),
-    gsSPDisplayList(logo_inicio_dl17),
-    gsSPDisplayList(logo_inicio_dl16),
-    gsSPDisplayList(logo_inicio_dl15),
-    gsSPDisplayList(logo_inicio_dl14),
-    gsSPDisplayList(logo_inicio_dl13),
-    gsSPDisplayList(logo_inicio_dl12),
-    gsSPDisplayList(logo_inicio_dl11),
-    gsSPDisplayList(logo_inicio_dl10),
-    gsSPDisplayList(logo_inicio_dl9),
+    gsSPDisplayList(startup_logo_dl20),
+    gsSPDisplayList(startup_logo_dl19),
+    gsSPDisplayList(startup_logo_dl18),
+    gsSPDisplayList(startup_logo_dl17),
+    gsSPDisplayList(startup_logo_dl16),
+    gsSPDisplayList(startup_logo_dl15),
+    gsSPDisplayList(startup_logo_dl14),
+    gsSPDisplayList(startup_logo_dl13),
+    gsSPDisplayList(startup_logo_dl12),
+    gsSPDisplayList(startup_logo_dl11),
+    gsSPDisplayList(startup_logo_dl10),
+    gsSPDisplayList(startup_logo_dl9),
     gsSPTexture(0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_OFF),
     gsSPClearGeometryMode(G_TEXTURE_GEN),
     gsSPEndDisplayList(),
@@ -2962,7 +2962,7 @@ Gfx textura_inicio_dl4[] = {
     gsDPLoadTextureBlock(mapa_reflejo_oro, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD),
     gsSPTexture(0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_ON),
     gsDPSetCombineLERP(0, 0, 0, TEXEL0, 0, 0, 0, ENVIRONMENT, 0, 0, 0, TEXEL0, 0, 0, 0, ENVIRONMENT),
-    gsSPDisplayList(logo_inicio_dl6),
-    gsSPDisplayList(logo_inicio_dl18),
+    gsSPDisplayList(startup_logo_dl6),
+    gsSPDisplayList(startup_logo_dl18),
     gsSPEndDisplayList(),
 };

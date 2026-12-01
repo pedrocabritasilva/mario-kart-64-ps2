@@ -1,6 +1,6 @@
 #include <PR/ultratypes.h>
 #include <PR/mbi.h>
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "game/desplazamientos_pista.h"
 #include "datos_pista.h"
 

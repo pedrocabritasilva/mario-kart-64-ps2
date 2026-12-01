@@ -18,7 +18,7 @@
 #include "racing/objetos_y_efectos.h"
 #include "racing/inicio_hud_y_objetos.h"
 #include "racing/utilidades_objetos.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "audio/externo.h"
 #include "game/sonidos.h"
 #include <racing/actores.h>
@@ -29,7 +29,7 @@
 #include "menus/elementos_menu.h"
 #include "ending/actores_podio.h"
 #include "assets/courses/todos_datos_pistas.h"
-#include <assets/datos_ceremonia.h>
+#include <assets/ceremony_data.h>
 #include "ending/ceremonia_y_creditos.h"
 #include "menus/menus.h"
 #include "data/otras_texturas.h"

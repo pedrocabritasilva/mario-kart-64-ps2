@@ -106,8 +106,8 @@ static int current_video_mode = GS_VIDEO_MODE;
 static volatile int pending_video_mode = -1;
 static const struct VideoMode *video_mode = &video_modes[GS_VIDEO_MODE];
 int gs_width, gs_height;
-int ps2_scanline_alpha = 0;
-static int ps2_drawing_scanlines = 0;
+int ps2_scanline_alpha = 0x20;
+int ps2_drawing_scanlines = 0;
 float gs_scale_x, gs_scale_y;
 static int screen_tex_th; /* log2 of the texture height that covers the framebuffer (TEX0.TH) */
 static int z_shift;       /* XYZ2 Z is 24-bit; the hires Z-buffer is 16-bit */

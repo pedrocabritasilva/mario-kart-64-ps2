@@ -24,9 +24,9 @@ def segments(b):
          ['%s/src/data/texturas.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b,
           '%s/src/data/segmento_datos_2.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, None),
         ('common_textures', '0x0D000000',
-         ['%s/assets/common/datos_comunes.mio0.o(.data)' % b], 0x10, None),
+         ['%s/assets/common/common_data.mio0.o(.data)' % b], 0x10, None),
         ('startupLogo', '0x06000000',
-         ['%s/assets/startup_logo/logo_inicio.mio0.o(.data)' % b], 0x10, None),
+         ['%s/assets/startup_logo/startup_logo.mio0.o(.data)' % b], 0x10, None),
         ('audio_banks', '0x0', ['%s/sound/bancos_instrumentos.o(.data)' % b], 0, None),
         ('sequences', '0x25FD00', ['%s/src/data/secuencias_musica.o(.data)' % b], 0x40, None),
         ('instrument_sets', '.', ['%s/src/data/conjuntos_instrumentos.o(.data)' % b], 0, None),
@@ -44,7 +44,7 @@ def segments(b):
          ['%s/src/data/karts/kart_%s.o(.data)' % (b, k) for k in KARTS] +
          ['%s/assets/courses/fantasmas_personal.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, '0x10'),
         ('ceremonyData', '0x0B000000',
-         ['%s/assets/ending/datos_ceremonia.mio0.o(.data)' % b], 0x10, None),
+         ['%s/assets/ending/ceremony_data.mio0.o(.data)' % b], 0x10, None),
     ]
     for c in COURSES:
         stream.append(('course_%s_dl_mio0' % c, '0x06000000',

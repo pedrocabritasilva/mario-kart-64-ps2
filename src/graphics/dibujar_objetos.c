@@ -12,7 +12,7 @@
 #include "game/objetos.h"
 #include "game/camino.h"
 #include "game/kart_bomba.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "graphics/dibujar_jugador.h"
 #include "racing/animacion.h"
 #include "racing/ia_vehiculos_y_camara.h"
@@ -26,7 +26,7 @@
 #include "menus/menus.h"
 #include "racing/utilidades_objetos.h"
 #include "racing/preparacion_carrera.h"
-#include <assets/luces_800E45C0.h>
+#include <assets/lights_800E45C0.h>
 #include "assets/courses/todos_datos_pistas.h"
 #include <game/vehiculos.h>
 #include "data/vertices_jugadores_y_listas.h"

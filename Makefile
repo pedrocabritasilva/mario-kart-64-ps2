@@ -124,7 +124,7 @@ JUEGO_SRC := \
   src/audio/efectos.c src/audio/reproductor_secuencias.c src/audio/externo.c \
   src/audio/puerto_eu.c src/audio/datos.c src/audio/ajustes_sesion.c \
   src/data/metadatos_caminos.c src/data/atributos_kart.c src/data/vertices_jugadores_y_listas.c \
-  src/data/luces_800E45C0.c src/data/vertices_800E8700.c \
+  src/data/lights_800E45C0.c src/data/vertices_800E8700.c \
   src/memory/pool_memoria.c src/memory/aleatorio.c src/memory/buffers.c \
   src/memory/buffer_salida_graficos.c src/memory/monton_audio.c src/memory/tablas_trigonometricas.c \
   src/racing/logica_carrera.c src/graphics/dibujar_pistas.c src/racing/actores.c \
@@ -185,16 +185,16 @@ ROM_ASM := $(addprefix src/data/karts/kart_,$(addsuffix .s,$(KARTS))) \
 ROM_C    := src/data/texturas.c src/data/segmento_datos_2.c assets/courses/fantasmas_personal.c \
             $(foreach p,$(PISTAS),assets/courses/$(p)/desplazamientos.c)
 
-MIO0_ELFS := $(BUILD)/assets/common/datos_comunes.elf \
-             $(BUILD)/assets/ending/datos_ceremonia.elf \
-             $(BUILD)/assets/startup_logo/logo_inicio.elf \
+MIO0_ELFS := $(BUILD)/assets/common/common_data.elf \
+             $(BUILD)/assets/ending/ceremony_data.elf \
+             $(BUILD)/assets/startup_logo/startup_logo.elf \
              $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/datos_pista.elf)
 
 ROM_OBJS := $(addprefix $(BUILD)/,$(ROM_ASM:.s=.o) $(ROM_C:.c=.o)) \
             $(BUILD)/sound/bancos_instrumentos.o $(BUILD)/sound/muestras_audio.o \
-            $(BUILD)/assets/common/datos_comunes.mio0.o \
-            $(BUILD)/assets/ending/datos_ceremonia.mio0.o \
-            $(BUILD)/assets/startup_logo/logo_inicio.mio0.o \
+            $(BUILD)/assets/common/common_data.mio0.o \
+            $(BUILD)/assets/ending/ceremony_data.mio0.o \
+            $(BUILD)/assets/startup_logo/startup_logo.mio0.o \
             $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/datos_pista.mio0.o \
                                   $(BUILD)/assets/courses/$(p)/geografia.mio0.o)
 
@@ -332,11 +332,11 @@ define SEG_ELF
 	$(V)$(LD) -e 0 -T config/segmento_datos.ld --section-start=.data=$(1) $(2) -o $@ $< --no-check-sections
 endef
 
-$(BUILD)/assets/common/datos_comunes.elf: $(BUILD)/assets/common/datos_comunes.data.o
+$(BUILD)/assets/common/common_data.elf: $(BUILD)/assets/common/common_data.data.o
 	$(call SEG_ELF,0x0D000000,)
-$(BUILD)/assets/ending/datos_ceremonia.elf: $(BUILD)/assets/ending/datos_ceremonia.data.o
+$(BUILD)/assets/ending/ceremony_data.elf: $(BUILD)/assets/ending/ceremony_data.data.o
 	$(call SEG_ELF,0x0B000000,)
-$(BUILD)/assets/startup_logo/logo_inicio.elf: $(BUILD)/assets/startup_logo/logo_inicio.data.o
+$(BUILD)/assets/startup_logo/startup_logo.elf: $(BUILD)/assets/startup_logo/startup_logo.data.o
 	$(call SEG_ELF,0x06000000,)
 
 $(BUILD)/assets/courses/%/texturas.linkonly.elf: $(BUILD)/assets/courses/%/texturas.linkonly.data.o
@@ -373,13 +373,13 @@ $(BUILD)/assets/courses/%/geografia.mio0.s: $(BUILD)/assets/courses/%/vertices.i
 $(BUILD)/assets/courses/%/datos_pista.mio0.s: $(BUILD)/assets/courses/%/datos_pista.mio0
 	$(V)printf '.section .data\n.balign 4\n.incbin "$<"\n' > $@
 
-$(BUILD)/assets/ending/datos_ceremonia.mio0.s: $(BUILD)/assets/ending/datos_ceremonia.mio0
-	$(V)printf '.include "macros.inc"\n.data\n.balign 4\nglabel datos_ceremonia\n.incbin "$<"\n.balign 16\nglabel fin_datos_ceremonia\n' > $@
+$(BUILD)/assets/ending/ceremony_data.mio0.s: $(BUILD)/assets/ending/ceremony_data.mio0
+	$(V)printf '.include "macros.inc"\n.data\n.balign 4\nglabel ceremony_data\n.incbin "$<"\n.balign 16\nglabel fin_ceremony_data\n' > $@
 
-$(BUILD)/assets/startup_logo/logo_inicio.mio0.s: $(BUILD)/assets/startup_logo/logo_inicio.mio0
-	$(V)printf '.include "macros.inc"\n.data\n.balign 4\nglabel logo_inicio\n.incbin "$<"\n.balign 16\nglabel fin_logo_inicio\n' > $@
+$(BUILD)/assets/startup_logo/startup_logo.mio0.s: $(BUILD)/assets/startup_logo/startup_logo.mio0
+	$(V)printf '.include "macros.inc"\n.data\n.balign 4\nglabel startup_logo\n.incbin "$<"\n.balign 16\nglabel fin_startup_logo\n' > $@
 
-$(BUILD)/assets/common/datos_comunes.mio0.s: $(BUILD)/assets/common/datos_comunes.mio0
+$(BUILD)/assets/common/common_data.mio0.s: $(BUILD)/assets/common/common_data.mio0
 	$(V)printf '.section .data\n.balign 4\n.incbin "$<"\n' > $@
 
 $(BUILD)/%.mio0.o: $(BUILD)/%.mio0.s

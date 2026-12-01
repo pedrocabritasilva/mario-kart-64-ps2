@@ -4,7 +4,7 @@
 #include "game/vehiculos.h"
 #include "camara.h"
 #include "game/camino.h"
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 
 struct actores_vigente {
      s32 desconocido0;

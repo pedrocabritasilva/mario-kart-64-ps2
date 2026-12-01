@@ -2,7 +2,7 @@
 #include <PR/ultratypes.h>
 #include <PR/gbi.h>
 #include "data/segmento_datos_2.h"
-#include <assets/logo_inicio.h>
+#include <assets/startup_logo.h>
 
 Gfx dato_02007650[] = {
     gsDPPipeSync(),

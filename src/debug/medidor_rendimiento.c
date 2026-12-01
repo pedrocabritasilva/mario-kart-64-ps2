@@ -222,10 +222,9 @@ static u32 porcentaje_hilo(const MuestrasCpu *ahora, const MuestrasCpu *antes, O
 static u32 color_fps(u32 fps_x_100)
 {
     /* Game logic runs at 30 Hz maximum */
-    if (fps_x_100 >= 2950) {
-        return TEXTO_VERDE;
-    }
-    return (fps_x_100 >= 2500) ? TEXTO_AMARILLO : TEXTO_ROJO;
+    extern int ps2_gfx_interp_activado(void); u32 tgt = ps2_gfx_interp_activado() ? 5800u : 2950u, warn = ps2_gfx_interp_activado() ? 5000u : 2500u;
+    if (fps_x_100 >= tgt) return TEXTO_VERDE;
+    return (fps_x_100 >= warn) ? TEXTO_AMARILLO : TEXTO_ROJO;
 }
 
 static void cerrar_ventana(u32 ahora, u32 vblank_ahora)

@@ -127,6 +127,7 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     if (lineas > TEXTO_LINEAS) {
         lineas = TEXTO_LINEAS;
     }
+    extern int ps2_drawing_scanlines; ps2_drawing_scanlines = 1;
     if (tex->pendiente_subir) {
         gs_upload_texture(tex->vram / 256, TEXTO_ANCHO_TEXTURA / 64, tex->pixeles, TEXTO_ANCHO_TEXTURA,
                           TEXTO_ALTO_TEXTURA);
@@ -149,9 +150,9 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     a.x = x - 4.0f;
     a.y = y - 2.0f;
     a.a = 0x80;
-    float sc = (GS_WIDTH < 640) ? 1.0f : ((GS_WIDTH >= 1280) ? 2.0f : 1.25f);
-    b.x = x + TEXTO_ANCHO_TEXTURA * sc + 4.0f;
-    b.y = y + alto * sc + 2.0f;
+    float sc_x = (GS_WIDTH < 640) ? 1.0f : ((GS_WIDTH >= 1280) ? 2.0f : 1.5f), sc_y = (GS_HEIGHT <= 240) ? 1.0f : 2.0f, bw = (lineas == 1) ? 62.0f : (float)TEXTO_ANCHO_TEXTURA;
+    b.x = x + bw * sc_x + 4.0f;
+    b.y = y + alto * sc_y + 2.0f;
     b.a = 0x80;
     gs_sprite(&a, &b);
 
@@ -171,11 +172,12 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     a.t = 0.0f;
     a.q = 1.0f;
     a.a = 0x80;
-    b.x = x + TEXTO_ANCHO_TEXTURA * sc;
-    b.y = y + alto * sc;
+    b.x = x + TEXTO_ANCHO_TEXTURA * sc_x;
+    b.y = y + alto * sc_y;
     b.s = 1.0f;
     b.t = alto / (float) (1 << TEXTO_ALTO_GS_LOG2);
     b.q = 1.0f;
     b.a = 0x80;
     gs_sprite(&a, &b);
+    ps2_drawing_scanlines = 0;
 }

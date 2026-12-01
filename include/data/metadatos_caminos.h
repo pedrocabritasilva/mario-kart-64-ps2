@@ -3,7 +3,7 @@
 
 #include "game/camino.h"
 #include <game/estructuras_comunes.h>
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "game/kart_bomba.h"
 
 extern PuntoCaminoPista camino_nulo;

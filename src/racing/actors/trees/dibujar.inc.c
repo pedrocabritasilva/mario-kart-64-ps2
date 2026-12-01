@@ -1,7 +1,7 @@
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/bucle_principal.h>
-#include <assets/datos_comunes.h>
+#include <assets/common_data.h>
 #include "assets/courses/todos_datos_pistas.h"
 
 void renderizar_arbol_actor_mario_raceway(Camara* camara, Mat4 parametro1, struct Actor* parametro2) {
