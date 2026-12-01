@@ -138,19 +138,19 @@ static void titulo_sjis(u8 *dst, const char *orig_, int cars_max)
         u16 codigo;
 
         if (c >= '0' && c <= '9') {
-            src = 0x824F + (c - '0');
+            codigo = 0x824F + (c - '0');
         } else if (c >= 'A' && c <= 'Z') {
-            src = 0x8260 + (c - 'A');
+            codigo = 0x8260 + (c - 'A');
         } else if (c >= 'a' && c <= 'z') {
-            src = 0x8281 + (c - 'a');
+            codigo = 0x8281 + (c - 'a');
         } else if (c == '-') {
-            src = 0x817C;
+            codigo = 0x817C;
         } else if (c == ':') {
-            src = 0x8146;
+            codigo = 0x8146;
         } else {
-            src = 0x8140;
+            codigo = 0x8140;
         }
-        dst[i * 2] = (u8) (src >> 8);
+        dst[i * 2] = (u8) (codigo >> 8);
         dst[i * 2 + 1] = (u8) codigo;
     }
 }
