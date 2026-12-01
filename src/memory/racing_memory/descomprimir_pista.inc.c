@@ -391,6 +391,9 @@ void* descomprimir_segmentos(u8* empezar, u8* end) {
     liberar_espacio = (u32*) siguiente_libre_memoria_direccion;
     mio0decode(fin_monton, (u8*) liberar_espacio);
     siguiente_libre_memoria_direccion += sp28;
+#ifdef TARGET_PS2
+    { extern void ps2_tmem_estatico_bloque(const void*, u32, int); ps2_tmem_estatico_bloque((void*) liberar_espacio, sp28, 0); }
+#endif
     return (void*) liberar_espacio;
 }
 

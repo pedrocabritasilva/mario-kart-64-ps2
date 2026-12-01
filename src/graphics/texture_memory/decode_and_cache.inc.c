@@ -1017,49 +1017,16 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
 
 static int preparar_bg_320x240(InfoTextura *salida) {
     const u16 *src;
-    u32 h, x, y, n_col = 0;
-    u16 pal16[256];
-    u8 *idx8 = (u8 *) bg320_buf;
+    u32 h;
     if (bg320_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_16b || s_timg.width != 320) return 0;
     src = (const u16 *) s_timg.addr;
     h = palabras_hash((const u32 *) src, (320 * 240) / 2, 0x320240u);
     if (h == 0) h = 1;
     if (h != bg320_hash) {
-        for (y = 0; y < 240 && n_col <= 256; y++) {
-            const u16 *row = src + y * 320;
-            for (x = 0; x < 320; x++) {
-                u16 c = row[x];
-                u32 k;
-                for (k = 0; k < n_col; k++) if (pal16[k] == c) break;
-                if (k == n_col) { if (n_col == 256) { n_col = 257; break; } pal16[n_col++] = c; }
-                idx8[y * 320 + x] = (u8) k;
-            }
-        }
-        if (n_col <= 256) {
-            memset(bg320_clut, 0, sizeof(bg320_clut));
-            for (x = 0; x < n_col; x++) {
-                u32 pos = (x & ~0x18u) | ((x & 0x08u) << 1) | ((x & 0x10u) >> 1);
-                bg320_clut[pos] = desde_rgba16(pal16[x]);
-            }
-            gs_upload_image(bg320_tbp, 5, GS_PSM_T8, 0, 0, idx8, 320, 240, 320 * 240);
-            gs_upload_image(bg320_tbp + 320, 1, GS_PSM_CT32, 0, 0, bg320_clut, 16, 16, 1024);
-            bg320_es_ci8 = 1;
-        } else {
-            for (y = 0; y < 240; y++) {
-                const u16 *row = src + y * 320;
-                u16 *dst = &bg320_buf[y * 320];
-                for (x = 0; x < 320; x++) {
-                    u16 c = row[x];
-                    u32 r = (c >> 11) & 0x1F, g = (c >> 6) & 0x1F, b = (c >> 1) & 0x1F, a = c & 1;
-                    dst[x] = (u16) ((a << 15) | (b << 10) | (g << 5) | r);
-                }
-            }
-            gs_upload_image(bg320_tbp, 5, GS_PSM_CT16S, 0, 0, bg320_buf, 320, 240, 320 * 240 * 2);
-            bg320_es_ci8 = 0;
-        }
+        gs_upload_image(bg320_tbp, 5, GS_PSM_CT16S, 0, 0, src, 320, 240, 320 * 240 * 2);
         bg320_hash = h;
     }
-    salida->tex0 = bg320_es_ci8 ? GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_T8, 9, 8, 1, 0, bg320_tbp + 320, GS_PSM_CT32, 0, 0, 1) : GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_CT16S, 9, 8, 1, 0, 0, 0, 0, 0, 0);
+    salida->tex0 = GS_SETREG_TEX0(bg320_tbp, 5, GS_PSM_CT16S, 9, 8, 1, 0, 0, 0, 0, 0, 0);
     salida->clamp = GS_SETREG_CLAMP(2, 2, 0, 319, 0, 239);
     salida->width = 320; salida->height = 240;
     salida->maceta_w = 512.0f; salida->maceta_h = 256.0f;
