@@ -492,5 +492,5 @@ void medidor_fin_frame(void)
 }
 
 int ps2_meter_get_mode(void) { return modo_panel; }
-void ps2_meter_invalidate_texture(void) { if (iniciado) { texto.pendiente_subir = 1; reiniciar_pendiente = 1; } }
+void ps2_meter_invalidate_texture(void) { if (iniciado) { texto.vram = gs_vram_meter(); texto.pendiente_subir = 1; reiniciar_pendiente = 1; } }
 void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == 0 && iniciado) { memset(texto.pixeles, 0, sizeof(texto.pixeles)); texto_limpiar(&texto); } else if (mode >= 1) reiniciar_pendiente = 1; }

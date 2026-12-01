@@ -150,7 +150,7 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     a.x = x - 4.0f;
     a.y = y - 2.0f;
     a.a = 0x80;
-    float sc_x = (GS_WIDTH < 640) ? 1.0f : ((GS_WIDTH >= 1280) ? 2.0f : 1.5f), sc_y = (GS_HEIGHT <= 240) ? 1.0f : 2.0f, bw = (lineas == 1) ? 62.0f : (float)TEXTO_ANCHO_TEXTURA;
+    float sc_x = (GS_WIDTH < 640) ? 1.0f : 2.0f, sc_y = (GS_HEIGHT <= 240) ? 1.0f : 2.0f, bw = (lineas == 1) ? 62.0f : (float)TEXTO_ANCHO_TEXTURA;
     b.x = x + bw * sc_x + 4.0f;
     b.y = y + alto * sc_y + 2.0f;
     b.a = 0x80;
