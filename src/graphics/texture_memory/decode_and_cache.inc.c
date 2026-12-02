@@ -145,6 +145,8 @@ static u32 atlas_tbp;   /* bloque de 256 bytes donde empieza */
 static u32 ci_tbp;      /* 0: sin reserva */
 static u32 bg320_tbp;   /* 0: sin reserva (160 KB: 320x240 CT16S o PSMT8+CLUT) */
 static u32 bg320_hash;  /* firma del fondo 320x240 actual */
+static u32 logo256_tbp;
+static u32 logo256_hash;
 static int bg320_es_ci8;
 static u32 bg320_buf[320 * 240] __attribute__((aligned(16)));
 static u32 bg320_clut[256] __attribute__((aligned(16)));
@@ -228,9 +230,17 @@ void tmem_empezar_frame(void)
             bg320_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
         }
+        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 112) {
+            logo256_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
+            logo256_hash = 0;
+        }
         if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 80) {
             bg320_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
+        }
+        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 112) {
+            logo256_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
+            logo256_hash = 0;
         }
         atlas_th = ilog2_ceil(renglones_atlas);
         anillo_y = anillo_c = 0;
@@ -1038,6 +1048,32 @@ static int preparar_bg_320x240(InfoTextura *salida) {
     salida->width = 320; salida->height = 240;
     salida->maceta_w = 512.0f; salida->maceta_h = 256.0f;
     salida->maceta_w_inv = 1.0f / 512.0f; salida->maceta_h_inv = 1.0f / 256.0f;
+    salida->origen_s = 0.0f; salida->origen_t = 0.0f;
+    salida->envoltura_s = 0; salida->envoltura_t = 0;
+    return 1;
+}
+
+static int preparar_logo_256x128(InfoTextura *salida) {
+    const u32 *src;
+    u32 h, i;
+    if (logo256_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_32b || s_timg.width != 256) return 0;
+    src = (const u32 *) s_timg.addr;
+    h = palabras_hash(src, 256 * 128, 0x256128u);
+    if (h == 0) h = 1;
+    if (h != logo256_hash) {
+        for (i = 0; i < 256 * 128; i++) {
+            u32 p = src[i];
+            u32 a = alpha_gs[p & 0xFFu];
+            bg320_buf[i] = ((p >> 24) & 0xFFu) | (((p >> 16) & 0xFFu) << 8) | (((p >> 8) & 0xFFu) << 16) | (a << 24);
+        }
+        gs_upload_image(logo256_tbp, 4, GS_PSM_CT32, 0, 0, bg320_buf, 256, 128, 256 * 128 * 4);
+        logo256_hash = h;
+    }
+    salida->tex0 = GS_SETREG_TEX0(logo256_tbp, 4, GS_PSM_CT32, 8, 7, 1, 0, 0, 0, 0, 0, 0);
+    salida->clamp = GS_SETREG_CLAMP(2, 2, 0, 255, 0, 127);
+    salida->width = 256; salida->height = 128;
+    salida->maceta_w = 256.0f; salida->maceta_h = 128.0f;
+    salida->maceta_w_inv = 1.0f / 256.0f; salida->maceta_h_inv = 1.0f / 128.0f;
     salida->origen_s = 0.0f; salida->origen_t = 0.0f;
     salida->envoltura_s = 0; salida->envoltura_t = 0;
     return 1;

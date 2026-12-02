@@ -468,18 +468,6 @@ Gfx* funcion_80097274(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2,
     if (parametro7 < parametro5) {
         return display_list_cabeza_2;
     }
-    if (parametro1 == 0 && parametro_b == 320 && parametro_c == 240 && parametro4 == 0 && parametro5 == 0 && parametro6 == 320 && parametro7 == 240 && parametro2 == 0x400 && parametro3 == 0x400) {
-        gDPSetTextureImage(display_list_cabeza_2++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, parametro_a);
-        gDPSetTile(display_list_cabeza_2++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 80, 0, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, 8, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, 9, G_TX_NOLOD);
-        gDPSetTileSize(display_list_cabeza_2++, G_TX_RENDERTILE, 0, 0, 319 << 2, 239 << 2);
-        gSPTextureRectangle(display_list_cabeza_2++, parametro8 * 4, parametro9 * 4, (parametro8 + 320) * 4, (parametro9 + 240) * 4, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
-        return display_list_cabeza_2;
-    }
-    if (parametro1 == 0 && parametro4 == 0 && parametro5 == 0 && parametro6 == (s32) parametro_b && parametro7 == (s32) parametro_c && parametro2 == 0x400 && parametro3 == 0x400 && parametro_b <= 256 && parametro_c <= 64 && (parametro_b & 7) == 0 && (parametro_b * parametro_c * 2) <= 4096) {
-        gDPLoadTextureBlock(display_list_cabeza_2++, parametro_a, G_IM_FMT_RGBA, G_IM_SIZ_16b, parametro_b, parametro_c, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, sp68, 6, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, parametro8 * 4, parametro9 * 4, (parametro8 + (s32) parametro_b) * 4, (parametro9 + (s32) parametro_c) * 4, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
-        return display_list_cabeza_2;
-    }
     sp7_c = parametro8;
     for (variable_s3 = parametro5; variable_s3 < (u32) parametro7; variable_s3 += temporal_lo) {
         if ((u32) parametro7 < temporal_lo + variable_s3) {

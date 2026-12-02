@@ -820,6 +820,14 @@ void renderizar_textura_tile_rgba32_bloque(s16 x, s16 y, u8* textura, u32 ancho,
     textura_copia = textura;
     gSPDisplayList(display_list_cabeza++, dato_0D007EF8);
     gDPSetRenderMode(display_list_cabeza++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    if (ancho == 256 && altura == 128) {
+        gDPSetTextureImage(display_list_cabeza++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 256, textura);
+        gDPSetTile(display_list_cabeza++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 64, 0, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, 7, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, 8, G_TX_NOLOD);
+        gDPSetTileSize(display_list_cabeza++, G_TX_RENDERTILE, 0, 0, 255 << 2, 127 << 2);
+        renderizar_envoltura_rectangulo_textura(centro_x, centro_y, 256, 128, 1);
+        gSPDisplayList(display_list_cabeza++, dato_0D007EB8);
+        return;
+    }
     tamanio_tex = ancho * altura * 4;
     bloques_textura_num = tamanio_tex / 4096;
     if (tamanio_tex % 4096) {

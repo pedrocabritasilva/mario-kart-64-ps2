@@ -21,6 +21,9 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
     if (decrementar_w == 320 && decrementar_h == 240 && preparar_bg_320x240(salida)) {
         return 1;
     }
+    if (decrementar_w == 256 && decrementar_h == 128 && preparar_logo_256x128(salida)) {
+        return 1;
+    }
     if (decrementar_w * decrementar_h > MAX_DECODIFICACION) {
         return 0;
     }

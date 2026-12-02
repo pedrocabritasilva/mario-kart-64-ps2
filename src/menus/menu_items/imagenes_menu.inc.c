@@ -693,6 +693,9 @@ void convertir_img_a_escala_grises(s32 parametro0, u32 parametro1) {
 }
 
 void ajustar_color_img(s32 parametro0, s32 parametro1, s32 parametro2, s32 parametro3, s32 parametro4) {
+#ifdef TARGET_PS2
+    { extern void escribir_ram_tmem_ps2(const void*, u32); escribir_ram_tmem_ps2(&buffer_textura_menu[mapa_textura_menu[parametro0].offset], (u32) parametro1 * 2u); }
+#endif
     s32 rojo;
     s32 verde;
     s32 azul;
