@@ -273,6 +273,11 @@ Gfx* funcion_800963F0(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2,
     }
     parametro2 /= parametro4;
     parametro3 /= parametro5;
+    if (parametro1 == 0 && parametro6 == 0 && parametro7 == 0 && parametro8 == (s32) parametro_d && parametro9 == (s32) parametro_e && parametro_d <= 256 && parametro_e <= 64 && (parametro_d & 7) == 0 && (parametro_d * parametro_e * 2) <= 4096) {
+        gDPLoadTextureBlock(display_list_cabeza_2++, parametro_c, G_IM_FMT_RGBA, G_IM_SIZ_16b, parametro_d, parametro_e, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, sp68, 6, G_TX_NOLOD, G_TX_NOLOD);
+        gSPTextureRectangle(display_list_cabeza_2++, parametro_a * 4, parametro_b * 4, (parametro_a + (s32)(parametro_d * parametro4)) * 4, (parametro_b + (s32)(parametro_e * parametro5)) * 4, G_TX_RENDERTILE, 0, 0, parametro2, parametro3);
+        return display_list_cabeza_2;
+    }
 
     sp7_c = parametro_a;
     for (variable_s3 = parametro7; variable_s3 < (u32) parametro9; variable_s3 += temporal_lo) {
@@ -788,6 +793,9 @@ static u32 menu_textura_buffer_tamanio;
 static void fijar_buffer_textura_menu(u16* buffer, u32 size) {
     buffer_textura_menu = buffer;
     menu_textura_buffer_tamanio = size;
+#ifdef TARGET_PS2
+    { extern void ps2_tmem_estatico_bloque(const void*, u32, int); ps2_tmem_estatico_bloque((void*) buffer, size, 0); }
+#endif
 }
 
 static s32 cabe_textura_menu(TexturaMenu* direccion_tex) {
