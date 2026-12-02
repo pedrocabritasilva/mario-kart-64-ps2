@@ -216,13 +216,7 @@ void tmem_empezar_frame(void)
 
         atlas_tbp = base / 256;
         renglones_atlas = renglones > ATLAS_MAX_H ? ATLAS_MAX_H : renglones;
-        if (renglones_atlas >= 256) {
-            renglones_atlas -= 96;
-            bg320_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
-            bg320_hash = 0;
-        }
 #ifndef SMK64_SIN_CLUT
-        /* Texturas con paleta nativas (ver preparar_ci) */
         if (renglones >= renglones_atlas + RENGLONES_POOL_CI) {
             ci_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
         } else if (renglones_atlas >= 256 + RENGLONES_POOL_CI) {
@@ -230,6 +224,14 @@ void tmem_empezar_frame(void)
             ci_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
         }
 #endif
+        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 80) {
+            bg320_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
+            bg320_hash = 0;
+        }
+        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 80) {
+            bg320_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
+            bg320_hash = 0;
+        }
         atlas_th = ilog2_ceil(renglones_atlas);
         anillo_y = anillo_c = 0;
         registrar("texturas: atlas %ux%u en %x", (unsigned) ATLAS_W, (unsigned) renglones_atlas, (unsigned) base);
