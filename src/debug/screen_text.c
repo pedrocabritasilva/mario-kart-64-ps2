@@ -149,11 +149,11 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     gs_apply_state(&estado);
     a.x = x - 4.0f;
     a.y = y - 2.0f;
-    a.r = a.g = a.b = a.a = 0x80;
+    a.r = a.g = a.b = 0x26; a.a = 0x80;
     float sc_x = (GS_WIDTH < 640) ? 1.0f : 2.0f, sc_y = (GS_HEIGHT <= 240) ? 1.0f : 2.0f, bw = (lineas == 1) ? 62.0f : (float)TEXTO_ANCHO_TEXTURA;
     b.x = x + bw * sc_x + 4.0f;
     b.y = y + alto * sc_y + 2.0f;
-    b.r = b.g = b.b = b.a = 0x80;
+    b.r = b.g = b.b = 0x26; b.a = 0x80;
     gs_sprite(&a, &b);
 
     /* Text: transparent texels fail alpha test */
@@ -177,7 +177,7 @@ void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas)
     b.s = 1.0f;
     b.t = alto / (float) (1 << TEXTO_ALTO_GS_LOG2);
     b.q = 1.0f;
-    b.r = b.g = b.b = b.a = 0x80;
+    b.r = b.g = b.b = 0x26; b.a = 0x80;
     gs_sprite(&a, &b);
     ps2_drawing_scanlines = 0;
 }

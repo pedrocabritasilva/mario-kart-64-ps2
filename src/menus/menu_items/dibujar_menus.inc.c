@@ -58,7 +58,7 @@ void renderizar_menus(MenuItem* parametro0) {
                 break;
             case MENU_ITEM_IU_INICIO_FONDO:
                 display_list_cabeza = renderizar_texturas_menu(
-                    display_list_cabeza, fondo_texturas_menu[tiene_modo_extra_desbloqueado()], parametro0->column, parametro0->row);
+                    display_list_cabeza, fondo_texturas_menu[ps2_get_start_screen_mode()], parametro0->column, parametro0->row);
                 break;
             case MENU_ITEM_IU_LOGO_Y_COPYRIGHT:
                 renderizar_logo_juego((parametro0->column + 0xA0), (parametro0->row + 0x47));
@@ -119,7 +119,7 @@ void renderizar_menus(MenuItem* parametro0) {
             case MENU_PRINCIPAL_FONDO:
             case FONDO_SELECCION_PERSONAJE:
             case FONDO_SELECCION_CIRCUITO:
-                display_list_cabeza = funcion_8009BC9C(display_list_cabeza, fondo_texturas_menu[tiene_modo_extra_desbloqueado()],
+                display_list_cabeza = funcion_8009BC9C(display_list_cabeza, fondo_texturas_menu[ps2_get_start_screen_mode()],
                                                  parametro0->column, parametro0->row, 3, 0);
                 break;
             case MENU_ITEM_IU_JUEGO_SELECCION:

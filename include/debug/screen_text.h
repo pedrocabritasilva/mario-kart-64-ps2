@@ -16,7 +16,7 @@
 #define TEXTO_BLANCO   0x80FFFFFFu
 #define TEXTO_VERDE    0x8040FF40u
 #define TEXTO_AMARILLO 0x8000E0FFu
-#define TEXTO_ROJO     0x804040FFu
+#define TEXTO_ROJO     0x80004080u
 
 typedef struct {
     u32 pixeles[TEXTO_ANCHO_TEXTURA * TEXTO_ALTO_TEXTURA] __attribute__((aligned(16)));

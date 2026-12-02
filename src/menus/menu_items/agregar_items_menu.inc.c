@@ -220,7 +220,7 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
             cargar_img_menu(dato_0200184C);
             break;
         case MENU_ITEM_IU_INICIO_FONDO:
-            cargar_menu_img_comp_tipo(fondo_texturas_menu[tiene_modo_extra_desbloqueado()], CARGA_MENU_IMG_TKMK00_UNA_VEZ);
+            cargar_menu_img_comp_tipo(fondo_texturas_menu[ps2_get_start_screen_mode()], CARGA_MENU_IMG_TKMK00_UNA_VEZ);
             break;
         case MENU_ITEM_IU_LOGO_Y_COPYRIGHT:
             cargar_mario_kart_64_logo();
@@ -233,7 +233,7 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
         case MENU_PRINCIPAL_FONDO:
         case FONDO_SELECCION_PERSONAJE:
         case FONDO_SELECCION_CIRCUITO:
-            cargar_menu_img_comp_tipo(fondo_texturas_menu[tiene_modo_extra_desbloqueado()], CARGA_MENU_IMG_TKMK00_UNA_VEZ);
+            cargar_menu_img_comp_tipo(fondo_texturas_menu[ps2_get_start_screen_mode()], CARGA_MENU_IMG_TKMK00_UNA_VEZ);
             cargar_menu_img_comp_tipo(dato_02004B74, CARGA_MENU_IMG_TKMK00_UNA_VEZ);
             convertir_img_a_escala_grises(0, 0x00000019);
             ajustar_color_img(0, ANCHO_PANTALLA * ALTURA_PANTALLA, color_fondo[type - MENU_PRINCIPAL_FONDO].rojo,
