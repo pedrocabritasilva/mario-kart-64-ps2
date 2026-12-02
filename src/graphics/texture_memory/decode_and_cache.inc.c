@@ -205,14 +205,12 @@ static u32 edad_franja(u32 c0, u32 cols, u32 y, u32 h)
 
 static void tmem_invalidar_vram(void);
 
-void ps2_tmem_rebuild_atlas(void) { tmem_invalidar_vram(); renglones_atlas = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; }
+void ps2_tmem_rebuild_atlas(void) { extern void gs_invalidate_state(void); extern void reiniciar_pantallas_gigantes(void); extern void ps2_interp_reset_estado(void); tmem_invalidar_vram(); renglones_atlas = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; gs_invalidate_state(); reiniciar_pantallas_gigantes(); ps2_interp_reset_estado(); }
 
 void tmem_empezar_frame(void)
 {
     if (gs_take_lost_uploads()) {
-        tmem_invalidar_vram();
-        renglones_atlas = 0;
-        ci_tbp = 0;
+        ps2_tmem_rebuild_atlas();
     }
     if (renglones_atlas == 0) {
         u32 base = gs_vram_texture_start();

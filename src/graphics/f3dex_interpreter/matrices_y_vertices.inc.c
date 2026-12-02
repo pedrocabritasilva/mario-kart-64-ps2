@@ -757,6 +757,8 @@ static u32 comprobar_estado(int tile, int es_rect)
            ((u32) St.tijera[2] << 16) ^ ((u32) St.tijera[3] << 22) ^ (u32) St.proporcion_recorte;
 }
 
+void ps2_interp_reset_estado(void) { St.sucio_estado = 1; rec_n_estado = 0; ok_rec_estado = 0; }
+
 static void construir_estado(int tile, int es_rect)
 {
     EMPEZAR_PROF(ESTADO_PROF);

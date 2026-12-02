@@ -1277,6 +1277,8 @@ void gs_emit_captured_uploads(void)
     state_valid = 0;
 }
 
+void gs_invalidate_state(void) { state_valid = 0; }
+
 void gs_apply_state(const GsState *st)
 {
     Qword *tag;
