@@ -205,6 +205,8 @@ static u32 edad_franja(u32 c0, u32 cols, u32 y, u32 h)
 
 static void tmem_invalidar_vram(void);
 
+void ps2_tmem_rebuild_atlas(void) { tmem_invalidar_vram(); renglones_atlas = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; }
+
 void tmem_empezar_frame(void)
 {
     if (gs_take_lost_uploads()) {

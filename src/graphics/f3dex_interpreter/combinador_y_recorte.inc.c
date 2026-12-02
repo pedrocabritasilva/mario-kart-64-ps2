@@ -779,7 +779,7 @@ static int interp_abort;
 static u8 bits_descarte[MAX_DESCARTE / 8];
 static int cantidad_descarte, pos_descarte, desborde_descarte;
 
-static int interp_user = 1;         /* R3 lo activa/desactiva */
+static int interp_user = 0;         /* R3 lo activa/desactiva */
 static u32 serie_tarea;
 static int ultimo_usado_interp;         /* la tarea anterior mostro un intermedio */
 static u32 ultimo_vblank_tarea, ultimo_periodo;

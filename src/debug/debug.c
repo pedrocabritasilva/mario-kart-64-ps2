@@ -356,7 +356,7 @@ static void mostrar_pantalla(const char *titulo)
     {
         extern char smk64_boot_elf[];
         int sec;
-        for (sec = 10; sec > 0; sec--) {
+        for (sec = 15; sec > 0; sec--) {
             snprintf(line, sizeof(line), " Auto-restarting in %ds...", sec);
             scr_setXY(0, RENGLONES_PANTALLA - 1);
             scr_printf("%-78s", line);
