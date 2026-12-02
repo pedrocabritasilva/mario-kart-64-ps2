@@ -580,7 +580,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
                 (unsigned) St.om_l, (unsigned) St.combinacion0, (unsigned) St.combinacion1);
     }
 #endif
-    construir_estado(tile, 1);
+    if (St.sucio_estado || St.tex_tile != tile) construir_estado(tile, 1);
     if (!St.valido_tex && prim_texturizado) {
         return;
     }

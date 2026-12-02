@@ -787,7 +787,7 @@ static void construir_estado(int tile, int es_rect)
                frame ended on (the HUD's orthographic one) and draws the 3D stretched */
             ws_update();
             gs_apply_state(&St.gs);
-            St.sucio_estado = es_rect;
+            St.sucio_estado = 0;
             if (r->inc_cc && ++gen_cc == 0) {
                 gen_cc = 1;
             }
@@ -1037,7 +1037,7 @@ static void construir_impl_estado(int tile, int es_rect)
     EMPEZAR_PX();
     gs_apply_state(st);
     FIN_PX(3);
-    St.sucio_estado = es_rect;
+    St.sucio_estado = 0;
     EMPEZAR_PX();
     actualizar_generaciones_vertice(es_rect);
     FIN_PX(4);
