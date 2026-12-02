@@ -24,6 +24,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         interp_feedback(ultimo_periodo);
         ultimo_vblank_tarea = vb;
     }
+    { extern s32 estado_juego; extern int ps2_frameskip_should_skip(u32); if (!negro && !ps2_video_menu_is_open() && estado_juego == 4 && ps2_frameskip_should_skip(ultimo_periodo)) { alimentar_perro_guardian(); return; } }
     s_disp = gs_displayed_buffer();
     { extern s32 estado_juego; candidato = (ps2_video_menu_is_open() || estado_juego != 4) ? 0 : candidato_interp(); }
     interp_planned = interp_decide();

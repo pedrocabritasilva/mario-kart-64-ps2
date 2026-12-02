@@ -106,7 +106,7 @@ LDFLAGS += $(foreach f,$(SOFTDOUBLE_RAPIDO),-Wl,--wrap=$(f))
 ifneq ($(findstring SMK64_PROF,$(EXTRA_DEFINES)),)
   LDFLAGS += -Wl,--wrap=memcpy -Wl,--wrap=memset -Wl,--wrap=__divdf3
 endif
-LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -ldebug -leedebug -lpatches -lkernel -lm -lc
+LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -ldebug -leedebug -lpatches -lpoweroff -lkernel -lm -lc
 
 # --- Codigo (en este orden de enlace) ------------------------------------------------
 
