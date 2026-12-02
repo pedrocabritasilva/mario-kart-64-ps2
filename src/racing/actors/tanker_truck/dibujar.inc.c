@@ -18,15 +18,15 @@ void renderizar_camion_cisterna_actor(Camara* camara, struct Actor* parametro1) 
         if (fijar_posicion_render(sp_c8, 0) != 0) {
 
             if (modo_pantalla_activo == MODO_PANTALLA_1P) {
-                if (temporal_f0 < 160000.0f) {
+                if (1) {
 
                     gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_6);
-                } else if (temporal_f0 < 640000.0f) {
+                } else if (1) {
                     gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_7);
                 } else {
                     gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_8);
                 }
-            } else if (temporal_f0 < 160000.0f) {
+            } else if (1) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_7);
             } else {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_8);

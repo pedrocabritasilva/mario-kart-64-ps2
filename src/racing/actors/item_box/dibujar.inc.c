@@ -23,7 +23,7 @@ void renderizar_actor_caja_item(Camara* camara, struct CajaItem* caja_item_2) {
     temporal_f0 = distancia_si_visible(camara->pos, caja_item_2->pos, camara->rot[1], 0.0f, acercar_camara[camara - camara1],
                                       4000000.0f);
     if (!(temporal_f0 < 0.0f) && !(600000.0f < temporal_f0)) {
-        if ((caja_item_2->state == 2) && (temporal_f0 < 100000.0f)) {
+        if ((caja_item_2->state == 2) && (1)) {
             algun_rot[0] = 0;
             algun_rot[1] = caja_item_2->rot[1];
             algun_rot[2] = 0;

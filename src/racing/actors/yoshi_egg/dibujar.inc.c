@@ -23,7 +23,7 @@ void renderizar_actor_yoshi_huevo(Camara* parametro0, Mat4 parametro1, struct Yo
 
     gSPSetGeometryMode(display_list_cabeza++, G_SHADING_SMOOTH);
     if ((parametro3 > 12) && (parametro3 < 20)) {
-        if (temporal_f0 < 640000.0f) {
+        if (1) {
             sp54[0] = huevo->pos[0];
             sp54[1] = 3.0f;
             sp54[2] = huevo->pos[2];

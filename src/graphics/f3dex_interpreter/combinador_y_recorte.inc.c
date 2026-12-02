@@ -430,6 +430,17 @@ static void dibujar_triangulo(int i0, int i1, int i2)
             FIN_PROF(RECORTE_PROF);
             return;
         }
+        if ((o_all & RECORTE_CERCA) && St.gs.textured && n <= 8) {
+            VerticeRecorte sub[16]; int sn_cnt = 0, j;
+            for (j = 0; j < n && sn_cnt < 15; j++) {
+                VerticeRecorte *va = &poli[j], *vb = &poli[(j + 1) % n];
+                sub[sn_cnt++] = *va;
+                if ((va->w > vb->w * 6.0f || vb->w > va->w * 6.0f) && sn_cnt < 15) {
+                    interpolar_recorte(&sub[sn_cnt++], va, vb, 0.5f);
+                }
+            }
+            if (sn_cnt > n) { memcpy(poli, sub, sizeof(VerticeRecorte) * sn_cnt); n = sn_cnt; }
+        }
         for (i = 0; i < n; i++) {
             proyectar(&poli[i], &salida[i], &sn[i], &tn[i]);
             agregar[i][0] = poli[i].ar;

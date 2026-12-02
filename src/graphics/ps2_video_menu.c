@@ -28,7 +28,7 @@ enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_START_SCR, D_RESTART, D_EXIT, D_
 static int pending_open = 0, tab = TAB_VIDEO, out_idx = 4, pre_idx = 0, scanline_idx = 0, fskip_mode = 0, fskip_cnt = 0, fskip_auto_cd = 0;
 static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1, confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
 static u32 prev_buttons = 0; static TexturaTexto menu_tex;
-static int show_build_hash = 0, start_screen_override = -1, cfg_loaded = 0, save_flash_frames = 0, rebuild_flash_frames = 0;
+static int show_build_hash = 0, last_meter_mode = 3, start_screen_override = -1, cfg_loaded = 0, save_flash_frames = 0, rebuild_flash_frames = 0;
 static int boot_stamp_frames = 900;
 static const int scanline_alphas[5] = { 0, 0x20, 0x40, 0x60, 0x80 };
 #define OPEN_HOLD_FRAMES 30
@@ -81,6 +81,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
     u32 newly_pressed = raw_buttons & ~prev_buttons;
     int combo_held = ((raw_buttons & (PAD_CROSS | PAD_TRIANGLE)) == (PAD_CROSS | PAD_TRIANGLE));
     load_video_cfg_once();
+    if (newly_pressed & PAD_R3) { int cur_m = ps2_meter_get_mode(); if (cur_m > 0) { last_meter_mode = cur_m; ps2_meter_set_mode(0); } else { ps2_meter_set_mode(last_meter_mode ? last_meter_mode : 3); } text_dirty = 1; }
     if (boot_stamp_frames > 0) { if (--boot_stamp_frames == 0) text_dirty = 1; }
     if (rebuild_flash_frames > 0 && --rebuild_flash_frames == 0) text_dirty = 1;
     if (save_flash_frames > 0 && --save_flash_frames == 0) text_dirty = 1;
@@ -114,7 +115,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == D_HASH && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { show_build_hash = !show_build_hash; text_dirty = 1; }
         else if (cursor == D_START_SCR && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { start_screen_override = ps2_get_start_screen_mode() ? 0 : 1; text_dirty = 1; }
         else if (cursor == D_RESTART && (newly_pressed & PAD_CROSS)) { SifExitRpc(); LoadExecPS2(smk64_boot_elf, 0, NULL); }
-        else if (cursor == D_EXIT && (newly_pressed & PAD_CROSS)) { SifExitRpc(); LoadExecPS2("", 0, NULL); }
+        else if (cursor == D_EXIT && (newly_pressed & PAD_CROSS)) { SifExitRpc(); Exit(0); }
         else if (cursor == D_SHUTDOWN && (newly_pressed & PAD_CROSS)) { poweroffInit(); poweroffShutdown(); }
     }
     if (newly_pressed & (PAD_SELECT | PAD_CIRCLE | PAD_TRIANGLE | PAD_START)) { close_video_menu(); prev_buttons = raw_buttons; return; }
@@ -175,7 +176,7 @@ void ps2_video_menu_draw(void) {
         memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, GS_PSM_CT32, 8, TEXTO_ALTO_GS_LOG2, 1, 1, 0, 0, 0, 0, 0);
         st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);
-        memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = 12.0f * sx; a.y = 24.0f; a.q = 1.0f; a.a = 0x80;
+        memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = 12.0f * sx; a.y = (float)GS_HEIGHT - (float)TEXTO_ALTO_LINEA * sy - 16.0f; a.q = 1.0f; a.a = 0x80;
         b = a; b.x = a.x + (float)TEXTO_ANCHO_TEXTURA * sx; b.y = a.y + (float)TEXTO_ALTO_LINEA * sy; b.s = 1.0f; b.t = (float)TEXTO_ALTO_LINEA / (float)(1 << TEXTO_ALTO_GS_LOG2); gs_sprite(&a, &b);
         return;
     }

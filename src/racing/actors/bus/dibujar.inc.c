@@ -22,14 +22,14 @@ void renderizar_omnibus_escuela_actor(Camara* parametro0, struct Actor* parametr
     if (fijar_posicion_render(sp_c8, 0) != 0) {
 
         if (modo_pantalla_activo == MODO_PANTALLA_1P) {
-            if (temporal_f0 < 160000.0f) {
+            if (1) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_3);
-            } else if (temporal_f0 < 640000.0f) {
+            } else if (1) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_4);
             } else {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_5);
             }
-        } else if (temporal_f0 < 160000.0f) {
+        } else if (1) {
             gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_4);
         } else {
             gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_5);

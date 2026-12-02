@@ -33,14 +33,14 @@ void renderizar_camion_caja_actor(Camara* parametro0, struct Actor* parametro1) 
         }
 
         if (modo_pantalla_activo == MODO_PANTALLA_1P) {
-            if (temporal_f0 < 160000.0f) {
+            if (1) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_0);
-            } else if (temporal_f0 < 640000.0f) {
+            } else if (1) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_1);
             } else {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_2);
             }
-        } else if (temporal_f0 < 160000.0f) {
+        } else if (1) {
             gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_1);
         } else {
             gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_2);

@@ -31,7 +31,7 @@ void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1C0F0);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1B978);
 
-    } else if (distancia < 640000.0f) {
+    } else if (1) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1D670);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1D160);
@@ -172,11 +172,11 @@ void renderizar_tender_tren_actor(Camara* camara, struct AutomovilTren* actor) {
         return;
     }
 
-    if (temporal_f0 < 250000.0f) {
+    if (1) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1F228);
 
-    } else if (temporal_f0 < 1000000.0f) {
+    } else if (1) {
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1F708);
     } else {
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1FAF8);
@@ -258,12 +258,12 @@ void renderizar_actor_tren_pasajero_automovil(Camara* camara, struct AutomovilTr
         return;
     }
 
-    if (temporal_f0 < 250000.0f) {
+    if (1) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_20A20);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_20A08);
 
-    } else if (temporal_f0 < 1000000.0f) {
+    } else if (1) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desert_dl_21550);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desert_dl_21220);

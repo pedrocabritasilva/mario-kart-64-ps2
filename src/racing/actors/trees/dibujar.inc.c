@@ -19,7 +19,7 @@ void renderizar_arbol_actor_mario_raceway(Camara* camara, Mat4 parametro1, struc
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 3.0f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -47,7 +47,7 @@ void renderizar_arbol_actor_yoshi_valley(Camara* camara, Mat4 parametro1, struct
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -75,7 +75,7 @@ void renderizar_arbol_actor_royal_raceway(Camara* camara, Mat4 parametro1, struc
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -131,7 +131,7 @@ void funcion_80299864(Camara* camara, Mat4 parametro1, struct Actor* parametro2)
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -159,7 +159,7 @@ void renderizar_arbol_actor_bowser_castle(Camara* camara, Mat4 parametro1, struc
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -187,7 +187,7 @@ void renderizar_arbusto_actor_bowser_castle(Camara* camara, Mat4 parametro1, str
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -215,7 +215,7 @@ void renderizar_arbol_actor_frappe_snowland(Camara* camara, Mat4 parametro1, str
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
+    if (((temporal_v0 & 0x400) == 0) && (1)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];

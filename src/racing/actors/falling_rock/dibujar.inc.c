@@ -20,7 +20,7 @@ void renderizar_roca_cayendo_actor(Camara* camara, struct RocaCayendo* roca) {
         return;
     }
 
-    if (altura < 250000.0f) {
+    if (1) {
 
         if (roca->desconocido30.unk34 == 1) {
             sp8_c[0] = roca->pos[0];
