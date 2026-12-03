@@ -24,6 +24,7 @@ extern s32 estado_juego, seleccion_menu; extern s16 juego_en_pausa;
 extern char smk64_boot_elf[];
 extern void funcion_800C9F90(u8), funcion_8028DF00(void), funcion_8028FBD4(void);
 extern int tiene_modo_extra_desbloqueado(void);
+extern unsigned char poweroff_irx[]; extern unsigned int size_poweroff_irx; extern int ps2_rom_is_loaded(void); extern void leer_mandos_ps2(void);
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
 enum { V_OUT = 0, V_PRE, V_SCANLINES, V_REBUILD, V_RATIO, V_60FPS, V_SAVE, V_COUNT };
 enum { M_HOLD = 0, M_ACCEL, M_REAR, M_RUMBLE, M_SPEED, M_ROULETTE, M_RUBBER, M_TINT, M_COUNT };
@@ -33,9 +34,10 @@ static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_
 static u32 prev_buttons = 0, raw_p1 = 0; static TexturaTexto menu_tex;
 static int show_build_hash = 0, last_meter_mode = 3, start_screen_override = -1, cfg_loaded = 0, save_flash_frames = 0, rebuild_flash_frames = 0;
 static int boot_stamp_frames = 900;
-static float tint_cur_r = 128.0f, tint_cur_g = 128.0f, tint_cur_b = 128.0f, tint_cur_a = 0.0f;
+static float tint_cur_r = 1.0f, tint_cur_g = 1.0f, tint_cur_b = 1.0f, tint_cur_a = 0.0f;
+float ps2_tint_get_duotone(float *r, float *g, float *b) { *r = tint_cur_r; *g = tint_cur_g; *b = tint_cur_b; return tint_cur_a; }
 static const int scanline_alphas[5] = { 0, 0x20, 0x40, 0x60, 0x80 };
-static const float tint_rgb[4][4] = { {128.0f,128.0f,128.0f,0.0f}, {124.0f,66.0f,72.0f,1.0f}, {66.0f,124.0f,70.0f,1.0f}, {70.0f,78.0f,124.0f,1.0f} };
+static const float tint_rgb[4][4] = { {1.0f,1.0f,1.0f,0.0f}, {1.05f,0.82f,0.86f,1.0f}, {0.82f,1.05f,0.84f,1.0f}, {0.84f,0.88f,1.05f,1.0f} };
 #define OPEN_HOLD_FRAMES 30
 #define CONFIRM_FRAMES (8 * 60)
 #define RESET_COMBO (PAD_L1 | PAD_L2 | PAD_R1 | PAD_R2 | PAD_START | PAD_SELECT)
@@ -128,8 +130,8 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == D_HASH && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { show_build_hash = !show_build_hash; text_dirty = 1; }
         else if (cursor == D_START_SCR && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { start_screen_override = ps2_get_start_screen_mode() ? 0 : 1; text_dirty = 1; }
         else if (cursor == D_RESTART && (newly_pressed & PAD_CROSS)) { SifExitRpc(); LoadExecPS2(smk64_boot_elf, 0, NULL); }
-        else if (cursor == D_EXIT && (newly_pressed & PAD_CROSS)) { SifExitRpc(); Exit(0); }
-        else if (cursor == D_SHUTDOWN && (newly_pressed & PAD_CROSS)) { SifLoadModule("rom0:POWEROFF", 0, NULL); poweroffInit(); poweroffShutdown(); SifExitRpc(); LoadExecPS2("rom0:OSDSYS", 0, NULL); }
+        else if (cursor == D_EXIT && (newly_pressed & PAD_CROSS)) { SifInitRpc(0); while(!SifIopReset("", 0)){} while(!SifIopSync()){} SifExitRpc(); LoadExecPS2("rom0:OSDSYS", 0, NULL); }
+        else if (cursor == D_SHUTDOWN && (newly_pressed & PAD_CROSS)) { SifExecModuleBuffer(poweroff_irx, size_poweroff_irx, 0, NULL, NULL); poweroffInit(); poweroffShutdown(); }
     }
     if (newly_pressed & (PAD_SELECT | PAD_CIRCLE | PAD_TRIANGLE | PAD_START)) { close_video_menu(); prev_buttons = raw_buttons; return; }
     prev_buttons = raw_buttons;
@@ -185,12 +187,12 @@ static void draw_tint_backdrop(void) {
     float tr = tint_rgb[active][0], tg = tint_rgb[active][1], tb = tint_rgb[active][2], ta = tint_rgb[active][3];
     float step = 0.12f;
     tint_cur_r += (tr - tint_cur_r) * step; tint_cur_g += (tg - tint_cur_g) * step; tint_cur_b += (tb - tint_cur_b) * step; tint_cur_a += (ta - tint_cur_a) * step;
-    if (tint_cur_a < 0.01f && ta == 0.0f) { tint_cur_r = tint_cur_g = tint_cur_b = 128.0f; tint_cur_a = 0.0f; return; }
+    if (tint_cur_a < 0.01f && ta == 0.0f) { tint_cur_r = tint_cur_g = tint_cur_b = 1.0f; tint_cur_a = 0.0f; return; }
     { GsState st; GsVertex a, b;
       memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
       st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 2, 1, 2, 0); st.prim = 1 << 6; gs_apply_state(&st);
       memset(&a, 0, sizeof(a)); a.fog = 0xFF; b = a; b.x = (float)GS_WIDTH; b.y = (float)GS_HEIGHT;
-      a.r = b.r = (u8)(tint_cur_r + 0.5f); a.g = b.g = (u8)(tint_cur_g + 0.5f); a.b = b.b = (u8)(tint_cur_b + 0.5f); a.a = b.a = 0x80; gs_sprite(&a, &b);
+      a.r = b.r = (u8)(128.0f * (1.0f - 0.18f * tint_cur_a)); a.g = b.g = (u8)(128.0f * (1.0f - 0.18f * tint_cur_a)); a.b = b.b = (u8)(128.0f * (1.0f - 0.18f * tint_cur_a)); a.a = b.a = 0x80; gs_sprite(&a, &b);
     }
 }
 static void draw_mk64_frame(float x, float y, float w, float h) {
@@ -227,4 +229,11 @@ void ps2_video_menu_draw(void) {
     memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = x + 4.0f*sx; a.y = y + 4.0f*sy; a.q = 1.0f; a.a = 0x80;
     b = a; b.x = a.x + (float)TEXTO_ANCHO_TEXTURA * sx; b.y = a.y + (float)(lines * TEXTO_ALTO_LINEA) * sy;
     b.s = 1.0f; b.t = (float)(lines * TEXTO_ALTO_LINEA) / (float)(1 << TEXTO_ALTO_GS_LOG2); gs_sprite(&a, &b);
+}
+
+void ps2_boot_splash_run(void) {
+    FILE *f = fopen("cdrom0:\\SPLASH.RAW;1", "rb");
+    if (!f) f = fopen("host:SPLASH.RAW", "rb");
+    if (!f) return;
+    fclose(f);
 }

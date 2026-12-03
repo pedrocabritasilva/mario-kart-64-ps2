@@ -222,6 +222,7 @@ iso: $(ELF)
 	$(V)rm -rf $(ISO_STAGE) && cp -r assets/disc $(ISO_STAGE)
 	$(V)cp $(OBJDIR)/SLUS_999.99 $(ISO_STAGE)/SLUS_999.99
 	$(if $(filter 1,$(ROM_STREAM)),$(V)cp $(OBJDIR)/MK64ROM.BIN $(ISO_STAGE)/MK64ROM.BIN)
+	$(V)if [ -f assets/ps2_splash/splash.raw ]; then cp assets/ps2_splash/splash.raw $(ISO_STAGE)/SPLASH.RAW; fi
 	$(V)mkdir -p $(ISO_OPL)
 	$(V)mkisofs -quiet -o $(ISO_NAME) -iso-level 2 -V SMK64_PS2 $(ISO_STAGE)/
 	$(V)cp $(ISO_NAME) $(ISO_OPL)/$(ISO_BASE)
@@ -434,11 +435,11 @@ $(BUILD)/rom_syms.ld: $(BUILD)/rom.elf
 
 # --- Enlace final ------------------------------------------------------------------------
 
-$(ELF): $(CODE_OBJS) $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf config/ps2.ld \
+$(ELF): $(CODE_OBJS) $(BUILD)/src/system/poweroff_irx.o $(ROM_BLOB) $(BUILD)/rom_syms.ld $(BUILD)/rom.elf config/ps2.ld \
         $(if $(filter 1,$(ROM_STREAM)),$(BUILD)/MK64ROM.BIN)
 	@echo "  LD      $@"
 	$(V)$(CC) $(LDFLAGS) -Wl,-R,$(BUILD)/rom.elf $(foreach e,$(MIO0_ELFS),-Wl,-R,$(e)) \
-	    -o $@ $(CODE_OBJS) $(ROM_BLOB) $(LIBS)
+	    -o $@ $(CODE_OBJS) $(BUILD)/src/system/poweroff_irx.o $(ROM_BLOB) $(LIBS)
 	$(V)$(STRIP) -o $(OBJDIR)/SLUS_999.99 $@
 	$(V)$(if $(filter-out $(BUILD),$(OBJDIR)),$(if $(filter 1,$(ROM_STREAM)),cp $(BUILD)/MK64ROM.BIN $(OBJDIR)/MK64ROM.BIN,rm -f $(OBJDIR)/MK64ROM.BIN),true)
 	@echo "  OK      $@ ($$(stat -c %s $(OBJDIR)/SLUS_999.99) bytes sin simbolos$(if $(filter 1,$(ROM_STREAM)), + MK64ROM.BIN $$(stat -c %s $(OBJDIR)/MK64ROM.BIN) bytes))"

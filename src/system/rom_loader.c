@@ -26,6 +26,7 @@ static u32 trozos;
 static volatile u8 cargado[TROZOS_MAX];
 static volatile u32 cantidad_cargado;
 static volatile int todos_cargado = 1;
+int ps2_rom_is_loaded(void) { return todos_cargado; }
 static volatile s32 buscado = -1;   /* trozo que alguien espera */
 static volatile int fatal;
 volatile int esperando_rom_ps2;        /* alguien espera datos ddisc (perro guardian) */

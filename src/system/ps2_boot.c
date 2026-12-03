@@ -168,6 +168,7 @@ int main(int argc, char *argv[])
     inicializar_retrazo();
     ETAPA(6);
 
+    { extern void ps2_boot_splash_run(void); ps2_boot_splash_run(); }
     registrar("entering main_func");
     funcion_principal();
 
