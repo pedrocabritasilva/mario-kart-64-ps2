@@ -18,6 +18,7 @@ static u32 leer_be_u32(const u8 *p)
 
 static void mio0decode_impl(u8 *orig_, u8 *dst)
 {
+    if (orig_[0] != 'M' || orig_[1] != 'I' || orig_[2] != 'O' || orig_[3] != '0') { registrar("mio0decode: cabecera invalida en %p", orig_); detener_por_error("datos MIO0 corruptos"); }
     u32 tamanio_dest = leer_be_u32(&orig_[4]);
     const u8 *bits = &orig_[16];
     const u8 *comp = &orig_[leer_be_u32(&orig_[8])];
@@ -48,47 +49,6 @@ void mio0decode(u8 *orig_, u8 *dst)
     escribir_ram_tmem_ps2(dst, size);
     mio0decode_impl(orig_, dst);
     escribir_ram_tmem_ps2(dst, size);
-}
-
-static void mio0decode_impl(u8 *orig_, u8 *dst)
-{
-    u32 tamanio_dest;
-    u32 desplazamiento_comp;
-    u32 desplazamiento_sin_comp;
-    u32 escrito = 0;
-    u32 indice_bit = 0;
-    u32 indice_comp = 0;
-    u32 indice_sin_comp = 0;
-    const u8 *bits = &orig_[LONGITUD_CABECERA_MIO0];
-
-    if (orig_[0] != 'M' || orig_[1] != 'I' || orig_[2] != 'O' || orig_[3] != '0') {
-        registrar("mio0decode: cabecera invalida en %p", orig_);
-        detener_por_error("datos MIO0 corruptos");
-    }
-
-    tamanio_dest = leer_be_u32(&orig_[4]);
-    desplazamiento_comp = leer_be_u32(&orig_[8]);
-    desplazamiento_sin_comp = leer_be_u32(&orig_[12]);
-
-    while (escrito < tamanio_dest) {
-        if (bits[indice_bit >> 3] & (0x80 >> (indice_bit & 7))) {
-            dst[escrito++] = orig_[desplazamiento_sin_comp + indice_sin_comp++];
-        } else {
-            const u8 *v = &orig_[desplazamiento_comp + indice_comp];
-            u32 longitud = (v[0] >> 4) + 3;
-            u32 distancia = (((u32) (v[0] & 0x0F)) << 8) + v[1] + 1;
-            u8 *salida = &dst[escrito];
-            const u8 *from = salida - distancia;
-            u32 i;
-
-            indice_comp += 2;
-            for (i = 0; i < longitud; i++) {
-                salida[i] = from[i];
-            }
-            escrito += longitud;
-        }
-        indice_bit++;
-    }
 }
 
 void funcion_80040030(u8 *orig_, u8 *dst)

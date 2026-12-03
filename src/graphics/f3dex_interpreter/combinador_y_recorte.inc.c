@@ -47,19 +47,20 @@ static void combinar_color(const u8 sombreado[4], VtxColor *o)
 
 static int agregar_eval_pasada(void)
 {
+    static struct { u32 c0, c1; u8 valid, val; } cache[16];
+    u32 idx = (St.combinacion0 ^ (St.combinacion1 >> 5)) & 15u;
+    if (cache[idx].valid && cache[idx].c0 == St.combinacion0 && cache[idx].c1 == St.combinacion1) return cache[idx].val;
     static const u8 probes[2][4] = { { 0, 0, 0, 0 }, { 255, 255, 255, 255 } };
     int guardado_texturizado = St.gs.textured;
     int i, posible = 0;
-
-    /* Se llama desde construir_estado antes de fijar St.gs.textured */
     St.gs.textured = 1;
     for (i = 0; i < 2 && !posible; i++) {
         VtxColor c;
-
         combinar_color(probes[i], &c);
         posible = c.ar >= 0.5f || c.ag >= 0.5f || c.ab >= 0.5f;
     }
     St.gs.textured = guardado_texturizado;
+    cache[idx].c0 = St.combinacion0; cache[idx].c1 = St.combinacion1; cache[idx].valid = 1; cache[idx].val = (u8)posible;
     return posible;
 }
 
