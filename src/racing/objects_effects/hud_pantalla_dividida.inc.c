@@ -293,7 +293,7 @@ void funcion_80059D00(void) {
                     }
                     actualizar_nubes_circuito(0);
                     if (h_ud_jugador[JUGADOR_UNO].bool_completo_carrera == 0) {
-                        funcion_8005C360((copia_jugador_uno->speed / 18.0f) * 216.0f);
+                        { extern int ps2_misc_speed_mph; funcion_8005C360((copia_jugador_uno->speed / 18.0f) * 216.0f * (ps2_misc_speed_mph ? 0.621371f : 1.0f)); }
                     }
                     funcion_8005D0FC(JUGADOR_UNO);
                 } else {

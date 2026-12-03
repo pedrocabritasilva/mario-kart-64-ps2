@@ -181,7 +181,7 @@ void regular_cpu_rapidez(s32 id_jugador, f32 objetivo_rapidez, Jugador* jugador)
             } else {
                 variable_a1 = 1;
                 switch (comportamiento_cpu_rapidez[id_jugador]) {
-                    case RAPIDEZ_CPU_COMPORTAMIENTO_RAPIDO:
+                    case RAPIDEZ_CPU_COMPORTAMIENTO_RAPIDO: { extern int ps2_misc_no_rubberband; if (ps2_misc_no_rubberband) { objetivo_rapidez = anterior_cpu_objetivo_rapidez[id_jugador]; variable_a1 = 0; break; } }
                         jugador->efectos &= ~EFECTO_RAPIDO_CPU;
                         alternativo_acelerar_jugador(jugador);
                         break;

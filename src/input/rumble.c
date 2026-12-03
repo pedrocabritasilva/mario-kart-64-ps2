@@ -104,8 +104,10 @@ void calcular_vibracion(u8 pequeno[MAXCONTROLLERS], u8 grande[MAXCONTROLLERS])
 {
     int jugador;
 
+    extern int ps2_misc_rumble;
     memset(pequeno, 0, MAXCONTROLLERS);
     memset(grande, 0, MAXCONTROLLERS);
+    if (!ps2_misc_rumble) return;
 
     if (!vibracion_activa()) {
         memset(efectos_ant, 0, sizeof(efectos_ant));

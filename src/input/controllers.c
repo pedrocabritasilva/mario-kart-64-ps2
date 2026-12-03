@@ -63,9 +63,12 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
 
     if (b & PAD_CROSS) n |= A_BUTTON;
     if (b & (PAD_SQUARE | PAD_CIRCLE)) n |= B_BUTTON;
+    extern int ps2_misc_rear_view, ps2_misc_auto_accel, ps2_misc_auto_hold_item;
     if (estado_juego == 4) {
-        if (b & (PAD_TRIANGLE | PAD_L1 | PAD_L2 | PAD_R2)) n |= Z_TRIG;
+        u16 item_btns = ps2_misc_rear_view ? (PAD_L1 | PAD_L2 | PAD_R2) : (PAD_TRIANGLE | PAD_L1 | PAD_L2 | PAD_R2);
+        if (b & item_btns) n |= Z_TRIG;
         if (b & PAD_R1) n |= R_TRIG;
+        if (ps2_misc_auto_accel && !(n & B_BUTTON)) n |= A_BUTTON;
     } else {
         if (b & (PAD_L2 | PAD_R2)) n |= B_BUTTON;
         if (b & PAD_L1) n |= L_TRIG;
@@ -297,13 +300,17 @@ void leer_mandos_ps2(void)
         }
         if (jugador == 0) { pad_crudos_p1 = crudos;
             /* R3 solo (sin L3, que con R3 es el medidor): 60 FPS si/no. */
-            static u32 ant_r3;
-            u32 r3 = (crudos & (PAD_R3 | PAD_L3)) == PAD_R3;
-
-            if (r3 && !ant_r3) {
-                alternar_interp_gfx_ps2();
+            extern int ps2_misc_auto_hold_item; extern s16 juego_en_pausa;
+            static u8 auto_hold_on = 0; static u16 prev_z = 0;
+            u16 cur_z = s_rellenos[0].button & Z_TRIG;
+            if (!ps2_misc_auto_hold_item || estado_juego != 4 || juego_en_pausa != 0) { auto_hold_on = 0; } else {
+                if (cur_z && !prev_z) {
+                    if (!auto_hold_on) { auto_hold_on = 1; } else { auto_hold_on = 0; s_rellenos[0].button &= ~Z_TRIG; }
+                } else if (auto_hold_on) {
+                    s_rellenos[0].button |= Z_TRIG;
+                }
             }
-            ant_r3 = r3;
+            prev_z = cur_z;
 #ifdef SMK64_MEDIDOR
             medidor_entrada_mando(crudos);
 #endif

@@ -1277,6 +1277,7 @@ void gs_emit_captured_uploads(void)
     state_valid = 0;
 }
 
+int gs_get_display_tbp(void) { return s_gs->ScreenBuffer[display_buffer] / 256; }
 void gs_invalidate_state(void) { state_valid = 0; }
 
 void gs_apply_state(const GsState *st)
