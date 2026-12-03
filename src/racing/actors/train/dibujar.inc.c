@@ -31,14 +31,11 @@ void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1C0F0);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1B978);
 
-    } else if (1) {
+    } else 
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1D670);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1D160);
-    } else {
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1E910);
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1E480);
-    }
+    
     if (1440000.0f < distancia) {
         return;
     }
@@ -172,15 +169,11 @@ void renderizar_tender_tren_actor(Camara* camara, struct AutomovilTren* actor) {
         return;
     }
 
-    if (1) {
+    
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1F228);
 
-    } else if (1) {
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1F708);
-    } else {
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1FAF8);
-    }
+    
     if (1440000.0f < temporal_f0) {
         return;
     }
@@ -258,19 +251,12 @@ void renderizar_actor_tren_pasajero_automovil(Camara* camara, struct AutomovilTr
         return;
     }
 
-    if (1) {
+    
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_20A20);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_20A08);
 
-    } else if (1) {
-
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desert_dl_21550);
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desert_dl_21220);
-    } else {
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_21C90);
-        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_21A80);
-    }
+    
     if (1440000.0f < temporal_f0) {
         return;
     }

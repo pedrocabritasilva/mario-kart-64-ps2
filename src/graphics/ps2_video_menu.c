@@ -4,6 +4,7 @@
 #include <sifrpc.h>
 #include <libpad.h>
 #include <libmc.h>
+#include <loadfile.h>
 #include <libpwroff.h>
 #include <gsKit.h>
 #include "graphics/gs_renderer.h"
@@ -32,9 +33,9 @@ static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_
 static u32 prev_buttons = 0, raw_p1 = 0; static TexturaTexto menu_tex;
 static int show_build_hash = 0, last_meter_mode = 3, start_screen_override = -1, cfg_loaded = 0, save_flash_frames = 0, rebuild_flash_frames = 0;
 static int boot_stamp_frames = 900;
-static float tint_cur_r = 0.0f, tint_cur_g = 0.0f, tint_cur_b = 0.0f, tint_cur_a = 0.0f;
+static float tint_cur_r = 128.0f, tint_cur_g = 128.0f, tint_cur_b = 128.0f, tint_cur_a = 0.0f;
 static const int scanline_alphas[5] = { 0, 0x20, 0x40, 0x60, 0x80 };
-static const float tint_rgb[4][4] = { {0.0f,0.0f,0.0f,0.0f}, {124.0f,87.0f,88.0f,52.0f}, {87.0f,124.0f,86.0f,52.0f}, {93.0f,95.0f,113.0f,52.0f} };
+static const float tint_rgb[4][4] = { {128.0f,128.0f,128.0f,0.0f}, {124.0f,66.0f,72.0f,1.0f}, {66.0f,124.0f,70.0f,1.0f}, {70.0f,78.0f,124.0f,1.0f} };
 #define OPEN_HOLD_FRAMES 30
 #define CONFIRM_FRAMES (8 * 60)
 #define RESET_COMBO (PAD_L1 | PAD_L2 | PAD_R1 | PAD_R2 | PAD_START | PAD_SELECT)
@@ -82,7 +83,7 @@ void ps2_video_menu_open(void) { pending_open = 1; }
 static void do_open_menu(void) { int mode = gs_get_video_mode(); pending_open = 0; { int o, q; static const int oc[5]={3,1,3,2,3}; static const int om[5][5]={{GS_VIDEO_240P,GS_VIDEO_FAKE_480P_320,GS_VIDEO_FAKE_480P_704},{GS_VIDEO_480I},{GS_VIDEO_480P,GS_VIDEO_480P_640,GS_VIDEO_480P_848},{GS_VIDEO_720P,GS_VIDEO_FAKE_720P_1280},{GS_VIDEO_1080I,GS_VIDEO_FAKE_1080I_1280,GS_VIDEO_FAKE_1080I_960}}; for(o=0;o<5;o++) for(q=0;q<oc[o];q++) if(om[o][q]==mode){out_idx=o;pre_idx=q;} } cursor = 0; if (juego_en_pausa != 0 || estado_juego == 5) { funcion_8028DF00(); if (!muted_by_menu) { funcion_800C9F90(1); muted_by_menu = 1; } } menu_open = 1; text_dirty = 1; repeat_timer = 0; }
 void ps2_video_menu_input(u32 raw_buttons) {
     u32 newly_pressed = raw_buttons & ~prev_buttons;
-    int combo_held = ((raw_buttons & (PAD_CROSS | PAD_TRIANGLE)) == (PAD_CROSS | PAD_TRIANGLE));
+    int combo_held = ((raw_buttons & (PAD_CROSS | PAD_SQUARE | PAD_TRIANGLE | PAD_CIRCLE)) == (PAD_CROSS | PAD_SQUARE | PAD_TRIANGLE | PAD_CIRCLE));
     raw_p1 = raw_buttons; load_video_cfg_once();
     if ((newly_pressed & PAD_R3) && !(raw_buttons & PAD_L3)) { int cur_m = ps2_meter_get_mode(); if (cur_m > 0) { last_meter_mode = cur_m; ps2_meter_set_mode(0); } else { ps2_meter_set_mode(last_meter_mode ? last_meter_mode : 3); } text_dirty = 1; }
     if (boot_stamp_frames > 0 && --boot_stamp_frames == 0) text_dirty = 1;
@@ -127,7 +128,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == D_START_SCR && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { start_screen_override = ps2_get_start_screen_mode() ? 0 : 1; text_dirty = 1; }
         else if (cursor == D_RESTART && (newly_pressed & PAD_CROSS)) { SifExitRpc(); LoadExecPS2(smk64_boot_elf, 0, NULL); }
         else if (cursor == D_EXIT && (newly_pressed & PAD_CROSS)) { SifExitRpc(); Exit(0); }
-        else if (cursor == D_SHUTDOWN && (newly_pressed & PAD_CROSS)) { poweroffInit(); poweroffShutdown(); }
+        else if (cursor == D_SHUTDOWN && (newly_pressed & PAD_CROSS)) { SifLoadModule("rom0:POWEROFF", 0, NULL); poweroffInit(); poweroffShutdown(); SifExitRpc(); LoadExecPS2("rom0:OSDSYS", 0, NULL); }
     }
     if (newly_pressed & (PAD_SELECT | PAD_CIRCLE | PAD_TRIANGLE | PAD_START)) { close_video_menu(); prev_buttons = raw_buttons; return; }
     prev_buttons = raw_buttons;
@@ -174,21 +175,20 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s EXIT TO LOADER / OSD", (cursor == D_EXIT) ? ">" : " "); texto_escribir_linea(&menu_tex, 8, line, (cursor == D_EXIT) ? TEXTO_AMARILLO : TEXTO_BLANCO);
         snprintf(line, sizeof(line), " %s SHUTDOWN PS2", (cursor == D_SHUTDOWN) ? ">" : " "); texto_escribir_linea(&menu_tex, 9, line, (cursor == D_SHUTDOWN) ? TEXTO_ROJO : TEXTO_BLANCO);
     }
-    texto_escribir_linea(&menu_tex, 11, " [L/R] SET [X] OK [O] EXIT [X+TRI]480I", TEXTO_BLANCO);
+    texto_escribir_linea(&menu_tex, 11, " [L/R] SET [X] OK [O] EXIT  [ALL4]480I", TEXTO_BLANCO);
     text_dirty = 0;
 }
 static void draw_tint_backdrop(void) {
     int active = (menu_open || (estado_juego == 4 && juego_en_pausa != 0)) ? tint_mode : 0;
     float tr = tint_rgb[active][0], tg = tint_rgb[active][1], tb = tint_rgb[active][2], ta = tint_rgb[active][3];
-    float step = 1.0f / 30.0f;
-    tint_cur_r += (tr - tint_cur_r) * step * 3.0f; tint_cur_g += (tg - tint_cur_g) * step * 3.0f; tint_cur_b += (tb - tint_cur_b) * step * 3.0f; tint_cur_a += (ta - tint_cur_a) * step * 3.0f;
-    if (tint_cur_a < 0.5f && ta == 0.0f) { tint_cur_a = 0.0f; return; }
-    { GsState st; GsVertex a, b; int a_byte = (int)(tint_cur_a + 0.5f); if (a_byte > 0x70) a_byte = 0x70;
+    float step = 0.12f;
+    tint_cur_r += (tr - tint_cur_r) * step; tint_cur_g += (tg - tint_cur_g) * step; tint_cur_b += (tb - tint_cur_b) * step; tint_cur_a += (ta - tint_cur_a) * step;
+    if (tint_cur_a < 0.01f && ta == 0.0f) { tint_cur_r = tint_cur_g = tint_cur_b = 128.0f; tint_cur_a = 0.0f; return; }
+    { GsState st; GsVertex a, b;
       memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-      st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; gs_apply_state(&st);
+      st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 2, 1, 2, 0); st.prim = 1 << 6; gs_apply_state(&st);
       memset(&a, 0, sizeof(a)); a.fog = 0xFF; b = a; b.x = (float)GS_WIDTH; b.y = (float)GS_HEIGHT;
-      a.r = b.r = a.g = b.g = a.b = b.b = 0x40; a.a = b.a = (u8)((a_byte * 3) / 4); gs_sprite(&a, &b);
-      a.r = b.r = (u8)tint_cur_r; a.g = b.g = (u8)tint_cur_g; a.b = b.b = (u8)tint_cur_b; a.a = b.a = (u8)a_byte; gs_sprite(&a, &b);
+      a.r = b.r = (u8)(tint_cur_r + 0.5f); a.g = b.g = (u8)(tint_cur_g + 0.5f); a.b = b.b = (u8)(tint_cur_b + 0.5f); a.a = b.a = 0x80; gs_sprite(&a, &b);
     }
 }
 static void draw_mk64_frame(float x, float y, float w, float h) {

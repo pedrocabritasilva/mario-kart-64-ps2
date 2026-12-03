@@ -16,7 +16,30 @@ static u32 leer_be_u32(const u8 *p)
     return ((u32) p[0] << 24) | ((u32) p[1] << 16) | ((u32) p[2] << 8) | p[3];
 }
 
-static void mio0decode_impl(u8 *orig_, u8 *dst);
+static void mio0decode_impl(u8 *orig_, u8 *dst)
+{
+    u32 tamanio_dest = leer_be_u32(&orig_[4]);
+    const u8 *bits = &orig_[16];
+    const u8 *comp = &orig_[leer_be_u32(&orig_[8])];
+    const u8 *raw = &orig_[leer_be_u32(&orig_[12])];
+    u8 *out = dst, *end = dst + tamanio_dest;
+    u32 bitbuf = 0, bitcnt = 0;
+    while (out < end) {
+        if (bitcnt == 0) { bitbuf = ((u32)bits[0]<<24)|((u32)bits[1]<<16)|((u32)bits[2]<<8)|(u32)bits[3]; bits += 4; bitcnt = 32; }
+        if (bitbuf & 0x80000000u) {
+            *out++ = *raw++;
+        } else {
+            u32 b0 = comp[0], b1 = comp[1]; comp += 2;
+            u32 len = (b0 >> 4) + 3;
+            u32 dist = (((b0 & 0x0Fu) << 8) | b1) + 1;
+            const u8 *src = out - dist;
+            if (dist >= len) { memcpy(out, src, len); out += len; }
+            else if (dist == 1) { memset(out, *src, len); out += len; }
+            else { u32 i; for (i = 0; i < len; i++) out[i] = src[i]; out += len; }
+        }
+        bitbuf <<= 1; bitcnt--;
+    }
+}
 
 void mio0decode(u8 *orig_, u8 *dst)
 {
