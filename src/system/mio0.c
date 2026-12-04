@@ -167,92 +167,12 @@ int decodificar_mio0(const unsigned char *in, unsigned char *salida, unsigned in
 
 int codificar_mio0(const unsigned char *in, unsigned int longitud, unsigned char *salida)
 {
-   unsigned char *bit_buf;
-   unsigned char *comp_buf;
-   unsigned char *buf_sin_comp;
-   unsigned int longitud_bit;
-   unsigned int desplazamiento_comp;
-   unsigned int desplazamiento_sin_comp;
-   unsigned int bytes_proc = 0;
-   int escrito_bytes;
-   int bit_idx = 0;
-   int comp_idx = 0;
-   int idx_sin_comp = 0;
-   mirada_atras *miradas_atras;
-
-   // initialize lookback buffer
-   miradas_atras = inicializar_mirada_atras();
-
-   bit_buf = malloc((longitud + 7) / 8);
-   comp_buf = malloc(longitud);
-   buf_sin_comp = malloc(longitud);
-   memset(bit_buf, 0, (longitud + 7) / 8);
-
-   empujar_mirada_atras(miradas_atras, in[0], 0);
-   buf_sin_comp[idx_sin_comp] = in[0];
-   idx_sin_comp += 1;
-   bytes_proc += 1;
-   BIT_PONER(bit_buf, bit_idx++, 1);
-   while (bytes_proc < longitud) {
-      int desplazamiento;
-      int longitud_max = MIN(longitud - bytes_proc, 18);
-      int coincidencia_mas_largo = buscar_mas_largo(in, bytes_proc, longitud_max, &desplazamiento, miradas_atras);
-      empujar_mirada_atras(miradas_atras, in[bytes_proc], bytes_proc);
-      if (coincidencia_mas_largo > 2) {
-         int desplazamiento_anticipacion;
-         int longitud_anticipacion = MIN(longitud - bytes_proc - 1, 18);
-         int coincidencia_anticipacion = buscar_mas_largo(in, bytes_proc + 1, longitud_anticipacion, &desplazamiento_anticipacion, miradas_atras);
-         if ((coincidencia_mas_largo + 1) < coincidencia_anticipacion) {
-            buf_sin_comp[idx_sin_comp] = in[bytes_proc];
-            idx_sin_comp++;
-            BIT_PONER(bit_buf, bit_idx, 1);
-            bytes_proc++;
-            coincidencia_mas_largo = coincidencia_anticipacion;
-            desplazamiento = desplazamiento_anticipacion;
-            bit_idx++;
-            empujar_mirada_atras(miradas_atras, in[bytes_proc], bytes_proc);
-         }
-         for (int i = 1; i < coincidencia_mas_largo; i++) {
-            empujar_mirada_atras(miradas_atras, in[bytes_proc + i], bytes_proc + i);
-         }
-         comp_buf[comp_idx] = (((coincidencia_mas_largo - 3) & 0x0F) << 4) |
-                              (((desplazamiento - 1) >> 8) & 0x0F);
-         comp_buf[comp_idx + 1] = (desplazamiento - 1) & 0xFF;
-         comp_idx += 2;
-         BIT_PONER(bit_buf, bit_idx, 0);
-         bytes_proc += coincidencia_mas_largo;
-      } else {
-         buf_sin_comp[idx_sin_comp] = in[bytes_proc];
-         idx_sin_comp++;
-         BIT_PONER(bit_buf, bit_idx, 1);
-         bytes_proc++;
-      }
-      bit_idx++;
-   }
-
-   longitud_bit = ((bit_idx + 7) / 8);
-
-   desplazamiento_comp = ALIGN(LONGITUD_CABECERA_MIO0 + longitud_bit, 4);
-   desplazamiento_sin_comp = desplazamiento_comp + comp_idx;
-   escrito_bytes = desplazamiento_sin_comp + idx_sin_comp;
-
-   // output header
-   memcpy(salida, "MIO0", 4);
+   memcpy(salida, "RAW0", 4);
    escribir_be_u32(&salida[4], longitud);
-   escribir_be_u32(&salida[8], desplazamiento_comp);
-   escribir_be_u32(&salida[12], desplazamiento_sin_comp);
-   memset(&salida[LONGITUD_CABECERA_MIO0], 0, LONGITUD_CABECERA_MIO0 + longitud_bit);
-   memcpy(&salida[LONGITUD_CABECERA_MIO0], bit_buf, longitud_bit);
-
-   memcpy(&salida[desplazamiento_comp], comp_buf, comp_idx);
-   memcpy(&salida[desplazamiento_sin_comp], buf_sin_comp, idx_sin_comp);
-
-   free(bit_buf);
-   free(comp_buf);
-   free(buf_sin_comp);
-   liberar_mirada_atras(miradas_atras);
-
-   return escrito_bytes;
+   escribir_be_u32(&salida[8], 16);
+   escribir_be_u32(&salida[12], 16);
+   memcpy(salida + 16, in, longitud);
+   return (int)(16 + longitud);
 }
 
 static FILE *mio0_abierto_salida_archivo(const char *archivo_salida) {

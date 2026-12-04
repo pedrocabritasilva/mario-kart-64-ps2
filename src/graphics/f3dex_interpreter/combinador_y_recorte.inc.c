@@ -229,7 +229,7 @@ static void proyeccion_vertice(VerticeRsp *v)
         a_vertice_recorte(v, &c);
         proyectar_wi(&c, &v->proy, &v->proy_s, &v->proy_t, (c.w > 1e-5f) ? v->wi : 1e5f);
         gs_pack_vertex(&v->proy, v->gif);
-        v->agregar_necesitar = c.ar >= 0.5f || c.ag >= 0.5f || c.ab >= 0.5f;
+        v->agregar_necesitar = c.ar >= 12.0f || c.ag >= 12.0f || c.ab >= 12.0f;
         /* Periodo de la textura en que cae el vertice */
         v->k_s = v->k_t = 0;
         if (St.gs.textured) {
@@ -499,7 +499,7 @@ static void dibujar_triangulo(int i0, int i1, int i2)
     FIN_PROF(EMITIR_PROF);
     if (St.gs.textured) {
         for (i = 0; i < n; i++) {
-            if (agregar[i][0] >= 0.5f || agregar[i][1] >= 0.5f || agregar[i][2] >= 0.5f) {
+            if (agregar[i][0] >= 12.0f || agregar[i][1] >= 12.0f || agregar[i][2] >= 12.0f) {
                 agregar_pasada_dibujo(agregar, salida, n);
                 break;
             }
