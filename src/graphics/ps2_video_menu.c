@@ -34,10 +34,9 @@ static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_
 static u32 prev_buttons = 0, raw_p1 = 0; static TexturaTexto menu_tex;
 static int show_build_hash = 0, last_meter_mode = 3, start_screen_override = -1, cfg_loaded = 0, save_flash_frames = 0, rebuild_flash_frames = 0;
 static int boot_stamp_frames = 900;
-static float tint_cur_r = 1.0f, tint_cur_g = 1.0f, tint_cur_b = 1.0f, tint_cur_a = 0.0f;
-float ps2_tint_get_duotone(float *r, float *g, float *b) { *r = tint_cur_r; *g = tint_cur_g; *b = tint_cur_b; return tint_cur_a; }
+static float tint_cur_r = 128.0f, tint_cur_g = 128.0f, tint_cur_b = 128.0f, tint_cur_a = 0.0f;
 static const int scanline_alphas[5] = { 0, 0x20, 0x40, 0x60, 0x80 };
-static const float tint_rgb[4][4] = { {1.0f,1.0f,1.0f,0.0f}, {1.05f,0.82f,0.86f,1.0f}, {0.82f,1.05f,0.84f,1.0f}, {0.84f,0.88f,1.05f,1.0f} };
+static const float tint_rgb[4][4] = { {128.0f,128.0f,128.0f,0.0f}, {248.0f,174.0f,175.0f,36.0f}, {173.0f,247.0f,172.0f,36.0f}, {185.0f,189.0f,226.0f,36.0f} };
 #define OPEN_HOLD_FRAMES 30
 #define CONFIRM_FRAMES (8 * 60)
 #define RESET_COMBO (PAD_L1 | PAD_L2 | PAD_R1 | PAD_R2 | PAD_START | PAD_SELECT)
@@ -185,14 +184,14 @@ static void refresh_menu_text(void) {
 static void draw_tint_backdrop(void) {
     int active = (menu_open || (estado_juego == 4 && juego_en_pausa != 0)) ? tint_mode : 0;
     float tr = tint_rgb[active][0], tg = tint_rgb[active][1], tb = tint_rgb[active][2], ta = tint_rgb[active][3];
-    float step = 0.12f;
-    tint_cur_r += (tr - tint_cur_r) * step; tint_cur_g += (tg - tint_cur_g) * step; tint_cur_b += (tb - tint_cur_b) * step; tint_cur_a += (ta - tint_cur_a) * step;
-    if (tint_cur_a < 0.01f && ta == 0.0f) { tint_cur_r = tint_cur_g = tint_cur_b = 1.0f; tint_cur_a = 0.0f; return; }
+    if (active == 0 && tint_cur_a <= 0.1f) { tint_cur_a = 0.0f; return; }
+    tint_cur_r += (tr - tint_cur_r) * 0.12f; tint_cur_g += (tg - tint_cur_g) * 0.12f; tint_cur_b += (tb - tint_cur_b) * 0.12f; tint_cur_a += (ta - tint_cur_a) * 0.12f;
+    if (tint_cur_a < 0.5f && ta == 0.0f) { tint_cur_a = 0.0f; return; }
     { GsState st; GsVertex a, b;
       memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-      st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 2, 1, 2, 0); st.prim = 1 << 6; gs_apply_state(&st);
+      st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; gs_apply_state(&st);
       memset(&a, 0, sizeof(a)); a.fog = 0xFF; b = a; b.x = (float)GS_WIDTH; b.y = (float)GS_HEIGHT;
-      a.r = b.r = (u8)(128.0f * (1.0f - 0.18f * tint_cur_a)); a.g = b.g = (u8)(128.0f * (1.0f - 0.18f * tint_cur_a)); a.b = b.b = (u8)(128.0f * (1.0f - 0.18f * tint_cur_a)); a.a = b.a = 0x80; gs_sprite(&a, &b);
+      a.r = b.r = (u8)(tint_cur_r * 0.5f); a.g = b.g = (u8)(tint_cur_g * 0.5f); a.b = b.b = (u8)(tint_cur_b * 0.5f); a.a = b.a = (u8)(tint_cur_a + 0.5f); gs_sprite(&a, &b);
     }
 }
 static void draw_mk64_frame(float x, float y, float w, float h) {
