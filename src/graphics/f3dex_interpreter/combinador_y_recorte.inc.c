@@ -346,9 +346,6 @@ static void dibujar_triangulo(int i0, int i1, int i2)
     }
 #endif
 
-    if (St.sucio_estado && estado_anticipado) {
-        construir_estado(St.tex_tile, 0);
-    }
     if ((v0->clip & v1->clip & v2->clip) | (v0->rej & v1->rej & v2->rej)) {
         return; /* fuera por completo del mismo lado */
     }
@@ -370,6 +367,9 @@ static void dibujar_triangulo(int i0, int i1, int i2)
             return;
         }
     }
+    if (St.sucio_estado && estado_anticipado) {
+        construir_estado(St.tex_tile, 0);
+    }
 
     if (St.sucio_estado) {
         construir_estado(St.tex_tile, 0);
@@ -387,11 +387,24 @@ static void dibujar_triangulo(int i0, int i1, int i2)
             k_s = k_s < v2->k_s ? k_s : v2->k_s;
             k_t = v0->k_t < v1->k_t ? v0->k_t : v1->k_t;
             k_t = k_t < v2->k_t ? k_t : v2->k_t;
-            if ((k_s | k_t | v0->agregar_necesitar | v1->agregar_necesitar | v2->agregar_necesitar) == 0) {
-                EMPEZAR_PROF(EMITIR_PROF);
-                gs_triangle_packed(v0->gif, v1->gif, v2->gif);
-                FIN_PROF(EMITIR_PROF);
-                return;
+            if ((v0->agregar_necesitar | v1->agregar_necesitar | v2->agregar_necesitar) == 0) {
+                if ((k_s | k_t) == 0) {
+                    EMPEZAR_PROF(EMITIR_PROF);
+                    gs_triangle_packed(v0->gif, v1->gif, v2->gif);
+                    FIN_PROF(EMITIR_PROF);
+                    return;
+                }
+                if (v0->k_s == v1->k_s && v1->k_s == v2->k_s && v0->k_t == v1->k_t && v1->k_t == v2->k_t) {
+                    u128 g0[3] = {v0->gif[0], v0->gif[1], v0->gif[2]}, g1[3] = {v1->gif[0], v1->gif[1], v1->gif[2]}, g2[3] = {v2->gif[0], v2->gif[1], v2->gif[2]};
+                    float ds = (float) k_s * periodo_s_reb, dt = (float) k_t * periodo_t_reb;
+                    ((float*)g0)[0] -= ds * v0->proy.q; ((float*)g0)[1] -= dt * v0->proy.q;
+                    ((float*)g1)[0] -= ds * v1->proy.q; ((float*)g1)[1] -= dt * v1->proy.q;
+                    ((float*)g2)[0] -= ds * v2->proy.q; ((float*)g2)[1] -= dt * v2->proy.q;
+                    EMPEZAR_PROF(EMITIR_PROF);
+                    gs_triangle_packed(g0, g1, g2);
+                    FIN_PROF(EMITIR_PROF);
+                    return;
+                }
             }
         } else {
             EMPEZAR_PROF(EMITIR_PROF);

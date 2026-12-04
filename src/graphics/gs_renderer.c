@@ -1,3 +1,4 @@
+static int gs_snap_ld_y = 0;
 #include <dmaKit.h>
 #include <gsKit.h>
 #include <kernel.h>
@@ -119,6 +120,7 @@ int gs_set_video_mode(int mode)
     }
     current_video_mode = mode;
     video_mode = &video_modes[mode];
+    gs_snap_ld_y = (mode == GS_VIDEO_FAKE_480P_320 || mode == GS_VIDEO_FAKE_480P_704 || mode == GS_VIDEO_FAKE_720P_1280);
     return 1;
 }
 
@@ -1350,7 +1352,7 @@ static inline void emit_vertex(const GsVertex *v)
     /* Signed */
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (!ps2_drawing_scanlines && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280)) y &= ~0x1Fu;
+    if (gs_snap_ld_y && !ps2_drawing_scanlines) y &= ~0x1Fu;
 
     if (prim_regs == 3) {
         cur->f[0] = v->s;
@@ -1376,7 +1378,7 @@ void gs_pack_vertex(const GsVertex *v, u128 out[3])
     Qword *q = (Qword *) out;
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (!ps2_drawing_scanlines && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280)) y &= ~0x1Fu;
+    if (gs_snap_ld_y && !ps2_drawing_scanlines) y &= ~0x1Fu;
 
     q[0].f[0] = v->s;
     q[0].f[1] = v->t;
