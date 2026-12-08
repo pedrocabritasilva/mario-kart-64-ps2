@@ -50,7 +50,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     /* Con intermedio, N va al buffer que ahora esta en pantalla */
     gs_begin_packet(GS_PACKET_REAL, interp_planned ? s_disp : s_disp ^ 1, 0);
     gs_set_overflow_hook(interp_planned ? cancelar_gancho_interp : NULL);
-    tmem_empezar_frame();
+    tmem_begin_frame();
     empezar_frame_pantallas_gigantes();
     reiniciar_estado_rsp();
 #ifdef SMK64_GFX_TRACE

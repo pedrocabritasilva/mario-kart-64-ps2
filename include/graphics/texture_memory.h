@@ -28,7 +28,7 @@ typedef struct {
 } InfoTextura;
 
 void tmem_inicializar(void);
-void tmem_empezar_frame(void);
+void tmem_begin_frame(void);
 void tmem_fijar_imagen(const void *direccion, u32 fmt, u32 siz, u32 ancho);
 void tmem_fijar_tile(u32 w0, u32 w1);
 void tmem_fijar_tamanio_tile(u32 w0, u32 w1);

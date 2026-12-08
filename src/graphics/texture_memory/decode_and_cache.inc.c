@@ -150,7 +150,7 @@ static u32 logo256_hash;
 static int bg320_es_ci8;
 static u32 bg320_buf[320 * 240] __attribute__((aligned(16)));
 static u32 bg320_clut[256] __attribute__((aligned(16)));
-static u32 renglones_atlas;  /* filas utiles */
+static u32 atlas_rows;  /* filas utiles */
 static u32 atlas_th;
 static u32 anillo_y, anillo_c; /* ultima franja abierta: fila y columna siguiente */
 
@@ -203,48 +203,48 @@ static u32 edad_franja(u32 c0, u32 cols, u32 y, u32 h)
     return edad;
 }
 
-static void tmem_invalidar_vram(void);
+static void tmem_invalidate_vram(void);
 
-void ps2_tmem_rebuild_atlas(void) { extern void gs_invalidate_state(void); extern void reiniciar_pantallas_gigantes(void); extern void ps2_interp_reset_estado(void); tmem_invalidar_vram(); renglones_atlas = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; gs_invalidate_state(); reiniciar_pantallas_gigantes(); ps2_interp_reset_estado(); }
+void ps2_tmem_rebuild_atlas(void) { extern void gs_invalidate_state(void); extern void reiniciar_pantallas_gigantes(void); extern void ps2_interp_reset_estado(void); tmem_invalidate_vram(); atlas_rows = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; gs_invalidate_state(); reiniciar_pantallas_gigantes(); ps2_interp_reset_estado(); }
 
-void tmem_empezar_frame(void)
+void tmem_begin_frame(void)
 {
     if (gs_take_lost_uploads()) {
         ps2_tmem_rebuild_atlas();
     }
-    if (renglones_atlas == 0) {
+    if (atlas_rows == 0) {
         u32 base = gs_vram_texture_start();
         u32 renglones = (gs_vram_texture_end() - base) / (ATLAS_TBW * 8192) * 32; /* filas de paginas enteras */
 
         atlas_tbp = base / 256;
-        renglones_atlas = renglones > ATLAS_MAX_H ? ATLAS_MAX_H : renglones;
+        atlas_rows = renglones > ATLAS_MAX_H ? ATLAS_MAX_H : renglones;
 #ifndef SMK64_SIN_CLUT
-        if (renglones >= renglones_atlas + RENGLONES_POOL_CI) {
-            ci_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
-        } else if (renglones_atlas >= 256 + RENGLONES_POOL_CI) {
-            renglones_atlas -= RENGLONES_POOL_CI;
-            ci_tbp = atlas_tbp + (renglones_atlas / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI) {
+            ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
+        } else if (atlas_rows >= 192 + RENGLONES_POOL_CI) {
+            atlas_rows -= RENGLONES_POOL_CI;
+            ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
         }
 #endif
-        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 80) {
-            bg320_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 80) {
+            bg320_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
         }
-        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 112) {
-            logo256_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 112) {
+            logo256_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
             logo256_hash = 0;
         }
-        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 80) {
-            bg320_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 80) {
+            bg320_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
         }
-        if (renglones >= renglones_atlas + RENGLONES_POOL_CI + 112) {
-            logo256_tbp = atlas_tbp + ((renglones_atlas + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 112) {
+            logo256_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
             logo256_hash = 0;
         }
-        atlas_th = ilog2_ceil(renglones_atlas);
+        atlas_th = ilog2_ceil(atlas_rows);
         anillo_y = anillo_c = 0;
-        registrar("texturas: atlas %ux%u en %x", (unsigned) ATLAS_W, (unsigned) renglones_atlas, (unsigned) base);
+        registrar("texturas: atlas %ux%u en %x", (unsigned) ATLAS_W, (unsigned) atlas_rows, (unsigned) base);
     }
 }
 
@@ -323,7 +323,7 @@ static int reservar_atlas(u32 w, u32 h, u32 alinear_x, int pagina_alineado, u16 
         alinear_x = 64;
     }
     estante_h = 1u << cls;
-    if (cls >= CLASSES_ESTANTE || estante_h > renglones_atlas || w > ATLAS_W) {
+    if (cls >= CLASSES_ESTANTE || estante_h > atlas_rows || w > ATLAS_W) {
         return 0;
     }
     cols = (w + ATLAS_COL_W - 1) / ATLAS_COL_W;
@@ -338,7 +338,7 @@ static int reservar_atlas(u32 w, u32 h, u32 alinear_x, int pagina_alineado, u16 
     {
         /* Franja nueva: la de uso mas viejo, recorriendo las posiciones en anillo. Las que tienen
            texturas en uso se saltan (desalojarlas obliga a decodificarlas y subirlas otra vez). */
-        u32 franjas = renglones_atlas / estante_h, pos_c = ATLAS_COLS - cols + 1, total = franjas * pos_c;
+        u32 franjas = atlas_rows / estante_h, pos_c = ATLAS_COLS - cols + 1, total = franjas * pos_c;
         u32 fila = (anillo_y / estante_h) % franjas, i, inicio, mejor = 0, mejor_edad = 0;
         int hay = 0;
 
@@ -532,7 +532,7 @@ void tmem_uso_cache(u32 *entradas, u32 *bytes, u32 *capacidad)
     }
     *entradas = n;
     *bytes = total;
-    *capacidad = ATLAS_W * renglones_atlas * 4;
+    *capacidad = ATLAS_W * atlas_rows * 4;
 }
 #endif
 
@@ -853,7 +853,7 @@ typedef struct {
 static RanuraCi ci_idx[RANURAS_IDX_CI], ci_clut[RANURAS_CLUT_CI];
 
 /* Hires: a dropped frame's uploads never reached VRAM, so nothing cached there can be trusted */
-static void tmem_invalidar_vram(void)
+static void tmem_invalidate_vram(void)
 {
     int i;
 
