@@ -857,6 +857,9 @@ typedef struct {
 static CiSlot ci_idx[RANURAS_IDX_CI], ci_clut[RANURAS_CLUT_CI];
 
 /* Hires: a dropped frame's uploads never reached VRAM, so nothing cached there can be trusted */
+static CiSlot ci4_idx[CI4_IDX_SLOTS];
+static CiSlot ci4_clut[CI4_CLUT_SLOTS];
+
 static void tmem_invalidate_vram(void)
 {
     int i;
@@ -873,6 +876,12 @@ static void tmem_invalidate_vram(void)
     }
     for (i = 0; i < RANURAS_CLUT_CI; i++) {
         ci_clut[i].valido = 0;
+    }
+    for (i = 0; i < CI4_IDX_SLOTS; i++) {
+        ci4_idx[i].valido = 0;
+    }
+    for (i = 0; i < CI4_CLUT_SLOTS; i++) {
+        ci4_clut[i].valido = 0;
     }
 }
 static u32 reloj_ci;
@@ -923,29 +932,27 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
     clave_pal_2 = (u32) tlut_modo | ((u32) tile->fmt << 4) | ((u32) tile->siz << 7) | ((u32) tile->palette << 9) | (blanco ? 0x2000u : 0);
     clave_pal = (tile->fmt == G_IM_FMT_CI) ? clave_paleta(tile, 0x434C5554u ^ clave_pal_2) : (0x49413400u ^ clave_pal_2);
 
-    ii = ranura_ci(ci_idx, RANURAS_IDX_CI, clave_idx, clave_idx_2, &nuevo_i);
+    int is_4b = (tile->siz == G_IM_SIZ_4b);
+    CiSlot *idx_pool = is_4b ? ci4_idx : ci_idx;
+    CiSlot *clut_pool = is_4b ? ci4_clut : ci_clut;
+    int idx_cap = is_4b ? CI4_IDX_SLOTS : RANURAS_IDX_CI;
+    int clut_cap = is_4b ? CI4_CLUT_SLOTS : RANURAS_CLUT_CI;
+    ii = ranura_ci(idx_pool, idx_cap, clave_idx, clave_idx_2, &nuevo_i);
     if (ii >= 0 && nuevo_i && de_pendiente) {
-        /* Como en la ruta normal */
         apply_pending_loads();
         clave_idx = content_key(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
-        ii = ranura_ci(ci_idx, RANURAS_IDX_CI, clave_idx, clave_idx_2, &nuevo_i);
+        ii = ranura_ci(idx_pool, idx_cap, clave_idx, clave_idx_2, &nuevo_i);
     }
     if (ii < 0) {
         return 0;
     }
-    ci = ranura_ci(ci_clut, RANURAS_CLUT_CI, clave_pal, clave_pal_2, &nuevo_c);
+    ci = ranura_ci(clut_pool, clut_cap, clave_pal, clave_pal_2, &nuevo_c);
     if (ci < 0) {
         return 0;
     }
-    if (!gs_upload_fits((nuevo_i ? decrementar_w * decrementar_h + 256 : 0) + (nuevo_c ? 1024 + 256 : 0))) {
-        /* hires: this frame's upload budget is spent. Only the slots ranura_ci just freed stay free:
-           a slot that was a hit may already be drawn with this frame and must stay valid. */
-        if (nuevo_i) {
-            ci_idx[ii].valido = 0;
-        }
-        if (nuevo_c) {
-            ci_clut[ci].valido = 0;
-        }
+    if (!gs_upload_fits((nuevo_i ? (is_4b ? ((decrementar_w * decrementar_h) >> 1) : (decrementar_w * decrementar_h)) + 256 : 0) + (nuevo_c ? (is_4b ? 64 : 1024) + 256 : 0))) {
+        if (nuevo_i) { idx_pool[ii].valido = 0; }
+        if (nuevo_c) { clut_pool[ci].valido = 0; }
         return 0;
     }
     if (nuevo_i) {
@@ -976,9 +983,9 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
             }
             gs_upload_image(ci_tbp + CI4_IDX_BASE + ii * 4, 1, GS_PSM_T4, 0, 0, ci_buf, decrementar_w, decrementar_h, (decrementar_w * decrementar_h) >> 1);
         }
-        ci_idx[ii].key = clave_idx;
-        ci_idx[ii].clave2 = clave_idx_2;
-        ci_idx[ii].valido = 1;
+        idx_pool[ii].key = clave_idx;
+        idx_pool[ii].clave2 = clave_idx_2;
+        idx_pool[ii].valido = 1;
         subidas_ci++;
         estadisticas_tmem.decodificaciones++; /* otra textura ocupa un hueco (interprete_f3dex.c: preparar_textura_2) */
     }
@@ -1006,10 +1013,11 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
                 ci_clut_buf[pos] = (v | (v << 8) | (v << 16) | (a << 24)) | blanco;
             }
         }
-        gs_upload_image(ci_tbp + CI_CLUT_BASE + ci * 4, 1, GS_PSM_CT32, 0, 0, ci_clut_buf, 16, 16, 1024);
-        ci_clut[ci].key = clave_pal;
-        ci_clut[ci].clave2 = clave_pal_2;
-        ci_clut[ci].valido = 1;
+        if (is_4b) { gs_upload_image(ci_tbp + CI4_CLUT_BASE + ci, 1, GS_PSM_CT32, 0, 0, ci_clut_buf, 8, 2, 64); }
+        else { gs_upload_image(ci_tbp + CI_CLUT_BASE + ci * 4, 1, GS_PSM_CT32, 0, 0, ci_clut_buf, 16, 16, 1024); }
+        clut_pool[ci].key = clave_pal;
+        clut_pool[ci].clave2 = clave_pal_2;
+        clut_pool[ci].valido = 1;
         subidas_ci++;
         estadisticas_tmem.decodificaciones++;
     }
@@ -1017,10 +1025,10 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
         golpes_ci++;
     }
     reloj_ci++;
-    ci_idx[ii].pasada_usado = ci_clut[ci].pasada_usado = serie_pasada;
-    ci_idx[ii].ultimo_uso = ci_clut[ci].ultimo_uso = reloj_ci;
+    idx_pool[ii].pasada_usado = clut_pool[ci].pasada_usado = serie_pasada;
+    idx_pool[ii].ultimo_uso = clut_pool[ci].ultimo_uso = reloj_ci;
 
-    salida->tex0 = (tile->siz == G_IM_SIZ_4b) ? GS_SETREG_TEX0(ci_tbp + CI4_IDX_BASE + ii * 4, 1, GS_PSM_T4, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4, GS_PSM_CT32, 0, 0, 1) : GS_SETREG_TEX0(ci_tbp + ii * 16, 2, GS_PSM_T8, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4, GS_PSM_CT32, 0, 0, 1);
+    salida->tex0 = is_4b ? GS_SETREG_TEX0(ci_tbp + CI4_IDX_BASE + ii * 4, 1, GS_PSM_T4, tw, th, 1, 0, ci_tbp + CI4_CLUT_BASE + ci, GS_PSM_CT32, 0, 0, 1) : GS_SETREG_TEX0(ci_tbp + ii * 16, 2, GS_PSM_T8, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4, GS_PSM_CT32, 0, 0, 1);
     salida->clamp = GS_SETREG_CLAMP(envolver_s ? 0 : 2, envolver_t ? 0 : 2, 0, envolver_s ? 0 : decrementar_w - 1, 0, envolver_t ? 0 : decrementar_h - 1);
     salida->width = decrementar_w;
     salida->height = decrementar_h;
@@ -1057,7 +1065,7 @@ static int prepare_bg_320x240(TextureInfo *salida) {
     return 1;
 }
 
-static int preparar_logo_256x128(TextureInfo *salida) {
+static int prepare_logo_256x128(TextureInfo *salida) {
     const u32 *src;
     u32 h, i;
     if (logo256_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_32b || s_timg.width != 256) return 0;
