@@ -975,7 +975,7 @@ static void construir_impl_estado(int tile, int es_rect)
         aref = 1;
     }
     st->test = GS_SETREG_TEST(ate, ate ? 5 : 1, aref, 0, 0, 0, 1, zcmp ? 2 : 1);
-    st->zbuf = gs_zbuf_value(zupd);
+    st->zbuf = gs_zbuf_value(zupd && !mezcla_alpha);
     st->scissor = es_rect ? reg_tijera() : tri_reg_tijera();
     st->fogcol = (u64) St.fogc[0] | ((u64) St.fogc[1] << 8) | ((u64) St.fogc[2] << 16);
 
@@ -1031,7 +1031,7 @@ static void construir_impl_estado(int tile, int es_rect)
         }
     }
     st->textured = prim_texturizado && St.valido_tex;
-    DIAG_CC_ESTADO(es_rect, prim_texturizado && !afecta_rgb_texel() && alpha_desde_tex);
+    DIAG_CC_ESTADO(es_rect, prim_texturizado && (banderas_tex & BLANCO_RGB_TMEM) != 0);
     st->prim = (1 << 3)  | (st->textured ? (1 << 4) : 0) | (niebla_en ? (1 << 5) : 0) |
                (mezcla_alpha ? (1 << 6) : 0);
     /* Los triangulos 3D llevan Gouraud, niebla o transparencias; el HUD, los menus y el texto son rectangulos. */
