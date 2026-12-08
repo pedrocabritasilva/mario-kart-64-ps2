@@ -92,7 +92,7 @@ void terminar_frame_pantallas_gigantes(void)
     }
 }
 
-int buscar_pantalla_gigante(const void *orig_, InfoTextura *salida)
+int buscar_pantalla_gigante(const void *orig_, TextureInfo *salida)
 {
     const u8 *p = (const u8 *) orig_;
     int i;

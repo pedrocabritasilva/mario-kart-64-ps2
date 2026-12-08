@@ -159,7 +159,7 @@ static struct {
     int sucio_estado;
     int proporcion_recorte;
     GsState gs;
-    InfoTextura tex;
+    TextureInfo tex;
     int valido_tex;
 } St;
 
@@ -734,7 +734,7 @@ static void construir_impl_estado(int tile, int es_rect);
 
 typedef struct {
     GsState gs;
-    InfoTextura tex;
+    TextureInfo tex;
     float mul_st[2], agregar_st[2], reb[4];
     u32 comprobacion;
     u8 valido_tex, decal, alpha_desde_tex, prim_texturizado, agregar_dividir, niebla_en, mezcla_alpha, alfa_dither, inc_cc,
@@ -845,7 +845,7 @@ static struct {
     u32 serie, decodificaciones;
     TileRdp tile;
     int indice_tile, tlut, flags, ok;
-    InfoTextura tex;
+    TextureInfo tex;
     int valido;
 } ultimo_prep;
 
@@ -1010,7 +1010,7 @@ static void construir_impl_estado(int tile, int es_rect)
             app = agregar_dividir && estado_anticipado && agregar_posible_pasada();
             FIN_PX(2);
             if (app) {
-                InfoTextura blanco;
+                TextureInfo blanco;
 
                 preparar_textura(es_rect ? tile : St.tex_tile, tlut, BLANCO_RGB_TMEM | (es_rect ? TMEM_PARA_RECT : 0), &blanco);
             }

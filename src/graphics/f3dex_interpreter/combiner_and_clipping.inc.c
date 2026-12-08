@@ -249,7 +249,7 @@ static void agregar_pasada_dibujo(const float agregar_color[][3], GsVertex *sali
 {
     GsState guardado = St.gs;
     GsState agregar = St.gs;
-    InfoTextura blanco;
+    TextureInfo blanco;
     int i;
 
     if (!preparar_textura(St.tex_tile, (St.om_h >> G_MDSFT_TEXTLUT) & 3, BLANCO_RGB_TMEM, &blanco)) {
@@ -554,7 +554,7 @@ static void agregar_pasada_rect(int tile, const GsVertex *a, const GsVertex *b, 
 {
     GsState guardado = St.gs;
     GsState agregar = St.gs;
-    InfoTextura blanco;
+    TextureInfo blanco;
     GsVertex a2 = *a, b2 = *b;
     float ds, dt;
 

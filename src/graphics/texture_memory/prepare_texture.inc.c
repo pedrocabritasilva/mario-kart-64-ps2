@@ -1,6 +1,6 @@
 // Preparar textura
 
-static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida)
+static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, TextureInfo *salida)
 {
     const TileRdp *tile = &tiles_rdp[indice_tile];
     u32 tamanio_s, tamanio_t, decrementar_w, decrementar_h;
@@ -18,7 +18,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoT
 
     eje(tile->uls, tile->lrs, tile->masks, tile->cms, &tamanio_s, &decrementar_w, &mir_s, &limitar_s);
     eje(tile->ult, tile->lrt, tile->maskt, tile->cmt, &tamanio_t, &decrementar_h, &mir_t, &limitar_t);
-    if (decrementar_w == 320 && decrementar_h == 240 && preparar_bg_320x240(salida)) {
+    if (decrementar_w == 320 && decrementar_h == 240 && prepare_bg_320x240(salida)) {
         return 1;
     }
     if (decrementar_w == 256 && decrementar_h == 128 && preparar_logo_256x128(salida)) {
@@ -53,8 +53,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoT
         }
     }
 
-    if (ci_tbp != 0 && tile->siz == G_IM_SIZ_8b && (tile->fmt == G_IM_FMT_CI || tlut_modo != 0) && !mir_s && !mir_t &&
-        decrementar_w <= 64 && decrementar_h <= 64 && (decrementar_w & 7) == 0 && decrementar_h > 0 && tile->line * 8 >= decrementar_w &&
+    if (ci_tbp != 0 && ((tile->siz == G_IM_SIZ_8b && decrementar_w <= 64 && decrementar_h <= 64) || (tile->siz == G_IM_SIZ_4b && decrementar_w <= 64 && decrementar_h <= 32)) && (tile->fmt == G_IM_FMT_CI || tlut_modo != 0) && !mir_s && !mir_t && (decrementar_w & 7) == 0 && decrementar_h > 0 && tile->line * 8 >= decrementar_w &&
         prepare_ci(tile, tlut_modo, banderas, decrementar_w, decrementar_h, limitar_s, limitar_t, salida)) {
         return 1;
     }

@@ -10,7 +10,7 @@ void reiniciar_pantallas_gigantes(void);
 void empezar_frame_pantallas_gigantes(void);
 /* Renderizador: al terminar de dibujar el frame (en hires las copias van aqui). */
 void terminar_frame_pantallas_gigantes(void);
-int buscar_pantalla_gigante(const void *orig_, InfoTextura *salida);
+int buscar_pantalla_gigante(const void *orig_, TextureInfo *salida);
 
 #define BYTES_VRAM_PANTALLAS_GIGANTES (128 * 1024)
 

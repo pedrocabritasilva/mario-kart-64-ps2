@@ -138,10 +138,14 @@ static u32 ilog2_ceil(u32 v)
 
 static u32 atlas_tbp;   /* bloque de 256 bytes donde empieza */
 /* Texturas con paleta nativas del GS */
-#define RENGLONES_POOL_CI   64
-#define RANURAS_IDX_CI   48  /* PSMT8 de hasta 64x64: 16 bloques cada una */
-#define RANURAS_CLUT_CI  64  /* CLUT CT32 de 256 colores: 4 bloques */
+#define RENGLONES_POOL_CI   96
+#define RANURAS_IDX_CI   48  /* PSMT8 up to 64x64: 16 blocks each */
+#define RANURAS_CLUT_CI  64  /* 256-color CT32 CLUT: 4 blocks */
 #define CI_CLUT_BASE   (RANURAS_IDX_CI * 16)
+#define CI4_IDX_SLOTS    96  /* PSMT4 up to 64x32: 4 blocks each */
+#define CI4_CLUT_SLOTS  128  /* 16-color CT32 CLUT: 1 block each */
+#define CI4_IDX_BASE   1024
+#define CI4_CLUT_BASE  (CI4_IDX_BASE + CI4_IDX_SLOTS * 4)
 static u32 ci_tbp;      /* 0: sin reserva */
 static u32 bg320_tbp;   /* 0: sin reserva (160 KB: 320x240 CT16S o PSMT8+CLUT) */
 static u32 bg320_hash;  /* firma del fondo 320x240 actual */
@@ -221,7 +225,7 @@ void tmem_begin_frame(void)
 #ifndef SMK64_SIN_CLUT
         if (renglones >= atlas_rows + RENGLONES_POOL_CI) {
             ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
-        } else if (atlas_rows >= 192 + RENGLONES_POOL_CI) {
+        } else if (atlas_rows >= 160 + RENGLONES_POOL_CI) {
             atlas_rows -= RENGLONES_POOL_CI;
             ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
         }
@@ -560,7 +564,7 @@ static void eje(u32 lo, u32 hi, u32 mascara, u32 cm, u32 *size, u32 *decodificar
     *size = tamanio_tile;
 }
 
-static void fill_output(CacheEntry *e, InfoTextura *salida)
+static void fill_output(CacheEntry *e, TextureInfo *salida)
 {
     e->pasada_usado = serie_pasada;
     marcar_uso_atlas(e->x, e->ranura_w, e->y, e->ranura_h);
@@ -659,7 +663,7 @@ static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32
     }
 }
 
-static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida);
+static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, TextureInfo *salida);
 
 #define MAX_REC_PREP  1024
 #define HASH_PREP     2048
@@ -668,7 +672,7 @@ typedef struct {
     u32 contador;
     TileRdp tile;
     u8 tlut_modo, flags, ok;
-    InfoTextura out;
+    TextureInfo out;
 } RecPrep;
 
 static RecPrep rec_prep[MAX_REC_PREP];
@@ -736,7 +740,7 @@ int tmem_pasada_fallido(void)
     return pasada_fallido || (modo_pasada == REGISTRO_PASADA_TMEM && desalojado_en_pasada);
 }
 
-int preparar_textura(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida)
+int preparar_textura(int indice_tile, int tlut_modo, int banderas, TextureInfo *salida)
 {
     const TileRdp *tile = &tiles_rdp[indice_tile];
     int r;
@@ -848,9 +852,9 @@ typedef struct {
     u32 key, clave2;
     u32 pasada_usado, ultimo_uso;
     u8 valido;
-} RanuraCi;
+} CiSlot;
 
-static RanuraCi ci_idx[RANURAS_IDX_CI], ci_clut[RANURAS_CLUT_CI];
+static CiSlot ci_idx[RANURAS_IDX_CI], ci_clut[RANURAS_CLUT_CI];
 
 /* Hires: a dropped frame's uploads never reached VRAM, so nothing cached there can be trusted */
 static void tmem_invalidate_vram(void)
@@ -876,7 +880,7 @@ static u8 ci_buf[64 * 64] __attribute__((aligned(16)));
 static u32 ci_clut_buf[256] __attribute__((aligned(16)));
 u32 subidas_ci, golpes_ci;
 
-static int ranura_ci(RanuraCi *t, int n, u32 clave, u32 clave2, int *es_nuevo)
+static int ranura_ci(CiSlot *t, int n, u32 clave, u32 clave2, int *es_nuevo)
 {
     int i, mejor = -1;
 
@@ -903,7 +907,7 @@ static int ranura_ci(RanuraCi *t, int n, u32 clave, u32 clave2, int *es_nuevo)
 }
 
 static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decrementar_w, u32 decrementar_h, int limitar_s, int limitar_t,
-                      InfoTextura *salida)
+                      TextureInfo *salida)
 {
     u32 blanco = (banderas & BLANCO_RGB_TMEM) ? 0x00FFFFFFu : 0;
     u32 tw = ilog2_ceil(decrementar_w), th = ilog2_ceil(decrementar_h);
@@ -958,19 +962,20 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
                     dst[s / 8] = (y & 1) ? intercambiar_mitades(v) : v;
                 }
             }
+            gs_upload_image(ci_tbp + ii * 16, 2, GS_PSM_T8, 0, 0, ci_buf, decrementar_w, decrementar_h, decrementar_w * decrementar_h);
         } else {
             for (y = 0; y < decrementar_h; y++) {
                 u32 base = tile->tmem * 8 + y * tile->line * 8;
                 u32 sw = (y & 1) ? 4 : 0;
-                u8 *dst = &ci_buf[y * decrementar_w];
+                u8 *dst = &ci_buf[y * (decrementar_w >> 1)];
                 u32 s;
-                for (s = 0; s < decrementar_w; s += 2) {
-                    u8 n = s_tmem[((base + (s >> 1)) ^ sw) & 0xFFF];
-                    dst[s] = n >> 4; dst[s + 1] = n & 0xF;
+                for (s = 0; s < (decrementar_w >> 1); s++) {
+                    u8 n = s_tmem[((base + s) ^ sw) & 0xFFF];
+                    dst[s] = (u8)((n >> 4) | (n << 4));
                 }
             }
+            gs_upload_image(ci_tbp + CI4_IDX_BASE + ii * 4, 1, GS_PSM_T4, 0, 0, ci_buf, decrementar_w, decrementar_h, (decrementar_w * decrementar_h) >> 1);
         }
-        gs_upload_image(ci_tbp + ii * 16, 2, GS_PSM_T8, 0, 0, ci_buf, decrementar_w, decrementar_h, decrementar_w * decrementar_h);
         ci_idx[ii].key = clave_idx;
         ci_idx[ii].clave2 = clave_idx_2;
         ci_idx[ii].valido = 1;
@@ -1015,8 +1020,7 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
     ci_idx[ii].pasada_usado = ci_clut[ci].pasada_usado = serie_pasada;
     ci_idx[ii].ultimo_uso = ci_clut[ci].ultimo_uso = reloj_ci;
 
-    salida->tex0 = GS_SETREG_TEX0(ci_tbp + ii * 16, 2, GS_PSM_T8, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4,
-                               GS_PSM_CT32, 0, 0, 1);
+    salida->tex0 = (tile->siz == G_IM_SIZ_4b) ? GS_SETREG_TEX0(ci_tbp + CI4_IDX_BASE + ii * 4, 1, GS_PSM_T4, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4, GS_PSM_CT32, 0, 0, 1) : GS_SETREG_TEX0(ci_tbp + ii * 16, 2, GS_PSM_T8, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4, GS_PSM_CT32, 0, 0, 1);
     salida->clamp = GS_SETREG_CLAMP(envolver_s ? 0 : 2, envolver_t ? 0 : 2, 0, envolver_s ? 0 : decrementar_w - 1, 0, envolver_t ? 0 : decrementar_h - 1);
     salida->width = decrementar_w;
     salida->height = decrementar_h;
@@ -1031,7 +1035,7 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
     return 1;
 }
 
-static int preparar_bg_320x240(InfoTextura *salida) {
+static int prepare_bg_320x240(TextureInfo *salida) {
     const u16 *src;
     u32 h, i;
     if (bg320_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_16b || s_timg.width != 320) return 0;
@@ -1053,7 +1057,7 @@ static int preparar_bg_320x240(InfoTextura *salida) {
     return 1;
 }
 
-static int preparar_logo_256x128(InfoTextura *salida) {
+static int preparar_logo_256x128(TextureInfo *salida) {
     const u32 *src;
     u32 h, i;
     if (logo256_tbp == 0 || s_timg.addr == NULL || s_timg.fmt != G_IM_FMT_RGBA || s_timg.siz != G_IM_SIZ_32b || s_timg.width != 256) return 0;

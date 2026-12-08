@@ -25,7 +25,7 @@ typedef struct {
     float maceta_w_inv, maceta_h_inv;
     float origen_s, origen_t;   /* origen del hueco dentro de la textura del GS */
     u8 envoltura_s, envoltura_t;    /* 1: el eje repite (REGION_REPEAT) */
-} InfoTextura;
+} TextureInfo;
 
 void tmem_inicializar(void);
 void tmem_begin_frame(void);
@@ -38,7 +38,7 @@ void tmem_cargar_tlut(u32 w0, u32 w1);
 
 #define BLANCO_RGB_TMEM 1 /* solo interesa el alfa del texel */
 #define TMEM_PARA_RECT  2 /* la pide un rectangulo (G_TEXRECT): ver preparar_impl_tmem */
-int preparar_textura(int tile, int tlut_modo, int banderas, InfoTextura *salida);
+int preparar_textura(int tile, int tlut_modo, int banderas, TextureInfo *salida);
 
 /* Pasadas */
 #define NORMAL_PASADA_TMEM 0
