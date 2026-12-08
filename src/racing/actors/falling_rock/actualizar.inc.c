@@ -1,7 +1,7 @@
 #include <racing/actores.h>
 #include <racing/preparacion_carrera.h>
 #include <system/main.h>
-#include "assets/courses/choco_mountain/datos_pista.h"
+#include "assets/courses/choco_mountain/course_data.h"
 
 void funcion_8029CF0C(struct DatosAparicionActor* aparecer_datos, struct RocaCayendo* roca) {
     s32 segmento = SEGMENT_NUMBER2(aparecer_datos);

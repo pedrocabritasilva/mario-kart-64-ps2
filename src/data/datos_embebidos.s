@@ -24,7 +24,7 @@ tamanio_irx_audsrv:
     .globl datos_microcodigo_audio
 rspAspMainDataStart:
 datos_microcodigo_audio:
-    .incbin "assets/sound/tabla_microcodigo_audio.bin"
+    .incbin "assets/sound/audio_microcode_table.bin"
     .globl rspAspMainDataEnd
 rspAspMainDataEnd:
 

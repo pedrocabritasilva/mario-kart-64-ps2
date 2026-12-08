@@ -3,7 +3,7 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
 #include <PR/gbi.h>
-#include "assets/courses/moo_moo_farm/datos_pista.h"
+#include "assets/courses/moo_moo_farm/course_data.h"
 
 void renderizar_vaca_actor(Camara* camara, Mat4 parametro1, struct Actor* parametro2) {
     if (distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1],

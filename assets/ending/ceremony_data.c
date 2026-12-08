@@ -1323,15 +1323,15 @@ Vtx ceremonia_datos_seg11_vtx_4520[] = {
 };
 
 u16 mapa_reflejo_bronce[] = {
-	#include "assets/ending/textures/mapa_reflejo_bronce.rgba16.inc.c"
+	#include "assets/ending/textures/bronze_reflection_map.rgba16.inc.c"
 };
 
 u16 mapa_reflejo_plata[] = {
-	#include "assets/ending/textures/mapa_reflejo_plata.rgba16.inc.c"
+	#include "assets/ending/textures/silver_reflection_map.rgba16.inc.c"
 };
 
 u16 mapa_reflejo_oro[] = {
-	#include "assets/ending/textures/mapa_reflejo_oro.rgba16.inc.c"
+	#include "assets/ending/textures/gold_reflection_map.rgba16.inc.c"
 };
 
 Gfx dl_trofeo_oro[] = {
@@ -1768,7 +1768,7 @@ Lights1 luz1 = gdSPDefLights1(
 );
 
 u16 textura_podio_1[] = {
-	#include "assets/ending/textures/podio1.rgba16.inc.c"
+	#include "assets/ending/textures/podium1.rgba16.inc.c"
 };
 
 Vtx ceremonia_datos_seg_11_vtx_73D0[] = {
@@ -1870,7 +1870,7 @@ Lights1 luz2 = gdSPDefLights1(
 );
 
 u16 textura_podio_2[] = {
-	#include "assets/ending/textures/podio2.rgba16.inc.c"
+	#include "assets/ending/textures/podium2.rgba16.inc.c"
 };
 
 Gfx dl_podio2[] = {
@@ -1920,7 +1920,7 @@ Lights1 luz3 = gdSPDefLights1(
 );
 
 u16 textura_podio_3[] = {
-	#include "assets/ending/textures/podio3.rgba16.inc.c"
+	#include "assets/ending/textures/podium3.rgba16.inc.c"
 };
 
 Vtx ceremonia_datos_seg11_vtx_8870[] = {

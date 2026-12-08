@@ -2,7 +2,7 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
-#include "assets/courses/kalimari_desert/datos_pista.h"
+#include "assets/courses/kalimari_desert/course_data.h"
 
 void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {
     SIN_USO s32 relleno[2];

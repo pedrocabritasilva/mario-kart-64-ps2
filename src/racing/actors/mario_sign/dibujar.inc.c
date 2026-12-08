@@ -1,7 +1,7 @@
 extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
-#include "assets/courses/mario_raceway/datos_pista.h"
+#include "assets/courses/mario_raceway/course_data.h"
 
 void renderizar_actor_mario_cartel(Camara* parametro0, SIN_USO Mat4 parametro1, struct Actor* parametro2) {
     Mat4 sp40;

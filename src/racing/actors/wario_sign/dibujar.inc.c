@@ -2,7 +2,7 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
-#include "assets/courses/wario_stadium/datos_pista.h"
+#include "assets/courses/wario_stadium/course_data.h"
 
 void renderizar_actor_wario_cartel(Camara* parametro0, struct Actor* parametro1) {
     Mat4 sp38;

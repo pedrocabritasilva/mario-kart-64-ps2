@@ -1,7 +1,7 @@
 extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
-#include "assets/courses/koopa_troopa_beach/datos_pista.h"
+#include "assets/courses/koopa_troopa_beach/course_data.h"
 
 void renderizar_arbol_palmera_actor(Camara* parametro0, SIN_USO Mat4 parametro1, struct ArbolPalmera* parametro2) {
     Vec3s sp_a8 = { 0, 0, 0 };

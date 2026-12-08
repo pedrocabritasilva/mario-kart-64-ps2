@@ -3,7 +3,7 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <game/definiciones.h>
 #include <system/main.h>
-#include "assets/courses/yoshi_valley/datos_pista.h"
+#include "assets/courses/yoshi_valley/course_data.h"
 
 void renderizar_actor_yoshi_huevo(Camara* parametro0, Mat4 parametro1, struct YoshiValleyHuevo* huevo, u16 parametro3) {
     Mat4 sp60;

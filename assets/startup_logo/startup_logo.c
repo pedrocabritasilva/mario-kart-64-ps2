@@ -2897,7 +2897,7 @@ Gfx startup_logo_dl20[] = {
 };
 
 u16 mapa_reflejo_oro[] = {
-	#include "assets/startup_logo/textures/mapa_reflejo_oro.rgba16.inc.c"
+	#include "assets/startup_logo/textures/gold_reflection_map.rgba16.inc.c"
 };
 
 Gfx textura_inicio_dl1[] = {

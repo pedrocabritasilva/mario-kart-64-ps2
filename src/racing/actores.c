@@ -22,7 +22,7 @@
 #include "racing/colision.h"
 #include "audio/externo.h"
 #include <assets/common_data.h>
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include "system/main.h"
 #include "data/otras_texturas.h"
 #include "actors/actores_basicos.inc.c"

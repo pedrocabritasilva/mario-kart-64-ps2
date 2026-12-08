@@ -1,5 +1,5 @@
 #include "data/metadatos_caminos.h"
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include <assets/ceremony_data.h>
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR

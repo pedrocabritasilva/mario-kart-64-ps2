@@ -2,7 +2,7 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
-#include "assets/courses/kalimari_desert/datos_pista.h"
+#include "assets/courses/kalimari_desert/course_data.h"
 
 void renderizar_actor_paso_a_nivel(Camara* parametro0, struct PasoANivel* cruce_rr) {
     SIN_USO Vec3s sp80 = { 0, 0, 0 };

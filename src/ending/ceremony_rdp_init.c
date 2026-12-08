@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <PR/gbi.h>
-#include "assets/courses/royal_raceway/listas_dibujo.inc.h"
+#include "assets/courses/royal_raceway/displaylists.inc.h"
 
 Gfx dato_80284EE0[] = {
     gsDPSetCycleType(G_CYC_1CYCLE),

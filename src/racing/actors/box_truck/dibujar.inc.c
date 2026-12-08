@@ -3,7 +3,7 @@ extern int ps2_misc_disable_lod;
 #include <PR/gbi.h>
 #include <system/main.h>
 #include <game/definiciones.h>
-#include "assets/courses/toads_turnpike/datos_pista.h"
+#include "assets/courses/toads_turnpike/course_data.h"
 
 void renderizar_camion_caja_actor(Camara* parametro0, struct Actor* parametro1) {
     SIN_USO s32 relleno[6];

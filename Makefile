@@ -166,7 +166,7 @@ PS2_SRC := \
 
 # Caminos 2D del tren y del barco, calculados al compilar
 CAMINOS := $(BUILD)/tabla_caminos_vehiculos.h
-CAMINOS_SRC := assets/courses/kalimari_desert/datos_pista.c assets/courses/dks_jungle_parkway/datos_pista.c
+CAMINOS_SRC := assets/courses/kalimari_desert/course_data.c assets/courses/dks_jungle_parkway/course_data.c
 
 CODE_OBJS := $(addprefix $(OBJDIR)/,$(JUEGO_SRC:.c=.o) $(LIBULTRA_SRC:.c=.o) $(PS2_SRC:.c=.o)) \
              $(OBJDIR)/src/data/datos_embebidos.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
@@ -182,20 +182,20 @@ KARTS := luigi mario yoshi peach wario toad donkey_kong bowser
 ROM_ASM := $(addprefix src/data/karts/kart_,$(addsuffix .s,$(KARTS))) \
            src/data/otras_texturas.s src/data/texturas_seleccion.s src/data/texturas_fuentes.s \
            src/data/texturas_tkmk00.s src/data/secuencias_musica.s src/data/conjuntos_instrumentos.s
-ROM_C    := src/data/texturas.c src/data/segmento_datos_2.c assets/courses/fantasmas_personal.c \
-            $(foreach p,$(PISTAS),assets/courses/$(p)/desplazamientos.c)
+ROM_C    := src/data/texturas.c src/data/segmento_datos_2.c assets/courses/staff_ghosts.c \
+            $(foreach p,$(PISTAS),assets/courses/$(p)/course_offsets.c)
 
 MIO0_ELFS := $(BUILD)/assets/common/common_data.elf \
              $(BUILD)/assets/ending/ceremony_data.elf \
              $(BUILD)/assets/startup_logo/startup_logo.elf \
-             $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/datos_pista.elf)
+             $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/course_data.elf)
 
 ROM_OBJS := $(addprefix $(BUILD)/,$(ROM_ASM:.s=.o) $(ROM_C:.c=.o)) \
-            $(BUILD)/sound/bancos_instrumentos.o $(BUILD)/sound/muestras_audio.o \
+            $(BUILD)/sound/instrument_banks.o $(BUILD)/sound/audio_samples.o \
             $(BUILD)/assets/common/common_data.mio0.o \
             $(BUILD)/assets/ending/ceremony_data.mio0.o \
             $(BUILD)/assets/startup_logo/startup_logo.mio0.o \
-            $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/datos_pista.mio0.o \
+            $(foreach p,$(PISTAS),$(BUILD)/assets/courses/$(p)/course_data.mio0.o \
                                   $(BUILD)/assets/courses/$(p)/geografia.mio0.o)
 
 SWAP_STAMP := $(BUILD)/be/.stamp
@@ -340,16 +340,16 @@ $(BUILD)/assets/ending/ceremony_data.elf: $(BUILD)/assets/ending/ceremony_data.d
 $(BUILD)/assets/startup_logo/startup_logo.elf: $(BUILD)/assets/startup_logo/startup_logo.data.o
 	$(call SEG_ELF,0x06000000,)
 
-$(BUILD)/assets/courses/%/texturas.linkonly.elf: $(BUILD)/assets/courses/%/texturas.linkonly.data.o
+$(BUILD)/assets/courses/%/textures.linkonly.elf: $(BUILD)/assets/courses/%/textures.linkonly.data.o
 	$(call SEG_ELF,0x05000000,)
-$(BUILD)/assets/courses/%/listas_dibujo.inc.elf: $(BUILD)/assets/courses/%/listas_dibujo.inc.data.o \
-                                                  $(BUILD)/assets/courses/%/texturas.linkonly.elf
-	$(call SEG_ELF,0x07000000,-R $(BUILD)/assets/courses/$*/texturas.linkonly.elf)
+$(BUILD)/assets/courses/%/displaylists.inc.elf: $(BUILD)/assets/courses/%/displaylists.inc.data.o \
+                                                  $(BUILD)/assets/courses/%/textures.linkonly.elf
+	$(call SEG_ELF,0x07000000,-R $(BUILD)/assets/courses/$*/textures.linkonly.elf)
 $(BUILD)/assets/courses/%/vertices.inc.elf: $(BUILD)/assets/courses/%/vertices.inc.data.o
 	$(call SEG_ELF,0x0F000000,)
-$(BUILD)/assets/courses/%/datos_pista.elf: $(BUILD)/assets/courses/%/datos_pista.data.o \
-                                            $(BUILD)/assets/courses/%/listas_dibujo.inc.elf
-	$(call SEG_ELF,0x06000000,-R $(BUILD)/assets/courses/$*/listas_dibujo.inc.elf)
+$(BUILD)/assets/courses/%/course_data.elf: $(BUILD)/assets/courses/%/course_data.data.o \
+                                            $(BUILD)/assets/courses/%/displaylists.inc.elf
+	$(call SEG_ELF,0x06000000,-R $(BUILD)/assets/courses/$*/displaylists.inc.elf)
 
 # Los .inc.c de cada pista se compilan como unidad propia
 $(BUILD)/assets/courses/%.inc.data.o: assets/courses/%.inc.c $(SWAP_STAMP)
@@ -364,14 +364,14 @@ $(BUILD)/assets/courses/%.inc.data.o: assets/courses/%.inc.c $(SWAP_STAMP)
 	$(V)$(MIO0TOOL) -c $< $@ > /dev/null
 
 # Listas de dibujo de las pistas: formato empaquetado de MK64
-$(BUILD)/assets/courses/%/listas_empaquetadas.inc.bin: $(BUILD)/assets/courses/%/listas_dibujo.inc.bin $(DLPACKER)
+$(BUILD)/assets/courses/%/listas_empaquetadas.inc.bin: $(BUILD)/assets/courses/%/displaylists.inc.bin $(DLPACKER)
 	$(V)$(DLPACKER) -le $< $@ > /dev/null
 
 $(BUILD)/assets/courses/%/geografia.mio0.s: $(BUILD)/assets/courses/%/vertices.inc.mio0 \
                                              $(BUILD)/assets/courses/%/listas_empaquetadas.inc.bin
 	$(V)printf '.include "macros.inc"\n.section .data\n.balign 4\nglabel d_circuito_$*_vertice\n.incbin "$(BUILD)/assets/courses/$*/vertices.inc.mio0"\n.balign 4\nglabel d_circuito_$*_empaquetado\n.incbin "$(BUILD)/assets/courses/$*/listas_empaquetadas.inc.bin"\n.balign 0x10\n' > $@
 
-$(BUILD)/assets/courses/%/datos_pista.mio0.s: $(BUILD)/assets/courses/%/datos_pista.mio0
+$(BUILD)/assets/courses/%/course_data.mio0.s: $(BUILD)/assets/courses/%/course_data.mio0
 	$(V)printf '.section .data\n.balign 4\n.incbin "$<"\n' > $@
 
 $(BUILD)/assets/ending/ceremony_data.mio0.s: $(BUILD)/assets/ending/ceremony_data.mio0
@@ -388,11 +388,11 @@ $(BUILD)/%.mio0.o: $(BUILD)/%.mio0.s
 
 # --- Audio: bancos pasados a little-endian --------------------------------------------
 
-$(BUILD)/sound/bancos_instrumentos.le.bin $(BUILD)/sound/muestras_audio.le.bin &: \
-        assets/sound/bancos_instrumentos.bin assets/sound/muestras_audio.bin tools/invertir_audio.py
+$(BUILD)/sound/instrument_banks.le.bin $(BUILD)/sound/audio_samples.le.bin &: \
+        assets/sound/instrument_banks.bin assets/sound/audio_samples.bin tools/invertir_audio.py
 	@mkdir -p $(BUILD)/sound
-	$(V)$(PYTHON) tools/invertir_audio.py assets/sound/bancos_instrumentos.bin assets/sound/muestras_audio.bin \
-	    $(BUILD)/sound/bancos_instrumentos.le.bin $(BUILD)/sound/muestras_audio.le.bin
+	$(V)$(PYTHON) tools/invertir_audio.py assets/sound/instrument_banks.bin assets/sound/audio_samples.bin \
+	    $(BUILD)/sound/instrument_banks.le.bin $(BUILD)/sound/audio_samples.le.bin
 
 $(BUILD)/sound/%.o: $(BUILD)/sound/%.le.bin
 	$(V)printf '.section .data\n.incbin "$<"\n' | $(AS) $(ASFLAGS) -o $@ -

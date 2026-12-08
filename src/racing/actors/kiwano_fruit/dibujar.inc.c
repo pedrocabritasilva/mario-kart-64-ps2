@@ -2,7 +2,7 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
-#include "assets/courses/dks_jungle_parkway/datos_pista.h"
+#include "assets/courses/dks_jungle_parkway/course_data.h"
 
 void renderizar_actor_kiwano_fruta(SIN_USO Camara* camara, Mat4 parametro1, struct Actor* actor) {
     uintptr_t direccion;

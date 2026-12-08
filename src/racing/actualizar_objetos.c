@@ -28,7 +28,7 @@
 #include "racing/camara_espectador.h"
 #include "menus/menu_items.h"
 #include "ending/podium_actors.h"
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include <assets/ceremony_data.h>
 #include "ending/ceremony_and_credits.h"
 #include "menus/menus.h"

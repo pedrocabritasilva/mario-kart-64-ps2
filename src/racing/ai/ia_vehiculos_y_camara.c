@@ -23,7 +23,7 @@
 #include "graphics/draw_objects.h"
 #include "racing/objetos_y_efectos.h"
 #include "game/kart_bomba.h"
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include <assets/common_data.h>
 #include <game/estructuras_comunes.h>
 #include "system/main.h"

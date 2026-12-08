@@ -3,7 +3,7 @@ extern int ps2_misc_disable_lod;
 #include <PR/gbi.h>
 #include <system/main.h>
 #include <assets/common_data.h>
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 
 void renderizar_arbol_actor_mario_raceway(Camara* camara, Mat4 parametro1, struct Actor* parametro2) {
     f32 temporal_f0;

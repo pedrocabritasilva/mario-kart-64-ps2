@@ -2,8 +2,8 @@ extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
 #include <PR/gbi.h>
-#include "assets/courses/mario_raceway/datos_pista.h"
-#include "assets/courses/royal_raceway/datos_pista.h"
+#include "assets/courses/mario_raceway/course_data.h"
+#include "assets/courses/royal_raceway/course_data.h"
 
 void renderizar_actor_planta_piranha(Camara* parametro0, Mat4 parametro1, struct PlantaPiranha* parametro2) {
     SIN_USO s32 relleno;

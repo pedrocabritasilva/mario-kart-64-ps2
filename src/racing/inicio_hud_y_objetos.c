@@ -17,7 +17,7 @@
 #include <game/sonidos.h>
 #include <game/decodificacion.h>
 #include "audio/externo.h"
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include "system/main.h"
 #include "menus/menus.h"
 #include "data/otras_texturas.h"

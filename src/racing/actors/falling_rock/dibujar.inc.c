@@ -1,7 +1,7 @@
 extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
-#include "assets/courses/choco_mountain/datos_pista.h"
+#include "assets/courses/choco_mountain/course_data.h"
 
 void renderizar_roca_cayendo_actor(Camara* camara, struct RocaCayendo* roca) {
     Vec3s sp98;

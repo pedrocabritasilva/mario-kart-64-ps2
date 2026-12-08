@@ -1,8 +1,8 @@
 #include <ultra64.h>
 #include <game/macros.h>
 #include "data/tabla_pistas.h"
-#include "assets/courses/todos_modelos_pistas.h"
-#include "assets/courses/todas_listas_empaquetadas.h"
+#include "assets/courses/all_course_models.h"
+#include "assets/courses/all_packed_displaylists.h"
 
 struct TablaCircuito tabla_circuito[] = { {
                                           _course_mario_raceway_dl_mio0SegmentRomStart,

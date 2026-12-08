@@ -19,8 +19,8 @@
 #include "racing/repeticiones.h"
 #include "graphics/draw_courses.h"
 #include "system/main.h"
-#include "assets/courses/todos_datos_pistas.h"
-#include "assets/courses/todas_listas_empaquetadas.h"
+#include "assets/courses/all_course_data.h"
+#include "assets/courses/all_packed_displaylists.h"
 #include "menus/menus.h"
 #include "data/otras_texturas.h"
 

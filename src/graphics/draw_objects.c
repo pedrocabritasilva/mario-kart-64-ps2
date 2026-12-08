@@ -27,7 +27,7 @@
 #include "racing/utilidades_objetos.h"
 #include "racing/preparacion_carrera.h"
 #include <assets/lights_800E45C0.h>
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include <game/vehiculos.h>
 #include "data/vertices_jugadores_y_listas.h"
 #include "draw_objects/cargar_texturas.inc.c"

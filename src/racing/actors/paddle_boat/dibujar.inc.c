@@ -5,7 +5,7 @@ extern int ps2_misc_disable_lod;
 #include "racing/camara.h"
 #include "system/main.h"
 #include "racing/actores.h"
-#include "assets/courses/todos_datos_pistas.h"
+#include "assets/courses/all_course_data.h"
 #include <PR/gbi.h>
 
 void renderizar_barco_paleta_actor(Camara* parametro0, struct BarcoRuedaPaleta* barco, SIN_USO Mat4 parametro2, u16 contador_camino) {
