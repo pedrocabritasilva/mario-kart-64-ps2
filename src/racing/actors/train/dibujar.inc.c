@@ -15,7 +15,7 @@ void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {
     f32 distancia = distancia_si_visible(camara->pos, actor->pos, camara->rot[1], 2500.0f,
                                            acercar_camara[camara - camara1], 9000000.0f);
 
-    if (ps2_misc_disable_lod || (distancia < 0.0f)) {
+    if (distancia < 0.0f) {
         return;
     }
 
@@ -162,7 +162,7 @@ void renderizar_tender_tren_actor(Camara* camara, struct AutomovilTren* actor) {
     f32 temporal_f0 = distancia_si_visible(camara->pos, actor->pos, camara->rot[1], 625.0f,
                                           acercar_camara[camara - camara1], 9000000.0f);
 
-    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
+    if (temporal_f0 < 0.0f) {
         return;
     }
 
@@ -247,7 +247,7 @@ void renderizar_actor_tren_pasajero_automovil(Camara* camara, struct AutomovilTr
     f32 temporal_f0 = distancia_si_visible(camara->pos, actor->pos, camara->rot[1], 2025.0f,
                                           acercar_camara[camara - camara1], 9000000.0f);
 
-    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
+    if (temporal_f0 < 0.0f) {
         return;
     }
 

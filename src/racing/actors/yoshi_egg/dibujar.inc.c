@@ -14,7 +14,7 @@ void renderizar_actor_yoshi_huevo(Camara* parametro0, Mat4 parametro1, struct Yo
     if (estado_juego != SECUENCIA_CREDITOS) {
         temporal_f0 = distancia_si_visible(parametro0->pos, huevo->pos, parametro0->rot[1], 200.0f, acercar_camara[parametro0 - camara1],
                                           16000000.0f);
-        if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
+        if (temporal_f0 < 0.0f) {
             return;
         }
     } else {

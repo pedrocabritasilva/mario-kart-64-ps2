@@ -57,7 +57,7 @@ static int agregar_eval_pasada(void)
     for (i = 0; i < 2 && !posible; i++) {
         VtxColor c;
         combinar_color(probes[i], &c);
-        posible = c.ar >= 0.5f || c.ag >= 0.5f || c.ab >= 0.5f;
+        posible = c.ar >= 12.0f || c.ag >= 12.0f || c.ab >= 12.0f;
     }
     St.gs.textured = guardado_texturizado;
     cache[idx].c0 = St.combinacion0; cache[idx].c1 = St.combinacion1; cache[idx].valid = 1; cache[idx].val = (u8)posible;

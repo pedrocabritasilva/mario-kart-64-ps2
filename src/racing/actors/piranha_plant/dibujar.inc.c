@@ -20,7 +20,7 @@ void renderizar_actor_planta_piranha(Camara* parametro0, Mat4 parametro1, struct
 
     temporal_f0 = distancia_si_visible(parametro0->pos, parametro2->pos, parametro0->rot[1], 0, acercar_camara[parametro0 - camara1], 1000000.0f);
 
-    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
+    if (temporal_f0 < 0.0f) {
 
         switch (temporal_lo) {
             case 0:

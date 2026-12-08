@@ -17,7 +17,7 @@ void renderizar_roca_cayendo_actor(Camara* camara, struct RocaCayendo* roca) {
     altura = distancia_si_visible(camara->pos, roca->pos, camara->rot[1], 400.0f, acercar_camara[camara - camara1],
                                      4000000.0f);
 
-    if (ps2_misc_disable_lod || (altura < 0.0f)) {
+    if (altura < 0.0f) {
         return;
     }
 

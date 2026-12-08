@@ -12,7 +12,7 @@ void renderizar_omnibus_escuela_actor(Camara* parametro0, struct Actor* parametr
 
     temporal_f0 =
         distancia_si_visible(parametro0->pos, parametro1->pos, parametro0->rot[1], 2500.0f, acercar_camara[parametro0 - camara1], 9000000.0f);
-    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
+    if (temporal_f0 < 0.0f) {
         return;
     }
 

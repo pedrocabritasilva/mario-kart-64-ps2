@@ -23,7 +23,7 @@ void renderizar_barco_paleta_actor(Camara* parametro0, struct BarcoRuedaPaleta* 
     temporal_ =
         distancia_si_visible(parametro0->pos, barco->pos, parametro0->rot[1], 90000.0f, acercar_camara[parametro0 - camara1], 9000000.0f);
 
-    if (ps2_misc_disable_lod || (temporal_ < 0.0f)) {
+    if (temporal_ < 0.0f) {
         return;
     }
 
