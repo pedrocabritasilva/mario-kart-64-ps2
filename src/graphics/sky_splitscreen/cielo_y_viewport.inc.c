@@ -304,12 +304,12 @@ SIN_USO Gfx dato_802B8A90[] = {
 };
 
 struct Cielo arriba_cielo_caja_colores[] = {
-#include "assets/courses/metadata/colores_cielo.inc.c"
+#include "assets/courses/metadata/sky_colors.inc.c"
 
 };
 
 struct Cielo abajo_cielo_caja_colores[] = {
-#include "assets/courses/metadata/colores_cielo_2.inc.c"
+#include "assets/courses/metadata/sky_colors_2.inc.c"
 };
 
 void fijar_colores_cielo_circuito(Vtx* cielo) {

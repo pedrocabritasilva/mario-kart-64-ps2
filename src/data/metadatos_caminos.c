@@ -4,7 +4,7 @@
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
 ComportamientoCPU* cpu_comportamiento_lut[] = {
-#include "assets/courses/metadata/cpu_comportamiento_lut.inc.c"
+#include "assets/courses/metadata/cpu_behaviour_lut.inc.c"
 
 };
 #else
@@ -15,23 +15,23 @@ PuntoCaminoPista camino_nulo = { 0x8000, 0x0000, 0x0000, 0x0000 };
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
 PuntoCaminoPista* tabla_camino_circuito[][4] = {
-#include "assets/courses/metadata/circuito_camino_tabla_desconocido.inc.c"
+#include "assets/courses/metadata/course_path_table_unknown.inc.c"
 };
 
 PuntoCaminoPista* tabla_camino_circuito_2[][4] = {
-#include "assets/courses/metadata/tabla_camino_circuito.inc.c"
+#include "assets/courses/metadata/course_path_table.inc.c"
 };
 
 s16 cpu_direccion_sensibilidad[] = {
-#include "assets/courses/metadata/cpu_direccion_sensibilidad.inc.c"
+#include "assets/courses/metadata/cpu_steering_sensitivity.inc.c"
 };
 
 f32 cpu_circuito_maximo_separacion[] = {
-#include "assets/courses/metadata/cpu_circuito_maximo_separacion.inc.c"
+#include "assets/courses/metadata/cpu_course_max_separation.inc.c"
 };
 
 f32 cpu_circuito_minimo_separacion[] = {
-#include "assets/courses/metadata/cpu_circuito_minimo_separacion.inc.c"
+#include "assets/courses/metadata/cpu_course_min_separation.inc.c"
 };
 #else
 
@@ -52,16 +52,16 @@ s16 dato_800DCB34[] = {
 };
 
 s16* dato_800DCBB4[] = {
-#include "assets/courses/metadata/dato_800DCBB4.inc.c"
+#include "assets/courses/metadata/data_800DCBB4.inc.c"
 };
 
 KartBombaAparicion kart_bomba_apariciones[][NUM_KARTS_BOMBA_MAX] = {
-#include "assets/courses/metadata/kart_bomba_apariciones.inc.c"
+#include "assets/courses/metadata/bomb_kart_spawns.inc.c"
 };
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
 struct _struct_g_circuito_camino_tamanios_0_x10 tamanios_camino_circuito[] = {
-#include "assets/courses/metadata/tamanios_camino_circuito.inc.c"
+#include "assets/courses/metadata/course_path_sizes.inc.c"
 };
 #else
 

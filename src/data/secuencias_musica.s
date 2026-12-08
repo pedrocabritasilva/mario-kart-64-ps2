@@ -40,121 +40,121 @@ glabel musica_secuencia_tabla_fin
 .align 4, 0x00
 
 glabel sec_00
-.incbin "assets/sound/sequences/00_efectos_sonido.m64"
+.incbin "assets/sound/sequences/00_sound_effects.m64"
 glabel sec_00_fin
 
 glabel sec_01
-.incbin "assets/sound/sequences/01_pantalla_titulo.m64"
+.incbin "assets/sound/sequences/01_title_screen.m64"
 glabel sec_01_fin
 
 glabel sec_02
-.incbin "assets/sound/sequences/02_menu_principal.m64"
+.incbin "assets/sound/sequences/02_main_menu.m64"
 glabel sec_02_fin
 
 glabel sec_03
-.incbin "assets/sound/sequences/03_pista_circuitos.m64"
+.incbin "assets/sound/sequences/03_raceways.m64"
 glabel sec_03_fin
 
 glabel sec_04
-.incbin "assets/sound/sequences/04_pista_granja.m64"
+.incbin "assets/sound/sequences/04_moo_moo_farm.m64"
 glabel sec_04_fin
 
 glabel sec_05
-.incbin "assets/sound/sequences/05_pista_montana.m64"
+.incbin "assets/sound/sequences/05_choco_mountain.m64"
 glabel sec_05_fin
 
 glabel sec_06
-.incbin "assets/sound/sequences/06_pista_playa.m64"
+.incbin "assets/sound/sequences/06_koopa_troopa_beach.m64"
 glabel sec_06_fin
 
 glabel sec_07
-.incbin "assets/sound/sequences/07_pista_embrujada.m64"
+.incbin "assets/sound/sequences/07_banshee_boardwalk.m64"
 glabel sec_07_fin
 
 glabel sec_08
-.incbin "assets/sound/sequences/08_pista_nieve.m64"
+.incbin "assets/sound/sequences/08_frappe_snowland.m64"
 glabel sec_08_fin
 
 glabel sec_09
-.incbin "assets/sound/sequences/09_pista_castillo.m64"
+.incbin "assets/sound/sequences/09_bowsers_castle.m64"
 glabel sec_09_fin
 
 glabel sec_0A
-.incbin "assets/sound/sequences/10_pista_desierto.m64"
+.incbin "assets/sound/sequences/10_kalimari_desert.m64"
 glabel sec_0A_fin
 
 glabel sec_0B
-.incbin "assets/sound/sequences/11_largada.m64"
+.incbin "assets/sound/sequences/11_race_start.m64"
 glabel sec_0B_fin
 
 glabel sec_0C
-.incbin "assets/sound/sequences/12_ultima_vuelta.m64"
+.incbin "assets/sound/sequences/12_final_lap.m64"
 glabel sec_0C_fin
 
 glabel sec_0D
-.incbin "assets/sound/sequences/13_llegada_primer_puesto.m64"
+.incbin "assets/sound/sequences/13_finish_first_place.m64"
 glabel sec_0D_fin
 
 glabel sec_0E
-.incbin "assets/sound/sequences/14_llegada_puesto_medio.m64"
+.incbin "assets/sound/sequences/14_finish_middle_place.m64"
 glabel sec_0E_fin
 
 glabel sec_0F
-.incbin "assets/sound/sequences/15_llegada_perdiste.m64"
+.incbin "assets/sound/sequences/15_finish_lose.m64"
 glabel sec_0F_fin
 
 glabel sec_10
-.incbin "assets/sound/sequences/16_resultados_ganador.m64"
+.incbin "assets/sound/sequences/16_results_win.m64"
 glabel sec_10_fin
 
 glabel sec_11
-.incbin "assets/sound/sequences/17_estrella.m64"
+.incbin "assets/sound/sequences/17_star_power.m64"
 glabel sec_11_fin
 
 glabel sec_12
-.incbin "assets/sound/sequences/18_pista_rainbow_road.m64"
+.incbin "assets/sound/sequences/18_rainbow_road.m64"
 glabel sec_12_fin
 
 glabel sec_13
-.incbin "assets/sound/sequences/19_pista_selva.m64"
+.incbin "assets/sound/sequences/19_dks_jungle_parkway.m64"
 glabel sec_13_fin
 
 glabel sec_14
-.incbin "assets/sound/sequences/20_ceremonia_trofeo_perdiste.m64"
+.incbin "assets/sound/sequences/20_trophy_ceremony_lose.m64"
 glabel sec_14_fin
 
 glabel sec_15
-.incbin "assets/sound/sequences/21_pista_toads_turnpike.m64"
+.incbin "assets/sound/sequences/21_toads_turnpike.m64"
 glabel sec_15_fin
 
 glabel sec_16
-.incbin "assets/sound/sequences/22_largada_vs.m64"
+.incbin "assets/sound/sequences/22_vs_battle_start.m64"
 glabel sec_16_fin
 
 glabel sec_17
-.incbin "assets/sound/sequences/23_resultados_ganador_vs.m64"
+.incbin "assets/sound/sequences/23_vs_battle_results.m64"
 glabel sec_17_fin
 
 glabel sec_18
-.incbin "assets/sound/sequences/24_resultados_perdiste.m64"
+.incbin "assets/sound/sequences/24_results_lose.m64"
 glabel sec_18_fin
 
 glabel sec_19
-.incbin "assets/sound/sequences/25_arena_batalla.m64"
+.incbin "assets/sound/sequences/25_battle_arenas.m64"
 glabel sec_19_fin
 
 glabel sec_1A
-.incbin "assets/sound/sequences/26_ceremonia_presentacion.m64"
+.incbin "assets/sound/sequences/26_ceremony_intro.m64"
 glabel sec_1A_fin
 
 glabel sec_1B
-.incbin "assets/sound/sequences/27_ceremonia_ganador.m64"
+.incbin "assets/sound/sequences/27_ceremony_win.m64"
 glabel sec_1B_fin
 
 glabel sec_1C
-.incbin "assets/sound/sequences/28_creditos.m64"
+.incbin "assets/sound/sequences/28_credits.m64"
 glabel sec_1C_fin
 
 glabel sec_1D
-.incbin "assets/sound/sequences/29_ceremonia_perdiste.m64"
+.incbin "assets/sound/sequences/29_ceremony_lose.m64"
 glabel sec_1D_fin

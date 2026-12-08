@@ -2364,19 +2364,19 @@ ComportamientoCPU dato_0D0093C0[] = {
 };
 
 Vec4f cpu_curva_objetivo_rapidez[] = {
-    #include "assets/courses/metadata/cpu_curva_objetivo_rapidez.inc.c"
+    #include "assets/courses/metadata/cpu_curve_target_speed.inc.c"
 };
 
 Vec4f cpu_normal_objetivo_rapidez[] = {
-    #include "assets/courses/metadata/cpu_normal_objetivo_rapidez.inc.c"
+    #include "assets/courses/metadata/cpu_normal_target_speed.inc.c"
 };
 
 Vec4f dato_0D0096B8[] = {
-    #include "assets/courses/metadata/dato_0D0096B8.inc.c"
+    #include "assets/courses/metadata/data_0D0096B8.inc.c"
 };
 
 Vec4f cpu_apagado_pista_objetivo_rapidez[] = {
-    #include "assets/courses/metadata/cpu_apagado_pista_objetivo_rapidez.inc.c"
+    #include "assets/courses/metadata/cpu_off_track_target_speed.inc.c"
 };
 
 u8 velocimetro_textura_comun[] = {

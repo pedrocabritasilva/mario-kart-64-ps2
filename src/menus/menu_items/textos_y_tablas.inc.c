@@ -275,36 +275,36 @@ char* nombres_copa[] = {
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
 char* nombres_circuito[] = {
-#include "assets/courses/metadata/nombres_circuito.inc.c"
+#include "assets/courses/metadata/course_names.inc.c"
 };
 
 char* duplicar_nombres_circuito[] = {
-#include "assets/courses/metadata/nombres_circuito.inc.c"
+#include "assets/courses/metadata/course_names.inc.c"
 };
 #else
 
 #endif
 
 char* duplicar_nombres_circuito_2[] = {
-#include "assets/courses/metadata/nombres_circuito.inc.c"
+#include "assets/courses/metadata/course_names.inc.c"
 };
 
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
 char* nombres_circuito_depuracion[] = {
-#include "assets/courses/metadata/nombres_depuracion_circuito.inc.c"
+#include "assets/courses/metadata/course_debug_names.inc.c"
 };
 #else
 
 #endif
 
 const s8 por_indice_copa_por_id_circuito[] = {
-#include "assets/courses/metadata/por_indice_copa_por_id_circuito.inc.c"
+#include "assets/courses/metadata/course_id_by_cup_index.inc.c"
 };
 
 const s8 dato_800EFD64[] = { 0, 1, 4, 3, 5, 6, 2, 7 };
 
 s8 seleccion_copa_por_id_circuito[] = {
-#include "assets/courses/metadata/seleccion_copa_por_id_circuito.inc.c"
+#include "assets/courses/metadata/cup_selection_by_course_id.inc.c"
 };
 
 char* texto_copa[] = {
@@ -397,7 +397,7 @@ char datos_menu_texto[] = "a BUTTON*SEE DATA  B BUTTON*EXIT";
 char distancia_texto[] = "distance";
 
 char* longitudes_circuito[] = {
-#include "assets/courses/metadata/longitudes_circuito.inc.c"
+#include "assets/courses/metadata/course_lengths.inc.c"
 };
 
 char* opcion_menu_texto[] = {
