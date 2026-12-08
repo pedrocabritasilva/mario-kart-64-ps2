@@ -8117,7 +8117,7 @@ Lights1 d_circuito_yoshi_valley_luz2_desconocido = gdSPDefLights1(0x3F, 0x39, 0x
 Lights1 d_circuito_yoshi_valley_luz3_desconocido = gdSPDefLights1(0x2B, 0x15, 0x01, 0xAC, 0x54, 0x05, 0x28, 0x28, 0x28);
 
 u8 d_circuito_yoshi_valley_yoshi_bandera[] = {
-#include "assets/textures/courses/yoshi_valley/yoshi_bandera.inc.c"
+#include "assets/textures/courses/yoshi_valley/yoshi_flag.inc.c"
 };
 
 Lights1 d_circuito_yoshi_valley_luz4_desconocido = gdSPDefLights1(0x37, 0x27, 0x07, 0xDF, 0x9F, 0x1F, 0x42, 0x00, 0x9D);
@@ -8388,11 +8388,11 @@ u32 d_circuito_yoshi_valley_desconocido6[] = {
 };
 
 u8 d_circuito_yoshi_valley_tlut_erizo[] = {
-#include "assets/textures/courses/yoshi_valley/tlut_yoshi_valley_erizo.inc.c"
+#include "assets/textures/courses/yoshi_valley/tlut_yoshi_valley_hedgehog.inc.c"
 };
 
 u8 d_circuito_yoshi_valley_erizo[] = {
-#include "assets/textures/courses/yoshi_valley/erizo.inc.c"
+#include "assets/textures/courses/yoshi_valley/hedgehog.inc.c"
 };
 
 Vtx d_circuito_yoshi_valley_modelo_arbol[] = {
@@ -8589,7 +8589,7 @@ Vtx d_circuito_yoshi_valley_modelo5_huevo[] = {
 Lights1 d_circuito_yoshi_valley_luces4 = gdSPDefLights1(100, 100, 100, 255, 254, 254, 0, 0, 120);
 
 u8 d_circuito_yoshi_valley_punto_huevo[] = {
-#include "assets/textures/courses/yoshi_valley/punto_huevo.inc.c"
+#include "assets/textures/courses/yoshi_valley/egg_spot.inc.c"
 };
 
 Gfx d_circuito_yoshi_valle_dl_16D70[] = {
@@ -8666,7 +8666,7 @@ Vtx d_circuito_yoshi_valley_lod0_modelo_huevo[] = {
 };
 
 u8 d_circuito_yoshi_valley_huevo[] = {
-#include "assets/textures/courses/yoshi_valley/huevo.inc.c"
+#include "assets/textures/courses/yoshi_valley/egg.inc.c"
 };
 
 Gfx d_circuito_yoshi_valley_lod0_huevo_dl[] = {

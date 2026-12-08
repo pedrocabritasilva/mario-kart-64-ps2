@@ -5,11 +5,11 @@ u8 textura_bf_64286C[] = {
 };
 
 u8 textura_bf_tablero_gris[] = {
-	#include "assets/textures/general/tablero_gris.rgba16.inc.c"
+	#include "assets/textures/general/grey_checkerboard.rgba16.inc.c"
 };
 
 u8 textura_bf_adoquin_gris[] = {
-	#include "assets/textures/general/adoquin_gris.rgba16.inc.c"
+	#include "assets/textures/general/grey_cobblestone.rgba16.inc.c"
 };
 
 u8 textura_bf_64275C[] = {

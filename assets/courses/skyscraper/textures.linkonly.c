@@ -65,19 +65,19 @@ u8 textura_ss_645660[] = {
 };
 
 u8 textura_ss_azul_amarillo_numero_1[] = {
-	#include "assets/textures/general/azul_amarillo_numero_1.rgba16.inc.c"
+	#include "assets/textures/general/blue_yellow_number_1.rgba16.inc.c"
 };
 
 u8 textura_ss_azul_amarillo_numero_2[] = {
-	#include "assets/textures/general/azul_amarillo_numero_2.rgba16.inc.c"
+	#include "assets/textures/general/blue_yellow_number_2.rgba16.inc.c"
 };
 
 u8 textura_ss_azul_amarillo_numero_3[] = {
-	#include "assets/textures/general/azul_amarillo_numero_3.rgba16.inc.c"
+	#include "assets/textures/general/blue_yellow_number_3.rgba16.inc.c"
 };
 
 u8 textura_ss_azul_amarillo_numero_4[] = {
-	#include "assets/textures/general/azul_amarillo_numero_4.rgba16.inc.c"
+	#include "assets/textures/general/blue_yellow_number_4.rgba16.inc.c"
 };
 
 u8 textura_ss_668608[] = {

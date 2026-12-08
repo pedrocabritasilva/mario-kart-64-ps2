@@ -1,11 +1,11 @@
 #include "assets/courses/moo_moo_farm/textures.linkonly.h"
 
 u8 textura_mmf_puerta_madera_0[] = {
-	#include "assets/textures/general/puerta_madera_0.rgba16.inc.c"
+	#include "assets/textures/general/wooden_door_0.rgba16.inc.c"
 };
 
 u8 textura_mmf_pasto_2[] = {
-	#include "assets/textures/general/pasto_2.rgba16.inc.c"
+	#include "assets/textures/general/grass_2.rgba16.inc.c"
 };
 
 u8 textura_mmf_64AF50[] = {
@@ -25,11 +25,11 @@ u8 textura_mmf_64B3F8[] = {
 };
 
 u8 textura_mmf_cartel_nintendo_0[] = {
-	#include "assets/textures/general/cartel_nintendo_0.rgba16.inc.c"
+	#include "assets/textures/general/nintendo_sign_0.rgba16.inc.c"
 };
 
 u8 textura_mmf_cartel_nintendo_1[] = {
-	#include "assets/textures/general/cartel_nintendo_1.rgba16.inc.c"
+	#include "assets/textures/general/nintendo_sign_1.rgba16.inc.c"
 };
 
 u8 textura_mmf_6684F8[] = {
@@ -37,19 +37,19 @@ u8 textura_mmf_6684F8[] = {
 };
 
 u8 textura_mmf_cartel_luigis_0[] = {
-	#include "assets/textures/general/cartel_luigis_0.rgba16.inc.c"
+	#include "assets/textures/general/luigis_sign_0.rgba16.inc.c"
 };
 
 u8 textura_mmf_cartel_luigis_1[] = {
-	#include "assets/textures/general/cartel_luigis_1.rgba16.inc.c"
+	#include "assets/textures/general/luigis_sign_1.rgba16.inc.c"
 };
 
 u8 textura_mmf_cartel_mario_estrella_0[] = {
-	#include "assets/textures/general/cartel_mario_estrella_0.rgba16.inc.c"
+	#include "assets/textures/general/mario_star_sign_0.rgba16.inc.c"
 };
 
 u8 textura_mmf_cartel_mario_estrella_1[] = {
-	#include "assets/textures/general/cartel_mario_estrella_1.rgba16.inc.c"
+	#include "assets/textures/general/mario_star_sign_1.rgba16.inc.c"
 };
 
 u8 textura_mmf_674D58[] = {
@@ -89,11 +89,11 @@ u8 textura_mmf_6446AC[] = {
 };
 
 u8 textura_mmf_moo_moo_farm_izquierda_cartel[] = {
-	#include "assets/textures/courses/moo_moo_farm/izquierda_cartel.inc.c"
+	#include "assets/textures/courses/moo_moo_farm/left_sign.inc.c"
 };
 
 u8 textura_mmf_moo_moo_farm_derecha_cartel[] = {
-	#include "assets/textures/courses/moo_moo_farm/derecha_cartel.inc.c"
+	#include "assets/textures/courses/moo_moo_farm/right_sign.inc.c"
 };
 
 u8 textura_mmf_64ACAC[] = {
@@ -109,5 +109,5 @@ u8 textura_mmf_66EBF0[] = {
 };
 
 u8 textura_mmf_wheel_vapor_motor_real[] = {
-	#include "assets/textures/general/rueda_vapor_motor_real.rgba16.inc.c"
+	#include "assets/textures/general/real_steam_engine_wheel.rgba16.inc.c"
 };

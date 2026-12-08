@@ -25,7 +25,7 @@ u8 textura_bc_679D34[] = {
 };
 
 u8 textura_bc_pasto_6[] = {
-	#include "assets/textures/general/pasto_6.rgba16.inc.c"
+	#include "assets/textures/general/grass_6.rgba16.inc.c"
 };
 
 u8 textura_bc_6522E0[] = {
@@ -37,15 +37,15 @@ u8 textura_bc_651F40[] = {
 };
 
 u8 textura_bc_tile_techo[] = {
-	#include "assets/textures/general/tile_techo.rgba16.inc.c"
+	#include "assets/textures/general/roof_tile.rgba16.inc.c"
 };
 
 u8 textura_bc_cartel_bowser_0[] = {
-	#include "assets/textures/general/cartel_bowser_0.rgba16.inc.c"
+	#include "assets/textures/general/bowser_sign_0.rgba16.inc.c"
 };
 
 u8 textura_bc_cartel_bowser_1[] = {
-	#include "assets/textures/general/cartel_bowser_1.rgba16.inc.c"
+	#include "assets/textures/general/bowser_sign_1.rgba16.inc.c"
 };
 
 u8 textura_bc_66ABA4[] = {
@@ -73,7 +73,7 @@ u8 textura_bc_674B28[] = {
 };
 
 u8 textura_bc_cartel_flecha_verde[] = {
-	#include "assets/textures/general/cartel_flecha_verde.rgba16.inc.c"
+	#include "assets/textures/general/green_arrow_sign.rgba16.inc.c"
 };
 
 u8 textura_bc_68D834[] = {

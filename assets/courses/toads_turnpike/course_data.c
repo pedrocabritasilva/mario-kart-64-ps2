@@ -2591,139 +2591,139 @@ PuntoCaminoPista d_circuito_toads_turnpike_camino_pista[] = {
 };
 
 u8 d_circuito_toads_turnpike_parabrisas1_desconocido[] = {
-#include "assets/textures/courses/toads_turnpike/izquierda_parabrisas_camion.inc.c"
+#include "assets/textures/courses/toads_turnpike/left_truck_windshield.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_parabrisas2_desconocido[] = {
-#include "assets/textures/courses/toads_turnpike/derecha_parabrisas_camion.inc.c"
+#include "assets/textures/courses/toads_turnpike/right_truck_windshield.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_caja1_camion[] = {
-#include "assets/textures/courses/toads_turnpike/caja_camion_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/box_truck_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_faros_camion1[] = {
-#include "assets/textures/courses/toads_turnpike/faros_camion.inc.c"
+#include "assets/textures/courses/toads_turnpike/truck_headlights.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_wheel_camion1[] = {
-#include "assets/textures/courses/toads_turnpike/rueda_camion.inc.c"
+#include "assets/textures/courses/toads_turnpike/truck_wheel.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_cabina_camion1[] = {
-#include "assets/textures/courses/toads_turnpike/cabina_camion.inc.c"
+#include "assets/textures/courses/toads_turnpike/truck_cab.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lado_cabina_camion1[] = {
-#include "assets/textures/courses/toads_turnpike/lado_cabina_camion.inc.c"
+#include "assets/textures/courses/toads_turnpike/lado_truck_cab.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod0_atras_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_atras_omnibus_0.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_back_bus_0.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lado_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lado_omnibus.inc.c"
+#include "assets/textures/courses/toads_turnpike/bus_side.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod0_puerta_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_puerta_omnibus_0.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_door_bus_0.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_ventana_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/ventana_omnibus.inc.c"
+#include "assets/textures/courses/toads_turnpike/bus_window.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod0_frente_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_frente_omnibus_0.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_front_bus_0.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_negro[] = {
-#include "assets/textures/courses/toads_turnpike/desconocido_omnibus_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/unknown_bus_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_ventana_conductor_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/ventana_conductor_omnibus.inc.c"
+#include "assets/textures/courses/toads_turnpike/bus_driver_window.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_puerta_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_puerta_omnibus_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_door_bus_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_lado_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_lado_omnibus_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_bus_side_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_frente_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_frente_omnibus_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_front_bus_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_atras_omnibus[] = {
-#include "assets/textures/courses/toads_turnpike/lod_atras_omnibus_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_back_bus_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_franja_camion_cisterna[] = {
-#include "assets/textures/courses/toads_turnpike/franja_cisterna.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_stripe.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_parabrisas_camion_cisterna[] = {
-#include "assets/textures/courses/toads_turnpike/parabrisas_cisterna.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_windshield.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_frente_camion_cisterna[] = {
-#include "assets/textures/courses/toads_turnpike/frente_cisterna.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_front.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_faros_camion_cisterna[] = {
-#include "assets/textures/courses/toads_turnpike/faros_cisterna.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_headlights.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_paragolpes_camion_cisterna[] = {
-#include "assets/textures/courses/toads_turnpike/paragolpes_cisterna.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_bumper.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_cisterna_camion_lado_atras_lod1[] = {
-#include "assets/textures/courses/toads_turnpike/cisterna_lado_atras_lod_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_side_back_lod_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_cisterna_camion_atras_lod1[] = {
-#include "assets/textures/courses/toads_turnpike/lod_atras_cisterna_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_back_tanker_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_cisterna_camion_lado_frente_lod1[] = {
-#include "assets/textures/courses/toads_turnpike/cisterna_lado_frente_lod_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/tanker_side_front_lod_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_cisterna_camion_frente_lod1[] = {
-#include "assets/textures/courses/toads_turnpike/lod_frente_cisterna_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_tanker_front_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_caja2_camion[] = {
-#include "assets/textures/courses/toads_turnpike/caja_camion_2.inc.c"
+#include "assets/textures/courses/toads_turnpike/box_truck_2.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_caja3_camion[] = {
-#include "assets/textures/courses/toads_turnpike/caja_camion_3.inc.c"
+#include "assets/textures/courses/toads_turnpike/box_truck_3.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_faros_automovil[] = {
-#include "assets/textures/courses/toads_turnpike/faros_automovil.inc.c"
+#include "assets/textures/courses/toads_turnpike/car_headlights.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_luces_traseras_automovil[] = {
-#include "assets/textures/courses/toads_turnpike/luces_traseras_automovil.inc.c"
+#include "assets/textures/courses/toads_turnpike/car_taillights.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_frente_automovil[] = {
-#include "assets/textures/courses/toads_turnpike/lod_frente_automovil_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_front_car_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_atras_automovil[] = {
-#include "assets/textures/courses/toads_turnpike/lod_atras_automovil_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_back_car_1.inc.c"
 };
 
 u8 d_circuito_toads_turnpike_lod1_lado_automovil[] = {
-#include "assets/textures/courses/toads_turnpike/lod_lado_automovil_1.inc.c"
+#include "assets/textures/courses/toads_turnpike/lod_side_car_1.inc.c"
 };
 
 Vtx d_circuito_toads_turnpike_lod0_modelo_camion[] = {

@@ -5,7 +5,7 @@ u8 textura_yv_66EBF0[] = {
 };
 
 u8 textura_yv_listones_puente_madera[] = {
-	#include "assets/textures/general/listones_puente_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_bridge_slats.rgba16.inc.c"
 };
 
 u8 textura_yv_65E2EC[] = {
@@ -17,7 +17,7 @@ u8 textura_yv_6846DC[] = {
 };
 
 u8 textura_yv_cuerda_cerca[] = {
-	#include "assets/textures/general/cuerda_cerca.rgba16.inc.c"
+	#include "assets/textures/general/rope_fence.rgba16.inc.c"
 };
 
 u8 textura_yv_685108[] = {
@@ -29,7 +29,7 @@ u8 textura_yv_64CC20[] = {
 };
 
 u8 textura_yv_pasto_4[] = {
-	#include "assets/textures/general/pasto_4.rgba16.inc.c"
+	#include "assets/textures/general/grass_4.rgba16.inc.c"
 };
 
 u8 textura_yv_6775EC[] = {
@@ -41,7 +41,7 @@ u8 textura_yv_68E2D0[] = {
 };
 
 u8 textura_yv_blanco_negro_tablero[] = {
-	#include "assets/textures/general/blanco_negro_tablero.rgba16.inc.c"
+	#include "assets/textures/general/white_black_checkerboard.rgba16.inc.c"
 };
 
 u8 textura_yv_643B3C[] = {
@@ -49,7 +49,7 @@ u8 textura_yv_643B3C[] = {
 };
 
 u8 textura_yv_cartel_flecha_rojo_madera[] = {
-	#include "assets/textures/general/cartel_flecha_rojo_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_red_arrow_sign.rgba16.inc.c"
 };
 
 u8 textura_yv_68DEC0[] = {

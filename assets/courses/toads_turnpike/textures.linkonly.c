@@ -17,15 +17,15 @@ u8 textura_tt_6608C8[] = {
 };
 
 u8 textura_tt_pasto_11[] = {
-	#include "assets/textures/general/pasto_11.rgba16.inc.c"
+	#include "assets/textures/general/grass_11.rgba16.inc.c"
 };
 
 u8 textura_tt_cartel_nintendo_rojo_0[] = {
-	#include "assets/textures/general/cartel_nintendo_rojo_0.rgba16.inc.c"
+	#include "assets/textures/general/red_nintendo_sign_0.rgba16.inc.c"
 };
 
 u8 textura_tt_cartel_nintendo_rojo_1[] = {
-	#include "assets/textures/general/cartel_nintendo_rojo_1.rgba16.inc.c"
+	#include "assets/textures/general/red_nintendo_sign_1.rgba16.inc.c"
 };
 
 u8 textura_tt_671A88[] = {
@@ -33,31 +33,31 @@ u8 textura_tt_671A88[] = {
 };
 
 u8 textura_tt_ruta_2[] = {
-	#include "assets/textures/general/ruta_2.rgba16.inc.c"
+	#include "assets/textures/general/road_2.rgba16.inc.c"
 };
 
 u8 textura_tt_ruta_3[] = {
-	#include "assets/textures/general/ruta_3.rgba16.inc.c"
+	#include "assets/textures/general/road_3.rgba16.inc.c"
 };
 
 u8 textura_tt_ruta_4[] = {
-	#include "assets/textures/general/ruta_4.rgba16.inc.c"
+	#include "assets/textures/general/road_4.rgba16.inc.c"
 };
 
 u8 textura_tt_meta_ruta_0[] = {
-	#include "assets/textures/general/meta_ruta_0.rgba16.inc.c"
+	#include "assets/textures/general/finish_road_0.rgba16.inc.c"
 };
 
 u8 textura_tt_cartel_toad_amarillo[] = {
-	#include "assets/textures/general/cartel_toad_amarillo.rgba16.inc.c"
+	#include "assets/textures/general/yellow_toad_sign.rgba16.inc.c"
 };
 
 u8 textura_tt_cartel_toad_verde[] = {
-	#include "assets/textures/general/cartel_toad_verde.rgba16.inc.c"
+	#include "assets/textures/general/green_toad_sign.rgba16.inc.c"
 };
 
 u8 textura_tt_cartel_carriles_fusion[] = {
-	#include "assets/textures/general/cartel_carriles_fusion.rgba16.inc.c"
+	#include "assets/textures/general/merge_lanes_sign.rgba16.inc.c"
 };
 
 u8 textura_tt_65127C[] = {
@@ -65,11 +65,11 @@ u8 textura_tt_65127C[] = {
 };
 
 u8 textura_tt_ruta_5[] = {
-	#include "assets/textures/general/ruta_5.rgba16.inc.c"
+	#include "assets/textures/general/road_5.rgba16.inc.c"
 };
 
 u8 textura_tt_cartel_toad_rojo[] = {
-	#include "assets/textures/general/cartel_toad_rojo.rgba16.inc.c"
+	#include "assets/textures/general/red_toad_sign.rgba16.inc.c"
 };
 
 u8 textura_tt_668228[] = {

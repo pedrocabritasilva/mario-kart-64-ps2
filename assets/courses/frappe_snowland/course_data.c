@@ -2096,27 +2096,27 @@ PuntoCaminoPista d_circuito_frappe_snowland_camino_pista[] = {
 };
 
 u8 d_circuito_frappe_snowland_tlut_munieco_nieve[] = {
-#include "assets/textures/courses/frappe_snowland/tlut_munieco_nieve.inc.c"
+#include "assets/textures/courses/frappe_snowland/tlut_snowman.inc.c"
 };
 
 u8 d_circuito_frappe_snowland_cabeza_munieco_nieve[] = {
-#include "assets/textures/courses/frappe_snowland/cabeza_munieco_nieve.inc.c"
+#include "assets/textures/courses/frappe_snowland/snowman_head.inc.c"
 };
 
 u8 d_circuito_frappe_snowland_cuerpo_munieco_nieve[] = {
-#include "assets/textures/courses/frappe_snowland/cuerpo_munieco_nieve.inc.c"
+#include "assets/textures/courses/frappe_snowland/snowman_body.inc.c"
 };
 
 u8 d_circuito_frappe_snowland_tlut_nieve[] = {
-#include "assets/textures/courses/frappe_snowland/tlut_nieve.inc.c"
+#include "assets/textures/courses/frappe_snowland/tlut_snow.inc.c"
 };
 
 u8 d_circuito_frappe_snowland_nieve[] = {
-#include "assets/textures/courses/frappe_snowland/nieve.inc.c"
+#include "assets/textures/courses/frappe_snowland/snow.inc.c"
 };
 
 u8 d_circuito_frappe_snowland_tlut_arbol[] = {
-#include "assets/textures/courses/frappe_snowland/tlut_frappe_snowland_arbol.inc.c"
+#include "assets/textures/courses/frappe_snowland/tlut_frappe_snowland_tree.inc.c"
 };
 
 Vtx d_frappe_snowland_arbol[] = {

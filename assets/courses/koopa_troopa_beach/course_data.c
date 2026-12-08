@@ -7280,25 +7280,25 @@ u8 d_circuito_koopa_troopa_beach_tlut_cangrejo[] = {
 
 u8 d_circuito_koopa_troopa_beach_frames_cangrejo[][4096] = {
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_1.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_1.inc.c"
     },
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_2.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_2.inc.c"
     },
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_3.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_3.inc.c"
     },
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_4.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_4.inc.c"
     },
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_5.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_5.inc.c"
     },
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_6.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_6.inc.c"
     },
     {
-#include "assets/textures/courses/koopa_troopa_beach/cangrejo_7.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/crab_7.inc.c"
     },
 };
 
@@ -7411,15 +7411,15 @@ Animacion d_circuito_koopa_troopa_beach_datos4_desconocido = {
 Lights1 d_circuito_koopa_troopa_beach_luz1 = gdSPDefLights1(255, 255, 255, 255, 255, 255, 99, 66, 0);
 
 u8 d_circuito_koopa_troopa_beach_ala_pajaro[] = {
-#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_ala_pajaro.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_bird_wing.inc.c"
 };
 
 u8 d_circuito_koopa_troopa_beach_ojo_pajaro[] = {
-#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_ojo_pajaro.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_bird_eye.inc.c"
 };
 
 u8 d_circuito_koopa_troopa_beach_pico_pajaro[] = {
-#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_pico_pajaro.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_bird_beak.inc.c"
 };
 
 Vtx d_circuito_koopa_troopa_beach_modelo_pajaro[] = {
@@ -7663,11 +7663,11 @@ Vtx d_circuito_koopa_troopa_beach_modelo4_desconocido[] = {
 };
 
 u8 d_circuito_koopa_troopa_beach_fronda_palmera[] = {
-#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_fronda_palmera.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_palm_frond.inc.c"
 };
 
 u8 d_circuito_koopa_troopa_beach_tronco_palmera[] = {
-#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_tronco_palmera.inc.c"
+#include "assets/textures/courses/koopa_troopa_beach/koopa_troopa_palm_trunk.inc.c"
 };
 
 Gfx d_circuito_koopa_troopa_beach_dl_18520[] = {

@@ -33,19 +33,19 @@ u8 textura_cm_6684F8[] = {
 };
 
 u8 textura_cm_cartel_luigis_0[] = {
-	#include "assets/textures/general/cartel_luigis_0.rgba16.inc.c"
+	#include "assets/textures/general/luigis_sign_0.rgba16.inc.c"
 };
 
 u8 textura_cm_cartel_luigis_1[] = {
-	#include "assets/textures/general/cartel_luigis_1.rgba16.inc.c"
+	#include "assets/textures/general/luigis_sign_1.rgba16.inc.c"
 };
 
 u8 textura_cm_cartel_nintendo_rojo_0[] = {
-	#include "assets/textures/general/cartel_nintendo_rojo_0.rgba16.inc.c"
+	#include "assets/textures/general/red_nintendo_sign_0.rgba16.inc.c"
 };
 
 u8 textura_cm_cartel_nintendo_rojo_1[] = {
-	#include "assets/textures/general/cartel_nintendo_rojo_1.rgba16.inc.c"
+	#include "assets/textures/general/red_nintendo_sign_1.rgba16.inc.c"
 };
 
 u8 textura_cm_6774D8[] = {
@@ -53,11 +53,11 @@ u8 textura_cm_6774D8[] = {
 };
 
 u8 textura_cm_cartel_rocas_cayendo[] = {
-	#include "assets/textures/general/cartel_rocas_cayendo.rgba16.inc.c"
+	#include "assets/textures/general/falling_rocks_sign.rgba16.inc.c"
 };
 
 u8 textura_cm_cartel_trasera[] = {
-	#include "assets/textures/general/cartel_trasera.rgba16.inc.c"
+	#include "assets/textures/general/sign_back.rgba16.inc.c"
 };
 
 u8 textura_cm_679C04[] = {
@@ -73,9 +73,9 @@ u8 textura_cm_67DC20[] = {
 };
 
 u8 textura_cm_cartel_yoshi[] = {
-	#include "assets/textures/general/cartel_yoshi.rgba16.inc.c"
+	#include "assets/textures/general/yoshi_sign.rgba16.inc.c"
 };
 
 u8 textura_cm_gris_azul_tablero[] = {
-	#include "assets/textures/general/gris_azul_tablero.rgba16.inc.c"
+	#include "assets/textures/general/grey_blue_checkerboard.rgba16.inc.c"
 };

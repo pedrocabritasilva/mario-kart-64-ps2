@@ -1433,19 +1433,19 @@ PuntoCaminoPista d_circuito_rainbow_road_camino_pista[] = {
 
 u8 d_circuito_rainbow_road_neon_hongo_tlut_lista[][512] = {
     {
-#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_hongo_neon_1.inc.c"
+#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_neon_mushroom_1.inc.c"
     },
     {
-#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_hongo_neon_2.inc.c"
+#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_neon_mushroom_2.inc.c"
     },
     {
-#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_hongo_neon_3.inc.c"
+#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_neon_mushroom_3.inc.c"
     },
     {
-#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_hongo_neon_4.inc.c"
+#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_neon_mushroom_4.inc.c"
     },
     {
-#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_hongo_neon_5.inc.c"
+#include "assets/textures/courses/rainbow_road/tlut_rainbow_road_neon_mushroom_5.inc.c"
     },
 };
 
@@ -1514,7 +1514,7 @@ u16 d_tlut_rainbow_road_neon_toad[] = {
 };
 
 u8 d_circuito_rainbow_road_hongo_neon[] = {
-#include "assets/textures/courses/rainbow_road/hongo_neon.inc.c"
+#include "assets/textures/courses/rainbow_road/neon_mushroom.inc.c"
 };
 
 u8 d_circuito_rainbow_road_neon_mario[] = {
@@ -1555,11 +1555,11 @@ u64 d_circuito_rainbow_road_doble2_desconocido = 1;
 Lights1 d_circuito_rainbow_road_luz1 = gdSPDefLights1(102, 102, 102, 255, 255, 255, 40, 40, 40);
 
 u8 d_circuito_rainbow_road_esfera[] = {
-#include "assets/textures/courses/rainbow_road/esfera.inc.c"
+#include "assets/textures/courses/rainbow_road/sphere.inc.c"
 };
 
 u8 d_circuito_rainbow_road_mapa_reflejo_metal[] = {
-#include "assets/textures/courses/rainbow_road/mapa_reflejo_metal.inc.c"
+#include "assets/textures/courses/rainbow_road/metal_reflection_map.inc.c"
 };
 
 u8 d_circuito_rainbow_road_mapa_reflejo_oro[] = {
@@ -1567,11 +1567,11 @@ u8 d_circuito_rainbow_road_mapa_reflejo_oro[] = {
 };
 
 u8 d_circuito_rainbow_road_chain_chomp_lengua[] = {
-#include "assets/textures/courses/rainbow_road/chain_chomp_lengua.inc.c"
+#include "assets/textures/courses/rainbow_road/chain_chomp_tongue.inc.c"
 };
 
 u8 d_circuito_rainbow_road_chain_chomp_ojo[] = {
-#include "assets/textures/courses/rainbow_road/chain_chomp_ojo.inc.c"
+#include "assets/textures/courses/rainbow_road/chain_chomp_eye.inc.c"
 };
 
 Vtx d_circuito_rainbow_road_chomp_modelo_mandibula_inferior[] = {

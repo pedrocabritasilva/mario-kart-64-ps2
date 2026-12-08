@@ -13,7 +13,7 @@ u8 textura_sl_678118[] = {
 };
 
 u8 textura_sl_cartel_flecha_rojo_madera[] = {
-	#include "assets/textures/general/cartel_flecha_rojo_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_red_arrow_sign.rgba16.inc.c"
 };
 
 u8 textura_sl_678CC8[] = {

@@ -4,19 +4,19 @@
 
 .balign 4, 0x00
 glabel textura_cartel_disparo_caparazon_0
-.incbin "assets/textures/general/cartel_disparo_caparazon_0.rgba16.mio0"
+.incbin "assets/textures/general/shell_shot_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_disparo_caparazon_1
-.incbin "assets/textures/general/cartel_disparo_caparazon_1.rgba16.mio0"
+.incbin "assets/textures/general/shell_shot_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_tablero_gris
-.incbin "assets/textures/general/tablero_gris.rgba16.mio0"
+.incbin "assets/textures/general/grey_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_adoquin_gris
-.incbin "assets/textures/general/adoquin_gris.rgba16.mio0"
+.incbin "assets/textures/general/grey_cobblestone.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_64275C
@@ -32,11 +32,11 @@ glabel textura_642978
 
 .balign 4, 0x00
 glabel textura_cartel_azul_64
-.incbin "assets/textures/general/cartel_azul_64.rgba16.mio0"
+.incbin "assets/textures/general/blue_64_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_rosa_amarillo_tablero
-.incbin "assets/textures/general/rosa_amarillo_tablero.rgba16.mio0"
+.incbin "assets/textures/general/pink_yellow_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_64313C
@@ -44,7 +44,7 @@ glabel textura_64313C
 
 .balign 4, 0x00
 glabel textura_azul_amarillo_tablero
-.incbin "assets/textures/general/azul_amarillo_tablero.rgba16.mio0"
+.incbin "assets/textures/general/blue_yellow_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_643430
@@ -76,7 +76,7 @@ glabel textura_6447C4
 
 .balign 4, 0x00
 glabel textura_blanco_negro_tablero
-.incbin "assets/textures/general/blanco_negro_tablero.rgba16.mio0"
+.incbin "assets/textures/general/white_black_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_6449D4
@@ -96,23 +96,23 @@ glabel textura_6457D8
 
 .balign 4, 0x00
 glabel textura_verde_azul_tablero
-.incbin "assets/textures/general/verde_azul_tablero.rgba16.mio0"
+.incbin "assets/textures/general/green_blue_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_azul_amarillo_numero_1
-.incbin "assets/textures/general/azul_amarillo_numero_1.rgba16.mio0"
+.incbin "assets/textures/general/blue_yellow_number_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_azul_amarillo_numero_2
-.incbin "assets/textures/general/azul_amarillo_numero_2.rgba16.mio0"
+.incbin "assets/textures/general/blue_yellow_number_2.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_azul_amarillo_numero_3
-.incbin "assets/textures/general/azul_amarillo_numero_3.rgba16.mio0"
+.incbin "assets/textures/general/blue_yellow_number_3.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_azul_amarillo_numero_4
-.incbin "assets/textures/general/azul_amarillo_numero_4.rgba16.mio0"
+.incbin "assets/textures/general/blue_yellow_number_4.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_64619C
@@ -148,27 +148,27 @@ glabel textura_648508
 
 .balign 4, 0x00
 glabel textura_pasto_1
-.incbin "assets/textures/general/pasto_1.rgba16.mio0"
+.incbin "assets/textures/general/grass_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_puerta_madera_0
-.incbin "assets/textures/general/puerta_madera_0.rgba16.mio0"
+.incbin "assets/textures/general/wooden_door_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_puerta_madera_1
-.incbin "assets/textures/general/puerta_madera_1.rgba16.mio0"
+.incbin "assets/textures/general/wooden_door_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_2
-.incbin "assets/textures/general/pasto_2.rgba16.mio0"
+.incbin "assets/textures/general/grass_2.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_moo_moo_farm_izquierda_cartel
-.incbin "assets/textures/courses/moo_moo_farm/izquierda_cartel.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/left_sign.mio0"
 
 .balign 4, 0x00
 glabel textura_moo_moo_farm_derecha_cartel
-.incbin "assets/textures/courses/moo_moo_farm/derecha_cartel.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/right_sign.mio0"
 
 .balign 4, 0x00
 glabel textura_64ACAC
@@ -220,35 +220,35 @@ glabel textura_64CC20
 
 .balign 4, 0x00
 glabel textura_cartel_carriles_fusion
-.incbin "assets/textures/general/cartel_carriles_fusion.rgba16.mio0"
+.incbin "assets/textures/general/merge_lanes_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_3
-.incbin "assets/textures/general/pasto_3.rgba16.mio0"
+.incbin "assets/textures/general/grass_3.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_4
-.incbin "assets/textures/general/pasto_4.rgba16.mio0"
+.incbin "assets/textures/general/grass_4.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_5
-.incbin "assets/textures/general/pasto_5.rgba16.mio0"
+.incbin "assets/textures/general/grass_5.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_6
-.incbin "assets/textures/general/pasto_6.rgba16.mio0"
+.incbin "assets/textures/general/grass_6.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_nintendo_0
-.incbin "assets/textures/general/cartel_nintendo_0.rgba16.mio0"
+.incbin "assets/textures/general/nintendo_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_nintendo_1
-.incbin "assets/textures/general/cartel_nintendo_1.rgba16.mio0"
+.incbin "assets/textures/general/nintendo_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_7
-.incbin "assets/textures/general/pasto_7.rgba16.mio0"
+.incbin "assets/textures/general/grass_7.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_64F9E8
@@ -264,11 +264,11 @@ glabel textura_64FE68
 
 .balign 4, 0x00
 glabel textura_listones_puente_madera
-.incbin "assets/textures/general/listones_puente_madera.rgba16.mio0"
+.incbin "assets/textures/general/wooden_bridge_slats.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_bandera_rojo
-.incbin "assets/textures/general/bandera_rojo.rgba16.mio0"
+.incbin "assets/textures/general/red_flag.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_65100C
@@ -396,19 +396,19 @@ glabel textura_65FB18
 
 .balign 4, 0x00
 glabel textura_cartel_flecha_rosa
-.incbin "assets/textures/general/cartel_flecha_rosa.rgba16.mio0"
+.incbin "assets/textures/general/pink_arrow_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_azul_joya_corona
-.incbin "assets/textures/general/azul_joya_corona.rgba16.mio0"
+.incbin "assets/textures/general/blue_crown_jewel.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_corona
-.incbin "assets/textures/general/corona.rgba16.mio0"
+.incbin "assets/textures/general/crown.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_rosa_joya_corona
-.incbin "assets/textures/general/rosa_joya_corona.rgba16.mio0"
+.incbin "assets/textures/general/rosa_joya_crown.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_6607C0
@@ -428,23 +428,23 @@ glabel textura_660D8C
 
 .balign 4, 0x00
 glabel textura_tile_techo
-.incbin "assets/textures/general/tile_techo.rgba16.mio0"
+.incbin "assets/textures/general/roof_tile.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ladrillos_castillo
-.incbin "assets/textures/general/ladrillos_castillo.rgba16.mio0"
+.incbin "assets/textures/general/castle_bricks.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_puente_castillo
-.incbin "assets/textures/general/puente_castillo.rgba16.mio0"
+.incbin "assets/textures/general/castle_bridge.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_8
-.incbin "assets/textures/general/pasto_8.rgba16.mio0"
+.incbin "assets/textures/general/grass_8.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_9
-.incbin "assets/textures/general/pasto_9.rgba16.mio0"
+.incbin "assets/textures/general/grass_9.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_66262C
@@ -460,15 +460,15 @@ glabel textura_662A34
 
 .balign 4, 0x00
 glabel textura_cartel_toad_amarillo
-.incbin "assets/textures/general/cartel_toad_amarillo.rgba16.mio0"
+.incbin "assets/textures/general/yellow_toad_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_toad_verde
-.incbin "assets/textures/general/cartel_toad_verde.rgba16.mio0"
+.incbin "assets/textures/general/green_toad_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_toad_rojo
-.incbin "assets/textures/general/cartel_toad_rojo.rgba16.mio0"
+.incbin "assets/textures/general/red_toad_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_663F90
@@ -492,15 +492,15 @@ glabel textura_6646B8
 
 .balign 4, 0x00
 glabel textura_cartel_koopa_aire_0
-.incbin "assets/textures/general/cartel_koopa_aire_0.rgba16.mio0"
+.incbin "assets/textures/general/koopa_air_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_koopa_aire_1
-.incbin "assets/textures/general/cartel_koopa_aire_1.rgba16.mio0"
+.incbin "assets/textures/general/koopa_air_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ladrillos_rojo
-.incbin "assets/textures/general/ladrillos_rojo.rgba16.mio0"
+.incbin "assets/textures/general/red_bricks.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_665C0C
@@ -516,19 +516,19 @@ glabel textura_6663A4
 
 .balign 4, 0x00
 glabel textura_cartel_bowser_0
-.incbin "assets/textures/general/cartel_bowser_0.rgba16.mio0"
+.incbin "assets/textures/general/bowser_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_bowser_1
-.incbin "assets/textures/general/cartel_bowser_1.rgba16.mio0"
+.incbin "assets/textures/general/bowser_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_10
-.incbin "assets/textures/general/pasto_10.rgba16.mio0"
+.incbin "assets/textures/general/grass_10.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_pasto_11
-.incbin "assets/textures/general/pasto_11.rgba16.mio0"
+.incbin "assets/textures/general/grass_11.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_667BAC
@@ -560,7 +560,7 @@ glabel textura_668920
 
 .balign 4, 0x00
 glabel textura_pasto_12
-.incbin "assets/textures/general/pasto_12.rgba16.mio0"
+.incbin "assets/textures/general/grass_12.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_669570
@@ -580,27 +580,27 @@ glabel textura_66AEB8
 
 .balign 4, 0x00
 glabel textura_cartel_luigi_cara_0
-.incbin "assets/textures/general/cartel_luigi_cara_0.rgba16.mio0"
+.incbin "assets/textures/general/cartel_luigi_face_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_luigi_cara_1
-.incbin "assets/textures/general/cartel_luigi_cara_1.rgba16.mio0"
+.incbin "assets/textures/general/cartel_luigi_face_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_luigis_0
-.incbin "assets/textures/general/cartel_luigis_0.rgba16.mio0"
+.incbin "assets/textures/general/luigis_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_luigis_1
-.incbin "assets/textures/general/cartel_luigis_1.rgba16.mio0"
+.incbin "assets/textures/general/luigis_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_mario_estrella_0
-.incbin "assets/textures/general/cartel_mario_estrella_0.rgba16.mio0"
+.incbin "assets/textures/general/mario_star_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_mario_estrella_1
-.incbin "assets/textures/general/cartel_mario_estrella_1.rgba16.mio0"
+.incbin "assets/textures/general/mario_star_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_66C7A8
@@ -624,7 +624,7 @@ glabel textura_66D024
 
 .balign 4, 0x00
 glabel textura_bandera_rojo_2
-.incbin "assets/textures/general/bandera_rojo_2.rgba16.mio0"
+.incbin "assets/textures/general/red_flag_2.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_66D698
@@ -632,7 +632,7 @@ glabel textura_66D698
 
 .balign 4, 0x00
 glabel textura_rosa_tablero
-.incbin "assets/textures/general/rosa_tablero.rgba16.mio0"
+.incbin "assets/textures/general/pink_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_66DB60
@@ -644,11 +644,11 @@ glabel textura_66DD38
 
 .balign 4, 0x00
 glabel textura_cartel_nintendo_rojo_0
-.incbin "assets/textures/general/cartel_nintendo_rojo_0.rgba16.mio0"
+.incbin "assets/textures/general/red_nintendo_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_nintendo_rojo_1
-.incbin "assets/textures/general/cartel_nintendo_rojo_1.rgba16.mio0"
+.incbin "assets/textures/general/red_nintendo_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_66E608
@@ -664,11 +664,11 @@ glabel textura_66ED38
 
 .balign 4, 0x00
 glabel textura_vitral_peach_0
-.incbin "assets/textures/general/vitral_peach_0.rgba16.mio0"
+.incbin "assets/textures/general/peach_stained_glass_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_vitral_peach_1
-.incbin "assets/textures/general/vitral_peach_1.rgba16.mio0"
+.incbin "assets/textures/general/peach_stained_glass_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_670AC8
@@ -680,11 +680,11 @@ glabel textura_671A88
 
 .balign 4, 0x00
 glabel textura_pista_ferrocarril
-.incbin "assets/textures/general/pista_ferrocarril.rgba16.mio0"
+.incbin "assets/textures/general/railroad_track.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_paso_a_nivel_pista
-.incbin "assets/textures/general/paso_a_nivel_pista.rgba16.mio0"
+.incbin "assets/textures/general/railroad_crossing_track.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_67291C
@@ -752,35 +752,35 @@ glabel textura_675434
 
 .balign 4, 0x00
 glabel textura_ruta_0
-.incbin "assets/textures/general/ruta_0.rgba16.mio0"
+.incbin "assets/textures/general/road_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ruta_1
-.incbin "assets/textures/general/ruta_1.rgba16.mio0"
+.incbin "assets/textures/general/road_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ruta_2
-.incbin "assets/textures/general/ruta_2.rgba16.mio0"
+.incbin "assets/textures/general/road_2.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ruta_3
-.incbin "assets/textures/general/ruta_3.rgba16.mio0"
+.incbin "assets/textures/general/road_3.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ruta_4
-.incbin "assets/textures/general/ruta_4.rgba16.mio0"
+.incbin "assets/textures/general/road_4.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_ruta_5
-.incbin "assets/textures/general/ruta_5.rgba16.mio0"
+.incbin "assets/textures/general/road_5.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_meta_ruta_0
-.incbin "assets/textures/general/meta_ruta_0.rgba16.mio0"
+.incbin "assets/textures/general/finish_road_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_meta_ruta_1
-.incbin "assets/textures/general/meta_ruta_1.rgba16.mio0"
+.incbin "assets/textures/general/finish_road_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_676C6C
@@ -808,7 +808,7 @@ glabel textura_6775EC
 
 .balign 4, 0x00
 glabel textura_alambre_de_puas_cerca
-.incbin "assets/textures/general/alambre_de_puas_cerca.rgba16.mio0"
+.incbin "assets/textures/general/barbed_wire_fence.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_677A40
@@ -816,11 +816,11 @@ glabel textura_677A40
 
 .balign 4, 0x00
 glabel textura_cartel_rocas_cayendo
-.incbin "assets/textures/general/cartel_rocas_cayendo.rgba16.mio0"
+.incbin "assets/textures/general/falling_rocks_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_trasera
-.incbin "assets/textures/general/cartel_trasera.rgba16.mio0"
+.incbin "assets/textures/general/sign_back.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_677F04
@@ -860,7 +860,7 @@ glabel textura_679D34
 
 .balign 4, 0x00
 glabel textura_contorno_estrella
-.incbin "assets/textures/general/contorno_estrella.ia16.mio0"
+.incbin "assets/textures/general/star_outline.ia16.mio0"
 
 .balign 4, 0x00
 glabel textura_67A1B8
@@ -904,19 +904,19 @@ glabel textura_67BEE8
 
 .balign 4, 0x00
 glabel textura_meta_arena
-.incbin "assets/textures/general/meta_arena.rgba16.mio0"
+.incbin "assets/textures/general/arena_finish.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_olas_0
-.incbin "assets/textures/general/olas_0.ia16.mio0"
+.incbin "assets/textures/general/waves_0.ia16.mio0"
 
 .balign 4, 0x00
 glabel textura_olas_1
-.incbin "assets/textures/general/olas_1.rgba16.mio0"
+.incbin "assets/textures/general/waves_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_olas_2
-.incbin "assets/textures/general/olas_2.rgba16.mio0"
+.incbin "assets/textures/general/waves_2.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_67D304
@@ -952,7 +952,7 @@ glabel textura_67F450
 
 .balign 4, 0x00
 glabel textura_cartel_wario_cara
-.incbin "assets/textures/general/cartel_wario_cara.rgba16.mio0"
+.incbin "assets/textures/general/wario_face_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_67FE0C
@@ -960,27 +960,27 @@ glabel textura_67FE0C
 
 .balign 4, 0x00
 glabel textura_cartel_bienvenida_0
-.incbin "assets/textures/general/cartel_bienvenida_0.rgba16.mio0"
+.incbin "assets/textures/general/welcome_sign_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_bienvenida_1
-.incbin "assets/textures/general/cartel_bienvenida_1.rgba16.mio0"
+.incbin "assets/textures/general/welcome_sign_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_atras_de_madera_0
-.incbin "assets/textures/general/cartel_atras_de_madera_0.rgba16.mio0"
+.incbin "assets/textures/general/wooden_sign_back_0.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_cartel_atras_de_madera_1
-.incbin "assets/textures/general/cartel_atras_de_madera_1.rgba16.mio0"
+.incbin "assets/textures/general/wooden_sign_back_1.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_motor_vapor_rueda
-.incbin "assets/textures/general/motor_vapor_rueda.rgba16.mio0"
+.incbin "assets/textures/general/steam_engine_wheel.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_rueda_vapor_motor_real
-.incbin "assets/textures/general/rueda_vapor_motor_real.rgba16.mio0"
+.incbin "assets/textures/general/real_steam_engine_wheel.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_68272C
@@ -1020,7 +1020,7 @@ glabel textura_683844
 
 .balign 4, 0x00
 glabel textura_poste_cerca_de_madera
-.incbin "assets/textures/general/poste_cerca_de_madera.rgba16.mio0"
+.incbin "assets/textures/general/wooden_fence_post.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_6846DC
@@ -1028,7 +1028,7 @@ glabel textura_6846DC
 
 .balign 4, 0x00
 glabel textura_cuerda_cerca
-.incbin "assets/textures/general/cuerda_cerca.rgba16.mio0"
+.incbin "assets/textures/general/rope_fence.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_685108
@@ -1036,7 +1036,7 @@ glabel textura_685108
 
 .balign 4, 0x00
 glabel textura_cartel_flecha_rojo_madera
-.incbin "assets/textures/general/cartel_flecha_rojo_madera.rgba16.mio0"
+.incbin "assets/textures/general/wooden_red_arrow_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_685AC0
@@ -1044,7 +1044,7 @@ glabel textura_685AC0
 
 .balign 4, 0x00
 glabel textura_cartel_flecha_verde
-.incbin "assets/textures/general/cartel_flecha_verde.rgba16.mio0"
+.incbin "assets/textures/general/green_arrow_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_6864E8
@@ -1120,11 +1120,11 @@ glabel textura_68CDA0
 
 .balign 4, 0x00
 glabel textura_cartel_yoshi
-.incbin "assets/textures/general/cartel_yoshi.rgba16.mio0"
+.incbin "assets/textures/general/yoshi_sign.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_gris_azul_tablero
-.incbin "assets/textures/general/gris_azul_tablero.rgba16.mio0"
+.incbin "assets/textures/general/grey_blue_checkerboard.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_68D834
@@ -1208,7 +1208,7 @@ glabel textura_caparazon_azul_7
 
 .balign 4, 0x00
 glabel textura_signo_pregunta_amarillo
-.incbin "assets/textures/general/signo_pregunta_amarillo.rgba16.mio0"
+.incbin "assets/textures/general/yellow_question_mark.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_arboles_1
@@ -1248,71 +1248,71 @@ glabel textura_arboles_7
 
 .balign 4, 0x00
 glabel textura_arbusto
-.incbin "assets/textures/general/arbusto.rgba16.mio0"
+.incbin "assets/textures/general/bush.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_frappe_snowland_izquierda_arbol
-.incbin "assets/textures/courses/frappe_snowland/izquierda_arbol.mio0"
+.incbin "assets/textures/courses/frappe_snowland/left_tree.mio0"
 
 .balign 4, 0x00
 glabel textura_frappe_snowland_derecha_arbol
-.incbin "assets/textures/courses/frappe_snowland/derecha_arbol.mio0"
+.incbin "assets/textures/courses/frappe_snowland/right_tree.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_vaca_01
-.incbin "assets/textures/courses/moo_moo_farm/izquierda_vaca_01.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/left_cow_01.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_vaca_01
-.incbin "assets/textures/courses/moo_moo_farm/derecha_vaca_01.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/right_cow_01.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_vaca_02
-.incbin "assets/textures/courses/moo_moo_farm/izquierda_vaca_02.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/left_cow_02.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_vaca_02
-.incbin "assets/textures/courses/moo_moo_farm/derecha_vaca_02.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/right_cow_02.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_vaca_03
-.incbin "assets/textures/courses/moo_moo_farm/izquierda_vaca_03.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/left_cow_03.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_vaca_03
-.incbin "assets/textures/courses/moo_moo_farm/derecha_vaca_03.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/right_cow_03.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_vaca_04
-.incbin "assets/textures/courses/moo_moo_farm/izquierda_vaca_04.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/left_cow_04.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_vaca_04
-.incbin "assets/textures/courses/moo_moo_farm/derecha_vaca_04.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/right_cow_04.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_vaca_05
-.incbin "assets/textures/courses/moo_moo_farm/izquierda_vaca_05.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/left_cow_05.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_vaca_05
-.incbin "assets/textures/courses/moo_moo_farm/derecha_vaca_05.mio0"
+.incbin "assets/textures/courses/moo_moo_farm/right_cow_05.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_cactus_1
-.incbin "assets/textures/courses/kalimari_desert/izquierda_cactus_1.mio0"
+.incbin "assets/textures/courses/kalimari_desert/left_cactus_1.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_cactus_1
-.incbin "assets/textures/courses/kalimari_desert/derecha_cactus_1.mio0"
+.incbin "assets/textures/courses/kalimari_desert/right_cactus_1.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_cactus_2
-.incbin "assets/textures/courses/kalimari_desert/izquierda_cactus_2.mio0"
+.incbin "assets/textures/courses/kalimari_desert/left_cactus_2.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_cactus_2
-.incbin "assets/textures/courses/kalimari_desert/derecha_cactus_2.mio0"
+.incbin "assets/textures/courses/kalimari_desert/right_cactus_2.mio0"
 
 .balign 4, 0x00
 glabel textura_cactus_3
@@ -1352,39 +1352,39 @@ glabel textura_linea_meta_cartel_8
 
 .balign 4, 0x00
 glabel textura_planta_piranha_1
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_1.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_1.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_2
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_2.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_2.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_3
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_3.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_3.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_4
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_4.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_4.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_5
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_5.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_5.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_6
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_6.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_6.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_7
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_7.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_7.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_8
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_8.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_8.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_9
-.incbin "assets/textures/courses/mario_raceway/planta_piranha_9.mio0"
+.incbin "assets/textures/courses/mario_raceway/piranha_plant_9.mio0"
 
 .balign 4, 0x00
 glabel textura_6997E0
@@ -1392,15 +1392,15 @@ glabel textura_6997E0
 
 .balign 4, 0x00
 glabel textura_dks_jungle_parkway_kiwano_fruta_1
-.incbin "assets/textures/courses/dks_jungle_parkway/kiwano_fruta_1.mio0"
+.incbin "assets/textures/courses/dks_jungle_parkway/kiwano_fruit_1.mio0"
 
 .balign 4, 0x00
 glabel textura_dks_jungle_parkway_kiwano_fruta_2
-.incbin "assets/textures/courses/dks_jungle_parkway/kiwano_fruta_2.mio0"
+.incbin "assets/textures/courses/dks_jungle_parkway/kiwano_fruit_2.mio0"
 
 .balign 4, 0x00
 glabel textura_dks_jungle_parkway_kiwano_fruta_3
-.incbin "assets/textures/courses/dks_jungle_parkway/kiwano_fruta_3.mio0"
+.incbin "assets/textures/courses/dks_jungle_parkway/kiwano_fruit_3.mio0"
 
 .balign 16, 0x00
 glabel textura_sombra_kart
@@ -1416,19 +1416,19 @@ glabel textura_69B140
 
 .balign 4, 0x00
 glabel particula_pasto
-.incbin "assets/textures/general/particula_pasto.rgba16.mio0"
+.incbin "assets/textures/general/grass_particle.rgba16.mio0"
 
 .balign 4, 0x00
 glabel textura_nota_musica
-.incbin "assets/textures/general/nota_musica.i8.mio0"
+.incbin "assets/textures/general/music_note.i8.mio0"
 
 .balign 4, 0x00
 glabel textura_burbuja_voz
-.incbin "assets/textures/general/burbuja_voz.i8.mio0"
+.incbin "assets/textures/general/speech_bubble.i8.mio0"
 
 .balign 4, 0x00
 glabel textura_exclamacion_boing
-.incbin "assets/textures/general/exclamacion_boing.ia8.mio0"
+.incbin "assets/textures/general/boing_exclamation.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_69BE6C
@@ -1448,11 +1448,11 @@ glabel textura_69C1E8
 
 .balign 4, 0x00
 glabel textura_bocanada_humo
-.incbin "assets/textures/general/bocanada_humo.ia8.mio0"
+.incbin "assets/textures/general/smoke_puff.ia8.mio0"
 
 .balign 4, 0x00
 glabel polvo_suelo
-.incbin "assets/textures/general/polvo_suelo.i8.mio0"
+.incbin "assets/textures/general/ground_dust.i8.mio0"
 
 .balign 4, 0x00
 glabel textura_69C80C
@@ -1556,11 +1556,11 @@ glabel textura_globo_2
 
 .balign 4, 0x00
 glabel textura_rayo_0
-.incbin "assets/textures/general/rayo_0.ia8.mio0"
+.incbin "assets/textures/general/lightning_0.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_rayo_1
-.incbin "assets/textures/general/rayo_1.ia8.mio0"
+.incbin "assets/textures/general/lightning_1.ia8.mio0"
 
 .balign 16, 0x00
 glabel textura_lakitu_sin_luces_1
@@ -2028,31 +2028,31 @@ glabel textura_lakitu_pesca_4
 
 .balign 4, 0x00
 glabel textura_fantasmas
-.incbin "assets/textures/courses/banshee_boardwalk/fantasmas.mio0"
+.incbin "assets/textures/courses/banshee_boardwalk/boos.mio0"
 
 .balign 4, 0x00
 glabel textura_escape_0
-.incbin "assets/textures/general/escape_0.ia8.mio0"
+.incbin "assets/textures/general/exhaust_0.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_escape_1
-.incbin "assets/textures/general/escape_1.ia8.mio0"
+.incbin "assets/textures/general/exhaust_1.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_escape_2
-.incbin "assets/textures/general/escape_2.ia8.mio0"
+.incbin "assets/textures/general/exhaust_2.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_escape_3
-.incbin "assets/textures/general/escape_3.ia8.mio0"
+.incbin "assets/textures/general/exhaust_3.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_escape_4
-.incbin "assets/textures/general/escape_4.ia8.mio0"
+.incbin "assets/textures/general/exhaust_4.ia8.mio0"
 
 .balign 4, 0x00
 glabel textura_escape_5
-.incbin "assets/textures/general/escape_5.ia8.mio0"
+.incbin "assets/textures/general/exhaust_5.ia8.mio0"
 
 .balign 4, 0x00
 glabel logo_mario_kart_64

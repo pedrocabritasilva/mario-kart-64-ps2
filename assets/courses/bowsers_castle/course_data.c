@@ -2988,7 +2988,7 @@ PuntoCaminoPista d_circuito_bowsers_castle_camino_pista[] = {
 };
 
 u8 d_circuito_bowsers_castle_thwomp_lado[] = {
-#include "assets/textures/courses/bowsers_castle/thwomp_lado.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_side.inc.c"
 };
 
 u8 d_circuito_bowsers_castle_thwomp_tlut[] = {
@@ -2997,22 +2997,22 @@ u8 d_circuito_bowsers_castle_thwomp_tlut[] = {
 
 u8 d_circuito_bowsers_castle_thwomp_caras[][1024] = {
     {
-#include "assets/textures/courses/bowsers_castle/thwomp_cara_1.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_face_1.inc.c"
     },
     {
-#include "assets/textures/courses/bowsers_castle/thwomp_cara_2.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_face_2.inc.c"
     },
     {
-#include "assets/textures/courses/bowsers_castle/thwomp_cara_3.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_face_3.inc.c"
     },
     {
-#include "assets/textures/courses/bowsers_castle/thwomp_cara_4.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_face_4.inc.c"
     },
     {
-#include "assets/textures/courses/bowsers_castle/thwomp_cara_5.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_face_5.inc.c"
     },
     {
-#include "assets/textures/courses/bowsers_castle/thwomp_cara_6.inc.c"
+#include "assets/textures/courses/bowsers_castle/thwomp_face_6.inc.c"
     },
 };
 

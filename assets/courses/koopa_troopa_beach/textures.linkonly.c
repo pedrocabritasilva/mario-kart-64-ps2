@@ -9,7 +9,7 @@ u8 textura_ktb_66A3DC[] = {
 };
 
 u8 textura_ktb_cartel_flecha_rojo_madera[] = {
-	#include "assets/textures/general/cartel_flecha_rojo_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_red_arrow_sign.rgba16.inc.c"
 };
 
 u8 textura_ktb_66DD38[] = {
@@ -29,7 +29,7 @@ u8 textura_ktb_6609D0[] = {
 };
 
 u8 textura_ktb_pasto_12[] = {
-	#include "assets/textures/general/pasto_12.rgba16.inc.c"
+	#include "assets/textures/general/grass_12.rgba16.inc.c"
 };
 
 u8 textura_ktb_66CA98[] = {
@@ -45,11 +45,11 @@ u8 textura_ktb_67BEE8[] = {
 };
 
 u8 textura_ktb_meta_arena[] = {
-	#include "assets/textures/general/meta_arena.rgba16.inc.c"
+	#include "assets/textures/general/arena_finish.rgba16.inc.c"
 };
 
 u8 textura_ktb_motor_vapor_rueda[] = {
-	#include "assets/textures/general/motor_vapor_rueda.rgba16.inc.c"
+	#include "assets/textures/general/steam_engine_wheel.rgba16.inc.c"
 };
 
 u8 textura_ktb_669570[] = {
@@ -57,9 +57,9 @@ u8 textura_ktb_669570[] = {
 };
 
 u8 textura_ktb_olas_1[] = {
-	#include "assets/textures/general/olas_1.rgba16.inc.c"
+	#include "assets/textures/general/waves_1.rgba16.inc.c"
 };
 
 u8 textura_ktb_olas_2[] = {
-	#include "assets/textures/general/olas_2.rgba16.inc.c"
+	#include "assets/textures/general/waves_2.rgba16.inc.c"
 };

@@ -3192,7 +3192,7 @@ Vtx d_circuito_sherbet_land_modelo4[] = {
 };
 
 u8 d_circuito_sherbet_land_hielo[] = {
-#include "assets/textures/courses/sherbet_land/hielo.inc.c"
+#include "assets/textures/courses/sherbet_land/ice.inc.c"
 };
 
 Gfx d_circuito_sherbet_tierra_dl_70E8[] = {
@@ -3268,11 +3268,11 @@ SIN_USO Lights1 d_circuito_sherbet_land_luz6 = gdSPDefLights1(89, 66, 20, 223, 1
 Lights1 d_circuito_sherbet_land_luz7 = gdSPDefLights1(102, 102, 101, 255, 255, 253, 40, 40, 40);
 
 u8 d_circuito_sherbet_land_pico_pinguino[] = {
-#include "assets/textures/courses/sherbet_land/pico_pinguino.inc.c"
+#include "assets/textures/courses/sherbet_land/penguin_beak.inc.c"
 };
 
 u8 d_circuito_sherbet_land_ojo_pinguino[] = {
-#include "assets/textures/courses/sherbet_land/ojo_pinguino.inc.c"
+#include "assets/textures/courses/sherbet_land/penguin_eye.inc.c"
 };
 
 Vtx d_circuito_sherbet_land_modelo_ojos_pinguino[] = {

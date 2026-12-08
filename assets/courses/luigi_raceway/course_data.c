@@ -5074,19 +5074,19 @@ Vtx d_circuito_luigi_raceway_modelo8_desconocido[] = {
 };
 
 u8 d_circuito_luigi_raceway_izquierda_cartel[] = {
-#include "assets/textures/courses/luigi_raceway/izquierda_cartel.inc.c"
+#include "assets/textures/courses/luigi_raceway/left_sign.inc.c"
 };
 
 u8 d_circuito_luigi_raceway_derecha_cartel[] = {
-#include "assets/textures/courses/luigi_raceway/derecha_cartel.inc.c"
+#include "assets/textures/courses/luigi_raceway/right_sign.inc.c"
 };
 
 u8 d_circuito_luigi_raceway_canasta_globo[] = {
-#include "assets/textures/courses/luigi_raceway/canasta_globo.inc.c"
+#include "assets/textures/courses/luigi_raceway/balloon_basket.inc.c"
 };
 
 u8 d_circuito_luigi_raceway_cuerda_globo[] = {
-#include "assets/textures/courses/luigi_raceway/cuerda_globo.inc.c"
+#include "assets/textures/courses/luigi_raceway/balloon_rope.inc.c"
 };
 
 Gfx d_circuito_luigi_raceway_dl_F588[] = {

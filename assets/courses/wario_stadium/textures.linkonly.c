@@ -9,7 +9,7 @@ u8 textura_ws_67F450[] = {
 };
 
 u8 textura_ws_cartel_wario_cara[] = {
-	#include "assets/textures/general/cartel_wario_cara.rgba16.inc.c"
+	#include "assets/textures/general/wario_face_sign.rgba16.inc.c"
 };
 
 u8 textura_ws_670AC8[] = {
@@ -17,7 +17,7 @@ u8 textura_ws_670AC8[] = {
 };
 
 u8 textura_ws_blanco_negro_tablero[] = {
-	#include "assets/textures/general/blanco_negro_tablero.rgba16.inc.c"
+	#include "assets/textures/general/white_black_checkerboard.rgba16.inc.c"
 };
 
 u8 textura_ws_64C11C[] = {

@@ -61,23 +61,23 @@ u8 textura_bb_67B388[] = {
 };
 
 u8 textura_bb_cartel_bienvenida_0[] = {
-	#include "assets/textures/general/cartel_bienvenida_0.rgba16.inc.c"
+	#include "assets/textures/general/welcome_sign_0.rgba16.inc.c"
 };
 
 u8 textura_bb_cartel_bienvenida_1[] = {
-	#include "assets/textures/general/cartel_bienvenida_1.rgba16.inc.c"
+	#include "assets/textures/general/welcome_sign_1.rgba16.inc.c"
 };
 
 u8 textura_bb_cartel_atras_de_madera_0[] = {
-	#include "assets/textures/general/cartel_atras_de_madera_0.rgba16.inc.c"
+	#include "assets/textures/general/wooden_sign_back_0.rgba16.inc.c"
 };
 
 u8 textura_bb_cartel_atras_de_madera_1[] = {
-	#include "assets/textures/general/cartel_atras_de_madera_1.rgba16.inc.c"
+	#include "assets/textures/general/wooden_sign_back_1.rgba16.inc.c"
 };
 
 u8 textura_bb_cartel_flecha_rojo_madera[] = {
-	#include "assets/textures/general/cartel_flecha_rojo_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_red_arrow_sign.rgba16.inc.c"
 };
 
 u8 textura_bb_68D940[] = {

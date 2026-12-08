@@ -3239,7 +3239,7 @@ PuntoCaminoPista d_circuito_mario_raceway_camino_pista[] = {
 };
 
 u8 d_circuito_mario_raceway_planta_piranha_tlut[] = {
-#include "assets/textures/courses/mario_raceway/tlut_mario_raceway_planta_piranha.inc.c"
+#include "assets/textures/courses/mario_raceway/tlut_mario_raceway_piranha_plant.inc.c"
 };
 
 Vtx d_circuito_mario_raceway_planta_piranha_modelo[] = {
@@ -3401,11 +3401,11 @@ Vtx d_circuito_mario_raceway_06007008[] = {
 };
 
 u8 d_circuito_mario_izquierda_cartel[] = {
-#include "assets/textures/courses/mario_raceway/izquierda_cartel.inc.c"
+#include "assets/textures/courses/mario_raceway/left_sign.inc.c"
 };
 
 u8 d_circuito_mario_derecha_cartel[] = {
-#include "assets/textures/courses/mario_raceway/derecha_cartel.inc.c"
+#include "assets/textures/courses/mario_raceway/right_sign.inc.c"
 };
 
 Gfx d_circuito_mario_raceway_dl_9068[] = {

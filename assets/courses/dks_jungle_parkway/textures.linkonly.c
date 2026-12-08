@@ -9,7 +9,7 @@ u8 textura_dkj_6684F8[] = {
 };
 
 u8 textura_dkj_listones_puente_madera[] = {
-	#include "assets/textures/general/listones_puente_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_bridge_slats.rgba16.inc.c"
 };
 
 u8 textura_dkj_654460[] = {
@@ -85,11 +85,11 @@ u8 textura_dkj_65FB18[] = {
 };
 
 u8 textura_dkj_cartel_flecha_rosa[] = {
-	#include "assets/textures/general/cartel_flecha_rosa.rgba16.inc.c"
+	#include "assets/textures/general/pink_arrow_sign.rgba16.inc.c"
 };
 
 u8 textura_dkj_olas_0[] = {
-	#include "assets/textures/general/olas_0.ia16.inc.c"
+	#include "assets/textures/general/waves_0.ia16.inc.c"
 };
 
 u8 textura_dkj_683844[] = {

@@ -8593,39 +8593,39 @@ PuntoCaminoPista d_circuito_moo_moo_farm_camino_pista[] = {
 };
 
 u8 d_circuito_moo_moo_farm_tlut_topo[] = {
-#include "assets/textures/courses/moo_moo_farm/tlut_topo.inc.c"
+#include "assets/textures/courses/moo_moo_farm/tlut_mole.inc.c"
 };
 
 u8 d_circuito_moo_moo_farm_frames_topo[][2048] = {
     {
-#include "assets/textures/courses/moo_moo_farm/topo_1.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_1.inc.c"
     },
     {
-#include "assets/textures/courses/moo_moo_farm/topo_2.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_2.inc.c"
     },
     {
-#include "assets/textures/courses/moo_moo_farm/topo_3.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_3.inc.c"
     },
     {
-#include "assets/textures/courses/moo_moo_farm/topo_4.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_4.inc.c"
     },
     {
-#include "assets/textures/courses/moo_moo_farm/topo_5.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_5.inc.c"
     },
     {
-#include "assets/textures/courses/moo_moo_farm/topo_6.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_6.inc.c"
     },
     {
-#include "assets/textures/courses/moo_moo_farm/topo_7.inc.c"
+#include "assets/textures/courses/moo_moo_farm/mole_7.inc.c"
     },
 };
 
 u8 d_circuito_moo_moo_farm_tierra_topo[] = {
-#include "assets/textures/courses/moo_moo_farm/tierra.inc.c"
+#include "assets/textures/courses/moo_moo_farm/dirt.inc.c"
 };
 
 u8 d_circuito_moo_moo_farm_tlut_vaca[] = {
-#include "assets/textures/courses/moo_moo_farm/tlut_importar_vaca.inc.c"
+#include "assets/textures/courses/moo_moo_farm/tlut_cow_import.inc.c"
 };
 
 Vtx d_circuito_moo_moo_farm_modelo_vaca[] = {

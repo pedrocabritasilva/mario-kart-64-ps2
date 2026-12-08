@@ -3190,7 +3190,7 @@ Vtx d_circuito_banshee_boardwalk_cheep_cheep10[] = {
 };
 
 u8 d_circuito_banshee_boardwalk_ojos_pez[] = {
-#include "assets/textures/courses/banshee_boardwalk/ojos_pez.inc.c"
+#include "assets/textures/courses/banshee_boardwalk/fish_eyes.inc.c"
 };
 
 Gfx d_circuito_banshee_boardwalk_dl_7650[] = {
@@ -3387,21 +3387,21 @@ Gfx d_circuito_banshee_boardwalk_dl_cheep_cheep[] = {
 };
 
 u8 d_circuito_banshee_boardwalk_tlut_murcielago[] = {
-#include "assets/textures/courses/banshee_boardwalk/tlut_murcielago.inc.c"
+#include "assets/textures/courses/banshee_boardwalk/tlut_bat.inc.c"
 };
 
 u8 d_circuito_banshee_boardwalk_murcielago[][2048] = {
     {
-#include "assets/textures/courses/banshee_boardwalk/murcielago_1.inc.c"
+#include "assets/textures/courses/banshee_boardwalk/bat_1.inc.c"
     },
     {
-#include "assets/textures/courses/banshee_boardwalk/murcielago_2.inc.c"
+#include "assets/textures/courses/banshee_boardwalk/bat_2.inc.c"
     },
     {
-#include "assets/textures/courses/banshee_boardwalk/murcielago_3.inc.c"
+#include "assets/textures/courses/banshee_boardwalk/bat_3.inc.c"
     },
     {
-#include "assets/textures/courses/banshee_boardwalk/murcielago_4.inc.c"
+#include "assets/textures/courses/banshee_boardwalk/bat_4.inc.c"
     },
 };
 

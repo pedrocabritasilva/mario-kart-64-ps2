@@ -3189,7 +3189,7 @@ PuntoCaminoPista d_circuito_kalimari_desert_camino_pista[] = {
 };
 
 u8 d_circuito_kalimari_desert_tlut_arbol[] = {
-#include "assets/textures/courses/kalimari_desert/tlut_importar_cactus.inc.c"
+#include "assets/textures/courses/kalimari_desert/tlut_cactus_import.inc.c"
 };
 
 Vtx d_circuito_kalimari_desert_modelo1_cactus[] = {
@@ -3271,35 +3271,35 @@ Gfx d_circuito_kalimari_desert_cactus3_dl[] = {
 };
 
 u8 d_circuito_kalimari_desert_inactivo_cartel_cruce_arriba_izquierda[] = {
-#include "assets/textures/courses/kalimari_desert/inactivo_senial_cruce_arriba_izquierda.inc.c"
+#include "assets/textures/courses/kalimari_desert/inactive_crossing_sign_top_left.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_inactivo_cartel_cruce_arriba_derecha[] = {
-#include "assets/textures/courses/kalimari_desert/inactivo_senial_cruce_arriba_derecha.inc.c"
+#include "assets/textures/courses/kalimari_desert/inactive_crossing_sign_top_right.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_inactivo_cartel_cruce_abajo_izquierda[] = {
-#include "assets/textures/courses/kalimari_desert/inactivo_senial_cruce_abajo_izquierda.inc.c"
+#include "assets/textures/courses/kalimari_desert/inactive_crossing_sign_bottom_left.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_inactivo_cartel_cruce_abajo_derecha[] = {
-#include "assets/textures/courses/kalimari_desert/inactivo_senial_cruce_abajo_derecha.inc.c"
+#include "assets/textures/courses/kalimari_desert/inactive_crossing_sign_bottom_right.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_activo_cartel_cruce_arriba_izquierda[] = {
-#include "assets/textures/courses/kalimari_desert/activo_senial_cruce_arriba_izquierda.inc.c"
+#include "assets/textures/courses/kalimari_desert/active_crossing_sign_top_left.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_activo_cartel_cruce_arriba_derecha[] = {
-#include "assets/textures/courses/kalimari_desert/activo_senial_cruce_arriba_derecha.inc.c"
+#include "assets/textures/courses/kalimari_desert/active_crossing_sign_top_right.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_activo_cartel_cruce_abajo_izquierda[] = {
-#include "assets/textures/courses/kalimari_desert/activo_senial_cruce_abajo_izquierda.inc.c"
+#include "assets/textures/courses/kalimari_desert/active_crossing_sign_bottom_left.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_activo_cartel_cruce_abajo_derecha[] = {
-#include "assets/textures/courses/kalimari_desert/activo_senial_cruce_abajo_derecha.inc.c"
+#include "assets/textures/courses/kalimari_desert/active_crossing_sign_bottom_right.inc.c"
 };
 
 Vtx d_circuito_kalimari_desert_cruce_senial_activo_modelo[] = {
@@ -3522,51 +3522,51 @@ Gfx d_circuito_kalimari_desert_dl_cruce_ambos_inactivo[] = {
 };
 
 u8 d_circuito_kalimari_desert_locomotora_64[] = {
-#include "assets/textures/courses/kalimari_desert/locomotora_64.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_64.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_ventana_cabina_locomotora[] = {
-#include "assets/textures/courses/kalimari_desert/ventana_cabina_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_cab_window.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_locomotora_cabina_ventana_frente[] = {
-#include "assets/textures/courses/kalimari_desert/locomotora_cabina_ventana_frente.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_cab_front_window.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_chasis_locomotora[] = {
-#include "assets/textures/courses/kalimari_desert/chasis_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_chassis.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_lampara_locomotora[] = {
-#include "assets/textures/courses/kalimari_desert/lampara_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_lamp.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_caldera_locomotora[] = {
-#include "assets/textures/courses/kalimari_desert/caldera_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_boiler.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_baranda_vagon[] = {
-#include "assets/textures/courses/kalimari_desert/baranda_vagon.inc.c"
+#include "assets/textures/courses/kalimari_desert/railcar_railing.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_tender_locomotora[] = {
-#include "assets/textures/courses/kalimari_desert/tender_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_tender.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_lastre_via[] = {
-#include "assets/textures/courses/kalimari_desert/lastre_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_ballast.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_inferior_vagon[] = {
-#include "assets/textures/courses/kalimari_desert/inferior_vagon.inc.c"
+#include "assets/textures/courses/kalimari_desert/bottom_railcar.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_puerta_vagon[] = {
-#include "assets/textures/courses/kalimari_desert/puerta_vagon.inc.c"
+#include "assets/textures/courses/kalimari_desert/railcar_door.inc.c"
 };
 
 u8 d_circuito_kalimari_desert_ventana_vagon[] = {
-#include "assets/textures/courses/kalimari_desert/ventana_vagon.inc.c"
+#include "assets/textures/courses/kalimari_desert/railcar_window.inc.c"
 };
 
 Vtx d_circuito_kalimari_desert_lod2_modelo_locomotora[] = {
@@ -6842,7 +6842,7 @@ Vtx d_circuito_kalimari_desert_modelo2_desconocido[] = {
 };
 
 u8 d_circuito_kalimari_desert_bogie_tren[] = {
-#include "assets/textures/courses/kalimari_desert/bogie_locomotora.inc.c"
+#include "assets/textures/courses/kalimari_desert/locomotive_bogie.inc.c"
 };
 
 Gfx d_circuito_kalimari_desierto_dl_22D28[] = {

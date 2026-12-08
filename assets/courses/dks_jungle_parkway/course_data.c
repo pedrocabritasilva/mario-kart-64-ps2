@@ -5096,23 +5096,23 @@ Lights1 d_circuito_dks_jungle_parkway_luz4_desconocido =
     gdSPDefLights1(0x37, 0x1C, 0x1C, 0x5E, 0x2F, 0x2F, 0x00, 0x00, 0x78);
 
 u8 d_circuito_dks_jungle_parkway_mario_cartel[] = {
-#include "assets/textures/courses/dks_jungle_parkway/barco_mario_cartel.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/mario_boat_sign.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_arbol[] = {
-#include "assets/textures/courses/dks_jungle_parkway/bark_arbol.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/tree_bark.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_superior_ventana_barco[] = {
-#include "assets/textures/courses/dks_jungle_parkway/superior_ventana_barco.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/top_boat_window.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_inferior_ventana_barco[] = {
-#include "assets/textures/courses/dks_jungle_parkway/inferior_ventana_barco.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/bottom_boat_window.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_baranda_barco[] = {
-#include "assets/textures/courses/dks_jungle_parkway/baranda_barco.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/boat_railing.inc.c"
 };
 
 Gfx d_circuito_dks_jungle_parkway_dl_DE48[] = {
@@ -5522,11 +5522,11 @@ Vtx d_circuito_dks_jungle_parkway_paleta_barco_paleta_modelo3[] = {
 };
 
 u8 d_circuito_dks_jungle_parkway_paleta_barco[] = {
-#include "assets/textures/courses/dks_jungle_parkway/paleta_barco_1.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/boat_paddle_1.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_paleta2_barco[] = {
-#include "assets/textures/courses/dks_jungle_parkway/paleta_barco_2.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/boat_paddle_2.inc.c"
 };
 
 Gfx d_circuito_dks_jungle_parkway_dl_FAE0[] = {
@@ -5603,11 +5603,11 @@ Vtx d_circuito_dks_jungle_parkway_modelo_arbol[] = {
 };
 
 u8 d_circuito_dks_jungle_parkway_arriba_arbol2[] = {
-#include "assets/textures/courses/dks_jungle_parkway/arriba_arbol_2.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/top_tree_2.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_tronco_arbol2[] = {
-#include "assets/textures/courses/dks_jungle_parkway/tronco_arbol_2.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/tree_trunk_2.inc.c"
 };
 
 Gfx d_circuito_dks_jungle_parkway_arbol1_dl[] = {
@@ -5645,11 +5645,11 @@ Vtx d_circuito_dks_jungle_parkway_modelo_arbol2[] = {
 };
 
 u8 d_circuito_dks_jungle_parkway_arbol3[] = {
-#include "assets/textures/courses/dks_jungle_parkway/arbol_3_arriba_derecha.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/tree_3_top_right.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_arbol4[] = {
-#include "assets/textures/courses/dks_jungle_parkway/arbol_3_arriba_izquierda.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/tree_3_top_left.inc.c"
 };
 
 Gfx d_circuito_dks_jungle_parkway_arbol2_dl[] = {
@@ -5691,11 +5691,11 @@ Vtx d_circuito_dks_jungle_parkway_modelo4[] = {
 };
 
 u8 d_circuito_dks_jungle_parkway_tronco_arbol[] = {
-#include "assets/textures/courses/dks_jungle_parkway/tronco_arbol.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/tree_trunk.inc.c"
 };
 
 u8 d_circuito_dks_jungle_parkway_arbol5[] = {
-#include "assets/textures/courses/dks_jungle_parkway/arriba_arbol_1.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/top_tree_1.inc.c"
 };
 
 Gfx d_circuito_dks_jungle_parkway_arbol3_dl[] = {
@@ -5741,7 +5741,7 @@ Vtx d_circuito_dks_jungle_parkway_modelo_arbol_palmera[] = {
 };
 
 u8 d_circuito_dks_jungle_parkway_arbol_palmera[] = {
-#include "assets/textures/courses/dks_jungle_parkway/arriba_arbol_palmera.inc.c"
+#include "assets/textures/courses/dks_jungle_parkway/top_tree_palmera.inc.c"
 };
 
 Gfx d_circuito_dks_jungle_parkway_dl_13878[] = {

@@ -4,127 +4,127 @@
 
 .align 2, 0x00
 glabel textura_fuente_chico_0
-.incbin "assets/textures/general/fuente_chico_0.ia16.mio0"
+.incbin "assets/textures/general/small_font_0.ia16.mio0"
 glabel textura_chico_fuente_0_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_1
-.incbin "assets/textures/general/fuente_chico_1.ia16.mio0"
+.incbin "assets/textures/general/small_font_1.ia16.mio0"
 glabel textura_chico_fuente_1_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_2
-.incbin "assets/textures/general/fuente_chico_2.ia16.mio0"
+.incbin "assets/textures/general/small_font_2.ia16.mio0"
 glabel textura_chico_fuente_2_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_3
-.incbin "assets/textures/general/fuente_chico_3.ia16.mio0"
+.incbin "assets/textures/general/small_font_3.ia16.mio0"
 glabel textura_chico_fuente_3_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_4
-.incbin "assets/textures/general/fuente_chico_4.ia16.mio0"
+.incbin "assets/textures/general/small_font_4.ia16.mio0"
 glabel textura_chico_fuente_4_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_5
-.incbin "assets/textures/general/fuente_chico_5.ia16.mio0"
+.incbin "assets/textures/general/small_font_5.ia16.mio0"
 glabel textura_chico_fuente_5_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_6
-.incbin "assets/textures/general/fuente_chico_6.ia16.mio0"
+.incbin "assets/textures/general/small_font_6.ia16.mio0"
 glabel textura_chico_fuente_6_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_7
-.incbin "assets/textures/general/fuente_chico_7.ia16.mio0"
+.incbin "assets/textures/general/small_font_7.ia16.mio0"
 glabel textura_chico_fuente_7_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_8
-.incbin "assets/textures/general/fuente_chico_8.ia16.mio0"
+.incbin "assets/textures/general/small_font_8.ia16.mio0"
 glabel textura_chico_fuente_8_fin
 
 .align 2, 0x00
 glabel textura_fuente_chico_9
-.incbin "assets/textures/general/fuente_chico_9.ia16.mio0"
+.incbin "assets/textures/general/small_font_9.ia16.mio0"
 glabel textura_chico_fuente_9_fin
 
 .align 2, 0x00
 glabel textura_n64_controller_pak_seleccion_datos
-.incbin "assets/textures/general/n64_controller_pak_seleccion_datos.ia16.mio0"
+.incbin "assets/textures/general/n64_controller_pak_data_select.ia16.mio0"
 glabel textura_n64_controller_pak_datos_seleccion_fin
 
 .align 2, 0x00
 glabel textura_borrar_datos_registro_confirmacion
-.incbin "assets/textures/general/borrar_datos_registro_confirmacion.ia16.mio0"
+.incbin "assets/textures/general/erase_record_data_confirm.ia16.mio0"
 glabel textura_borrar_datos_registro_confirmacion_fin
 
 .align 2, 0x00
 glabel textura_registro_no_borrado
-.incbin "assets/textures/general/registro_no_borrado.ia16.mio0"
+.incbin "assets/textures/general/record_not_erased.ia16.mio0"
 glabel textura_registro_no_borrado_fin
 
 .align 2, 0x00
 glabel textura_lugar_n64_controller_pak_en_mando_1
-.incbin "assets/textures/general/lugar_n64_controller_pak_en_mando_1.ia16.mio0"
+.incbin "assets/textures/general/insert_n64_controller_pak_in_controller_1.ia16.mio0"
 glabel textura_lugar_n64_controller_pak_en_mando_1_fin
 
 .align 2, 0x00
 glabel textura_original_n64_reinsertar_por_favor_controller_pak
-.incbin "assets/textures/general/original_n64_reinsertar_por_favor_controller_pak.ia16.mio0"
+.incbin "assets/textures/general/original_n64_please_reinsert_controller_pak.ia16.mio0"
 glabel textura_por_favor_reinsertar_original_n64_controller_pak_fin
 
 .align 2, 0x00
 glabel textura_registro_seleccionado_borrando
-.incbin "assets/textures/general/registro_seleccionado_borrando.ia16.mio0"
+.incbin "assets/textures/general/selected_record_erasing.ia16.mio0"
 glabel textura_borrando_seleccionado_registro_fin
 
 .align 2, 0x00
 glabel textura_registro_seleccion
-.incbin "assets/textures/general/registro_seleccion.ia16.mio0"
+.incbin "assets/textures/general/record_select.ia16.mio0"
 glabel textura_seleccion_registro_fin
 
 .align 2, 0x00
 glabel textura_fin_texto
-.incbin "assets/textures/general/fin_texto.ia16.mio0"
+.incbin "assets/textures/general/end_text.ia16.mio0"
 glabel textura_texto_fin_fin
 
 .align 2, 0x00
 glabel textura_tabla_de_contenido
-.incbin "assets/textures/general/tabla_de_contenido.ia16.mio0"
+.incbin "assets/textures/general/table_of_contents.ia16.mio0"
 glabel textura_tabla_de_contenido_fin
 
 .align 2, 0x00
 glabel textura_hash_texto
-.incbin "assets/textures/general/hash_texto.ia16.mio0"
+.incbin "assets/textures/general/hash_text.ia16.mio0"
 glabel textura_texto_hash_fin
 
 .align 2, 0x00
 glabel textura_datos_juego_texto
-.incbin "assets/textures/general/datos_juego_texto.ia16.mio0"
+.incbin "assets/textures/general/game_data_text.ia16.mio0"
 glabel textura_texto_juego_datos_fin
 
 .align 2, 0x00
 glabel textura_paginas_texto
-.incbin "assets/textures/general/paginas_texto.ia16.mio0"
+.incbin "assets/textures/general/pages_text.ia16.mio0"
 glabel textura_texto_paginas_fin
 
 .align 2, 0x00
 glabel textura_libre_paginas_texto
-.incbin "assets/textures/general/libre_paginas_texto.ia16.mio0"
+.incbin "assets/textures/general/free_pages_text.ia16.mio0"
 glabel textura_texto_paginas_libre_fin
 
 .align 2, 0x00
 glabel textura_borrar_texto
-.incbin "assets/textures/general/borrar_texto.ia16.mio0"
+.incbin "assets/textures/general/erase_text.ia16.mio0"
 glabel textura_texto_borrar_fin
 
 .align 2, 0x00
 glabel textura_abandonar_texto
-.incbin "assets/textures/general/abandonar_texto.ia16.mio0"
+.incbin "assets/textures/general/quit_text.ia16.mio0"
 glabel textura_texto_abandonar_fin
 
 .align 2, 0x00
@@ -149,212 +149,212 @@ glabel textura_7ED6A4_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_0
-.incbin "assets/textures/general/fuente_diminuto_0.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_0.ia16.mio0"
 glabel textura_diminuto_fuente_0_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_1
-.incbin "assets/textures/general/fuente_diminuto_1.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_1.ia16.mio0"
 glabel textura_diminuto_fuente_1_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_2
-.incbin "assets/textures/general/fuente_diminuto_2.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_2.ia16.mio0"
 glabel textura_diminuto_fuente_2_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_3
-.incbin "assets/textures/general/fuente_diminuto_3.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_3.ia16.mio0"
 glabel textura_diminuto_fuente_3_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_4
-.incbin "assets/textures/general/fuente_diminuto_4.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_4.ia16.mio0"
 glabel textura_diminuto_fuente_4_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_5
-.incbin "assets/textures/general/fuente_diminuto_5.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_5.ia16.mio0"
 glabel textura_diminuto_fuente_5_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_6
-.incbin "assets/textures/general/fuente_diminuto_6.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_6.ia16.mio0"
 glabel textura_diminuto_fuente_6_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_7
-.incbin "assets/textures/general/fuente_diminuto_7.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_7.ia16.mio0"
 glabel textura_diminuto_fuente_7_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_8
-.incbin "assets/textures/general/fuente_diminuto_8.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_8.ia16.mio0"
 glabel textura_diminuto_fuente_8_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_9
-.incbin "assets/textures/general/fuente_diminuto_9.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_9.ia16.mio0"
 glabel textura_diminuto_fuente_9_fin
 
 .align 2, 0x00
 glabel textura_fuente_a_diminuto
-.incbin "assets/textures/general/fuente_a_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_a.ia16.mio0"
 glabel textura_diminuto_fuente_a_fin
 
 .align 2, 0x00
 glabel textura_fuente_b_diminuto
-.incbin "assets/textures/general/fuente_b_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_b.ia16.mio0"
 glabel textura_diminuto_fuente_b_fin
 
 .align 2, 0x00
 glabel textura_fuente_c_diminuto
-.incbin "assets/textures/general/fuente_c_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_c.ia16.mio0"
 glabel textura_diminuto_fuente_c_fin
 
 .align 2, 0x00
 glabel textura_fuente_d_diminuto
-.incbin "assets/textures/general/fuente_d_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_d.ia16.mio0"
 glabel textura_diminuto_fuente_d_fin
 
 .align 2, 0x00
 glabel textura_fuente_e_diminuto
-.incbin "assets/textures/general/fuente_e_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_e.ia16.mio0"
 glabel textura_diminuto_fuente_e_fin
 
 .align 2, 0x00
 glabel textura_fuente_f_diminuto
-.incbin "assets/textures/general/fuente_f_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_f.ia16.mio0"
 glabel textura_diminuto_fuente_f_fin
 
 .align 2, 0x00
 glabel textura_fuente_g_diminuto
-.incbin "assets/textures/general/fuente_g_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_g.ia16.mio0"
 glabel textura_diminuto_fuente_g_fin
 
 .align 2, 0x00
 glabel textura_fuente_h_diminuto
-.incbin "assets/textures/general/fuente_h_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_h.ia16.mio0"
 glabel textura_diminuto_fuente_h_fin
 
 .align 2, 0x00
 glabel textura_fuente_i_diminuto
-.incbin "assets/textures/general/fuente_i_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_i.ia16.mio0"
 glabel textura_diminuto_fuente_i_fin
 
 .align 2, 0x00
 glabel textura_fuente_j_diminuto
-.incbin "assets/textures/general/fuente_j_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_j.ia16.mio0"
 glabel textura_diminuto_fuente_j_fin
 
 .align 2, 0x00
 glabel textura_fuente_k_diminuto
-.incbin "assets/textures/general/fuente_k_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_k.ia16.mio0"
 glabel textura_diminuto_fuente_k_fin
 
 .align 2, 0x00
 glabel textura_fuente_l_diminuto
-.incbin "assets/textures/general/fuente_l_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_l.ia16.mio0"
 glabel textura_diminuto_fuente_l_fin
 
 .align 2, 0x00
 glabel textura_fuente_m_diminuto
-.incbin "assets/textures/general/fuente_m_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_m.ia16.mio0"
 glabel textura_diminuto_fuente_m_fin
 
 .align 2, 0x00
 glabel textura_fuente_n_diminuto
-.incbin "assets/textures/general/fuente_n_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_n.ia16.mio0"
 glabel textura_diminuto_fuente_n_fin
 
 .align 2, 0x00
 glabel textura_fuente_o_diminuto
-.incbin "assets/textures/general/fuente_o_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_o.ia16.mio0"
 glabel textura_diminuto_fuente_o_fin
 
 .align 2, 0x00
 glabel textura_fuente_p_diminuto
-.incbin "assets/textures/general/fuente_p_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_p.ia16.mio0"
 glabel textura_diminuto_fuente_p_fin
 
 .align 2, 0x00
 glabel textura_fuente_q_diminuto
-.incbin "assets/textures/general/fuente_q_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_q.ia16.mio0"
 glabel textura_diminuto_fuente_q_fin
 
 .align 2, 0x00
 glabel textura_fuente_r_diminuto
-.incbin "assets/textures/general/fuente_r_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_r.ia16.mio0"
 glabel textura_diminuto_fuente_r_fin
 
 .align 2, 0x00
 glabel textura_fuente_s_diminuto
-.incbin "assets/textures/general/fuente_s_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_s.ia16.mio0"
 glabel textura_diminuto_fuente_s_fin
 
 .align 2, 0x00
 glabel textura_fuente_t_diminuto
-.incbin "assets/textures/general/fuente_t_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_t.ia16.mio0"
 glabel textura_diminuto_fuente_t_fin
 
 .align 2, 0x00
 glabel textura_fuente_u_diminuto
-.incbin "assets/textures/general/fuente_u_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_u.ia16.mio0"
 glabel textura_diminuto_fuente_u_fin
 
 .align 2, 0x00
 glabel textura_fuente_v_diminuto
-.incbin "assets/textures/general/fuente_v_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_v.ia16.mio0"
 glabel textura_diminuto_fuente_v_fin
 
 .align 2, 0x00
 glabel textura_fuente_w_diminuto
-.incbin "assets/textures/general/fuente_w_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_w.ia16.mio0"
 glabel textura_diminuto_fuente_w_fin
 
 .align 2, 0x00
 glabel textura_fuente_x_diminuto
-.incbin "assets/textures/general/fuente_x_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_x.ia16.mio0"
 glabel textura_diminuto_fuente_x_fin
 
 .align 2, 0x00
 glabel textura_fuente_y_diminuto
-.incbin "assets/textures/general/fuente_y_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_y.ia16.mio0"
 glabel textura_diminuto_fuente_y_fin
 
 .align 2, 0x00
 glabel textura_fuente_z_diminuto
-.incbin "assets/textures/general/fuente_z_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_z.ia16.mio0"
 glabel textura_diminuto_fuente_z_fin
 
 .align 2, 0x00
 glabel textura_fuente_diminuto_signo_exclamacion
-.incbin "assets/textures/general/fuente_diminuto_signo_exclamacion.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_exclamation_mark.ia16.mio0"
 glabel textura_diminuto_fuente_signo_exclamacion_fin
 
 .align 2, 0x00
 glabel textura_diminuto_fuente_doble_comilla
-.incbin "assets/textures/general/diminuto_fuente_doble_comilla.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_double_quote.ia16.mio0"
 glabel textura_diminuto_fuente_doble_comilla_fin
 
 .align 2, 0x00
 glabel textura_hash_fuente_diminuto
-.incbin "assets/textures/general/hash_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_hash.ia16.mio0"
 glabel textura_diminuto_fuente_hash_fin
 
 .align 2, 0x00
 glabel textura_diminuto_fuente_simple_comilla
-.incbin "assets/textures/general/diminuto_fuente_simple_comilla.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_single_quote.ia16.mio0"
 glabel textura_diminuto_fuente_simple_comilla_fin
 
 .align 2, 0x00
 glabel textura_asterisco_fuente_diminuto
-.incbin "assets/textures/general/asterisco_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_asterisk.ia16.mio0"
 glabel textura_diminuto_fuente_asterisco_fin
 
 .align 2, 0x00
 glabel textura_mas_fuente_diminuto
-.incbin "assets/textures/general/mas_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_plus.ia16.mio0"
 glabel textura_diminuto_fuente_mas_fin
 
 .align 2, 0x00
@@ -364,22 +364,22 @@ glabel textura_7EEB18_fin
 
 .align 2, 0x00
 glabel textura_menos_fuente_diminuto
-.incbin "assets/textures/general/menos_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_minus.ia16.mio0"
 glabel textura_diminuto_fuente_menos_fin
 
 .align 2, 0x00
 glabel textura_coma_fuente_diminuto
-.incbin "assets/textures/general/coma_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_comma.ia16.mio0"
 glabel textura_diminuto_fuente_coma_fin
 
 .align 2, 0x00
 glabel textura_diminuto_fuente_adelante_barra
-.incbin "assets/textures/general/diminuto_fuente_adelante_barra.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_forward_slash.ia16.mio0"
 glabel textura_diminuto_fuente_adelante_barra_fin
 
 .align 2, 0x00
 glabel textura_dos_puntos_fuente_diminuto
-.incbin "assets/textures/general/dos_puntos_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_colon.ia16.mio0"
 glabel textura_diminuto_fuente_dos_puntos_fin
 
 .align 2, 0x00
@@ -389,7 +389,7 @@ glabel textura_7EEC34_fin
 
 .align 2, 0x00
 glabel textura_pregunta_fuente_diminuto
-.incbin "assets/textures/general/pregunta_fuente_diminuto.ia16.mio0"
+.incbin "assets/textures/general/tiny_font_question.ia16.mio0"
 glabel textura_diminuto_fuente_pregunta_fin
 
 .align 2, 0x00
@@ -814,183 +814,183 @@ glabel textura_7F109C_fin
 
 .align 2, 0x00
 glabel fuente_cuatro_dote
-.incbin "assets/textures/uncompressed/fuente_cuatro_dote.i4"
+.incbin "assets/textures/uncompressed/font_four_dots.i4"
 
 .align 2, 0x00
 glabel fuente_cc
-.incbin "assets/textures/uncompressed/fuente_cc.i4"
+.incbin "assets/textures/uncompressed/font_cc.i4"
 
 .align 2, 0x00
 glabel fuente_doble_comilla
-.incbin "assets/textures/uncompressed/fuente_doble_comilla.i4"
+.incbin "assets/textures/uncompressed/font_double_quote.i4"
 
 .align 2, 0x00
 glabel fuente_signo_exclamacion
-.incbin "assets/textures/uncompressed/fuente_signo_exclamacion.i4"
+.incbin "assets/textures/uncompressed/font_exclamation_mark.i4"
 
 .align 2, 0x00
 glabel fuente_menos
-.incbin "assets/textures/uncompressed/fuente_menos.i4"
+.incbin "assets/textures/uncompressed/font_minus.i4"
 
 .align 2, 0x00
 glabel fuente_punto
-.incbin "assets/textures/uncompressed/fuente_punto.i4"
+.incbin "assets/textures/uncompressed/font_period.i4"
 
 .align 2, 0x00
 glabel fuente_mas
-.incbin "assets/textures/uncompressed/fuente_mas.i4"
+.incbin "assets/textures/uncompressed/font_plus.i4"
 
 .align 2, 0x00
 glabel fuente_marcar_pregunta
-.incbin "assets/textures/uncompressed/fuente_marcar_pregunta.i4"
+.incbin "assets/textures/uncompressed/font_question_mark.i4"
 
 .align 2, 0x00
 glabel fuente_comilla_simple
-.incbin "assets/textures/uncompressed/fuente_comilla_simple.i4"
+.incbin "assets/textures/uncompressed/font_single_quote.i4"
 
 .align 2, 0x00
 glabel fuente_numero_cero
-.incbin "assets/textures/uncompressed/fuente_numero_cero.i4"
+.incbin "assets/textures/uncompressed/font_number_zero.i4"
 
 .align 2, 0x00
 glabel fuente_numero_uno
-.incbin "assets/textures/uncompressed/fuente_numero_uno.i4"
+.incbin "assets/textures/uncompressed/font_number_one.i4"
 
 .align 2, 0x00
 glabel fuente_numero_dos
-.incbin "assets/textures/uncompressed/fuente_numero_dos.i4"
+.incbin "assets/textures/uncompressed/font_number_two.i4"
 
 .align 2, 0x00
 glabel fuente_numero_tres
-.incbin "assets/textures/uncompressed/fuente_numero_tres.i4"
+.incbin "assets/textures/uncompressed/font_number_three.i4"
 
 .align 2, 0x00
 glabel fuente_numero_cuatro
-.incbin "assets/textures/uncompressed/fuente_numero_cuatro.i4"
+.incbin "assets/textures/uncompressed/font_number_four.i4"
 
 .align 2, 0x00
 glabel fuente_numero_cinco
-.incbin "assets/textures/uncompressed/fuente_numero_cinco.i4"
+.incbin "assets/textures/uncompressed/font_number_five.i4"
 
 .align 2, 0x00
 glabel fuente_numero_seis
-.incbin "assets/textures/uncompressed/fuente_numero_seis.i4"
+.incbin "assets/textures/uncompressed/font_number_six.i4"
 
 .align 2, 0x00
 glabel fuente_numero_siete
-.incbin "assets/textures/uncompressed/fuente_numero_siete.i4"
+.incbin "assets/textures/uncompressed/font_number_seven.i4"
 
 .align 2, 0x00
 glabel fuente_numero_ocho
-.incbin "assets/textures/uncompressed/fuente_numero_ocho.i4"
+.incbin "assets/textures/uncompressed/font_number_eight.i4"
 
 .align 2, 0x00
 glabel fuente_numero_nueve
-.incbin "assets/textures/uncompressed/fuente_numero_nueve.i4"
+.incbin "assets/textures/uncompressed/font_number_nine.i4"
 
 .align 2, 0x00
 glabel fuente_letra_a
-.incbin "assets/textures/uncompressed/fuente_letra_a.i4"
+.incbin "assets/textures/uncompressed/font_letter_a.i4"
 
 .align 2, 0x00
 glabel fuente_letra_b
-.incbin "assets/textures/uncompressed/fuente_letra_b.i4"
+.incbin "assets/textures/uncompressed/font_letter_b.i4"
 
 .align 2, 0x00
 glabel fuente_letra_c
-.incbin "assets/textures/uncompressed/fuente_letra_c.i4"
+.incbin "assets/textures/uncompressed/font_letter_c.i4"
 
 .align 2, 0x00
 glabel fuente_letra_d
-.incbin "assets/textures/uncompressed/fuente_letra_d.i4"
+.incbin "assets/textures/uncompressed/font_letter_d.i4"
 
 .align 2, 0x00
 glabel fuente_letra_e
-.incbin "assets/textures/uncompressed/fuente_letra_e.i4"
+.incbin "assets/textures/uncompressed/font_letter_e.i4"
 
 .align 2, 0x00
 glabel fuente_letra_f
-.incbin "assets/textures/uncompressed/fuente_letra_f.i4"
+.incbin "assets/textures/uncompressed/font_letter_f.i4"
 
 .align 2, 0x00
 glabel fuente_letra_g
-.incbin "assets/textures/uncompressed/fuente_letra_g.i4"
+.incbin "assets/textures/uncompressed/font_letter_g.i4"
 
 .align 2, 0x00
 glabel fuente_letra_h
-.incbin "assets/textures/uncompressed/fuente_letra_h.i4"
+.incbin "assets/textures/uncompressed/font_letter_h.i4"
 
 .align 2, 0x00
 glabel fuente_letra_i
-.incbin "assets/textures/uncompressed/fuente_letra_i.i4"
+.incbin "assets/textures/uncompressed/font_letter_i.i4"
 
 .align 2, 0x00
 glabel fuente_letra_j
-.incbin "assets/textures/uncompressed/fuente_letra_j.i4"
+.incbin "assets/textures/uncompressed/font_letter_j.i4"
 
 .align 2, 0x00
 glabel fuente_letra_k
-.incbin "assets/textures/uncompressed/fuente_letra_k.i4"
+.incbin "assets/textures/uncompressed/font_letter_k.i4"
 
 .align 2, 0x00
 glabel fuente_letra_l
-.incbin "assets/textures/uncompressed/fuente_letra_l.i4"
+.incbin "assets/textures/uncompressed/font_letter_l.i4"
 
 .align 2, 0x00
 glabel fuente_letra_m
-.incbin "assets/textures/uncompressed/fuente_letra_m.i4"
+.incbin "assets/textures/uncompressed/font_letter_m.i4"
 
 .align 2, 0x00
 glabel fuente_letra_n
-.incbin "assets/textures/uncompressed/fuente_letra_n.i4"
+.incbin "assets/textures/uncompressed/font_letter_n.i4"
 
 .align 2, 0x00
 glabel fuente_letra_o
-.incbin "assets/textures/uncompressed/fuente_letra_o.i4"
+.incbin "assets/textures/uncompressed/font_letter_o.i4"
 
 .align 2, 0x00
 glabel fuente_letra_p
-.incbin "assets/textures/uncompressed/fuente_letra_p.i4"
+.incbin "assets/textures/uncompressed/font_letter_p.i4"
 
 .align 2, 0x00
 glabel fuente_letra_q
-.incbin "assets/textures/uncompressed/fuente_letra_q.i4"
+.incbin "assets/textures/uncompressed/font_letter_q.i4"
 
 .align 2, 0x00
 glabel fuente_letra_r
-.incbin "assets/textures/uncompressed/fuente_letra_r.i4"
+.incbin "assets/textures/uncompressed/font_letter_r.i4"
 
 .align 2, 0x00
 glabel fuente_letra_s
-.incbin "assets/textures/uncompressed/fuente_letra_s.i4"
+.incbin "assets/textures/uncompressed/font_letter_s.i4"
 
 .align 2, 0x00
 glabel fuente_letra_t
-.incbin "assets/textures/uncompressed/fuente_letra_t.i4"
+.incbin "assets/textures/uncompressed/font_letter_t.i4"
 
 .align 2, 0x00
 glabel fuente_letra_u
-.incbin "assets/textures/uncompressed/fuente_letra_u.i4"
+.incbin "assets/textures/uncompressed/font_letter_u.i4"
 
 .align 2, 0x00
 glabel fuente_letra_v
-.incbin "assets/textures/uncompressed/fuente_letra_v.i4"
+.incbin "assets/textures/uncompressed/font_letter_v.i4"
 
 .align 2, 0x00
 glabel fuente_letra_w
-.incbin "assets/textures/uncompressed/fuente_letra_w.i4"
+.incbin "assets/textures/uncompressed/font_letter_w.i4"
 
 .align 2, 0x00
 glabel fuente_letra_x
-.incbin "assets/textures/uncompressed/fuente_letra_x.i4"
+.incbin "assets/textures/uncompressed/font_letter_x.i4"
 
 .align 2, 0x00
 glabel fuente_letra_y
-.incbin "assets/textures/uncompressed/fuente_letra_y.i4"
+.incbin "assets/textures/uncompressed/font_letter_y.i4"
 
 .align 2, 0x00
 glabel fuente_letra_z
-.incbin "assets/textures/uncompressed/fuente_letra_z.i4"
+.incbin "assets/textures/uncompressed/font_letter_z.i4"
 
 .align 2, 0x00
 glabel textura_7F35B4
@@ -1734,7 +1734,7 @@ glabel textura_7F9FC4
 
 .align 2, 0x00
 glabel fuente_apostrofo
-.incbin "assets/textures/uncompressed/fuente_apostrofo.i4"
+.incbin "assets/textures/uncompressed/font_apostrophe.i4"
 
 .align 2, 0x00
 glabel textura_7FA0C4
@@ -1750,4 +1750,4 @@ glabel textura_7FA264
 
 .align 2, 0x00
 glabel fuente_coma
-.incbin "assets/textures/uncompressed/fuente_coma.i4"
+.incbin "assets/textures/uncompressed/font_comma.i4"

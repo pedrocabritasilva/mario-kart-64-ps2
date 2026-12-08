@@ -9,7 +9,7 @@ u8 textura_rrw_645134[] = {
 };
 
 u8 textura_rrw_puerta_madera_1[] = {
-	#include "assets/textures/general/puerta_madera_1.rgba16.inc.c"
+	#include "assets/textures/general/wooden_door_1.rgba16.inc.c"
 };
 
 u8 textura_rrw_64BB60[] = {
@@ -17,7 +17,7 @@ u8 textura_rrw_64BB60[] = {
 };
 
 u8 textura_rrw_pasto_3[] = {
-	#include "assets/textures/general/pasto_3.rgba16.inc.c"
+	#include "assets/textures/general/grass_3.rgba16.inc.c"
 };
 
 u8 textura_rrw_64F9E8[] = {
@@ -25,27 +25,27 @@ u8 textura_rrw_64F9E8[] = {
 };
 
 u8 textura_rrw_bandera_rojo[] = {
-	#include "assets/textures/general/bandera_rojo.rgba16.inc.c"
+	#include "assets/textures/general/red_flag.rgba16.inc.c"
 };
 
 u8 textura_rrw_azul_joya_corona[] = {
-	#include "assets/textures/general/azul_joya_corona.rgba16.inc.c"
+	#include "assets/textures/general/blue_crown_jewel.rgba16.inc.c"
 };
 
 u8 textura_rrw_corona[] = {
-	#include "assets/textures/general/corona.rgba16.inc.c"
+	#include "assets/textures/general/crown.rgba16.inc.c"
 };
 
 u8 textura_rrw_rosa_joya_corona[] = {
-	#include "assets/textures/general/rosa_joya_corona.rgba16.inc.c"
+	#include "assets/textures/general/rosa_joya_crown.rgba16.inc.c"
 };
 
 u8 textura_rrw_cartel_koopa_aire_0[] = {
-	#include "assets/textures/general/cartel_koopa_aire_0.rgba16.inc.c"
+	#include "assets/textures/general/koopa_air_sign_0.rgba16.inc.c"
 };
 
 u8 textura_rrw_cartel_koopa_aire_1[] = {
-	#include "assets/textures/general/cartel_koopa_aire_1.rgba16.inc.c"
+	#include "assets/textures/general/koopa_air_sign_1.rgba16.inc.c"
 };
 
 u8 textura_rrw_6684F8[] = {
@@ -53,19 +53,19 @@ u8 textura_rrw_6684F8[] = {
 };
 
 u8 textura_rrw_cartel_luigis_0[] = {
-	#include "assets/textures/general/cartel_luigis_0.rgba16.inc.c"
+	#include "assets/textures/general/luigis_sign_0.rgba16.inc.c"
 };
 
 u8 textura_rrw_cartel_luigis_1[] = {
-	#include "assets/textures/general/cartel_luigis_1.rgba16.inc.c"
+	#include "assets/textures/general/luigis_sign_1.rgba16.inc.c"
 };
 
 u8 textura_rrw_cartel_mario_estrella_0[] = {
-	#include "assets/textures/general/cartel_mario_estrella_0.rgba16.inc.c"
+	#include "assets/textures/general/mario_star_sign_0.rgba16.inc.c"
 };
 
 u8 textura_rrw_cartel_mario_estrella_1[] = {
-	#include "assets/textures/general/cartel_mario_estrella_1.rgba16.inc.c"
+	#include "assets/textures/general/mario_star_sign_1.rgba16.inc.c"
 };
 
 u8 textura_rrw_66CA98[] = {
@@ -73,7 +73,7 @@ u8 textura_rrw_66CA98[] = {
 };
 
 u8 textura_rrw_rosa_tablero[] = {
-	#include "assets/textures/general/rosa_tablero.rgba16.inc.c"
+	#include "assets/textures/general/pink_checkerboard.rgba16.inc.c"
 };
 
 u8 textura_rrw_670AC8[] = {
@@ -81,35 +81,35 @@ u8 textura_rrw_670AC8[] = {
 };
 
 u8 textura_rrw_ruta_0[] = {
-	#include "assets/textures/general/ruta_0.rgba16.inc.c"
+	#include "assets/textures/general/road_0.rgba16.inc.c"
 };
 
 u8 textura_rrw_meta_ruta_0[] = {
-	#include "assets/textures/general/meta_ruta_0.rgba16.inc.c"
+	#include "assets/textures/general/finish_road_0.rgba16.inc.c"
 };
 
 u8 textura_rrw_cartel_yoshi[] = {
-	#include "assets/textures/general/cartel_yoshi.rgba16.inc.c"
+	#include "assets/textures/general/yoshi_sign.rgba16.inc.c"
 };
 
 u8 textura_rrw_gris_azul_tablero[] = {
-	#include "assets/textures/general/gris_azul_tablero.rgba16.inc.c"
+	#include "assets/textures/general/grey_blue_checkerboard.rgba16.inc.c"
 };
 
 u8 textura_rrw_ladrillos_castillo[] = {
-	#include "assets/textures/general/ladrillos_castillo.rgba16.inc.c"
+	#include "assets/textures/general/castle_bricks.rgba16.inc.c"
 };
 
 u8 textura_rrw_puente_castillo[] = {
-	#include "assets/textures/general/puente_castillo.rgba16.inc.c"
+	#include "assets/textures/general/castle_bridge.rgba16.inc.c"
 };
 
 u8 textura_rrw_pasto_8[] = {
-	#include "assets/textures/general/pasto_8.rgba16.inc.c"
+	#include "assets/textures/general/grass_8.rgba16.inc.c"
 };
 
 u8 textura_rrw_pasto_9[] = {
-	#include "assets/textures/general/pasto_9.rgba16.inc.c"
+	#include "assets/textures/general/grass_9.rgba16.inc.c"
 };
 
 u8 textura_rrw_6646B8[] = {
@@ -121,7 +121,7 @@ u8 textura_rrw_664408[] = {
 };
 
 u8 textura_rrw_ladrillos_rojo[] = {
-	#include "assets/textures/general/ladrillos_rojo.rgba16.inc.c"
+	#include "assets/textures/general/red_bricks.rgba16.inc.c"
 };
 
 u8 textura_rrw_665C0C[] = {
@@ -141,7 +141,7 @@ u8 textura_rrw_667BAC[] = {
 };
 
 u8 textura_rrw_bandera_rojo_2[] = {
-	#include "assets/textures/general/bandera_rojo_2.rgba16.inc.c"
+	#include "assets/textures/general/red_flag_2.rgba16.inc.c"
 };
 
 u8 textura_rrw_66DB60[] = {
@@ -149,15 +149,15 @@ u8 textura_rrw_66DB60[] = {
 };
 
 u8 textura_rrw_vitral_peach_0[] = {
-	#include "assets/textures/general/vitral_peach_0.rgba16.inc.c"
+	#include "assets/textures/general/peach_stained_glass_0.rgba16.inc.c"
 };
 
 u8 textura_rrw_vitral_peach_1[] = {
-	#include "assets/textures/general/vitral_peach_1.rgba16.inc.c"
+	#include "assets/textures/general/peach_stained_glass_1.rgba16.inc.c"
 };
 
 u8 textura_rrw_poste_cerca_de_madera[] = {
-	#include "assets/textures/general/poste_cerca_de_madera.rgba16.inc.c"
+	#include "assets/textures/general/wooden_fence_post.rgba16.inc.c"
 };
 
 u8 textura_rrw_648508[] = {

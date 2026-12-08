@@ -2820,19 +2820,19 @@ Vtx d_circuito_wario_stadium_modelo4_cabeza_cartel[] = {
 };
 
 u8 d_circuito_wario_stadium_cartel_arriba_izquierda[] = {
-#include "assets/textures/courses/wario_stadium/cartel_arriba_izquierda.inc.c"
+#include "assets/textures/courses/wario_stadium/sign_top_left.inc.c"
 };
 
 u8 d_circuito_wario_stadium_cartel_abajo_izquierda[] = {
-#include "assets/textures/courses/wario_stadium/cartel_abajo_izquierda.inc.c"
+#include "assets/textures/courses/wario_stadium/sign_bottom_left.inc.c"
 };
 
 u8 d_circuito_wario_stadium_cartel_arriba_derecha[] = {
-#include "assets/textures/courses/wario_stadium/cartel_arriba_derecha.inc.c"
+#include "assets/textures/courses/wario_stadium/sign_top_right.inc.c"
 };
 
 u8 d_circuito_wario_stadium_cartel_abajo_derecha[] = {
-#include "assets/textures/courses/wario_stadium/cartel_abajo_derecha.inc.c"
+#include "assets/textures/courses/wario_stadium/sign_bottom_right.inc.c"
 };
 
 Gfx d_circuito_wario_stadium_dl_C890[] = {

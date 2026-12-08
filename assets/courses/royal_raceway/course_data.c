@@ -5278,7 +5278,7 @@ Gfx d_circuito_royal_raceway_arbol_castillo_dl[] = {
 };
 
 u8 d_circuito_royal_raceway_planta_piranha_tlut[] = {
-#include "assets/textures/courses/royal_raceway/tlut_royal_raceway_planta_piranha.inc.c"
+#include "assets/textures/courses/royal_raceway/tlut_royal_raceway_piranha_plant.inc.c"
 };
 
 Vtx d_circuito_royal_raceway_planta_piranha_modelo[] = {

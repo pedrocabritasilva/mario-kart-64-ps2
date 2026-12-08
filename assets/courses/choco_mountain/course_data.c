@@ -2918,11 +2918,11 @@ Vtx d_circuito_choco_montania_6005AF8[] = { { { { -10, 0, -10 }, 0, { 0, 0 }, { 
                                           { { { 10, 0, -10 }, 0, { 0, 0 }, { 0, 0, 0, 128 } } } };
 
 u8 d_circuito_choco_mountain_textura_pared[] = {
-#include "assets/textures/courses/choco_mountain/pared.inc.c"
+#include "assets/textures/courses/choco_mountain/wall.inc.c"
 };
 
 u8 d_circuito_choco_mountain_textura_roca[] = {
-#include "assets/textures/courses/choco_mountain/roca.inc.c"
+#include "assets/textures/courses/choco_mountain/rock.inc.c"
 };
 
 Vtx d_circuito_choco_mountain_modelo_roca_cayendo[] = {
