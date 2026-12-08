@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
 #include "assets/courses/koopa_troopa_beach/datos_pista.h"
@@ -16,7 +17,7 @@ void renderizar_arbol_palmera_actor(Camara* parametro0, SIN_USO Mat4 parametro1,
         distancia_si_visible(parametro0->pos, parametro2->pos, parametro0->rot[1], 0.0f, acercar_camara[parametro0 - camara1], 4000000.0f);
 
     if (!(temporal_f0 < 0.0f)) {
-        if (((temporal_v0 & 0x400) == 0) && (1)) {
+        if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
             funcion_8029794C(parametro2->pos, parametro2->rot, 2.0f);
         }
         rotar_traslacion_zxy_mtxf(sp68, parametro2->pos, sp_a8);

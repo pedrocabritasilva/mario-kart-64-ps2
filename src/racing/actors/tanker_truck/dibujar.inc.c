@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
 #include <game/definiciones.h>
@@ -18,13 +19,19 @@ void renderizar_camion_cisterna_actor(Camara* camara, struct Actor* parametro1) 
         if (fijar_posicion_render(sp_c8, 0) != 0) {
 
             if (modo_pantalla_activo == MODO_PANTALLA_1P) {
-                
+                if (ps2_misc_disable_lod || (temporal_f0 < 160000.0f)) {
 
                     gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_6);
-                
-            } else 
+                } else if (ps2_misc_disable_lod || (temporal_f0 < 640000.0f)) {
+                    gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_7);
+                } else {
+                    gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_8);
+                }
+            } else if (ps2_misc_disable_lod || (temporal_f0 < 160000.0f)) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_7);
-            
+            } else {
+                gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_8);
+            }
         }
     }
 }

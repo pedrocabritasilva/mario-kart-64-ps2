@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
@@ -10,7 +11,7 @@ void renderizar_camion_caja_actor(Camara* parametro0, struct Actor* parametro1) 
     SIN_USO s32 relleno2[32];
     f32 temporal_f0 =
         distancia_si_visible(parametro0->pos, parametro1->pos, parametro0->rot[1], 2500.0f, acercar_camara[parametro0 - camara1], 9000000.0f);
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
@@ -33,11 +34,17 @@ void renderizar_camion_caja_actor(Camara* parametro0, struct Actor* parametro1) 
         }
 
         if (modo_pantalla_activo == MODO_PANTALLA_1P) {
-            
+            if (ps2_misc_disable_lod || (temporal_f0 < 160000.0f)) {
                 gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_0);
-            
-        } else 
+            } else if (ps2_misc_disable_lod || (temporal_f0 < 640000.0f)) {
+                gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_1);
+            } else {
+                gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_2);
+            }
+        } else if (ps2_misc_disable_lod || (temporal_f0 < 160000.0f)) {
             gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_1);
-        
+        } else {
+            gSPDisplayList(display_list_cabeza++, &toads_turnpike_dl_2);
+        }
     }
 }

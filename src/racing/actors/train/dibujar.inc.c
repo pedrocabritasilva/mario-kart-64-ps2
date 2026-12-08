@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
@@ -14,7 +15,7 @@ void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {
     f32 distancia = distancia_si_visible(camara->pos, actor->pos, camara->rot[1], 2500.0f,
                                            acercar_camara[camara - camara1], 9000000.0f);
 
-    if (distancia < 0.0f) {
+    if (ps2_misc_disable_lod || (distancia < 0.0f)) {
         return;
     }
 
@@ -26,16 +27,19 @@ void renderizar_motor_tren_actor(Camara* camara, struct AutomovilTren* actor) {
         return;
     }
 
-    if (distancia < 122500.0f) {
+    if (ps2_misc_disable_lod || (distancia < 122500.0f)) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1C0F0);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1B978);
 
-    } else 
+    } else if (ps2_misc_disable_lod || (distancia < 640000.0f)) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1D670);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1D160);
-    
+    } else {
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1E910);
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1E480);
+    }
     if (1440000.0f < distancia) {
         return;
     }
@@ -158,7 +162,7 @@ void renderizar_tender_tren_actor(Camara* camara, struct AutomovilTren* actor) {
     f32 temporal_f0 = distancia_si_visible(camara->pos, actor->pos, camara->rot[1], 625.0f,
                                           acercar_camara[camara - camara1], 9000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
@@ -169,11 +173,15 @@ void renderizar_tender_tren_actor(Camara* camara, struct AutomovilTren* actor) {
         return;
     }
 
-    
+    if (ps2_misc_disable_lod || (temporal_f0 < 250000.0f)) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1F228);
 
-    
+    } else if (ps2_misc_disable_lod || (temporal_f0 < 1000000.0f)) {
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1F708);
+    } else {
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_1FAF8);
+    }
     if (1440000.0f < temporal_f0) {
         return;
     }
@@ -239,7 +247,7 @@ void renderizar_actor_tren_pasajero_automovil(Camara* camara, struct AutomovilTr
     f32 temporal_f0 = distancia_si_visible(camara->pos, actor->pos, camara->rot[1], 2025.0f,
                                           acercar_camara[camara - camara1], 9000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
@@ -251,12 +259,19 @@ void renderizar_actor_tren_pasajero_automovil(Camara* camara, struct AutomovilTr
         return;
     }
 
-    
+    if (ps2_misc_disable_lod || (temporal_f0 < 250000.0f)) {
 
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_20A20);
         gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_20A08);
 
-    
+    } else if (ps2_misc_disable_lod || (temporal_f0 < 1000000.0f)) {
+
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desert_dl_21550);
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desert_dl_21220);
+    } else {
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_21C90);
+        gSPDisplayList(display_list_cabeza++, d_circuito_kalimari_desierto_dl_21A80);
+    }
     if (1440000.0f < temporal_f0) {
         return;
     }

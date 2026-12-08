@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <PR/gbi.h>
 #include <system/main.h>
@@ -15,11 +16,11 @@ void renderizar_arbol_actor_mario_raceway(Camara* camara, Mat4 parametro1, struc
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 16000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 3.0f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -43,11 +44,11 @@ void renderizar_arbol_actor_yoshi_valley(Camara* camara, Mat4 parametro1, struct
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -71,11 +72,11 @@ void renderizar_arbol_actor_royal_raceway(Camara* camara, Mat4 parametro1, struc
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -99,7 +100,7 @@ void renderizar_arbol_actor_moo_moo_farm(Camara* camara, Mat4 parametro1, struct
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 6250000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
@@ -127,11 +128,11 @@ void funcion_80299864(Camara* camara, Mat4 parametro1, struct Actor* parametro2)
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -155,11 +156,11 @@ void renderizar_arbol_actor_bowser_castle(Camara* camara, Mat4 parametro1, struc
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -183,11 +184,11 @@ void renderizar_arbusto_actor_bowser_castle(Camara* camara, Mat4 parametro1, str
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 640000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -211,11 +212,11 @@ void renderizar_arbol_actor_frappe_snowland(Camara* camara, Mat4 parametro1, str
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
-    if (((temporal_v0 & 0x400) == 0) && (1)) {
+    if (((temporal_v0 & 0x400) == 0) && (temporal_f0 < 250000.0f)) {
         funcion_8029794C(parametro2->pos, parametro2->rot, 2.79999995f);
     }
     parametro1[3][0] = parametro2->pos[0];
@@ -238,7 +239,7 @@ void renderizar_cactus1_arbol_actor_kalimari_desert(Camara* camara, Mat4 paramet
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
@@ -265,7 +266,7 @@ void renderizar_cactus2_arbol_actor_kalimari_desert(Camara* camara, Mat4 paramet
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 
@@ -292,7 +293,7 @@ void renderizar_cactus3_arbol_actor_kalimari_desert(Camara* camara, Mat4 paramet
     temporal_f0 =
         distancia_si_visible(camara->pos, parametro2->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 4000000.0f);
 
-    if (temporal_f0 < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
         return;
     }
 

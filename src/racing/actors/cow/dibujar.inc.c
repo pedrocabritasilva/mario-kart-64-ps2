@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/camara.h>
 #include <racing/actores.h>
 #include <system/main.h>

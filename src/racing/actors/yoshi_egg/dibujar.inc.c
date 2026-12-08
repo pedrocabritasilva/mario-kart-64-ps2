@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/camara.h>
 #include <racing/actores.h>
 #include <game/definiciones.h>
@@ -13,7 +14,7 @@ void renderizar_actor_yoshi_huevo(Camara* parametro0, Mat4 parametro1, struct Yo
     if (estado_juego != SECUENCIA_CREDITOS) {
         temporal_f0 = distancia_si_visible(parametro0->pos, huevo->pos, parametro0->rot[1], 200.0f, acercar_camara[parametro0 - camara1],
                                           16000000.0f);
-        if (temporal_f0 < 0.0f) {
+        if (ps2_misc_disable_lod || (temporal_f0 < 0.0f)) {
             return;
         }
     } else {
@@ -23,7 +24,7 @@ void renderizar_actor_yoshi_huevo(Camara* parametro0, Mat4 parametro1, struct Yo
 
     gSPSetGeometryMode(display_list_cabeza++, G_SHADING_SMOOTH);
     if ((parametro3 > 12) && (parametro3 < 20)) {
-        if (1) {
+        if (ps2_misc_disable_lod || (temporal_f0 < 640000.0f)) {
             sp54[0] = huevo->pos[0];
             sp54[1] = 3.0f;
             sp54[2] = huevo->pos[2];

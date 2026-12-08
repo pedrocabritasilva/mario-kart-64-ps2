@@ -268,7 +268,7 @@ static void agregar_pasada_dibujo(const float agregar_color[][3], GsVertex *sali
         }
     }
     agregar.alpha = GS_SETREG_ALPHA(0, 2, 0, 1, 0);
-    agregar.zbuf = gs_zbuf_value(0);
+    agregar.zbuf = gs_zbuf_value(1);
     agregar.prim = (agregar.prim | (1 << 6)) & ~(1u << 5); /* ABE si, FGE no */
     gs_apply_state(&agregar);
     for (i = 0; i < n; i++) {

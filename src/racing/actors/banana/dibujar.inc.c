@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <racing/preparacion_carrera.h>
 #include <PR/gbi.h>
@@ -10,7 +11,7 @@ void renderizar_banana_actor(Camara* camara, SIN_USO Mat4 parametro1, struct Ban
 
     f32 temporal_ =
         distancia_si_visible(camara->pos, banana->pos, camara->rot[1], 0, acercar_camara[camara - camara1], 490000.0f);
-    if (temporal_ < 0.0f) {
+    if (ps2_misc_disable_lod || (temporal_ < 0.0f)) {
         actor_no_renderizado(camara, (struct Actor*) banana);
         return;
     }

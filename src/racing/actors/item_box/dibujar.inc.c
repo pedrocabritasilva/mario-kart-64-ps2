@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <system/main.h>
 #include <game/macros.h>
@@ -23,7 +24,7 @@ void renderizar_actor_caja_item(Camara* camara, struct CajaItem* caja_item_2) {
     temporal_f0 = distancia_si_visible(camara->pos, caja_item_2->pos, camara->rot[1], 0.0f, acercar_camara[camara - camara1],
                                       4000000.0f);
     if (!(temporal_f0 < 0.0f) && !(600000.0f < temporal_f0)) {
-        if ((caja_item_2->state == 2) && (1)) {
+        if ((caja_item_2->state == 2) && (temporal_f0 < 100000.0f)) {
             algun_rot[0] = 0;
             algun_rot[1] = caja_item_2->rot[1];
             algun_rot[2] = 0;
@@ -85,7 +86,7 @@ void renderizar_actor_caja_item(Camara* camara, struct CajaItem* caja_item_2) {
             gDPSetBlendMask(display_list_cabeza++, 0xFF);
             cosa = caja_item_2->algun_temporizador;
             rotar_traslacion_zxy_mtxf(algun_matriz_1, caja_item_2->pos, caja_item_2->rot);
-            if (cosa < 10.0f) {
+            if (ps2_misc_disable_lod || (cosa < 10.0f)) {
                 algun_multiplicador = 1.0f;
             } else {
                 algun_multiplicador = 1.0f - ((cosa - 10.0f) * 0.1f);

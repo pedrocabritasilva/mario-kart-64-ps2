@@ -1,3 +1,4 @@
+extern int ps2_misc_disable_lod;
 #include <racing/actores.h>
 #include <racing/preparacion_carrera.h>
 #include <PR/gbi.h>
@@ -73,7 +74,7 @@ void renderizar_actor_caja_item_falsa(Camara* camara, struct CajaItemFalsa* caja
         gDPSetBlendMask(display_list_cabeza++, 0xFF);
         cosa = caja_item_falsa_2->algun_temporizador;
         rotar_traslacion_zxy_mtxf(algun_matriz_2, caja_item_falsa_2->pos, caja_item_falsa_2->rot);
-        if (cosa < 10.0f) {
+        if (ps2_misc_disable_lod || (cosa < 10.0f)) {
             algun_multiplicador = 1.0f;
         } else {
             algun_multiplicador = 1.0f - ((cosa - 10.0f) * 0.1f);
