@@ -293,7 +293,7 @@ static inline void transformar_vu0(const Vtx_t *in, float *salida)
                          : "memory");
 }
 
-static void cargar_vertices(const Vtx *orig_, int n, int dst)
+static void load_vertices(const Vtx *orig_, int n, int dst)
 {
     int i;
 
@@ -513,7 +513,7 @@ static int agregar_posible_pasada(void)
 /* Generaciones de las caches por vertice (VerticeRsp) */
 static u32 gen_cc = 1, gen_proy = 1;
 
-static int estado_anticipado;    /* pasadas del frame intermedio (ver dibujar_triangulo) */
+static int estado_anticipado;    /* pasadas del frame intermedio (ver draw_triangle) */
 static float periodo_s_reb, periodo_t_reb, reb_inv_s, reb_inv_t;
 /* Coordenadas de textura */
 static float mul_st[2], agregar_st[2];
@@ -533,7 +533,7 @@ static int mezcla_alpha;
    pixeles y cada uno mezclado con alfa: en promedio cubre alfa^2. Se usa ese promedio. */
 static int alfa_dither;
 
-/* GS extent of the viewport. Called when it changes: the clip ratio rejection in cargar_vertices
+/* GS extent of the viewport. Called when it changes: the clip ratio rejection in load_vertices
    uses ws_ndc_x before anything is drawn. */
 static void ws_viewport(void)
 {
@@ -759,7 +759,7 @@ static u32 comprobar_estado(int tile, int es_rect)
 
 void ps2_interp_reset_estado(void) { St.sucio_estado = 1; rec_n_estado = 0; ok_rec_estado = 0; }
 
-static void construir_estado(int tile, int es_rect)
+static void build_state(int tile, int es_rect)
 {
     EMPEZAR_PROF(ESTADO_PROF);
     if (pasada_para_estado == 2 && ok_rec_estado) {

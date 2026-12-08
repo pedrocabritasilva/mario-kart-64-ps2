@@ -128,7 +128,7 @@ static void ejecutar_dl(Gfx *dl)
                     }
                     verts_viejo &= ~bits;
                     EMPEZAR_PROF(PROF_VTX);
-                    cargar_vertices((const Vtx *) direccion_seg(w1), n, d);
+                    load_vertices((const Vtx *) direccion_seg(w1), n, d);
                     FIN_PROF(PROF_VTX);
                 }
                 break;
@@ -140,13 +140,13 @@ static void ejecutar_dl(Gfx *dl)
                 }
                 EMPEZAR_PROF(PROF_TRI);
                 if (op == OP_TRI1) {
-                    dibujar_triangulo(((w1 >> 16) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2, (w1 & 0xFF) / 2);
+                    draw_triangle(((w1 >> 16) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2, (w1 & 0xFF) / 2);
                 } else if (op == OP_TRI2) {
-                    dibujar_triangulo(((w0 >> 16) & 0xFF) / 2, ((w0 >> 8) & 0xFF) / 2, (w0 & 0xFF) / 2);
-                    dibujar_triangulo(((w1 >> 16) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2, (w1 & 0xFF) / 2);
+                    draw_triangle(((w0 >> 16) & 0xFF) / 2, ((w0 >> 8) & 0xFF) / 2, (w0 & 0xFF) / 2);
+                    draw_triangle(((w1 >> 16) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2, (w1 & 0xFF) / 2);
                 } else {
-                    dibujar_triangulo(((w1 >> 24) & 0xFF) / 2, ((w1 >> 16) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2);
-                    dibujar_triangulo(((w1 >> 24) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2, (w1 & 0xFF) / 2);
+                    draw_triangle(((w1 >> 24) & 0xFF) / 2, ((w1 >> 16) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2);
+                    draw_triangle(((w1 >> 24) & 0xFF) / 2, ((w1 >> 8) & 0xFF) / 2, (w1 & 0xFF) / 2);
                 }
                 FIN_PROF(PROF_TRI);
                 break;

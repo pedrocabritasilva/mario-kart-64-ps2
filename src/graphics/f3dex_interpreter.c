@@ -37,9 +37,9 @@ static void diag_combinador(const u8 sh[4], const struct VtxColor *o);
 #define DIAG_CC_TIMG(w1) ((void) 0)
 #endif
 
-#include "f3dex_interpreter/matrices_y_vertices.inc.c"
-#include "f3dex_interpreter/combinador_y_recorte.inc.c"
-#include "f3dex_interpreter/cache_matrices_y_ordenes.inc.c"
-#include "f3dex_interpreter/listas_dibujo.inc.c"
+#include "f3dex_interpreter/matrices_and_vertices.inc.c"
+#include "f3dex_interpreter/combiner_and_clipping.inc.c"
+#include "f3dex_interpreter/matrix_and_command_cache.inc.c"
+#include "f3dex_interpreter/displaylists.inc.c"
 #include "f3dex_interpreter/tarea_graficos.inc.c"
 #include "f3dex_interpreter/diagnostico_cc.inc.c"

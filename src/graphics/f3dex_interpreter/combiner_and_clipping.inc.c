@@ -221,7 +221,7 @@ static void proyectar(const VerticeRecorte *c, GsVertex *o, float *sn, float *tn
 }
 
 /* Proyeccion con cache */
-static void proyeccion_vertice(VerticeRsp *v)
+static void project_vertex(VerticeRsp *v)
 {
     if (v->gen_proy != gen_proy || v->gen_cc != gen_cc) {
         VerticeRecorte c;
@@ -325,7 +325,7 @@ static void rebase_uv(GsVertex *salida, const float *sn, const float *tn, int n)
     }
 }
 
-static void dibujar_triangulo(int i0, int i1, int i2)
+static void draw_triangle(int i0, int i1, int i2)
 {
     VerticeRsp *v0 = &St.v[i0], *v1 = &St.v[i1], *v2 = &St.v[i2];
     GsVertex salida[16];
@@ -368,20 +368,20 @@ static void dibujar_triangulo(int i0, int i1, int i2)
         }
     }
     if (St.sucio_estado && estado_anticipado) {
-        construir_estado(St.tex_tile, 0);
+        build_state(St.tex_tile, 0);
     }
 
     if (St.sucio_estado) {
-        construir_estado(St.tex_tile, 0);
+        build_state(St.tex_tile, 0);
     }
 
     if (!o_all) {
         VerticeRsp *vv[3] = { v0, v1, v2 };
         int k_s = 0, k_t = 0;
 
-        proyeccion_vertice(v0);
-        proyeccion_vertice(v1);
-        proyeccion_vertice(v2);
+        if (v0->gen_proy != gen_proy || v0->gen_cc != gen_cc) project_vertex(v0);
+        if (v1->gen_proy != gen_proy || v1->gen_cc != gen_cc) project_vertex(v1);
+        if (v2->gen_proy != gen_proy || v2->gen_cc != gen_cc) project_vertex(v2);
         if (St.gs.textured) {
             k_s = v0->k_s < v1->k_s ? v0->k_s : v1->k_s;
             k_s = k_s < v2->k_s ? k_s : v2->k_s;
@@ -594,7 +594,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
                 (unsigned) St.om_l, (unsigned) St.combinacion0, (unsigned) St.combinacion1);
     }
 #endif
-    if (St.sucio_estado || St.tex_tile != tile) construir_estado(tile, 1);
+    if (St.sucio_estado || St.tex_tile != tile) build_state(tile, 1);
     if (!St.valido_tex && prim_texturizado) {
         return;
     }
@@ -720,7 +720,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         int tex_guardado = St.tex_en;
 
         St.tex_en = 0;
-        construir_estado(0, 1);
+        build_state(0, 1);
         St.tex_en = tex_guardado;
         memset(&rv, 0, sizeof(rv));
         /* Los rectangulos del RDP no tienen color de sombreado */
