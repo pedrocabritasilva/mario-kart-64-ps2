@@ -224,21 +224,23 @@ static void mtx_desde_n64(Mat4 salida, const u32 *w)
 }
 
 /* max.s/min.s del EE y conversion con signo */
-static inline u8 limitar_u8(float v)
+static inline u8 clamp_u8(float v)
 {
     return (u8) (s32) __builtin_fminf(__builtin_fmaxf(v, 0.0f), 255.0f);
 }
 
-static void actualizar_mvp(void)
+static inline void load_mvp_vu0(void);
+static void update_mvp(void)
 {
     if (!St.valido_mvp) {
         mul_mat(St.mvp, St.mv[St.profundidad_mv], St.proy);
         St.valido_mvp = 1;
         St.valido_luces = 0;
+        load_mvp_vu0();
     }
 }
 
-static void actualizar_luces(void)
+static void update_lights(void)
 {
     int i;
     Mat4 *m = &St.mv[St.profundidad_mv];
@@ -263,7 +265,7 @@ static void actualizar_luces(void)
     St.valido_luces = 1;
 }
 
-static inline void cargar_mvp_vu0(void)
+static inline void load_mvp_vu0(void)
 {
     __asm__ __volatile__("lqc2 $vf4, 0x00(%0)\n\t"
                          "lqc2 $vf5, 0x10(%0)\n\t"
@@ -274,7 +276,7 @@ static inline void cargar_mvp_vu0(void)
                          : "memory");
 }
 
-static inline void transformar_vu0(const Vtx_t *in, float *salida)
+static inline void transform_vu0(const Vtx_t *in, float *salida)
 {
     u64 tmp;
 
@@ -299,10 +301,9 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
 
     float proporcion = (float) St.proporcion_recorte;
 
-    actualizar_mvp();
-    cargar_mvp_vu0();
+    update_mvp();
     if (St.geom & G_LIGHTING) {
-        actualizar_luces();
+        update_lights();
     }
     /* Todo se calcula en variables locales y se guarda al final */
     for (i = 0; i < n && dst + i < MAX_VERTS; i++) {
@@ -312,7 +313,7 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
         float s, t;
         u8 recorte;
 
-        transformar_vu0(in, &o->x);
+        transform_vu0(in, &o->x);
         cx = o->x;
         cy = o->y;
         cz = o->z;
@@ -338,9 +339,9 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
                     cb += d * St.luces[l].col[2];
                 }
             }
-            o->r = limitar_u8(cr);
-            o->g = limitar_u8(cg);
-            o->b = limitar_u8(cb);
+            o->r = clamp_u8(cr);
+            o->g = clamp_u8(cg);
+            o->b = clamp_u8(cb);
             o->a = vn->a;
 
             if (St.geom & G_TEXTURE_GEN) {
@@ -377,7 +378,7 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
             float fw = (cw > 0.001f) ? wi : 1000.0f;
             float f = cz * fw * St.mul_niebla + St.apagado_niebla;
 
-            o->niebla = limitar_u8(f);
+            o->niebla = clamp_u8(f);
         } else {
             o->niebla = 0;
         }
@@ -960,6 +961,7 @@ static void construir_impl_estado(int tile, int es_rect)
     } else if ((l & CVG_X_ALPHA) && (l & ALPHA_CVG_SEL)) {
         ate = 1;
         aref = 0x40;
+        if (!(l & FORCE_BL)) { mezcla_alpha = 0; }
     } else if (l & CVG_X_ALPHA) {
         /* Cobertura por alfa (el kart con el Boo, humo) */
         ate = 1;

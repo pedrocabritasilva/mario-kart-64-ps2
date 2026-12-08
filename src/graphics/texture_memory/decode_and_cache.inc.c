@@ -1,6 +1,6 @@
 // Decodificar y cache
 
-static void decodificar_renglon(const TileRdp *tile, u32 t, u32 cantidad, u32 *salida, const u32 *lut, int es_ia16, u32 blanco)
+static void decode_row(const TileRdp *tile, u32 t, u32 cantidad, u32 *salida, const u32 *lut, int es_ia16, u32 blanco)
 {
     u32 base = tile->tmem * 8 + t * tile->line * 8;
     u32 intercambiar = (t & 1) ? 4 : 0;
@@ -479,7 +479,7 @@ static u32 clave_paleta(const TileRdp *tile, u32 k1)
 #endif
 #ifdef SMK64_TMEM_CHECK
     /* Comprobacion */
-    aplicar_cargas_pendientes();
+    apply_pending_loads();
     for (b = primer; b < primer + bancos; b++) {
         u32 packed[8], k;
         static u32 errores;
@@ -602,7 +602,7 @@ static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32
     int es_ia16 = 0;
     u32 x, y, n = 0;
 
-    aplicar_cargas_pendientes();
+    apply_pending_loads();
 #ifdef SMK64_TMEM_CHECK
     comparar_con_sombra(0, TAMANIO_TMEM, "decodificacion");
 #endif
@@ -649,7 +649,7 @@ static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32
             memcpy(renglon, &decodificacion[(decrementar_h - 1 - y) * arriba_w], arriba_w * 4);
             continue;
         }
-        decodificar_renglon(tile, y, medio_w, renglon, lut, es_ia16, blanco);
+        decode_row(tile, y, medio_w, renglon, lut, es_ia16, blanco);
         for (x = medio_w; x < decrementar_w; x++) {
             renglon[x] = renglon[decrementar_w - 1 - x];
         }
@@ -675,7 +675,7 @@ static RecPrep rec_prep[MAX_REC_PREP];
 static s16 hash_prep[HASH_PREP];
 static int rec_n_prep;
 
-static u32 preparar_clave(u32 contador, const TileRdp *tile, int tlut_modo, int banderas)
+static u32 prepare_key(u32 contador, const TileRdp *tile, int tlut_modo, int banderas)
 {
     const u8 *b = (const u8 *) tile;
     u32 h = contador * 0x9E3779B1u ^ ((u32) tlut_modo << 8) ^ ((u32) banderas << 12);
@@ -687,7 +687,7 @@ static u32 preparar_clave(u32 contador, const TileRdp *tile, int tlut_modo, int 
     return h;
 }
 
-static RecPrep *buscar_prep(u32 h, u32 contador, const TileRdp *tile, int tlut_modo, int banderas, int insertar)
+static RecPrep *find_prep(u32 h, u32 contador, const TileRdp *tile, int tlut_modo, int banderas, int insertar)
 {
     u32 i;
 
@@ -743,7 +743,7 @@ int preparar_textura(int indice_tile, int tlut_modo, int banderas, InfoTextura *
     EMPEZAR_PROF(PREPARAR_PROF);
 
     if (modo_pasada == REPETICION_PASADA_TMEM) {
-        RecPrep *rec = buscar_prep(preparar_clave(contador_carga, tile, tlut_modo, banderas), contador_carga, tile, tlut_modo, banderas, 0);
+        RecPrep *rec = find_prep(prepare_key(contador_carga, tile, tlut_modo, banderas), contador_carga, tile, tlut_modo, banderas, 0);
 
         if (rec == NULL) {
             /* Este punto no se preparo en el frame real (p */
@@ -757,7 +757,7 @@ int preparar_textura(int indice_tile, int tlut_modo, int banderas, InfoTextura *
     }
     r = prepare_tmem_impl(indice_tile, tlut_modo, banderas, salida);
     if (modo_pasada == REGISTRO_PASADA_TMEM) {
-        RecPrep *rec = buscar_prep(preparar_clave(contador_carga, tile, tlut_modo, banderas), contador_carga, tile, tlut_modo, banderas, 1);
+        RecPrep *rec = find_prep(prepare_key(contador_carga, tile, tlut_modo, banderas), contador_carga, tile, tlut_modo, banderas, 1);
 
         if (rec == NULL) {
             pasada_fallido = 1;
@@ -786,7 +786,7 @@ static u32 content_key(const TileRdp *tile, int tlut_modo, u32 h, u32 decrementa
         k1 = hash_tmem(tile->tmem * 8, bytes_linea * ((mir_t ? decrementar_h / 2 : decrementar_h) + 1), h);
         k1 = hash_tmem(0x800 + tile->tmem * 8, bytes_linea * decrementar_h, k1);
     } else {
-        /* Exactamente lo que lee decodificar_renglon */
+        /* Exactamente lo que lee decode_row */
         u32 renglones = mir_t ? decrementar_h / 2 : decrementar_h;
         u32 texels = mir_s ? decrementar_w / 2 : decrementar_w;
         u32 bytes_renglon = (tile->siz == G_IM_SIZ_4b) ? (texels + 1) / 2 : texels << (tile->siz - 1);
@@ -816,7 +816,7 @@ static u32 content_key(const TileRdp *tile, int tlut_modo, u32 h, u32 decrementa
                 static u32 errores;
                 u32 w, acc = r->contador_inicial;
 
-                aplicar_cargas_pendientes();
+                apply_pending_loads();
                 *de_pendiente = 0;
                 for (w = 0; w < r->words; w++, acc += r->dxt) {
                     u64 v = (acc & 0x800) ? intercambiar_mitades(r->src[w]) : r->src[w];
@@ -922,7 +922,7 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
     ii = ranura_ci(ci_idx, RANURAS_IDX_CI, clave_idx, clave_idx_2, &nuevo_i);
     if (ii >= 0 && nuevo_i && de_pendiente) {
         /* Como en la ruta normal */
-        aplicar_cargas_pendientes();
+        apply_pending_loads();
         clave_idx = content_key(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
         ii = ranura_ci(ci_idx, RANURAS_IDX_CI, clave_idx, clave_idx_2, &nuevo_i);
     }
@@ -947,7 +947,7 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
     if (nuevo_i) {
         u32 y;
 
-        aplicar_cargas_pendientes();
+        apply_pending_loads();
         if (tile->siz == G_IM_SIZ_8b) {
             for (y = 0; y < decrementar_h; y++) {
                 u32 palabra = (tile->tmem * 8 + y * tile->line * 8) >> 3;

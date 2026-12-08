@@ -433,7 +433,7 @@ static int fuera_dlc(const DlDescarte *e)
     u32 all = 0x1F;
     int i;
 
-    actualizar_mvp();
+    update_mvp();
     for (i = 0; i < 8 && all != 0; i++) {
         float x = (i & 1) ? e->mx[0] : e->mn[0];
         float y = (i & 2) ? e->mx[1] : e->mn[1];

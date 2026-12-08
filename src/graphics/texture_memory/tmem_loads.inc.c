@@ -420,7 +420,7 @@ static void comparar_con_sombra(u32 empezar, u32 largo, const char *where)
 #endif
 
 /* Todas las cargas diferidas */
-static void aplicar_cargas_pendientes(void)
+static void apply_pending_loads(void)
 {
     if (cargas_pendientes != 0) {
         aplicar_cargas_hasta(cantidad_registros_carga);
@@ -436,7 +436,7 @@ static void aplicar_cargas_que_tocan(u32 empezar, u32 palabras)
     }
     empezar &= PALABRAS_TMEM - 1;
     if (palabras >= PALABRAS_TMEM || empezar + palabras > PALABRAS_TMEM) {
-        aplicar_cargas_pendientes();
+        apply_pending_loads();
         return;
     }
     for (i = 0; i < cantidad_registros_carga; i++) {
@@ -591,7 +591,7 @@ void tmem_cargar_bloque(u32 w0, u32 w1)
 
             marcar_cargas_pisadas(empezar, n);
             if (cantidad_registros_carga == MAX_REGISTROS_CARGA) {
-                aplicar_cargas_pendientes();
+                apply_pending_loads();
                 marcar_cargas_pisadas(0, 0); /* quita los que ya no sirven */
                 if (cantidad_registros_carga == MAX_REGISTROS_CARGA) {
                     memmove(&registros_carga[0], &registros_carga[1], sizeof(registros_carga[0]) * (MAX_REGISTROS_CARGA - 1));

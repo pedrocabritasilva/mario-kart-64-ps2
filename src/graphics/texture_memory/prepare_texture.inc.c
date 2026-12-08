@@ -69,7 +69,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoT
         /* La clave salio de la firma de una carga aun no copiada */
         u32 antes = k1;
 
-        aplicar_cargas_pendientes();
+        apply_pending_loads();
         k1 = content_key(tile, tlut_modo, k0 ^ semilla, decrementar_w, decrementar_h, mir_s, mir_t, &de_pendiente, 1);
         if (k1 != antes && find_in_cache(k0, k1, &e)) {
             goto encontrado;

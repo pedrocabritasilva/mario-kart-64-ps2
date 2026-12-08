@@ -208,11 +208,11 @@ static inline void proyectar_wi(const VerticeRecorte *c, GsVertex *o, float *sn,
         o->s = o->t = 0.0f;
         o->q = 1.0f;
     }
-    o->r = limitar_u8(c->r);
-    o->g = limitar_u8(c->g);
-    o->b = limitar_u8(c->b);
-    o->a = limitar_u8(c->a > 128.0f ? 128.0f : c->a);
-    o->fog = 255 - limitar_u8(c->niebla);
+    o->r = clamp_u8(c->r);
+    o->g = clamp_u8(c->g);
+    o->b = clamp_u8(c->b);
+    o->a = clamp_u8(c->a > 128.0f ? 128.0f : c->a);
+    o->fog = 255 - clamp_u8(c->niebla);
 }
 
 static void proyectar(const VerticeRecorte *c, GsVertex *o, float *sn, float *tn)
@@ -272,9 +272,9 @@ static void agregar_pasada_dibujo(const float agregar_color[][3], GsVertex *sali
     agregar.prim = (agregar.prim | (1 << 6)) & ~(1u << 5); /* ABE si, FGE no */
     gs_apply_state(&agregar);
     for (i = 0; i < n; i++) {
-        salida[i].r = limitar_u8(agregar_color[i][0]);
-        salida[i].g = limitar_u8(agregar_color[i][1]);
-        salida[i].b = limitar_u8(agregar_color[i][2]);
+        salida[i].r = clamp_u8(agregar_color[i][0]);
+        salida[i].g = clamp_u8(agregar_color[i][1]);
+        salida[i].b = clamp_u8(agregar_color[i][2]);
         if (!mezcla_alpha) {
             salida[i].a = 0x80; /* opaco: la cobertura la pone el alfa del texel */
         }
@@ -550,9 +550,9 @@ static void agregar_pasada_rect(int tile, const GsVertex *a, const GsVertex *b, 
     agregar.alpha = GS_SETREG_ALPHA(0, 2, 0, 1, 0);
     agregar.prim = (agregar.prim | (1 << 6)) & ~(1u << 5); /* ABE si, FGE no */
     gs_apply_state(&agregar);
-    a2.r = b2.r = limitar_u8(cv->ar);
-    a2.g = b2.g = limitar_u8(cv->ag);
-    a2.b = b2.b = limitar_u8(cv->ab);
+    a2.r = b2.r = clamp_u8(cv->ar);
+    a2.g = b2.g = clamp_u8(cv->ag);
+    a2.b = b2.b = clamp_u8(cv->ab);
     if (!mezcla_alpha) {
         a2.a = b2.a = 0x80; /* opaco: la cobertura la pone el alfa del texel */
     }
@@ -613,10 +613,10 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     a.y = uly * gs_scale_y;
     a.z = 0;
     a.q = 1.0f;
-    a.r = limitar_u8(cv.r);
-    a.g = limitar_u8(cv.g);
-    a.b = limitar_u8(cv.b);
-    a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
+    a.r = clamp_u8(cv.r);
+    a.g = clamp_u8(cv.g);
+    a.b = clamp_u8(cv.b);
+    a.a = clamp_u8(cv.a > 128.0f ? 128.0f : cv.a);
     a.fog = 255;
     b = a;
     b.x = (smk64_menu_ws_centered && ws_widen != 1.0f) ? (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x) : ws_x(lrx);
@@ -732,10 +732,10 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         a.x = full_dim ? 0.0f : ws_x(ulx);
         a.y = (full_dim && uly <= 1.0f) ? 0.0f : (uly * gs_scale_y);
         a.q = 1.0f;
-        a.r = limitar_u8(cv.r);
-        a.g = limitar_u8(cv.g);
-        a.b = limitar_u8(cv.b);
-        a.a = limitar_u8(cv.a > 128.0f ? 128.0f : cv.a);
+        a.r = clamp_u8(cv.r);
+        a.g = clamp_u8(cv.g);
+        a.b = clamp_u8(cv.b);
+        a.a = clamp_u8(cv.a > 128.0f ? 128.0f : cv.a);
         a.fog = 255;
         bb = a;
         bb.x = full_dim ? (float) GS_WIDTH : ws_x(lrx);
