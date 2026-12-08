@@ -57,6 +57,6 @@ extern u8 textura_mmf_66D698[];
 
 extern u8 textura_mmf_66EBF0[];
 
-extern u8 textura_mmf_rueda_vapor_motor_real[];
+extern u8 textura_mmf_wheel_vapor_motor_real[];
 
 #endif

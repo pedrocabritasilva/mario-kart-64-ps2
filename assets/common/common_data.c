@@ -3,11 +3,11 @@
 #include <assets/common_data.h>
 
 u16 tlut_comun_linea_meta_cartel[] = {
-	#include "assets/common/textures/tlut_linea_meta_cartel.rgba16.inc.c"
+	#include "assets/common/textures/tlut_finish_line_banner.rgba16.inc.c"
 };
 
 u16 comun_textura_particula_fuego[] = {
-	#include "assets/common/textures/fuego_particula.rgba16.inc.c"
+	#include "assets/common/textures/fire_particle.rgba16.inc.c"
 };
 
 Vtx dato_0D001200[] = {
@@ -341,7 +341,7 @@ Vtx caja_item_vtx_comun[] = {
 };
 
 u16 textura_comun_caja_item_signo_pregunta[] = {
-	#include "assets/common/textures/caja_item_signo_pregunta.rgba16.inc.c"
+	#include "assets/common/textures/item_box_question_mark.rgba16.inc.c"
 };
 
 Gfx dato_0D002EE8[] = {
@@ -525,7 +525,7 @@ u16 banana_textura_comun[] = {
 };
 
 u16 comun_textura_plano_banana[] = {
-	#include "assets/common/textures/banana_plano.rgba16.inc.c"
+	#include "assets/common/textures/flat_banana.rgba16.inc.c"
 };
 
 Gfx banana_modelo_comun[] = {
@@ -571,15 +571,15 @@ Gfx comun_modelo_plano_banana[] = {
 };
 
 u16 comun_tlut_arboles_importar[] = {
-	#include "assets/common/textures/tlut_importar_arboles.rgba16.inc.c"
+	#include "assets/common/textures/tlut_trees_import.rgba16.inc.c"
 };
 
 u16 tlut_comun_caparazon_verde[] = {
-	#include "assets/common/textures/tlut_caparazon_verde.rgba16.inc.c"
+	#include "assets/common/textures/tlut_green_shell.rgba16.inc.c"
 };
 
 u16 tlut_comun_caparazon_azul[] = {
-	#include "assets/common/textures/tlut_caparazon_azul.rgba16.inc.c"
+	#include "assets/common/textures/tlut_blue_shell.rgba16.inc.c"
 };
 
 Vtx comun_datos_seg13_vtx_5238[] = {
@@ -1170,19 +1170,19 @@ Gfx dato_0D006A40[] = {
 };
 
 u8 sombra_comun_i4[] = {
-	#include "assets/common/textures/sombra_i4.i4.inc.c"
+	#include "assets/common/textures/shadow_i4.i4.inc.c"
 };
 
 u8 dato_0D006AD8[] = {
-	#include "assets/common/textures/dato_0D006AD8.i4.inc.c"
+	#include "assets/common/textures/data_0D006AD8.i4.inc.c"
 };
 
 u16 comun_tlut_depuracion_fuente[] = {
-	#include "assets/common/textures/tlut_fuente_depuracion.tlut.inc.c"
+	#include "assets/common/textures/tlut_debug_font.tlut.inc.c"
 };
 
 u16 comun_textura_depuracion_fuente[] = {
-	#include "assets/common/textures/fuente_depuracion.tlut.inc.c"
+	#include "assets/common/textures/debug_font.tlut.inc.c"
 };
 
 Gfx dato_0D0076F8[] = {
@@ -2380,15 +2380,15 @@ Vec4f cpu_apagado_pista_objetivo_rapidez[] = {
 };
 
 u8 velocimetro_textura_comun[] = {
-	#include "assets/common/textures/velocimetro.i4.inc.c"
+	#include "assets/common/textures/speedometer.i4.inc.c"
 };
 
 u8 comun_textura_velocimetro_aguja[] = {
-	#include "assets/common/textures/aguja_velocimetro.i4.inc.c"
+	#include "assets/common/textures/speedometer_needle.i4.inc.c"
 };
 
 u16 comun_textura_hud_vuelta[] = {
-	#include "assets/common/textures/vuelta_hud.rgba16.inc.c"
+	#include "assets/common/textures/hud_lap.rgba16.inc.c"
 };
 
 u16 hud_textura_comun_123[] = {
@@ -2396,542 +2396,542 @@ u16 hud_textura_comun_123[] = {
 };
 
 u16 comun_textura_hud_vuelta_tiempo[] = {
-	#include "assets/common/textures/tiempo_vuelta_hud.rgba16.inc.c"
+	#include "assets/common/textures/hud_lap_time.rgba16.inc.c"
 };
 
 u16 comun_textura_hud_vuelta_1_en_3[] = {
-	#include "assets/common/textures/vuelta_1_hud_en_3.rgba16.inc.c"
+	#include "assets/common/textures/hud_lap_1_of_3.rgba16.inc.c"
 };
 
 u16 comun_textura_hud_vuelta_2_en_3[] = {
-	#include "assets/common/textures/vuelta_2_hud_en_3.rgba16.inc.c"
+	#include "assets/common/textures/hud_lap_2_of_3.rgba16.inc.c"
 };
 
 u16 comun_textura_hud_vuelta_3_en_3[] = {
-	#include "assets/common/textures/vuelta_3_hud_en_3.rgba16.inc.c"
+	#include "assets/common/textures/hud_lap_3_of_3.rgba16.inc.c"
 };
 
 u16 comun_textura_hud_total_tiempo[] = {
-	#include "assets/common/textures/tiempo_total_hud.rgba16.inc.c"
+	#include "assets/common/textures/hud_total_time.rgba16.inc.c"
 };
 
 u16 comun_textura_hud_tiempo[] = {
-	#include "assets/common/textures/tiempo_hud.rgba16.inc.c"
+	#include "assets/common/textures/hud_time.rgba16.inc.c"
 };
 
 u16 comun_textura_hud_normal_digito[] = {
-	#include "assets/common/textures/digito_normal_hud.rgba16.inc.c"
+	#include "assets/common/textures/hud_normal_digit.rgba16.inc.c"
 };
 
 u8 comun_textura_hud_lugar[][4096] = {
 	{
-		#include "assets/common/textures/hud_1ro.i4.inc.c"
+		#include "assets/common/textures/hud_1st.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_2do.i4.inc.c"
+		#include "assets/common/textures/hud_2nd.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_3ro.i4.inc.c"
+		#include "assets/common/textures/hud_3rd.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_4to.i4.inc.c"
+		#include "assets/common/textures/hud_4th.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_5to.i4.inc.c"
+		#include "assets/common/textures/hud_5th.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_6to.i4.inc.c"
+		#include "assets/common/textures/hud_6th.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_7mo.i4.inc.c"
+		#include "assets/common/textures/hud_7th.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_8vo.i4.inc.c"
+		#include "assets/common/textures/hud_8th.i4.inc.c"
 	},
 };
 u8 dato_0D015258[][2048] = {
 	{
-		#include "assets/common/textures/primer_lugar.i4.inc.c"
+		#include "assets/common/textures/first_place.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/segundo_lugar.i4.inc.c"
+		#include "assets/common/textures/second_place.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/tercer_lugar.i4.inc.c"
+		#include "assets/common/textures/third_place.i4.inc.c"
 	},
 	{
-		#include "assets/common/textures/cuarto_lugar.i4.inc.c"
+		#include "assets/common/textures/fourth_place.i4.inc.c"
 	},
 };
 u16 comun_tlut_jugador_emblema[] = {
-	#include "assets/common/textures/tlut_emblema_jugador.tlut.inc.c"
+	#include "assets/common/textures/tlut_player_emblem.tlut.inc.c"
 };
 
 u8 comun_textura_jugador_emblema[][2048] = {
 	{
-		#include "assets/common/textures/emblema_1j_jugador.ci8.inc.c"
+		#include "assets/common/textures/player_1p_emblem.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/emblema_2j_jugador.ci8.inc.c"
+		#include "assets/common/textures/player_2p_emblem.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/emblema_3j_jugador.ci8.inc.c"
+		#include "assets/common/textures/player_3p_emblem.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/emblema_4j_jugador.ci8.inc.c"
+		#include "assets/common/textures/player_4p_emblem.ci8.inc.c"
 	},
 };
 u16 comun_tlut_hud_tipo_c_puesto_fuente[] = {
-	#include "assets/common/textures/tlut_hud_tipo_c_puesto_fuente.tlut.inc.c"
+	#include "assets/common/textures/tlut_hud_type_c_place_font.tlut.inc.c"
 };
 
 u8 comun_textura_hud_tipo_c_puesto_fuente[][256] = {
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_1.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_1.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_2.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_2.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_3.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_3.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_4.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_4.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_5.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_5.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_6.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_6.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_7.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_7.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_fuente_8.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_font_8.ci8.inc.c"
 	},
 };
 u16 comun_tlut_hud_tipo_c_puesto_diminuto_fuente[] = {
-	#include "assets/common/textures/tlut_hud_tipo_c_puesto_diminuto_fuente.tlut.inc.c"
+	#include "assets/common/textures/tlut_hud_type_c_place_tiny_font.tlut.inc.c"
 };
 
 u8 comun_textura_hud_tipo_c_puesto_diminuto_fuente[][64] = {
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_0.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_0.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_1.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_1.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_2.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_2.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_3.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_3.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_4.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_4.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_5.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_5.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_6.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_6.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_7.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_7.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_8.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_8.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/hud_tipo_c_puesto_diminuto_fuente_9.ci8.inc.c"
+		#include "assets/common/textures/hud_type_c_place_tiny_font_9.ci8.inc.c"
 	},
 };
 u8 comun_textura_personaje_retrato_borde[] = {
-	#include "assets/common/textures/borde_retrato_personaje.ia4.inc.c"
+	#include "assets/common/textures/character_portrait_border.ia4.inc.c"
 };
 
 u16 retrato_tlut_comun_mario[] = {
-	#include "assets/common/textures/tlut_retrato_mario.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_mario.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_luigi[] = {
-	#include "assets/common/textures/tlut_retrato_luigi.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_luigi.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_peach[] = {
-	#include "assets/common/textures/tlut_retrato_peach.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_peach.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_toad[] = {
-	#include "assets/common/textures/tlut_retrato_toad.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_toad.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_yoshi[] = {
-	#include "assets/common/textures/tlut_retrato_yoshi.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_yoshi.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_donkey_kong[] = {
-	#include "assets/common/textures/tlut_retrato_donkey_kong.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_donkey_kong.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_wario[] = {
-	#include "assets/common/textures/tlut_retrato_wario.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_wario.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_bowser[] = {
-	#include "assets/common/textures/tlut_retrato_bowser.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_bowser.tlut.inc.c"
 };
 
 u16 retrato_tlut_comun_kart_bomba_y_signo_pregunta[] = {
-	#include "assets/common/textures/tlut_retrato_kart_bomba_y_signo_pregunta.tlut.inc.c"
+	#include "assets/common/textures/tlut_portrait_bomb_kart_and_question_mark.tlut.inc.c"
 };
 
 u8 retrato_textura_comun_mario[] = {
-	#include "assets/common/textures/retrato_mario.ci8.inc.c"
+	#include "assets/common/textures/portrait_mario.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_luigi[] = {
-	#include "assets/common/textures/retrato_luigi.ci8.inc.c"
+	#include "assets/common/textures/portrait_luigi.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_peach[] = {
-	#include "assets/common/textures/retrato_peach.ci8.inc.c"
+	#include "assets/common/textures/portrait_peach.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_toad[] = {
-	#include "assets/common/textures/retrato_toad.ci8.inc.c"
+	#include "assets/common/textures/portrait_toad.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_yoshi[] = {
-	#include "assets/common/textures/retrato_yoshi.ci8.inc.c"
+	#include "assets/common/textures/portrait_yoshi.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_donkey_kong[] = {
-	#include "assets/common/textures/retrato_donkey_kong.ci8.inc.c"
+	#include "assets/common/textures/portrait_donkey_kong.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_wario[] = {
-	#include "assets/common/textures/retrato_wario.ci8.inc.c"
+	#include "assets/common/textures/portrait_wario.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_bowser[] = {
-	#include "assets/common/textures/retrato_bowser.ci8.inc.c"
+	#include "assets/common/textures/portrait_bowser.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_kart_bomba[] = {
-	#include "assets/common/textures/retrato_kart_bomba.ci8.inc.c"
+	#include "assets/common/textures/portrait_bomb_kart.ci8.inc.c"
 };
 
 u8 retrato_textura_comun_signo_pregunta[] = {
-	#include "assets/common/textures/retrato_signo_pregunta.ci8.inc.c"
+	#include "assets/common/textures/portrait_question_mark.ci8.inc.c"
 };
 
 u16 tlut_comun_ventana_item_ninguno[] = {
-	#include "assets/common/textures/tlut_ventana_item_ninguno.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_none.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_banana[] = {
-	#include "assets/common/textures/tlut_ventana_item_banana.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_banana.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_grupo_banana[] = {
-	#include "assets/common/textures/tlut_ventana_item_grupo_banana.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_banana_bunch.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_hongo[] = {
-	#include "assets/common/textures/tlut_ventana_item_hongo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_mushroom.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_doble_hongo[] = {
-	#include "assets/common/textures/tlut_ventana_item_doble_hongo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_double_mushroom.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_triple_hongo[] = {
-	#include "assets/common/textures/tlut_ventana_item_triple_hongo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_triple_mushroom.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_super_hongo[] = {
-	#include "assets/common/textures/tlut_ventana_item_super_hongo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_super_mushroom.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_caparazon_azul[] = {
-	#include "assets/common/textures/tlut_ventana_item_caparazon_azul.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_blue_shell.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_boo[] = {
-	#include "assets/common/textures/tlut_ventana_item_boo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_boo.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_caparazon_verde[] = {
-	#include "assets/common/textures/tlut_ventana_item_caparazon_verde.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_green_shell.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_triple_caparazon_verde[] = {
-	#include "assets/common/textures/tlut_ventana_item_triple_caparazon_verde.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_triple_green_shell.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_caparazon_rojo[] = {
-	#include "assets/common/textures/tlut_ventana_item_caparazon_rojo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_red_shell.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_triple_caparazon_rojo[] = {
-	#include "assets/common/textures/tlut_ventana_item_triple_caparazon_rojo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_triple_red_shell.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_estrella[] = {
-	#include "assets/common/textures/tlut_ventana_item_estrella.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_star.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_rayo[] = {
-	#include "assets/common/textures/tlut_ventana_item_rayo.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_lightning.tlut.inc.c"
 };
 
 u16 tlut_comun_ventana_item_caja_item_falsa[] = {
-	#include "assets/common/textures/tlut_ventana_item_caja_item_falsa.tlut.inc.c"
+	#include "assets/common/textures/tlut_item_window_fake_item_box.tlut.inc.c"
 };
 
 u8 textura_comun_ventana_item_ninguno[] = {
-	#include "assets/common/textures/ventana_item_ninguno.ci8.inc.c"
+	#include "assets/common/textures/item_window_none.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_banana[] = {
-	#include "assets/common/textures/ventana_item_banana.ci8.inc.c"
+	#include "assets/common/textures/item_window_banana.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_grupo_banana[] = {
-	#include "assets/common/textures/ventana_item_grupo_banana.ci8.inc.c"
+	#include "assets/common/textures/item_window_banana_bunch.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_hongo[] = {
-	#include "assets/common/textures/ventana_item_hongo.ci8.inc.c"
+	#include "assets/common/textures/item_window_mushroom.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_doble_hongo[] = {
-	#include "assets/common/textures/ventana_item_doble_hongo.ci8.inc.c"
+	#include "assets/common/textures/item_window_double_mushroom.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_triple_hongo[] = {
-	#include "assets/common/textures/ventana_item_triple_hongo.ci8.inc.c"
+	#include "assets/common/textures/item_window_triple_mushroom.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_super_hongo[] = {
-	#include "assets/common/textures/ventana_item_super_hongo.ci8.inc.c"
+	#include "assets/common/textures/item_window_super_mushroom.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_caparazon_azul[] = {
-	#include "assets/common/textures/ventana_item_caparazon_azul.ci8.inc.c"
+	#include "assets/common/textures/item_window_blue_shell.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_boo[] = {
-	#include "assets/common/textures/ventana_item_boo.ci8.inc.c"
+	#include "assets/common/textures/item_window_boo.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_caparazon_verde[] = {
-	#include "assets/common/textures/ventana_item_caparazon_verde.ci8.inc.c"
+	#include "assets/common/textures/item_window_green_shell.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_triple_caparazon_verde[] = {
-	#include "assets/common/textures/ventana_item_triple_caparazon_verde.ci8.inc.c"
+	#include "assets/common/textures/item_window_triple_green_shell.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_caparazon_rojo[] = {
-	#include "assets/common/textures/ventana_item_caparazon_rojo.ci8.inc.c"
+	#include "assets/common/textures/item_window_red_shell.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_triple_caparazon_rojo[] = {
-	#include "assets/common/textures/ventana_item_triple_caparazon_rojo.ci8.inc.c"
+	#include "assets/common/textures/item_window_triple_red_shell.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_estrella[] = {
-	#include "assets/common/textures/ventana_item_estrella.ci8.inc.c"
+	#include "assets/common/textures/item_window_star.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_rayo[] = {
-	#include "assets/common/textures/ventana_item_rayo.ci8.inc.c"
+	#include "assets/common/textures/item_window_lightning.ci8.inc.c"
 };
 
 u8 textura_comun_ventana_item_caja_item_falsa[] = {
-	#include "assets/common/textures/ventana_item_caja_item_falsa.ci8.inc.c"
+	#include "assets/common/textures/item_window_fake_item_box.ci8.inc.c"
 };
 
 u16 tlut_comun_lakitu_cuenta_regresiva[][256] = {
 	{
-		#include "assets/common/textures/tlut_lakitu_sin_luces.tlut.inc.c"
+		#include "assets/common/textures/tlut_lakitu_no_lights.tlut.inc.c"
 	},
 	{
-		#include "assets/common/textures/tlut_lakitu_luces_rojo.tlut.inc.c"
+		#include "assets/common/textures/tlut_lakitu_red_lights.tlut.inc.c"
 	},
 	{
-		#include "assets/common/textures/tlut_lakitu_luces_azul.tlut.inc.c"
+		#include "assets/common/textures/tlut_lakitu_blue_lights.tlut.inc.c"
 	},
 };
 u16 tlut_comun_lakitu_bandera_a_cuadros[] = {
-	#include "assets/common/textures/tlut_lakitu_bandera_a_cuadros.rgba16.inc.c"
+	#include "assets/common/textures/tlut_lakitu_checkered_flag.rgba16.inc.c"
 };
 
 u16 tlut_comun_lakitu_segundo_vuelta[] = {
-	#include "assets/common/textures/tlut_lakitu_segundo_vuelta.rgba16.inc.c"
+	#include "assets/common/textures/tlut_lakitu_second_lap.rgba16.inc.c"
 };
 
 u16 tlut_comun_lakitu_vuelta_final[] = {
-	#include "assets/common/textures/tlut_lakitu_vuelta_final.rgba16.inc.c"
+	#include "assets/common/textures/tlut_lakitu_final_lap.rgba16.inc.c"
 };
 
 u16 tlut_comun_lakitu_reversa[] = {
-	#include "assets/common/textures/tlut_lakitu_reversa.rgba16.inc.c"
+	#include "assets/common/textures/tlut_lakitu_reverse.rgba16.inc.c"
 };
 
 u16 tlut_comun_lakitu_pesca[] = {
-	#include "assets/common/textures/tlut_lakitu_pesca.rgba16.inc.c"
+	#include "assets/common/textures/tlut_lakitu_rescue.rgba16.inc.c"
 };
 
 u16 tlut_comun_semaforo[] = {
-	#include "assets/common/textures/tlut_semaforo.tlut.inc.c"
+	#include "assets/common/textures/tlut_traffic_light.tlut.inc.c"
 };
 
 u8 textura_comun_semaforo_01[] = {
-	#include "assets/common/textures/semaforo_01.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_01.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_02[] = {
-	#include "assets/common/textures/semaforo_02.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_02.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_03[] = {
-	#include "assets/common/textures/semaforo_03.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_03.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_04[] = {
-	#include "assets/common/textures/semaforo_04.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_04.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_05[] = {
-	#include "assets/common/textures/semaforo_05.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_05.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_06[] = {
-	#include "assets/common/textures/semaforo_06.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_06.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_07[] = {
-	#include "assets/common/textures/semaforo_07.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_07.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_08[] = {
-	#include "assets/common/textures/semaforo_08.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_08.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_09[] = {
-	#include "assets/common/textures/semaforo_09.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_09.ci8.inc.c"
 };
 
 u8 textura_comun_semaforo_10[] = {
-	#include "assets/common/textures/semaforo_10.ci8.inc.c"
+	#include "assets/common/textures/traffic_light_10.ci8.inc.c"
 };
 
 u16 comun_textura_particula_hoja[] = {
-	#include "assets/common/textures/hoja_particula.rgba16.inc.c"
+	#include "assets/common/textures/leaf_particle.rgba16.inc.c"
 };
 
 u16 comun_textura_sin_uso_particula_hoja[] = {
-	#include "assets/common/textures/hoja_particula_sin_uso.rgba16.inc.c"
+	#include "assets/common/textures/leaf_particle_unused.rgba16.inc.c"
 };
 
 u8 dato_0D0293D8[] = {
-	#include "assets/common/textures/dato_0D0293D8.i4.inc.c"
+	#include "assets/common/textures/data_0D0293D8.i4.inc.c"
 };
 
 u8 dato_0D029458[] = {
-	#include "assets/common/textures/dato_0D029458.i8.inc.c"
+	#include "assets/common/textures/data_0D029458.i8.inc.c"
 };
 
 u8 bomba_textura_comun[][1024] = {
 	{
-		#include "assets/common/textures/bomba_1.ci8.inc.c"
+		#include "assets/common/textures/bomb_1.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/bomba_2.ci8.inc.c"
+		#include "assets/common/textures/bomb_2.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/bomba_3.ci8.inc.c"
+		#include "assets/common/textures/bomb_3.ci8.inc.c"
 	},
 	{
-		#include "assets/common/textures/bomba_4.ci8.inc.c"
+		#include "assets/common/textures/bomb_4.ci8.inc.c"
 	},
 };
 u16 bomba_tlut_comun[] = {
-	#include "assets/common/textures/tlut_bomba.tlut.inc.c"
+	#include "assets/common/textures/tlut_bomb.tlut.inc.c"
 };
 
 u16 dato_0D02AA58[] = {
-	#include "assets/common/textures/dato_0D02AA58.rgba16.inc.c"
+	#include "assets/common/textures/data_0D02AA58.rgba16.inc.c"
 };
 
 u8 comun_textura_particula_chispa[][1024] = {
 	{
-		#include "assets/common/textures/chispa_particula_1.i8.inc.c"
+		#include "assets/common/textures/spark_particle_1.i8.inc.c"
 	},
 	{
-		#include "assets/common/textures/chispa_particula_2.i8.inc.c"
+		#include "assets/common/textures/spark_particle_2.i8.inc.c"
 	},
 	{
-		#include "assets/common/textures/chispa_particula_3.i8.inc.c"
+		#include "assets/common/textures/spark_particle_3.i8.inc.c"
 	},
 	{
-		#include "assets/common/textures/chispa_particula_4.i8.inc.c"
+		#include "assets/common/textures/spark_particle_4.i8.inc.c"
 	},
 };
 u8 comun_textura_particula_humo[][1024] = {
 	{
-		#include "assets/common/textures/humo_particula_1.i8.inc.c"
+		#include "assets/common/textures/smoke_particle_1.i8.inc.c"
 	},
 	{
-		#include "assets/common/textures/humo_particula_2.i8.inc.c"
+		#include "assets/common/textures/smoke_particle_2.i8.inc.c"
 	},
 	{
-		#include "assets/common/textures/humo_particula_3.i8.inc.c"
+		#include "assets/common/textures/smoke_particle_3.i8.inc.c"
 	},
 	{
-		#include "assets/common/textures/humo_particula_4.i8.inc.c"
+		#include "assets/common/textures/smoke_particle_4.i8.inc.c"
 	},
 };
 u16 minimapa_textura_comun_linea_meta[] = {
-	#include "assets/common/textures/minimapa_linea_meta.rgba16.inc.c"
+	#include "assets/common/textures/minimap_finish_line.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_mario[] = {
-	#include "assets/common/textures/kart_minimapa_mario.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_mario.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_luigi[] = {
-	#include "assets/common/textures/kart_minimapa_luigi.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_luigi.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_yoshi[] = {
-	#include "assets/common/textures/kart_minimapa_yoshi.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_yoshi.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_toad[] = {
-	#include "assets/common/textures/kart_minimapa_toad.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_toad.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_donkey_kong[] = {
-	#include "assets/common/textures/kart_minimapa_donkey_kong.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_donkey_kong.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_wario[] = {
-	#include "assets/common/textures/kart_minimapa_wario.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_wario.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_peach[] = {
-	#include "assets/common/textures/kart_minimapa_peach.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_peach.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_kart_bowser[] = {
-	#include "assets/common/textures/kart_minimapa_bowser.rgba16.inc.c"
+	#include "assets/common/textures/minimap_kart_bowser.rgba16.inc.c"
 };
 
 u16 comun_textura_minimapa_progreso_punto[] = {
-	#include "assets/common/textures/punto_progreso_minimapa.rgba16.inc.c"
+	#include "assets/common/textures/minimap_progress_dot.rgba16.inc.c"
 };

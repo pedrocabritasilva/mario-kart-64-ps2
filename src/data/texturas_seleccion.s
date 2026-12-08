@@ -684,83 +684,83 @@ glabel textura_bowser_cara_16_fin
 
 .align 2, 0x00
 glabel textura_vista_previa_mario_raceway
-.incbin "assets/textures/menus/course_previews/vista_previa_mario_raceway.mio0"
+.incbin "assets/textures/menus/course_previews/preview_mario_raceway.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_choco_mountain
-.incbin "assets/textures/menus/course_previews/vista_previa_choco_mountain.mio0"
+.incbin "assets/textures/menus/course_previews/preview_choco_mountain.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_bowsers_castle
-.incbin "assets/textures/menus/course_previews/vista_previa_bowsers_castle.mio0"
+.incbin "assets/textures/menus/course_previews/preview_bowsers_castle.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_banshee_boardwalk
-.incbin "assets/textures/menus/course_previews/vista_previa_banshee_boardwalk.mio0"
+.incbin "assets/textures/menus/course_previews/preview_banshee_boardwalk.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_yoshi_valley
-.incbin "assets/textures/menus/course_previews/vista_previa_yoshi_valley.mio0"
+.incbin "assets/textures/menus/course_previews/preview_yoshi_valley.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_frappe_snowland
-.incbin "assets/textures/menus/course_previews/vista_previa_frappe_snowland.mio0"
+.incbin "assets/textures/menus/course_previews/preview_frappe_snowland.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_koopa_troopa_beach
-.incbin "assets/textures/menus/course_previews/vista_previa_koopa_troopa_beach.mio0"
+.incbin "assets/textures/menus/course_previews/preview_koopa_troopa_beach.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_royal_raceway
-.incbin "assets/textures/menus/course_previews/vista_previa_royal_raceway.mio0"
+.incbin "assets/textures/menus/course_previews/preview_royal_raceway.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_luigi_raceway
-.incbin "assets/textures/menus/course_previews/vista_previa_luigi_raceway.mio0"
+.incbin "assets/textures/menus/course_previews/preview_luigi_raceway.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_moo_moo_farm
-.incbin "assets/textures/menus/course_previews/vista_previa_moo_moo_farm.mio0"
+.incbin "assets/textures/menus/course_previews/preview_moo_moo_farm.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_toads_turnpike
-.incbin "assets/textures/menus/course_previews/vista_previa_toads_turnpike.mio0"
+.incbin "assets/textures/menus/course_previews/preview_toads_turnpike.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_kalimari_desert
-.incbin "assets/textures/menus/course_previews/vista_previa_kalimari_desert.mio0"
+.incbin "assets/textures/menus/course_previews/preview_kalimari_desert.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_sherbet_land
-.incbin "assets/textures/menus/course_previews/vista_previa_sherbet_land.mio0"
+.incbin "assets/textures/menus/course_previews/preview_sherbet_land.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_rainbow_road
-.incbin "assets/textures/menus/course_previews/vista_previa_rainbow_road.mio0"
+.incbin "assets/textures/menus/course_previews/preview_rainbow_road.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_wario_stadium
-.incbin "assets/textures/menus/course_previews/vista_previa_wario_stadium.mio0"
+.incbin "assets/textures/menus/course_previews/preview_wario_stadium.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_block_fort
-.incbin "assets/textures/menus/course_previews/vista_previa_block_fort.mio0"
+.incbin "assets/textures/menus/course_previews/preview_block_fort.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_skyscraper
-.incbin "assets/textures/menus/course_previews/vista_previa_skyscraper.mio0"
+.incbin "assets/textures/menus/course_previews/preview_skyscraper.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_double_deck
-.incbin "assets/textures/menus/course_previews/vista_previa_double_deck.mio0"
+.incbin "assets/textures/menus/course_previews/preview_double_deck.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_dks_jungle_parkway
-.incbin "assets/textures/menus/course_previews/vista_previa_dks_jungle_parkway.mio0"
+.incbin "assets/textures/menus/course_previews/preview_dks_jungle_parkway.mio0"
 
 .align 2, 0x00
 glabel textura_vista_previa_big_donut
-.incbin "assets/textures/menus/course_previews/vista_previa_big_donut.mio0"
+.incbin "assets/textures/menus/course_previews/preview_big_donut.mio0"
 
 .align 2, 0x00
 glabel textura_oro_trofeo

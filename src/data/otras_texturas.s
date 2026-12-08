@@ -1144,67 +1144,67 @@ glabel textura_68E2D0
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_0
-.incbin "assets/textures/objects/green_shell/caparazon_verde_0.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_0.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_1
-.incbin "assets/textures/objects/green_shell/caparazon_verde_1.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_1.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_2
-.incbin "assets/textures/objects/green_shell/caparazon_verde_2.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_2.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_3
-.incbin "assets/textures/objects/green_shell/caparazon_verde_3.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_3.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_4
-.incbin "assets/textures/objects/green_shell/caparazon_verde_4.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_4.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_5
-.incbin "assets/textures/objects/green_shell/caparazon_verde_5.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_5.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_6
-.incbin "assets/textures/objects/green_shell/caparazon_verde_6.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_6.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_verde_7
-.incbin "assets/textures/objects/green_shell/caparazon_verde_7.mio0"
+.incbin "assets/textures/objects/green_shell/green_shell_7.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_0
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_0.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_0.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_1
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_1.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_1.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_2
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_2.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_2.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_3
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_3.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_3.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_4
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_4.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_4.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_5
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_5.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_5.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_6
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_6.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_6.mio0"
 
 .balign 4, 0x00
 glabel textura_caparazon_azul_7
-.incbin "assets/textures/objects/blue_shell/caparazon_azul_7.mio0"
+.incbin "assets/textures/objects/blue_shell/blue_shell_7.mio0"
 
 .balign 4, 0x00
 glabel textura_signo_pregunta_amarillo
@@ -1212,39 +1212,39 @@ glabel textura_signo_pregunta_amarillo
 
 .balign 4, 0x00
 glabel textura_arboles_1
-.incbin "assets/textures/objects/trees/arboles_1.mio0"
+.incbin "assets/textures/objects/trees/trees_1.mio0"
 
 .balign 4, 0x00
 glabel textura_arboles_2
-.incbin "assets/textures/objects/trees/arboles_2.mio0"
+.incbin "assets/textures/objects/trees/trees_2.mio0"
 
 .balign 4, 0x00
 glabel textura_arboles_3
-.incbin "assets/textures/objects/trees/arboles_3.mio0"
+.incbin "assets/textures/objects/trees/trees_3.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_arboles_4
-.incbin "assets/textures/objects/trees/izquierda_arboles_4.mio0"
+.incbin "assets/textures/objects/trees/left_trees_4.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_arboles_4
-.incbin "assets/textures/objects/trees/derecha_arboles_4.mio0"
+.incbin "assets/textures/objects/trees/right_trees_4.mio0"
 
 .balign 4, 0x00
 glabel textura_izquierda_arboles_5
-.incbin "assets/textures/objects/trees/izquierda_arboles_5.mio0"
+.incbin "assets/textures/objects/trees/left_trees_5.mio0"
 
 .balign 4, 0x00
 glabel textura_derecha_arboles_5
-.incbin "assets/textures/objects/trees/derecha_arboles_5.mio0"
+.incbin "assets/textures/objects/trees/right_trees_5.mio0"
 
 .balign 4, 0x00
 glabel textura_arboles_6
-.incbin "assets/textures/objects/trees/arboles_6.mio0"
+.incbin "assets/textures/objects/trees/trees_6.mio0"
 
 .balign 4, 0x00
 glabel textura_arboles_7
-.incbin "assets/textures/objects/trees/arboles_7.mio0"
+.incbin "assets/textures/objects/trees/trees_7.mio0"
 
 .balign 4, 0x00
 glabel textura_arbusto
@@ -1320,35 +1320,35 @@ glabel textura_cactus_3
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_1
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_1.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_1.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_2
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_2.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_2.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_3
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_3.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_3.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_4
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_4.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_4.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_5
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_5.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_5.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_6
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_6.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_6.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_7
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_7.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_7.mio0"
 
 .balign 4, 0x00
 glabel textura_linea_meta_cartel_8
-.incbin "assets/textures/objects/finish_banner/linea_meta_cartel_8.mio0"
+.incbin "assets/textures/objects/finish_banner/finish_line_banner_8.mio0"
 
 .balign 4, 0x00
 glabel textura_planta_piranha_1
@@ -1404,7 +1404,7 @@ glabel textura_dks_jungle_parkway_kiwano_fruta_3
 
 .balign 16, 0x00
 glabel textura_sombra_kart
-.incbin "assets/textures/general/sombra_kart.i8.mio0"
+.incbin "assets/textures/general/kart_shadow.i8.mio0"
 
 .balign 4, 0x00
 glabel textura_69B03C
@@ -1564,467 +1564,467 @@ glabel textura_rayo_1
 
 .balign 16, 0x00
 glabel textura_lakitu_sin_luces_1
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_1.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_1.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_2
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_2.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_2.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_3
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_3.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_3.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_4
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_4.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_4.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_5
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_5.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_5.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_6
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_6.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_6.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_7
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_7.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_7.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_sin_luces_8
-.incbin "assets/textures/lakitu/no_lights/lakitu_sin_luces_8.bin"
+.incbin "assets/textures/lakitu/no_lights/lakitu_no_lights_8.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_01
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_01.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_01.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_02
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_02.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_02.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_03
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_03.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_03.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_04
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_04.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_04.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_05
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_05.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_05.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_06
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_06.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_06.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_07
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_07.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_07.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_08
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_08.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_08.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_09
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_09.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_09.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_10
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_10.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_10.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_11
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_11.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_11.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_12
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_12.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_12.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_13
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_13.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_13.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_14
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_14.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_14.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_15
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_15.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_15.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luces_rojo_16
-.incbin "assets/textures/lakitu/red_lights/lakitu_luces_rojo_16.bin"
+.incbin "assets/textures/lakitu/red_lights/lakitu_red_lights_16.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_1
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_1.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_1.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_2
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_2.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_2.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_3
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_3.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_3.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_4
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_4.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_4.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_5
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_5.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_5.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_6
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_6.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_6.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_7
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_7.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_7.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_luz_azul_8
-.incbin "assets/textures/lakitu/blue_light/lakitu_luz_azul_8.bin"
+.incbin "assets/textures/lakitu/blue_light/lakitu_blue_light_8.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_01
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_01.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_01.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_02
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_02.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_02.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_03
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_03.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_03.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_04
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_04.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_04.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_05
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_05.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_05.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_06
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_06.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_06.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_07
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_07.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_07.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_08
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_08.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_08.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_09
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_09.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_09.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_10
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_10.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_10.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_11
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_11.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_11.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_12
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_12.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_12.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_13
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_13.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_13.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_14
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_14.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_14.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_15
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_15.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_15.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_16
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_16.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_16.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_17
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_17.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_17.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_18
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_18.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_18.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_19
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_19.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_19.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_20
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_20.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_20.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_21
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_21.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_21.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_22
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_22.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_22.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_23
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_23.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_23.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_24
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_24.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_24.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_25
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_25.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_25.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_26
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_26.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_26.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_27
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_27.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_27.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_28
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_28.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_28.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_29
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_29.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_29.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_30
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_30.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_30.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_31
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_31.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_31.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_bandera_a_cuadros_32
-.incbin "assets/textures/lakitu/checkered_flag/lakitu_bandera_a_cuadros_32.bin"
+.incbin "assets/textures/lakitu/checkered_flag/lakitu_checkered_flag_32.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_01
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_01.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_01.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_02
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_02.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_02.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_03
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_03.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_03.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_04
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_04.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_04.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_05
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_05.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_05.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_06
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_06.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_06.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_07
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_07.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_07.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_08
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_08.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_08.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_09
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_09.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_09.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_10
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_10.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_10.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_11
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_11.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_11.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_12
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_12.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_12.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_13
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_13.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_13.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_14
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_14.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_14.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_15
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_15.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_15.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_segundo_vuelta_16
-.incbin "assets/textures/lakitu/lap_2/lakitu_segundo_vuelta_16.bin"
+.incbin "assets/textures/lakitu/lap_2/lakitu_second_lap_16.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_01
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_01.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_01.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_02
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_02.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_02.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_03
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_03.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_03.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_04
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_04.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_04.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_05
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_05.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_05.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_06
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_06.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_06.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_07
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_07.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_07.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_08
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_08.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_08.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_09
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_09.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_09.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_10
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_10.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_10.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_11
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_11.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_11.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_12
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_12.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_12.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_13
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_13.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_13.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_14
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_14.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_14.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_15
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_15.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_15.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_vuelta_final_16
-.incbin "assets/textures/lakitu/final_lap/lakitu_vuelta_final_16.bin"
+.incbin "assets/textures/lakitu/final_lap/lakitu_final_lap_16.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_01
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_01.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_01.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_02
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_02.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_02.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_03
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_03.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_03.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_04
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_04.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_04.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_05
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_05.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_05.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_06
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_06.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_06.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_07
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_07.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_07.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_08
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_08.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_08.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_09
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_09.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_09.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_10
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_10.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_10.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_11
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_11.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_11.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_12
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_12.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_12.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_13
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_13.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_13.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_14
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_14.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_14.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_15
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_15.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_15.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_reversa_16
-.incbin "assets/textures/lakitu/reverse/lakitu_reversa_16.bin"
+.incbin "assets/textures/lakitu/reverse/lakitu_reverse_16.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_pesca_1
-.incbin "assets/textures/lakitu/rescue/lakitu_pesca_1.bin"
+.incbin "assets/textures/lakitu/rescue/lakitu_rescue_1.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_pesca_2
-.incbin "assets/textures/lakitu/rescue/lakitu_pesca_2.bin"
+.incbin "assets/textures/lakitu/rescue/lakitu_rescue_2.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_pesca_3
-.incbin "assets/textures/lakitu/rescue/lakitu_pesca_3.bin"
+.incbin "assets/textures/lakitu/rescue/lakitu_rescue_3.bin"
 
 .balign 4, 0x00
 glabel textura_lakitu_pesca_4
-.incbin "assets/textures/lakitu/rescue/lakitu_pesca_4.bin"
+.incbin "assets/textures/lakitu/rescue/lakitu_rescue_4.bin"
 
 .balign 4, 0x00
 glabel textura_fantasmas
@@ -2060,80 +2060,80 @@ glabel logo_mario_kart_64
 
 .balign 4, 0x00
 glabel minimapa_mario_raceway
-.incbin "assets/textures/menus/course_outlines/minimapa_mario_raceway.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_mario_raceway.mio0"
 
 .balign 4, 0x00
 glabel minimapa_choco_mountain
-.incbin "assets/textures/menus/course_outlines/minimapa_choco_mountain.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_choco_mountain.mio0"
 
 .balign 4, 0x00
 glabel minimapa_bowsers_castle
-.incbin "assets/textures/menus/course_outlines/minimapa_bowsers_castle.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_bowsers_castle.mio0"
 
 .balign 4, 0x00
 glabel minimapa_banshee_boardwalk
-.incbin "assets/textures/menus/course_outlines/minimapa_banshee_boardwalk.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_banshee_boardwalk.mio0"
 
 .balign 4, 0x00
 glabel minimapa_yoshi_valley
-.incbin "assets/textures/menus/course_outlines/minimapa_yoshi_valley.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_yoshi_valley.mio0"
 
 .balign 4, 0x00
 glabel minimapa_frappe_snowland
-.incbin "assets/textures/menus/course_outlines/minimapa_frappe_snowland.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_frappe_snowland.mio0"
 
 .balign 4, 0x00
 glabel minimapa_koopa_troopa_beach
-.incbin "assets/textures/menus/course_outlines/minimapa_koopa_troopa_beach.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_koopa_troopa_beach.mio0"
 
 .balign 4, 0x00
 glabel minimapa_royal_raceway
-.incbin "assets/textures/menus/course_outlines/minimapa_royal_raceway.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_royal_raceway.mio0"
 
 .balign 4, 0x00
 glabel minimapa_luigi_raceway
-.incbin "assets/textures/menus/course_outlines/minimapa_luigi_raceway.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_luigi_raceway.mio0"
 
 .balign 4, 0x00
 glabel minimapa_moo_moo_farm
-.incbin "assets/textures/menus/course_outlines/minimapa_moo_moo_farm.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_moo_moo_farm.mio0"
 
 .balign 4, 0x00
 glabel minimapa_toads_turnpike
-.incbin "assets/textures/menus/course_outlines/minimapa_toads_turnpike.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_toads_turnpike.mio0"
 
 .balign 4, 0x00
 glabel minimapa_kalimari_desert
-.incbin "assets/textures/menus/course_outlines/minimapa_kalimari_desert.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_kalimari_desert.mio0"
 
 .balign 4, 0x00
 glabel minimapa_sherbet_land
-.incbin "assets/textures/menus/course_outlines/minimapa_sherbet_land.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_sherbet_land.mio0"
 
 .balign 4, 0x00
 glabel minimapa_rainbow_road
-.incbin "assets/textures/menus/course_outlines/minimapa_rainbow_road.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_rainbow_road.mio0"
 
 .balign 4, 0x00
 glabel minimapa_wario_stadium
-.incbin "assets/textures/menus/course_outlines/minimapa_wario_stadium.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_wario_stadium.mio0"
 
 .balign 4, 0x00
 glabel minimapa_block_fort
-.incbin "assets/textures/menus/course_outlines/minimapa_block_fort.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_block_fort.mio0"
 
 .balign 4, 0x00
 glabel minimapa_skyscraper
-.incbin "assets/textures/menus/course_outlines/minimapa_skyscraper.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_skyscraper.mio0"
 
 .balign 4, 0x00
 glabel minimapa_double_deck
-.incbin "assets/textures/menus/course_outlines/minimapa_double_deck.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_double_deck.mio0"
 
 .balign 4, 0x00
 glabel minimapa_dks_jungle_parkway
-.incbin "assets/textures/menus/course_outlines/minimapa_dks_jungle_parkway.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_dks_jungle_parkway.mio0"
 
 .balign 4, 0x00
 glabel minimapa_big_donut
-.incbin "assets/textures/menus/course_outlines/minimapa_big_donut.mio0"
+.incbin "assets/textures/menus/course_outlines/minimap_big_donut.mio0"

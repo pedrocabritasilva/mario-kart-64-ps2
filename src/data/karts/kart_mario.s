@@ -1288,4628 +1288,4628 @@ glabel kart_mario_320
 
 .balign 4, 0x00
 glabel kart_mario_000_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_000_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_000_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_000_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_000_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_000_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_000_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_000_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_000_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_000_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_000_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_000_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_001_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_001_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_001_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_001_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_001_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_001_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_001_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_001_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_001_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_001_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_001_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_001_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_002_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_002_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_002_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_002_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_002_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_002_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_002_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_002_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_002_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_002_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_002_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_002_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_003_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_003_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_003_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_003_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_003_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_003_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_003_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_003_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_003_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_003_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_003_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_003_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_004_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_004_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_004_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_004_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_004_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_004_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_004_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_004_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_004_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_004_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_004_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_004_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_005_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_005_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_005_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_005_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_005_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_005_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_005_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_005_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_005_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_005_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_005_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_005_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_006_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_006_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_006_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_006_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_006_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_006_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_006_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_006_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_006_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_006_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_006_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_006_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_007_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_007_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_007_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_007_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_007_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_007_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_007_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_007_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_007_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_007_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_007_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_007_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_008_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_008_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_008_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_008_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_008_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_008_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_008_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_008_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_008_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_008_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_008_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_008_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_009_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_009_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_009_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_009_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_009_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_009_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_009_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_009_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_009_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_009_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_009_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_009_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_010_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_010_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_010_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_010_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_010_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_010_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_010_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_010_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_010_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_010_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_010_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_010_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_011_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_011_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_011_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_011_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_011_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_011_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_011_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_011_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_011_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_011_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_011_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_011_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_012_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_012_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_012_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_012_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_012_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_012_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_012_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_012_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_012_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_012_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_012_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_012_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_013_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_013_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_013_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_013_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_013_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_013_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_013_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_013_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_013_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_013_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_013_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_013_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_014_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_014_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_014_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_014_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_014_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_014_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_014_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_014_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_014_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_014_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_014_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_014_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_015_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_015_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_015_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_015_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_015_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_015_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_015_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_015_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_015_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_015_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_015_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_015_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_016_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_016_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_016_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_016_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_016_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_016_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_016_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_016_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_016_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_016_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_016_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_016_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_017_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_017_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_017_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_017_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_017_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_017_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_017_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_017_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_017_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_017_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_017_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_017_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_018_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_018_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_018_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_018_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_018_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_018_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_018_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_018_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_018_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_018_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_018_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_018_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_019_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_019_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_019_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_019_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_019_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_019_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_019_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_019_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_019_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_019_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_019_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_019_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_020_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_020_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_020_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_020_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_020_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_020_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_020_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_020_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_020_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_020_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_020_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_020_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_021_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_021_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_021_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_021_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_021_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_021_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_021_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_021_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_021_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_021_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_021_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_021_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_022_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_022_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_022_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_022_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_022_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_022_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_022_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_022_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_022_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_022_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_022_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_022_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_023_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_023_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_023_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_023_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_023_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_023_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_023_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_023_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_023_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_023_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_023_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_023_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_024_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_024_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_024_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_024_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_024_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_024_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_024_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_024_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_024_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_024_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_024_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_024_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_025_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_025_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_025_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_025_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_025_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_025_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_025_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_025_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_025_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_025_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_025_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_025_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_026_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_026_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_026_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_026_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_026_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_026_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_026_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_026_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_026_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_026_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_026_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_026_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_027_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_027_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_027_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_027_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_027_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_027_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_027_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_027_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_027_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_027_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_027_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_027_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_028_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_028_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_028_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_028_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_028_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_028_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_028_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_028_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_028_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_028_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_028_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_028_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_029_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_029_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_029_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_029_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_029_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_029_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_029_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_029_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_029_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_029_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_029_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_029_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_030_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_030_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_030_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_030_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_030_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_030_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_030_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_030_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_030_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_030_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_030_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_030_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_031_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_031_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_031_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_031_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_031_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_031_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_031_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_031_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_031_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_031_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_031_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_031_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_032_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_032_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_032_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_032_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_032_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_032_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_032_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_032_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_032_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_032_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_032_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_032_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_033_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_033_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_033_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_033_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_033_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_033_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_033_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_033_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_033_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_033_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_033_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_033_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_034_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_034_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_034_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_034_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_034_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_034_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_034_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_034_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_034_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_034_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_034_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_034_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_035_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_035_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_035_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_035_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_035_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_035_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_035_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_035_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_035_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_035_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_035_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_035_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_036_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_036_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_036_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_036_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_036_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_036_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_036_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_036_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_036_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_036_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_036_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_036_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_037_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_037_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_037_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_037_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_037_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_037_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_037_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_037_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_037_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_037_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_037_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_037_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_038_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_038_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_038_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_038_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_038_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_038_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_038_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_038_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_038_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_038_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_038_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_038_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_039_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_039_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_039_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_039_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_039_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_039_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_039_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_039_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_039_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_039_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_039_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_039_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_040_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_040_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_040_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_040_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_040_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_040_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_040_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_040_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_040_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_040_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_040_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_040_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_041_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_041_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_041_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_041_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_041_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_041_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_041_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_041_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_041_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_041_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_041_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_041_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_042_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_042_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_042_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_042_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_042_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_042_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_042_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_042_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_042_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_042_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_042_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_042_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_043_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_043_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_043_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_043_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_043_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_043_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_043_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_043_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_043_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_043_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_043_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_043_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_044_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_044_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_044_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_044_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_044_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_044_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_044_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_044_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_044_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_044_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_044_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_044_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_045_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_045_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_045_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_045_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_045_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_045_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_045_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_045_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_045_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_045_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_045_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_045_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_046_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_046_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_046_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_046_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_046_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_046_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_046_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_046_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_046_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_046_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_046_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_046_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_047_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_047_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_047_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_047_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_047_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_047_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_047_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_047_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_047_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_047_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_047_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_047_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_048_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_048_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_048_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_048_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_048_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_048_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_048_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_048_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_048_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_048_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_048_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_048_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_049_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_049_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_049_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_049_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_049_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_049_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_049_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_049_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_049_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_049_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_049_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_049_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_050_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_050_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_050_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_050_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_050_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_050_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_050_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_050_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_050_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_050_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_050_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_050_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_051_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_051_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_051_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_051_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_051_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_051_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_051_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_051_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_051_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_051_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_051_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_051_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_052_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_052_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_052_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_052_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_052_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_052_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_052_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_052_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_052_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_052_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_052_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_052_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_053_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_053_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_053_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_053_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_053_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_053_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_053_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_053_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_053_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_053_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_053_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_053_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_054_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_054_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_054_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_054_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_054_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_054_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_054_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_054_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_054_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_054_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_054_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_054_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_055_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_055_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_055_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_055_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_055_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_055_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_055_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_055_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_055_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_055_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_055_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_055_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_056_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_056_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_056_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_056_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_056_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_056_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_056_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_056_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_056_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_056_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_056_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_056_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_057_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_057_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_057_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_057_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_057_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_057_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_057_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_057_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_057_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_057_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_057_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_057_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_058_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_058_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_058_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_058_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_058_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_058_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_058_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_058_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_058_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_058_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_058_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_058_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_059_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_059_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_059_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_059_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_059_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_059_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_059_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_059_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_059_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_059_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_059_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_059_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_060_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_060_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_060_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_060_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_060_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_060_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_060_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_060_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_060_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_060_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_060_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_060_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_061_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_061_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_061_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_061_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_061_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_061_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_061_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_061_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_061_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_061_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_061_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_061_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_062_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_062_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_062_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_062_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_062_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_062_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_062_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_062_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_062_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_062_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_062_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_062_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_063_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_063_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_063_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_063_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_063_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_063_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_063_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_063_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_063_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_063_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_063_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_063_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_064_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_064_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_064_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_064_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_064_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_064_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_064_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_064_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_064_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_064_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_064_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_064_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_065_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_065_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_065_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_065_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_065_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_065_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_065_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_065_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_065_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_065_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_065_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_065_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_066_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_066_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_066_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_066_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_066_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_066_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_066_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_066_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_066_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_066_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_066_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_066_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_067_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_067_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_067_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_067_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_067_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_067_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_067_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_067_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_067_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_067_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_067_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_067_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_068_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_068_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_068_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_068_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_068_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_068_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_068_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_068_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_068_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_068_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_068_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_068_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_069_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_069_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_069_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_069_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_069_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_069_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_069_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_069_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_069_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_069_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_069_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_069_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_070_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_070_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_070_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_070_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_070_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_070_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_070_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_070_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_070_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_070_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_070_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_070_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_071_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_071_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_071_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_071_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_071_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_071_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_071_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_071_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_071_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_071_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_071_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_071_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_072_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_072_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_072_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_072_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_072_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_072_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_072_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_072_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_072_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_072_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_072_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_072_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_073_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_073_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_073_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_073_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_073_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_073_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_073_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_073_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_073_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_073_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_073_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_073_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_074_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_074_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_074_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_074_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_074_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_074_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_074_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_074_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_074_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_074_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_074_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_074_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_075_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_075_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_075_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_075_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_075_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_075_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_075_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_075_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_075_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_075_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_075_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_075_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_076_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_076_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_076_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_076_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_076_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_076_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_076_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_076_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_076_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_076_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_076_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_076_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_077_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_077_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_077_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_077_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_077_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_077_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_077_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_077_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_077_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_077_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_077_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_077_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_078_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_078_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_078_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_078_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_078_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_078_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_078_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_078_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_078_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_078_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_078_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_078_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_079_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_079_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_079_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_079_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_079_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_079_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_079_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_079_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_079_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_079_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_079_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_079_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_080_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_080_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_080_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_080_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_080_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_080_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_080_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_080_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_080_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_080_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_080_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_080_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_081_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_081_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_081_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_081_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_081_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_081_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_081_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_081_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_081_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_081_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_081_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_081_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_082_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_082_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_082_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_082_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_082_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_082_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_082_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_082_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_082_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_082_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_082_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_082_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_083_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_083_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_083_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_083_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_083_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_083_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_083_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_083_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_083_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_083_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_083_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_083_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_084_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_084_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_084_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_084_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_084_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_084_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_084_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_084_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_084_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_084_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_084_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_084_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_085_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_085_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_085_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_085_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_085_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_085_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_085_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_085_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_085_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_085_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_085_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_085_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_086_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_086_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_086_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_086_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_086_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_086_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_086_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_086_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_086_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_086_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_086_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_086_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_087_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_087_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_087_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_087_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_087_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_087_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_087_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_087_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_087_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_087_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_087_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_087_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_088_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_088_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_088_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_088_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_088_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_088_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_088_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_088_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_088_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_088_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_088_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_088_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_089_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_089_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_089_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_089_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_089_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_089_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_089_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_089_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_089_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_089_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_089_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_089_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_090_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_090_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_090_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_090_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_090_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_090_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_090_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_090_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_090_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_090_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_090_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_090_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_091_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_091_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_091_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_091_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_091_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_091_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_091_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_091_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_091_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_091_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_091_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_091_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_092_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_092_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_092_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_092_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_092_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_092_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_092_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_092_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_092_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_092_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_092_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_092_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_093_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_093_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_093_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_093_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_093_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_093_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_093_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_093_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_093_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_093_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_093_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_093_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_094_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_094_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_094_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_094_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_094_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_094_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_094_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_094_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_094_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_094_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_094_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_094_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_095_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_095_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_095_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_095_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_095_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_095_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_095_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_095_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_095_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_095_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_095_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_095_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_096_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_096_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_096_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_096_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_096_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_096_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_096_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_096_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_096_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_096_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_096_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_096_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_097_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_097_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_097_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_097_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_097_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_097_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_097_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_097_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_097_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_097_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_097_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_097_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_098_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_098_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_098_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_098_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_098_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_098_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_098_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_098_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_098_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_098_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_098_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_098_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_099_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_099_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_099_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_099_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_099_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_099_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_099_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_099_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_099_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_099_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_099_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_099_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_100_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_100_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_100_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_100_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_100_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_100_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_100_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_100_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_100_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_100_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_100_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_100_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_101_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_101_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_101_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_101_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_101_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_101_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_101_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_101_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_101_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_101_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_101_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_101_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_102_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_102_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_102_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_102_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_102_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_102_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_102_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_102_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_102_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_102_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_102_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_102_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_103_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_103_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_103_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_103_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_103_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_103_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_103_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_103_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_103_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_103_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_103_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_103_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_104_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_104_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_104_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_104_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_104_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_104_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_104_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_104_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_104_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_104_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_104_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_104_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_105_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_105_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_105_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_105_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_105_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_105_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_105_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_105_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_105_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_105_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_105_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_105_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_106_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_106_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_106_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_106_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_106_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_106_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_106_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_106_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_106_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_106_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_106_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_106_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_107_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_107_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_107_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_107_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_107_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_107_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_107_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_107_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_107_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_107_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_107_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_107_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_108_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_108_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_108_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_108_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_108_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_108_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_108_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_108_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_108_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_108_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_108_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_108_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_109_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_109_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_109_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_109_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_109_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_109_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_109_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_109_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_109_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_109_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_109_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_109_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_110_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_110_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_110_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_110_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_110_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_110_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_110_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_110_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_110_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_110_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_110_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_110_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_111_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_111_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_111_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_111_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_111_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_111_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_111_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_111_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_111_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_111_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_111_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_111_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_112_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_112_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_112_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_112_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_112_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_112_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_112_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_112_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_112_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_112_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_112_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_112_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_113_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_113_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_113_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_113_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_113_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_113_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_113_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_113_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_113_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_113_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_113_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_113_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_114_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_114_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_114_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_114_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_114_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_114_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_114_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_114_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_114_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_114_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_114_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_114_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_115_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_115_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_115_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_115_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_115_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_115_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_115_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_115_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_115_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_115_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_115_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_115_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_116_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_116_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_116_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_116_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_116_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_116_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_116_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_116_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_116_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_116_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_116_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_116_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_117_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_117_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_117_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_117_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_117_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_117_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_117_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_117_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_117_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_117_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_117_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_117_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_118_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_118_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_118_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_118_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_118_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_118_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_118_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_118_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_118_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_118_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_118_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_118_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_119_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_119_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_119_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_119_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_119_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_119_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_119_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_119_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_119_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_119_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_119_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_119_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_120_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_120_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_120_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_120_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_120_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_120_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_120_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_120_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_120_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_120_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_120_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_120_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_121_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_121_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_121_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_121_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_121_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_121_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_121_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_121_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_121_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_121_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_121_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_121_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_122_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_122_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_122_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_122_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_122_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_122_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_122_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_122_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_122_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_122_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_122_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_122_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_123_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_123_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_123_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_123_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_123_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_123_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_123_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_123_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_123_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_123_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_123_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_123_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_124_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_124_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_124_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_124_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_124_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_124_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_124_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_124_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_124_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_124_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_124_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_124_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_125_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_125_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_125_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_125_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_125_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_125_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_125_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_125_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_125_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_125_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_125_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_125_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_126_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_126_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_126_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_126_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_126_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_126_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_126_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_126_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_126_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_126_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_126_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_126_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_127_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_127_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_127_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_127_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_127_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_127_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_127_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_127_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_127_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_127_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_127_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_127_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_128_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_128_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_128_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_128_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_128_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_128_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_128_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_128_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_128_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_128_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_128_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_128_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_129_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_129_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_129_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_129_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_129_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_129_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_129_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_129_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_129_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_129_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_129_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_129_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_130_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_130_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_130_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_130_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_130_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_130_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_130_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_130_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_130_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_130_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_130_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_130_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_131_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_131_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_131_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_131_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_131_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_131_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_131_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_131_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_131_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_131_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_131_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_131_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_132_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_132_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_132_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_132_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_132_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_132_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_132_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_132_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_132_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_132_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_132_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_132_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_133_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_133_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_133_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_133_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_133_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_133_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_133_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_133_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_133_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_133_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_133_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_133_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_134_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_134_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_134_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_134_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_134_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_134_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_134_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_134_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_134_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_134_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_134_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_134_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_135_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_135_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_135_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_135_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_135_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_135_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_135_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_135_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_135_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_135_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_135_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_135_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_136_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_136_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_136_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_136_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_136_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_136_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_136_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_136_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_136_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_136_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_136_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_136_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_137_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_137_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_137_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_137_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_137_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_137_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_137_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_137_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_137_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_137_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_137_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_137_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_138_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_138_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_138_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_138_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_138_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_138_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_138_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_138_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_138_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_138_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_138_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_138_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_139_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_139_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_139_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_139_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_139_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_139_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_139_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_139_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_139_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_139_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_139_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_139_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_140_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_140_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_140_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_140_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_140_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_140_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_140_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_140_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_140_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_140_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_140_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_140_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_141_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_141_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_141_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_141_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_141_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_141_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_141_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_141_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_141_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_141_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_141_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_141_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_142_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_142_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_142_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_142_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_142_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_142_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_142_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_142_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_142_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_142_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_142_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_142_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_143_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_143_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_143_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_143_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_143_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_143_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_143_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_143_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_143_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_143_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_143_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_143_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_144_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_144_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_144_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_144_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_144_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_144_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_144_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_144_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_144_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_144_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_144_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_144_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_145_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_145_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_145_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_145_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_145_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_145_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_145_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_145_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_145_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_145_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_145_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_145_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_146_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_146_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_146_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_146_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_146_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_146_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_146_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_146_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_146_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_146_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_146_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_146_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_147_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_147_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_147_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_147_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_147_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_147_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_147_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_147_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_147_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_147_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_147_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_147_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_148_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_148_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_148_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_148_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_148_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_148_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_148_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_148_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_148_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_148_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_148_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_148_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_149_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_149_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_149_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_149_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_149_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_149_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_149_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_149_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_149_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_149_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_149_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_149_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_150_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_150_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_150_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_150_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_150_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_150_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_150_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_150_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_150_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_150_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_150_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_150_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_151_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_151_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_151_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_151_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_151_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_151_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_151_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_151_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_151_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_151_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_151_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_151_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_152_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_152_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_152_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_152_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_152_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_152_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_152_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_152_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_152_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_152_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_152_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_152_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_153_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_153_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_153_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_153_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_153_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_153_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_153_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_153_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_153_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_153_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_153_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_153_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_154_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_154_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_154_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_154_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_154_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_154_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_154_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_154_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_154_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_154_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_154_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_154_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_155_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_155_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_155_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_155_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_155_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_155_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_155_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_155_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_155_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_155_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_155_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_155_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_156_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_156_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_156_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_156_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_156_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_156_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_156_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_156_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_156_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_156_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_156_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_156_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_157_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_157_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_157_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_157_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_157_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_157_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_157_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_157_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_157_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_157_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_157_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_157_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_158_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_158_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_158_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_158_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_158_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_158_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_158_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_158_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_158_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_158_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_158_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_158_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_159_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_159_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_159_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_159_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_159_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_159_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_159_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_159_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_159_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_159_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_159_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_159_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_160_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_160_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_160_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_160_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_160_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_160_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_160_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_160_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_160_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_160_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_160_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_160_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_161_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_161_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_161_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_161_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_161_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_161_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_161_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_161_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_161_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_161_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_161_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_161_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_162_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_162_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_162_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_162_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_162_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_162_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_162_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_162_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_162_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_162_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_162_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_162_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_163_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_163_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_163_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_163_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_163_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_163_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_163_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_163_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_163_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_163_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_163_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_163_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_164_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_164_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_164_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_164_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_164_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_164_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_164_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_164_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_164_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_164_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_164_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_164_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_165_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_165_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_165_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_165_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_165_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_165_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_165_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_165_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_165_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_165_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_165_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_165_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_166_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_166_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_166_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_166_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_166_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_166_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_166_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_166_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_166_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_166_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_166_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_166_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_167_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_167_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_167_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_167_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_167_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_167_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_167_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_167_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_167_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_167_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_167_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_167_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_168_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_168_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_168_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_168_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_168_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_168_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_168_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_168_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_168_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_168_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_168_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_168_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_169_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_169_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_169_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_169_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_169_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_169_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_169_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_169_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_169_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_169_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_169_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_169_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_170_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_170_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_170_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_170_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_170_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_170_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_170_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_170_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_170_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_170_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_170_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_170_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_171_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_171_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_171_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_171_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_171_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_171_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_171_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_171_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_171_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_171_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_171_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_171_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_172_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_172_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_172_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_172_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_172_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_172_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_172_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_172_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_172_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_172_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_172_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_172_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_173_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_173_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_173_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_173_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_173_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_173_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_173_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_173_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_173_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_173_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_173_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_173_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_174_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_174_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_174_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_174_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_174_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_174_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_174_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_174_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_174_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_174_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_174_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_174_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_175_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_175_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_175_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_175_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_175_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_175_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_175_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_175_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_175_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_175_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_175_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_175_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_176_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_176_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_176_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_176_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_176_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_176_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_176_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_176_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_176_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_176_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_176_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_176_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_177_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_177_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_177_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_177_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_177_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_177_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_177_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_177_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_177_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_177_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_177_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_177_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_178_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_178_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_178_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_178_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_178_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_178_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_178_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_178_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_178_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_178_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_178_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_178_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_179_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_179_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_179_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_179_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_179_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_179_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_179_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_179_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_179_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_179_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_179_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_179_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_180_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_180_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_180_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_180_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_180_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_180_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_180_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_180_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_180_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_180_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_180_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_180_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_181_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_181_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_181_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_181_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_181_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_181_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_181_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_181_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_181_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_181_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_181_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_181_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_182_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_182_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_182_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_182_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_182_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_182_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_182_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_182_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_182_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_182_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_182_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_182_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_183_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_183_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_183_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_183_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_183_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_183_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_183_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_183_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_183_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_183_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_183_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_183_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_184_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_184_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_184_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_184_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_184_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_184_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_184_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_184_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_184_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_184_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_184_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_184_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_185_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_185_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_185_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_185_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_185_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_185_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_185_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_185_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_185_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_185_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_185_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_185_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_186_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_186_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_186_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_186_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_186_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_186_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_186_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_186_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_186_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_186_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_186_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_186_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_187_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_187_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_187_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_187_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_187_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_187_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_187_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_187_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_187_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_187_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_187_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_187_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_188_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_188_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_188_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_188_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_188_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_188_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_188_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_188_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_188_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_188_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_188_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_188_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_189_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_189_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_189_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_189_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_189_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_189_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_189_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_189_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_189_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_189_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_189_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_189_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_190_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_190_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_190_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_190_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_190_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_190_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_190_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_190_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_190_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_190_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_190_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_190_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_191_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_191_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_191_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_191_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_191_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_191_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_191_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_191_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_191_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_191_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_191_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_191_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_192_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_192_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_192_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_192_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_192_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_192_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_192_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_192_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_192_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_192_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_192_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_192_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_193_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_193_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_193_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_193_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_193_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_193_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_193_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_193_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_193_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_193_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_193_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_193_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_194_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_194_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_194_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_194_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_194_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_194_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_194_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_194_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_194_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_194_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_194_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_194_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_195_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_195_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_195_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_195_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_195_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_195_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_195_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_195_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_195_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_195_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_195_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_195_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_196_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_196_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_196_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_196_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_196_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_196_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_196_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_196_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_196_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_196_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_196_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_196_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_197_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_197_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_197_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_197_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_197_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_197_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_197_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_197_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_197_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_197_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_197_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_197_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_198_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_198_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_198_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_198_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_198_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_198_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_198_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_198_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_198_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_198_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_198_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_198_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_199_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_199_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_199_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_199_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_199_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_199_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_199_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_199_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_199_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_199_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_199_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_199_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_200_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_200_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_200_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_200_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_200_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_200_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_200_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_200_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_200_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_200_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_200_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_200_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_201_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_201_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_201_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_201_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_201_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_201_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_201_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_201_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_201_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_201_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_201_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_201_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_202_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_202_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_202_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_202_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_202_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_202_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_202_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_202_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_202_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_202_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_202_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_202_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_203_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_203_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_203_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_203_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_203_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_203_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_203_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_203_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_203_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_203_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_203_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_203_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_204_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_204_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_204_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_204_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_204_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_204_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_204_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_204_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_204_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_204_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_204_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_204_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_205_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_205_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_205_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_205_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_205_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_205_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_205_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_205_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_205_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_205_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_205_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_205_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_206_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_206_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_206_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_206_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_206_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_206_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_206_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_206_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_206_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_206_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_206_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_206_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_207_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_207_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_207_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_207_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_207_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_207_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_207_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_207_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_207_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_207_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_207_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_207_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_208_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_208_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_208_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_208_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_208_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_208_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_208_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_208_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_208_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_208_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_208_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_208_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_209_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_209_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_209_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_209_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_209_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_209_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_209_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_209_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_209_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_209_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_209_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_209_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_210_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_210_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_210_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_210_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_210_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_210_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_210_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_210_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_210_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_210_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_210_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_210_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_211_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_211_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_211_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_211_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_211_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_211_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_211_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_211_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_211_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_211_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_211_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_211_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_212_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_212_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_212_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_212_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_212_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_212_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_212_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_212_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_212_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_212_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_212_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_212_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_213_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_213_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_213_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_213_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_213_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_213_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_213_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_213_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_213_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_213_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_213_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_213_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_214_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_214_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_214_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_214_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_214_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_214_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_214_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_214_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_214_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_214_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_214_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_214_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_215_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_215_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_215_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_215_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_215_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_215_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_215_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_215_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_215_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_215_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_215_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_215_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_216_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_216_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_216_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_216_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_216_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_216_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_216_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_216_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_216_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_216_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_216_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_216_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_217_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_217_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_217_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_217_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_217_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_217_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_217_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_217_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_217_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_217_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_217_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_217_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_218_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_218_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_218_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_218_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_218_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_218_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_218_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_218_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_218_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_218_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_218_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_218_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_219_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_219_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_219_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_219_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_219_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_219_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_219_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_219_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_219_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_219_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_219_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_219_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_220_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_220_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_220_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_220_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_220_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_220_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_220_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_220_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_220_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_220_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_220_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_220_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_221_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_221_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_221_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_221_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_221_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_221_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_221_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_221_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_221_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_221_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_221_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_221_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_222_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_222_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_222_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_222_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_222_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_222_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_222_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_222_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_222_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_222_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_222_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_222_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_223_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_223_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_223_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_223_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_223_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_223_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_223_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_223_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_223_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_223_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_223_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_223_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_224_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_224_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_224_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_224_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_224_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_224_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_224_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_224_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_224_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_224_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_224_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_224_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_225_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_225_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_225_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_225_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_225_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_225_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_225_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_225_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_225_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_225_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_225_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_225_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_226_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_226_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_226_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_226_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_226_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_226_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_226_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_226_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_226_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_226_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_226_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_226_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_227_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_227_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_227_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_227_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_227_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_227_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_227_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_227_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_227_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_227_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_227_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_227_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_228_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_228_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_228_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_228_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_228_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_228_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_228_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_228_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_228_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_228_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_228_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_228_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_229_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_229_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_229_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_229_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_229_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_229_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_229_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_229_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_229_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_229_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_229_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_229_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_230_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_230_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_230_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_230_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_230_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_230_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_230_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_230_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_230_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_230_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_230_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_230_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_231_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_231_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_231_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_231_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_231_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_231_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_231_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_231_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_231_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_231_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_231_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_231_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_232_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_232_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_232_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_232_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_232_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_232_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_232_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_232_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_232_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_232_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_232_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_232_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_233_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_233_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_233_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_233_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_233_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_233_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_233_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_233_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_233_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_233_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_233_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_233_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_234_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_234_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_234_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_234_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_234_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_234_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_234_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_234_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_234_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_234_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_234_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_234_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_235_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_235_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_235_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_235_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_235_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_235_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_235_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_235_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_235_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_235_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_235_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_235_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_236_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_236_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_236_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_236_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_236_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_236_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_236_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_236_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_236_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_236_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_236_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_236_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_237_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_237_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_237_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_237_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_237_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_237_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_237_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_237_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_237_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_237_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_237_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_237_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_238_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_238_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_238_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_238_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_238_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_238_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_238_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_238_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_238_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_238_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_238_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_238_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_239_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_239_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_239_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_239_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_239_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_239_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_239_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_239_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_239_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_239_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_239_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_239_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_240_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_240_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_240_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_240_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_240_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_240_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_240_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_240_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_240_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_240_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_240_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_240_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_241_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_241_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_241_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_241_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_241_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_241_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_241_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_241_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_241_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_241_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_241_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_241_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_242_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_242_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_242_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_242_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_242_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_242_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_242_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_242_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_242_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_242_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_242_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_242_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_243_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_243_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_243_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_243_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_243_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_243_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_243_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_243_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_243_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_243_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_243_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_243_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_244_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_244_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_244_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_244_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_244_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_244_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_244_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_244_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_244_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_244_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_244_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_244_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_245_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_245_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_245_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_245_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_245_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_245_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_245_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_245_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_245_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_245_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_245_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_245_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_246_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_246_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_246_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_246_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_246_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_246_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_246_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_246_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_246_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_246_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_246_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_246_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_247_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_247_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_247_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_247_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_247_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_247_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_247_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_247_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_247_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_247_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_247_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_247_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_248_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_248_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_248_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_248_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_248_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_248_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_248_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_248_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_248_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_248_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_248_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_248_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_249_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_249_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_249_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_249_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_249_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_249_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_249_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_249_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_249_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_249_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_249_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_249_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_250_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_250_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_250_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_250_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_250_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_250_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_250_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_250_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_250_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_250_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_250_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_250_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_251_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_251_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_251_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_251_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_251_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_251_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_251_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_251_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_251_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_251_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_251_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_251_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_252_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_252_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_252_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_252_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_252_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_252_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_252_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_252_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_252_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_252_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_252_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_252_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_253_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_253_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_253_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_253_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_253_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_253_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_253_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_253_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_253_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_253_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_253_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_253_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_254_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_254_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_254_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_254_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_254_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_254_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_254_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_254_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_254_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_254_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_254_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_254_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_255_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_255_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_255_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_255_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_255_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_255_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_255_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_255_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_255_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_255_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_255_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_255_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_256_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_256_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_256_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_256_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_256_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_256_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_256_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_256_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_256_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_256_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_256_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_256_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_257_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_257_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_257_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_257_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_257_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_257_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_257_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_257_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_257_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_257_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_257_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_257_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_258_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_258_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_258_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_258_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_258_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_258_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_258_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_258_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_258_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_258_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_258_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_258_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_259_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_259_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_259_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_259_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_259_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_259_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_259_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_259_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_259_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_259_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_259_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_259_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_260_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_260_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_260_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_260_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_260_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_260_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_260_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_260_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_260_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_260_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_260_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_260_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_261_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_261_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_261_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_261_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_261_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_261_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_261_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_261_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_261_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_261_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_261_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_261_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_262_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_262_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_262_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_262_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_262_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_262_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_262_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_262_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_262_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_262_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_262_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_262_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_263_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_263_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_263_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_263_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_263_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_263_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_263_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_263_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_263_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_263_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_263_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_263_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_264_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_264_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_264_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_264_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_264_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_264_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_264_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_264_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_264_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_264_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_264_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_264_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_265_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_265_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_265_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_265_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_265_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_265_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_265_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_265_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_265_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_265_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_265_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_265_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_266_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_266_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_266_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_266_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_266_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_266_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_266_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_266_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_266_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_266_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_266_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_266_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_267_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_267_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_267_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_267_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_267_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_267_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_267_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_267_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_267_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_267_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_267_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_267_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_268_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_268_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_268_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_268_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_268_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_268_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_268_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_268_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_268_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_268_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_268_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_268_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_269_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_269_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_269_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_269_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_269_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_269_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_269_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_269_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_269_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_269_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_269_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_269_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_270_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_270_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_270_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_270_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_270_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_270_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_270_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_270_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_270_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_270_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_270_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_270_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_271_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_271_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_271_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_271_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_271_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_271_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_271_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_271_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_271_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_271_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_271_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_271_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_272_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_272_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_272_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_272_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_272_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_272_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_272_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_272_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_272_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_272_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_272_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_272_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_273_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_273_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_273_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_273_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_273_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_273_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_273_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_273_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_273_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_273_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_273_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_273_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_274_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_274_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_274_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_274_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_274_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_274_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_274_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_274_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_274_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_274_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_274_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_274_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_275_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_275_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_275_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_275_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_275_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_275_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_275_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_275_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_275_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_275_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_275_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_275_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_276_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_276_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_276_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_276_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_276_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_276_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_276_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_276_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_276_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_276_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_276_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_276_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_277_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_277_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_277_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_277_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_277_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_277_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_277_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_277_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_277_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_277_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_277_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_277_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_278_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_278_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_278_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_278_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_278_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_278_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_278_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_278_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_278_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_278_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_278_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_278_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_279_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_279_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_279_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_279_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_279_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_279_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_279_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_279_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_279_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_279_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_279_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_279_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_280_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_280_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_280_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_280_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_280_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_280_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_280_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_280_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_280_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_280_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_280_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_280_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_281_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_281_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_281_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_281_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_281_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_281_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_281_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_281_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_281_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_281_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_281_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_281_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_282_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_282_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_282_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_282_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_282_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_282_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_282_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_282_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_282_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_282_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_282_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_282_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_283_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_283_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_283_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_283_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_283_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_283_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_283_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_283_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_283_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_283_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_283_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_283_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_284_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_284_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_284_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_284_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_284_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_284_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_284_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_284_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_284_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_284_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_284_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_284_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_285_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_285_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_285_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_285_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_285_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_285_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_285_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_285_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_285_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_285_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_285_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_285_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_286_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_286_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_286_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_286_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_286_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_286_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_286_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_286_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_286_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_286_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_286_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_286_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_287_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_287_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_287_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_287_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_287_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_287_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_287_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_287_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_287_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_287_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_287_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_287_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_288_rueda_0
-.incbin "assets/textures/karts/mario/palettes/kart_mario_288_rueda_0.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_288_wheel_0.bin"
 
 .balign 4, 0x00
 glabel kart_mario_288_rueda_1
-.incbin "assets/textures/karts/mario/palettes/kart_mario_288_rueda_1.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_288_wheel_1.bin"
 
 .balign 4, 0x00
 glabel kart_mario_288_rueda_2
-.incbin "assets/textures/karts/mario/palettes/kart_mario_288_rueda_2.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_288_wheel_2.bin"
 
 .balign 4, 0x00
 glabel kart_mario_288_rueda_3
-.incbin "assets/textures/karts/mario/palettes/kart_mario_288_rueda_3.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_288_wheel_3.bin"
 
 .balign 4, 0x00
 glabel kart_mario_paleta
-.incbin "assets/textures/karts/mario/palettes/kart_mario_paleta.bin"
+.incbin "assets/textures/karts/mario/palettes/kart_mario_palette.bin"

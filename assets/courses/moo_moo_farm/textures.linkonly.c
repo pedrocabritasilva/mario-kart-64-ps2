@@ -108,6 +108,6 @@ u8 textura_mmf_66EBF0[] = {
 	#include "assets/textures/general/66EBF0.rgba16.inc.c"
 };
 
-u8 textura_mmf_rueda_vapor_motor_real[] = {
+u8 textura_mmf_wheel_vapor_motor_real[] = {
 	#include "assets/textures/general/rueda_vapor_motor_real.rgba16.inc.c"
 };

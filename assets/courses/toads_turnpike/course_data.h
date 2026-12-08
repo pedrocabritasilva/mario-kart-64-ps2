@@ -95,7 +95,7 @@ extern u8 d_circuito_toads_turnpike_parabrisas1_desconocido[];
 extern u8 d_circuito_toads_turnpike_parabrisas2_desconocido[];
 extern u8 d_circuito_toads_turnpike_caja1_camion[];
 extern u8 d_circuito_toads_turnpike_faros_camion1[];
-extern u8 d_circuito_toads_turnpike_rueda_camion1[];
+extern u8 d_circuito_toads_turnpike_wheel_camion1[];
 extern u8 d_circuito_toads_turnpike_cabina_camion1[];
 extern u8 d_circuito_toads_turnpike_lado_cabina_camion1[];
 extern u8 d_circuito_toads_turnpike_lod0_atras_omnibus[];

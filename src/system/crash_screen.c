@@ -27,7 +27,7 @@ extern s32 osRecvMesg(OSMesgQueue*, OSMesg*, s32);
 s32 contador = 0;
 
 u8 fuente_pantalla_error[][8] = {
-#include "assets/textures/fuente_pantalla_fallo.ia1.inc.c"
+#include "assets/textures/crash_screen_font.ia1.inc.c"
 };
 
 u16 error_pantalla_boton_secuencia[] = { L_TRIG, U_JPAD, L_JPAD,   D_JPAD,   R_JPAD,
