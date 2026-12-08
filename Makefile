@@ -293,6 +293,14 @@ $(OBJDIR)/src/audio/%.o: src/audio/%.c $(FLAGS_STAMP)
 	@mkdir -p $(dir $@)
 	$(V)$(CC) $(CFLAGS) -O3 -c $< -o $@
 
+$(OBJDIR)/src/graphics/%.o: src/graphics/%.c $(FLAGS_STAMP)
+	@mkdir -p $(dir $@)
+	$(V)$(CC) $(CFLAGS) -O3 -c $< -o $@
+
+$(OBJDIR)/src/audio/%.o: src/audio/%.c $(FLAGS_STAMP)
+	@mkdir -p $(dir $@)
+	$(V)$(CC) $(CFLAGS) -O3 -c $< -o $@
+
 $(OBJDIR)/%.o: %.c $(FLAGS_STAMP) $(SWAP_STAMP)
 	@mkdir -p $(dir $@)
 	@echo "  CC      $<"
