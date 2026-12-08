@@ -39,7 +39,7 @@ static void cargar_nota(u32 palabra_tmem, u32 palabras, const u8 *orig_)
     siguiente_anillo_carga++;
 }
 
-static const u8 *cargar_orig_en(u32 palabra_tmem)
+static const u8 *load_source_at(u32 palabra_tmem)
 {
     u32 i;
 

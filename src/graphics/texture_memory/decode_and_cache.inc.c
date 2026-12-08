@@ -100,23 +100,23 @@ typedef struct {
     const u8 *src; /* RAM de la que se cargo (reutilizacion del hueco) */
     u8 nativo;     /* hueco alineado a pagina con TEX0 propio y REPEAT del GS */
     u8 tw, th;     /* log2 del tamano (TEX0 propio) */
-} EntradaCache;
+} CacheEntry;
 
-static EntradaCache s_cache[TAMANIO_CACHE];
+static CacheEntry s_cache[TAMANIO_CACHE];
 static u32 decodificacion[MAX_DECODIFICACION] __attribute__((aligned(16)));
 
 /* Memo de las ultimas preparaciones */
-#define TAMANIO_MEMO 256
+#define TAMANIO_MEMO 512
 
 typedef struct {
     u32 version;
     u32 k0, seed;
-    EntradaCache *e;
+    CacheEntry *e;
     const u8 *orig;
-    u32 ek0, ek1;
-} MemoPrep;
+    u32 ek0, ek1, orig_sig;
+} PrepMemo;
 
-static MemoPrep memo[TAMANIO_MEMO];
+static PrepMemo memo[TAMANIO_MEMO];
 static u32 siguiente_memo;
 
 /* Atlas de texturas */
@@ -253,7 +253,7 @@ static void desalojar_zona_atlas(u32 x0, u32 x1, u32 y0, u32 y1)
     int i;
 
     for (i = 0; i < TAMANIO_CACHE; i++) {
-        EntradaCache *e = &s_cache[i];
+        CacheEntry *e = &s_cache[i];
 
         if (e->valido && e->y < y1 && y0 < (u32) e->y + e->ranura_h && e->x < x1 && x0 < (u32) e->x + e->ranura_w) {
             e->valido = 0;
@@ -279,7 +279,7 @@ static void desalojar_zona_atlas(u32 x0, u32 x1, u32 y0, u32 y1)
 #define CONSERVAR_REUTILIZAR 3
 #define EDAD_FRANJA_LIBRE 120 /* pasadas sin uso: de 1 a 4 s segun haya frame intermedio */
 
-static EntradaCache *reutilizar_candidato(const u8 *orig_, u32 w, u32 h, int envolver_s, int envolver_t, int nativo)
+static CacheEntry *reutilizar_candidato(const u8 *orig_, u32 w, u32 h, int envolver_s, int envolver_t, int nativo)
 {
     int i;
 
@@ -288,11 +288,11 @@ static EntradaCache *reutilizar_candidato(const u8 *orig_, u32 w, u32 h, int env
     }
     /* Se guardan hasta CONSERVAR_REUTILIZAR versiones de cada buffer */
     {
-        EntradaCache *oldest = NULL;
+        CacheEntry *oldest = NULL;
         int n = 0;
 
         for (i = 0; i < TAMANIO_CACHE; i++) {
-            EntradaCache *e = &s_cache[i];
+            CacheEntry *e = &s_cache[i];
 
             if (e->valido && e->src == orig_ && e->ranura_w == w && e->h == h && e->envoltura_s == envolver_s &&
                 e->envoltura_t == envolver_t && e->nativo == nativo) {
@@ -560,7 +560,7 @@ static void eje(u32 lo, u32 hi, u32 mascara, u32 cm, u32 *size, u32 *decodificar
     *size = tamanio_tile;
 }
 
-static void rellenar_salida(EntradaCache *e, InfoTextura *salida)
+static void fill_output(CacheEntry *e, InfoTextura *salida)
 {
     e->pasada_usado = serie_pasada;
     marcar_uso_atlas(e->x, e->ranura_w, e->y, e->ranura_h);
@@ -591,7 +591,7 @@ static void rellenar_salida(EntradaCache *e, InfoTextura *salida)
     salida->envoltura_t = e->envoltura_t;
 }
 
-static void decodificar_textura(const TileRdp *tile, int tlut_modo, int banderas, u32 decrementar_w, u32 decrementar_h, u32 arriba_w, int mir_s,
+static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32 decrementar_w, u32 decrementar_h, u32 arriba_w, int mir_s,
                            int mir_t)
 {
     u32 blanco = (banderas & BLANCO_RGB_TMEM) ? 0x00FFFFFFu : 0;
@@ -659,7 +659,7 @@ static void decodificar_textura(const TileRdp *tile, int tlut_modo, int banderas
     }
 }
 
-static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida);
+static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida);
 
 #define MAX_REC_PREP  1024
 #define HASH_PREP     2048
@@ -755,7 +755,7 @@ int preparar_textura(int indice_tile, int tlut_modo, int banderas, InfoTextura *
         FIN_PROF(PREPARAR_PROF);
         return rec->ok;
     }
-    r = preparar_impl_tmem(indice_tile, tlut_modo, banderas, salida);
+    r = prepare_tmem_impl(indice_tile, tlut_modo, banderas, salida);
     if (modo_pasada == REGISTRO_PASADA_TMEM) {
         RecPrep *rec = buscar_prep(preparar_clave(contador_carga, tile, tlut_modo, banderas), contador_carga, tile, tlut_modo, banderas, 1);
 
@@ -775,7 +775,7 @@ int preparar_textura(int indice_tile, int tlut_modo, int banderas, InfoTextura *
 }
 
 /* Parte de la clave que depende del contenido de la TMEM */
-static u32 clave_contenido(const TileRdp *tile, int tlut_modo, u32 h, u32 decrementar_w, u32 decrementar_h, int mir_s, int mir_t,
+static u32 content_key(const TileRdp *tile, int tlut_modo, u32 h, u32 decrementar_w, u32 decrementar_h, int mir_s, int mir_t,
                        int *de_pendiente, int con_paleta)
 {
     u32 bytes_linea = tile->line * 8;
@@ -902,7 +902,7 @@ static int ranura_ci(RanuraCi *t, int n, u32 clave, u32 clave2, int *es_nuevo)
     return mejor;
 }
 
-static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decrementar_w, u32 decrementar_h, int limitar_s, int limitar_t,
+static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decrementar_w, u32 decrementar_h, int limitar_s, int limitar_t,
                       InfoTextura *salida)
 {
     u32 blanco = (banderas & BLANCO_RGB_TMEM) ? 0x00FFFFFFu : 0;
@@ -915,7 +915,7 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
         return 0; /* REPEAT nativo: potencias de 2 */
     }
     clave_idx_2 = decrementar_w | (decrementar_h << 8) | ((u32) tile->line << 16);
-    clave_idx = clave_contenido(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
+    clave_idx = content_key(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
     clave_pal_2 = (u32) tlut_modo | ((u32) tile->fmt << 4) | ((u32) tile->siz << 7) | ((u32) tile->palette << 9) | (blanco ? 0x2000u : 0);
     clave_pal = (tile->fmt == G_IM_FMT_CI) ? clave_paleta(tile, 0x434C5554u ^ clave_pal_2) : (0x49413400u ^ clave_pal_2);
 
@@ -923,7 +923,7 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
     if (ii >= 0 && nuevo_i && de_pendiente) {
         /* Como en la ruta normal */
         aplicar_cargas_pendientes();
-        clave_idx = clave_contenido(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
+        clave_idx = content_key(tile, 0, clave_idx_2 ^ 0x43490000u, decrementar_w, decrementar_h, 0, 0, &de_pendiente, 0);
         ii = ranura_ci(ci_idx, RANURAS_IDX_CI, clave_idx, clave_idx_2, &nuevo_i);
     }
     if (ii < 0) {
@@ -1079,13 +1079,13 @@ static int preparar_logo_256x128(InfoTextura *salida) {
     return 1;
 }
 
-static int buscar_en_cache(u32 k0, u32 k1, EntradaCache **encontrado)
+static int find_in_cache(u32 k0, u32 k1, CacheEntry **encontrado)
 {
     u32 ranura = (k0 * 31 + k1) & (TAMANIO_CACHE - 1);
     u32 x;
 
     for (x = 0; x < 8; x++) {
-        EntradaCache *e = &s_cache[(ranura + x) & (TAMANIO_CACHE - 1)];
+        CacheEntry *e = &s_cache[(ranura + x) & (TAMANIO_CACHE - 1)];
 
         if (e->valido && e->key[0] == k0 && e->key[1] == k1) {
             estadisticas_tmem.golpes++;

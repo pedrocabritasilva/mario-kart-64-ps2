@@ -1,18 +1,18 @@
 // Preparar textura
 
-static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida)
+static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, InfoTextura *salida)
 {
     const TileRdp *tile = &tiles_rdp[indice_tile];
     u32 tamanio_s, tamanio_t, decrementar_w, decrementar_h;
     int mir_s, mir_t, limitar_s, limitar_t;
     u32 k0, k1, semilla, x, ranura;
-    EntradaCache *e;
-    MemoPrep *m;
+    CacheEntry *e;
+    PrepMemo *m;
     int nativo;
     int de_pendiente;
 
     /* Pantallas gigantes */
-    if (buscar_pantalla_gigante(cargar_orig_en(tile->tmem & (TAMANIO_TMEM / 8 - 1)), salida)) {
+    if (buscar_pantalla_gigante(load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1)), salida)) {
         return 1;
     }
 
@@ -40,18 +40,29 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
     }
     banderas &= ~TMEM_PARA_RECT;
 
-    { const u8 *cur_orig = cargar_orig_en(tile->tmem & (TAMANIO_TMEM / 8 - 1)); int orig_perm = (cur_orig != NULL && bloque_estatico((uintptr_t) cur_orig, 8) >= 1); for (x = 0; x < TAMANIO_MEMO; x++) { m = &memo[x]; if ((m->version == tmem_version || (orig_perm && m->orig == cur_orig)) && m->k0 == k0 && m->seed == semilla && m->e != NULL && m->e->valido && m->e->key[0] == m->ek0 && m->e->key[1] == m->ek1) { estadisticas_tmem.golpes++; estadisticas_tmem.golpes_memo++; rellenar_salida(m->e, salida); return 1; } } }
+    {
+        const u8 *cur_orig = load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1));
+        u32 cur_sig = (cur_orig != NULL && (((uintptr_t)cur_orig & 3u) == 0)) ? (((const u32 *)cur_orig)[0] ^ ((const u32 *)cur_orig)[1]) : 0u;
+        u32 mb = ((k0 ^ semilla ^ ((u32)(uintptr_t)cur_orig >> 3)) & 255u) * 2u;
+        for (x = 0; x < 2; x++) {
+            m = &memo[mb + x];
+            if ((m->version == tmem_version || (cur_orig != NULL && cur_sig != 0u && m->orig == cur_orig && m->orig_sig == cur_sig)) &&
+                m->k0 == k0 && m->seed == semilla && m->e != NULL && m->e->valido && m->e->key[0] == m->ek0 && m->e->key[1] == m->ek1) {
+                estadisticas_tmem.golpes++; estadisticas_tmem.golpes_memo++; fill_output(m->e, salida); return 1;
+            }
+        }
+    }
 
     if (ci_tbp != 0 && tile->siz == G_IM_SIZ_8b && (tile->fmt == G_IM_FMT_CI || tlut_modo != 0) && !mir_s && !mir_t &&
         decrementar_w <= 64 && decrementar_h <= 64 && (decrementar_w & 7) == 0 && decrementar_h > 0 && tile->line * 8 >= decrementar_w &&
-        preparar_ci(tile, tlut_modo, banderas, decrementar_w, decrementar_h, limitar_s, limitar_t, salida)) {
+        prepare_ci(tile, tlut_modo, banderas, decrementar_w, decrementar_h, limitar_s, limitar_t, salida)) {
         return 1;
     }
 #ifdef SMK64_PROF
     estadisticas_tmem.claves_calculadas++;
 #endif
-    k1 = clave_contenido(tile, tlut_modo, k0 ^ semilla, decrementar_w, decrementar_h, mir_s, mir_t, &de_pendiente, 1);
-    if (buscar_en_cache(k0, k1, &e)) {
+    k1 = content_key(tile, tlut_modo, k0 ^ semilla, decrementar_w, decrementar_h, mir_s, mir_t, &de_pendiente, 1);
+    if (find_in_cache(k0, k1, &e)) {
         goto encontrado;
     }
     if (de_pendiente) {
@@ -59,8 +70,8 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
         u32 antes = k1;
 
         aplicar_cargas_pendientes();
-        k1 = clave_contenido(tile, tlut_modo, k0 ^ semilla, decrementar_w, decrementar_h, mir_s, mir_t, &de_pendiente, 1);
-        if (k1 != antes && buscar_en_cache(k0, k1, &e)) {
+        k1 = content_key(tile, tlut_modo, k0 ^ semilla, decrementar_w, decrementar_h, mir_s, mir_t, &de_pendiente, 1);
+        if (k1 != antes && find_in_cache(k0, k1, &e)) {
             goto encontrado;
         }
     }
@@ -73,14 +84,14 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
         u32 arriba_w = (decrementar_w + 3) & ~3u;
         EMPEZAR_PROF(DECODIFICACION_PROF);
 
-        decodificar_textura(tile, tlut_modo, banderas, decrementar_w, decrementar_h, arriba_w, mir_s, mir_t);
+        decode_texture(tile, tlut_modo, banderas, decrementar_w, decrementar_h, arriba_w, mir_s, mir_t);
 
         {
             u16 ax, ay, ah;
             int envolver_s = !limitar_s, envolver_t = !limitar_t;
 
-            const u8 *orig_ = cargar_orig_en(tile->tmem & (TAMANIO_TMEM / 8 - 1));
-            EntradaCache *viejo = reutilizar_candidato(orig_, arriba_w, decrementar_h, envolver_s, envolver_t, nativo);
+            const u8 *orig_ = load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1));
+            CacheEntry *viejo = reutilizar_candidato(orig_, arriba_w, decrementar_h, envolver_s, envolver_t, nativo);
 
             if (viejo != NULL) {
                 ax = viejo->x;
@@ -172,14 +183,19 @@ static int preparar_impl_tmem(int indice_tile, int tlut_modo, int banderas, Info
     }
 
 encontrado:
-    m = &memo[siguiente_memo++ % TAMANIO_MEMO];
-    m->version = tmem_version;
-    m->k0 = k0;
-    m->seed = semilla;
-    m->e = e;
-    m->orig = cargar_orig_en(tile->tmem & (TAMANIO_TMEM / 8 - 1));
-    m->ek0 = e->key[0];
-    m->ek1 = e->key[1];
-    rellenar_salida(e, salida);
+    {
+        const u8 *ins_orig = load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1));
+        u32 mb = ((k0 ^ semilla ^ ((u32)(uintptr_t)ins_orig >> 3)) & 255u) * 2u;
+        m = &memo[mb + (siguiente_memo++ & 1u)];
+        m->version = tmem_version;
+        m->k0 = k0;
+        m->seed = semilla;
+        m->e = e;
+        m->orig = ins_orig;
+        m->orig_sig = (ins_orig != NULL && (((uintptr_t)ins_orig & 3u) == 0)) ? (((const u32 *)ins_orig)[0] ^ ((const u32 *)ins_orig)[1]) : 0u;
+        m->ek0 = e->key[0];
+        m->ek1 = e->key[1];
+    }
+    fill_output(e, salida);
     return 1;
 }
