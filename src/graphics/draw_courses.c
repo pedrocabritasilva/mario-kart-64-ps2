@@ -17,5 +17,5 @@
 #include "assets/courses/all_course_data.h"
 #include "assets/courses/all_packed_displaylists.h"
 #include "assets/courses/all_course_offsets.h"
-#include "draw_courses/pistas_mario_a_moo_moo.inc.c"
-#include "draw_courses/pistas_toads_a_big_donut.inc.c"
+#include "draw_courses/courses_mario_to_moo_moo.inc.c"
+#include "draw_courses/courses_toads_to_big_donut.inc.c"

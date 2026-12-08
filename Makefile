@@ -92,14 +92,14 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-pointer-sign \
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
-OPT      ?= -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only
+OPT      ?= -O2 -fno-math-errno -ffinite-math-only
 CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
 ASFLAGS  := -G0 -msingle-float -march=r5900 -I include/game -I . -I $(BUILD) --defsym VERSION_US=1
 
 LDFLAGS  := -T config/ps2.ld -L$(BUILD) -L$(PS2SDK)/ee/lib -L$(PS2DEV)/gsKit/lib \
             -Wl,-zmax-page-size=128 -Wl,--gc-sections -Wl,-Map,$(OBJDIR)/smk64.map
-# Doble precision por software: caminos rapidos primero
+# Software double precision: fast paths first
 SOFTDOUBLE_RAPIDO := __adddf3 __subdf3 __muldf3 __extendsfdf2 __truncdfsf2 __floatsidf __fixdfsi \
                      __ltdf2 __gtdf2 __ledf2 __gedf2 __eqdf2 __nedf2
 LDFLAGS += $(foreach f,$(SOFTDOUBLE_RAPIDO),-Wl,--wrap=$(f))
@@ -199,11 +199,11 @@ ROM_OBJS := $(addprefix $(BUILD)/,$(ROM_ASM:.s=.o) $(ROM_C:.c=.o)) \
                                   $(BUILD)/assets/courses/$(p)/geografia.mio0.o)
 
 SWAP_STAMP := $(BUILD)/be/.stamp
-# Cambiar las opciones recompila el src
+# Changing options recompiles src
 FLAGS_STAMP := $(OBJDIR)/.cflags_$(shell echo '$(CFLAGS)' | md5sum | cut -c1-12)
 ELF        := $(OBJDIR)/mk64.elf
 
-# --- Objetivos --------------------------------------------------------------------
+# --- Targets ----------------------------------------------------------------------
 
 .PHONY: all elf iso clean tools test
 .NOTINTERMEDIATE:
@@ -243,7 +243,7 @@ test: $(CAMINOS)
 	    -o $(PRUEBAS)/prueba_caminos_vehiculos tools/tests/prueba_caminos_vehiculos.c -lm
 	$(V)$(PRUEBAS)/prueba_caminos_vehiculos
 
-# --- Herramientas del PC ------------------------------------------------------------
+# --- PC Tools -----------------------------------------------------------------------
 
 HOST_CFLAGS := -Iinclude -Wall -Wextra -Wno-unused-parameter -pedantic -std=c99 -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -s
 
@@ -285,6 +285,14 @@ $(FLAGS_STAMP):
 	@touch $@
 
 ifneq ($(OBJDIR),$(BUILD))
+$(OBJDIR)/src/graphics/%.o: src/graphics/%.c $(FLAGS_STAMP)
+	@mkdir -p $(dir $@)
+	$(V)$(CC) $(CFLAGS) -O3 -c $< -o $@
+
+$(OBJDIR)/src/audio/%.o: src/audio/%.c $(FLAGS_STAMP)
+	@mkdir -p $(dir $@)
+	$(V)$(CC) $(CFLAGS) -O3 -c $< -o $@
+
 $(OBJDIR)/%.o: %.c $(FLAGS_STAMP) $(SWAP_STAMP)
 	@mkdir -p $(dir $@)
 	@echo "  CC      $<"
