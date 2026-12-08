@@ -139,9 +139,9 @@ static u32 ilog2_ceil(u32 v)
 static u32 atlas_tbp;   /* bloque de 256 bytes donde empieza */
 /* Texturas con paleta nativas del GS */
 #define RENGLONES_POOL_CI   64
-#define RANURAS_IDX_CI   96  /* PSMT8 de hasta 64x32: 8 bloques cada una */
+#define RANURAS_IDX_CI   48  /* PSMT8 de hasta 64x64: 16 bloques cada una */
 #define RANURAS_CLUT_CI  64  /* CLUT CT32 de 256 colores: 4 bloques */
-#define CI_CLUT_BASE   (RANURAS_IDX_CI * 8)
+#define CI_CLUT_BASE   (RANURAS_IDX_CI * 16)
 static u32 ci_tbp;      /* 0: sin reserva */
 static u32 bg320_tbp;   /* 0: sin reserva (160 KB: 320x240 CT16S o PSMT8+CLUT) */
 static u32 bg320_hash;  /* firma del fondo 320x240 actual */
@@ -872,7 +872,7 @@ static void tmem_invalidar_vram(void)
     }
 }
 static u32 reloj_ci;
-static u8 ci_buf[64 * 32] __attribute__((aligned(16)));
+static u8 ci_buf[64 * 64] __attribute__((aligned(16)));
 static u32 ci_clut_buf[256] __attribute__((aligned(16)));
 u32 subidas_ci, golpes_ci;
 
@@ -970,7 +970,7 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
                 }
             }
         }
-        gs_upload_image(ci_tbp + ii * 8, 2, GS_PSM_T8, 0, 0, ci_buf, decrementar_w, decrementar_h, decrementar_w * decrementar_h);
+        gs_upload_image(ci_tbp + ii * 16, 2, GS_PSM_T8, 0, 0, ci_buf, decrementar_w, decrementar_h, decrementar_w * decrementar_h);
         ci_idx[ii].key = clave_idx;
         ci_idx[ii].clave2 = clave_idx_2;
         ci_idx[ii].valido = 1;
@@ -1015,7 +1015,7 @@ static int preparar_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 dec
     ci_idx[ii].pasada_usado = ci_clut[ci].pasada_usado = serie_pasada;
     ci_idx[ii].ultimo_uso = ci_clut[ci].ultimo_uso = reloj_ci;
 
-    salida->tex0 = GS_SETREG_TEX0(ci_tbp + ii * 8, 2, GS_PSM_T8, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4,
+    salida->tex0 = GS_SETREG_TEX0(ci_tbp + ii * 16, 2, GS_PSM_T8, tw, th, 1, 0, ci_tbp + CI_CLUT_BASE + ci * 4,
                                GS_PSM_CT32, 0, 0, 1);
     salida->clamp = GS_SETREG_CLAMP(envolver_s ? 0 : 2, envolver_t ? 0 : 2, 0, envolver_s ? 0 : decrementar_w - 1, 0, envolver_t ? 0 : decrementar_h - 1);
     salida->width = decrementar_w;
