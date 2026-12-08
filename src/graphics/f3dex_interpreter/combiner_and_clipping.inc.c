@@ -325,6 +325,31 @@ static void rebase_uv(GsVertex *salida, const float *sn, const float *tn, int n)
     }
 }
 
+static void draw_triangle(int i0, int i1, int i2);
+static void draw_triangle_pair(int a0, int a1, int a2, int b0, int b1, int b2)
+{
+    VerticeRsp *va0 = &St.v[a0], *va1 = &St.v[a1], *va2 = &St.v[a2];
+    VerticeRsp *vb0 = &St.v[b0], *vb1 = &St.v[b1], *vb2 = &St.v[b2];
+    if ((va0->clip | va1->clip | va2->clip | vb0->clip | vb1->clip | vb2->clip) == 0 && !(St.geom & G_CULL_BOTH)) {
+        if (St.sucio_estado) { build_state(St.tex_tile, 0); }
+        if (va0->gen_proy != gen_proy || va0->gen_cc != gen_cc) project_vertex(va0);
+        if (va1->gen_proy != gen_proy || va1->gen_cc != gen_cc) project_vertex(va1);
+        if (va2->gen_proy != gen_proy || va2->gen_cc != gen_cc) project_vertex(va2);
+        if (vb0->gen_proy != gen_proy || vb0->gen_cc != gen_cc) project_vertex(vb0);
+        if (vb1->gen_proy != gen_proy || vb1->gen_cc != gen_cc) project_vertex(vb1);
+        if (vb2->gen_proy != gen_proy || vb2->gen_cc != gen_cc) project_vertex(vb2);
+        if (!St.gs.textured || ((va0->agregar_necesitar | va1->agregar_necesitar | va2->agregar_necesitar | vb0->agregar_necesitar | vb1->agregar_necesitar | vb2->agregar_necesitar) == 0 && (va0->k_s | va0->k_t | va1->k_s | va1->k_t | va2->k_s | va2->k_t | vb0->k_s | vb0->k_t | vb1->k_s | vb1->k_t | vb2->k_s | vb2->k_t) == 0)) {
+            EMPEZAR_PROF(EMITIR_PROF);
+            gs_triangle_packed(va0->gif, va1->gif, va2->gif);
+            gs_triangle_packed(vb0->gif, vb1->gif, vb2->gif);
+            FIN_PROF(EMITIR_PROF);
+            return;
+        }
+    }
+    draw_triangle(a0, a1, a2);
+    draw_triangle(b0, b1, b2);
+}
+
 static void draw_triangle(int i0, int i1, int i2)
 {
     VerticeRsp *v0 = &St.v[i0], *v1 = &St.v[i1], *v2 = &St.v[i2];
