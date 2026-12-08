@@ -22,7 +22,7 @@
 #ifdef SMK64_MEDIDOR
 #include "debug/perf_meter.h"
 #endif
-/* Diagnostico del combinador (diagnostico_cc.inc.c) */
+/* Diagnostico del combinador (combiner_diag.inc.c) */
 #ifdef SMK64_DIAG_CC
 struct VtxColor;
 static u32 diag_timg_seg;
@@ -41,5 +41,5 @@ static void diag_combinador(const u8 sh[4], const struct VtxColor *o);
 #include "f3dex_interpreter/combiner_and_clipping.inc.c"
 #include "f3dex_interpreter/matrix_and_command_cache.inc.c"
 #include "f3dex_interpreter/displaylists.inc.c"
-#include "f3dex_interpreter/tarea_graficos.inc.c"
-#include "f3dex_interpreter/diagnostico_cc.inc.c"
+#include "f3dex_interpreter/graphics_task.inc.c"
+#include "f3dex_interpreter/combiner_diag.inc.c"

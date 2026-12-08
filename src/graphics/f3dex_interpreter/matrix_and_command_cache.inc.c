@@ -1,6 +1,6 @@
 // Cache matrices y ordenes
 
-static int cerca_mtx(Mat4 a, Mat4 b)
+static int near_mtx(Mat4 a, Mat4 b)
 {
     int i;
     float dx = a[3][0] - b[3][0], dy = a[3][1] - b[3][1], dz = a[3][2] - b[3][2];
@@ -27,7 +27,7 @@ static int cerca_mtx(Mat4 a, Mat4 b)
 }
 
 /* Matriz cargada por G_MTX (ya convertida) */
-static void matriz_interp(Mat4 m, u32 direccion_orig, int tipo, const Gfx *dl, Gfx **pila, int sp)
+static void interp_matrix(Mat4 m, u32 direccion_orig, int tipo, const Gfx *dl, Gfx **pila, int sp)
 {
     u32 clave = (tipo == PROY_TIPO_MTX) ? direccion_norma(direccion_orig) : vtx_anticipacion(dl, pila, sp);
     TablaMtx *act = &mtx_tab[act_mtx];
@@ -59,7 +59,7 @@ static void matriz_interp(Mat4 m, u32 direccion_orig, int tipo, const Gfx *dl, G
         }
         occ = ci->count++;
         rp = buscar_rec(ant, clave, occ, tipo);
-        if (rp == NULL || !cerca_mtx(rp->m, m)) {
+        if (rp == NULL || !near_mtx(rp->m, m)) {
             return;
         }
         for (i = 0; i < 4; i++) {
@@ -70,7 +70,7 @@ static void matriz_interp(Mat4 m, u32 direccion_orig, int tipo, const Gfx *dl, G
     }
 }
 
-static int descartar_decision(int descartado)
+static int cull_decision(int descartado)
 {
     if (pasada == REAL_PASADA) {
         if (cantidad_descarte < MAX_DESCARTE) {
@@ -101,7 +101,7 @@ static void cmd_mtx(u32 w0, u32 w1, const Gfx *siguiente, Gfx **pila, int sp)
 
     mtx_desde_n64(m, (const u32 *) direccion_seg(w1));
     if (s_recording || pasada == INTERP_PASADA) {
-        matriz_interp(m, (uintptr_t) direccion_seg(w1), (p & G_MTX_PROJECTION) ? PROY_TIPO_MTX : MV_TIPO_MTX, siguiente, pila,
+        interp_matrix(m, (uintptr_t) direccion_seg(w1), (p & G_MTX_PROJECTION) ? PROY_TIPO_MTX : MV_TIPO_MTX, siguiente, pila,
                       sp);
     }
 #ifdef SMK64_GFX_TRACE
@@ -238,7 +238,7 @@ static void cmd_moveword(u32 w0, u32 w1)
     }
 }
 
-static int descartar_dl(u32 w0, u32 w1)
+static int cull_dl(u32 w0, u32 w1)
 {
     int vs = (w0 & 0xFFFF) / 40, ve = w1 / 40 - 1;
     int i;
@@ -296,7 +296,7 @@ static inline int seg_estatico(u32 w1)
     return seg >= 2 && seg <= 15;
 }
 
-static int analizar_dlc(u32 direccion, DlDescarte *e)
+static int analyze_dlc(u32 direccion, DlDescarte *e)
 {
     const Gfx *pila[8];
     const Gfx *dl = (const Gfx *) direccion_seg(direccion);
@@ -406,7 +406,7 @@ static int analizar_dlc(u32 direccion, DlDescarte *e)
     }
 }
 
-static DlDescarte *busqueda_dlc(u32 direccion)
+static DlDescarte *lookup_dlc(u32 direccion)
 {
     u32 h = (direccion * 0x9E3779B1u) >> 20;
     u32 i;
@@ -417,7 +417,7 @@ static DlDescarte *busqueda_dlc(u32 direccion)
         if (e->gen != gen_dlc) {
             e->gen = gen_dlc;
             e->addr = direccion;
-            e->state = analizar_dlc(direccion, e) ? 1 : 2;
+            e->state = analyze_dlc(direccion, e) ? 1 : 2;
             return e;
         }
         if (e->addr == direccion) {
@@ -427,7 +427,7 @@ static DlDescarte *busqueda_dlc(u32 direccion)
     return NULL; /* tabla llena por aqui: se dibuja sin probar */
 }
 
-static int fuera_dlc(const DlDescarte *e)
+static int outside_dlc(const DlDescarte *e)
 {
     float r = (float) St.proporcion_recorte * 1.25f * ws_ndc_x; /* widescreen: the view is wider */
     u32 all = 0x1F;
@@ -456,7 +456,7 @@ static int fuera_dlc(const DlDescarte *e)
 }
 
 /* Al empezar cada tarea */
-static void empezar_frame_dlc(void)
+static void begin_dlc_frame(void)
 {
     s32 clave = (estado_juego == 4) ? id_circuito_actual : -1 - estado_juego;
 
@@ -478,7 +478,7 @@ static struct {
     int valido;
 } ultimo_carga;
 
-static int cargar_repeated(u32 op, u32 w0, u32 w1)
+static int is_repeated_load(u32 op, u32 w0, u32 w1)
 {
     u32 fmt, generar;
     const void *timg = tmem_timg(&fmt);
@@ -504,7 +504,7 @@ static int cargar_repeated(u32 op, u32 w0, u32 w1)
     return 0;
 }
 
-static int viejo_usa_tri(u8 op, u32 w0, u32 w1)
+static int tri_uses_stale_verts(u8 op, u32 w0, u32 w1)
 {
     {
         u64 used = 0;
@@ -536,7 +536,7 @@ static int viejo_usa_tri(u8 op, u32 w0, u32 w1)
 }
 
 /* Guarda un color RGBA de un comando del RDP; 1 si cambio. */
-static inline int fijar_color(u8 c[4], u32 w1)
+static inline int set_color(u8 c[4], u32 w1)
 {
     u32 viejo = ((u32) c[0] << 24) | ((u32) c[1] << 16) | ((u32) c[2] << 8) | c[3];
 
@@ -550,7 +550,7 @@ static inline int fijar_color(u8 c[4], u32 w1)
     return 1;
 }
 
-static inline u32 leer_contador_ciclos(void)
+static inline u32 read_cycle_counter(void)
 {
     u32 c;
 

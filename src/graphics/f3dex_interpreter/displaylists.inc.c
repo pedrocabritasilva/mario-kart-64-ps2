@@ -42,7 +42,7 @@ static void ejecutar_dl(Gfx *dl)
     int saltear_sp = -1;
     int descartar_en = estado_juego == 4;
     u32 guardia = 0;
-    u32 t0 = leer_contador_ciclos();
+    u32 t0 = read_cycle_counter();
 
     dl_ocupado = 1;
     while (dl != NULL) {
@@ -76,7 +76,7 @@ static void ejecutar_dl(Gfx *dl)
             dl_corte_2("sin fin", dl);
             break;
         }
-        if ((guardia & 255) == 0 && leer_contador_ciclos() - t0 > DL_CICLOS_MAX) {
+        if ((guardia & 255) == 0 && read_cycle_counter() - t0 > DL_CICLOS_MAX) {
             dl_corte_2("demasiado lenta", dl);
             break;
         }
@@ -135,7 +135,7 @@ static void ejecutar_dl(Gfx *dl)
             case OP_TRI1:
             case OP_TRI2:
             case CUAD_OP:
-                if (saltear_sp >= 0 || (verts_viejo != 0 && viejo_usa_tri(op, w0, w1))) {
+                if (saltear_sp >= 0 || (verts_viejo != 0 && tri_uses_stale_verts(op, w0, w1))) {
                     break;
                 }
                 EMPEZAR_PROF(PROF_TRI);
@@ -149,7 +149,7 @@ static void ejecutar_dl(Gfx *dl)
                 FIN_PROF(PROF_TRI);
                 break;
             case OP_CULLDL:
-                if (descartar_decision(descartar_dl(w0, w1))) {
+                if (cull_decision(cull_dl(w0, w1))) {
                     dl = (sp > 0) ? pila[--sp] : NULL;
                 }
                 break;
@@ -209,11 +209,11 @@ static void ejecutar_dl(Gfx *dl)
                     }
                     pila[sp++] = dl;
                     if (descartar_en && saltear_sp < 0 && seg_estatico(w1)) {
-                        DlDescarte *e = busqueda_dlc(w1);
+                        DlDescarte *e = lookup_dlc(w1);
 
                         if (e != NULL && e->state == 1) {
                             dlc_tested++;
-                            if (descartar_decision(fuera_dlc(e))) {
+                            if (cull_decision(outside_dlc(e))) {
                                 dlc_descartado++;
                                 saltear_sp = sp;
                             }
@@ -257,19 +257,19 @@ static void ejecutar_dl(Gfx *dl)
                 }
                 break;
             case G_SETPRIMCOLOR:
-                if (fijar_color(St.prim, w1) | (St.prim_lod_frac != (w0 & 0xFF))) {
+                if (set_color(St.prim, w1) | (St.prim_lod_frac != (w0 & 0xFF))) {
                     St.prim_lod_frac = w0 & 0xFF;
                     St.sucio_estado = 1;
                 }
                 break;
             case G_SETENVCOLOR:
-                St.sucio_estado |= fijar_color(St.amb, w1);
+                St.sucio_estado |= set_color(St.amb, w1);
                 break;
             case G_SETBLENDCOLOR:
-                St.sucio_estado |= fijar_color(St.mezcla, w1);
+                St.sucio_estado |= set_color(St.mezcla, w1);
                 break;
             case G_SETFOGCOLOR:
-                St.sucio_estado |= fijar_color(St.fogc, w1);
+                St.sucio_estado |= set_color(St.fogc, w1);
                 break;
             case G_SETFILLCOLOR:
                 St.color_relleno = w1;
@@ -317,7 +317,7 @@ static void ejecutar_dl(Gfx *dl)
             case G_LOADBLOCK:
             case G_LOADTILE:
             case G_LOADTLUT: {
-                if (cargar_repeated(op, w0, w1)) {
+                if (is_repeated_load(op, w0, w1)) {
                     break; /* la TMEM ya tiene exactamente esto */
                 }
                 EMPEZAR_PROF(CARGA_PROF);

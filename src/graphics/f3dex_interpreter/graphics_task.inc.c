@@ -2,7 +2,7 @@
 
 void ejecutar_tarea_graficos(Gfx *dl)
 {
-    u32 t0 = leer_contador_ciclos();
+    u32 t0 = read_cycle_counter();
     u32 audio0 = ps2_audio_tarea_ciclos;
     u32 t_real;
     int negro = pantalla_en_negro();
@@ -30,7 +30,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     interp_planned = interp_decide();
     serie_tarea++;
 
-    empezar_frame_dlc();
+    begin_dlc_frame();
 
     act_mtx ^= 1;
     reiniciar_tabla(&mtx_tab[act_mtx]);
@@ -111,7 +111,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     if (desborde_descarte) {
         mtx_tab[act_mtx].valido = 0;
     }
-    t_real = leer_contador_ciclos() - t0 - (ps2_audio_tarea_ciclos - audio0);
+    t_real = read_cycle_counter() - t0 - (ps2_audio_tarea_ciclos - audio0);
     real_costo = ema(real_costo, t_real);
     ultimo_real = t_real;
     if (interp_planned && (dl_corte || tmem_pasada_fallido() || gs_capture_failed() || !mtx_tab[act_mtx].valido)) {
@@ -122,7 +122,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     }
 
     if (interp_planned) {
-        u32 t1 = leer_contador_ciclos();
+        u32 t1 = read_cycle_counter();
         u32 audio1 = ps2_audio_tarea_ciclos;
 
         pasada = INTERP_PASADA;
@@ -154,7 +154,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         pasada_empezar_tmem(NORMAL_PASADA_TMEM);
         pasada = REAL_PASADA;
         {
-            u32 t_interp = leer_contador_ciclos() - t1 - (ps2_audio_tarea_ciclos - audio1);
+            u32 t_interp = read_cycle_counter() - t1 - (ps2_audio_tarea_ciclos - audio1);
 
             interp_costo = (edad_interp > 60) ? t_interp : ema(interp_costo, t_interp);
             if (t_real > 0 && t_interp < t_real * 2) {
@@ -169,7 +169,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     /* --- Presentacion --- */
     if (interp_planned) {
 #ifdef SMK64_PROF
-        u32 vb_i0 = contador_vblank(), vb_i1, c_i = leer_contador_ciclos();
+        u32 vb_i0 = contador_vblank(), vb_i1, c_i = read_cycle_counter();
 #endif
         gs_present_packet(GS_PACKET_INTERP);
         interp_frames++;
@@ -190,7 +190,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
                 rend_registro_ps2("interp: tarea vb %u (+%u) real %u us interp %u us envioI vb %u envioN vb %u espera %u us",
                         (unsigned) ultimo_vblank_tarea, (unsigned) ultimo_periodo, (unsigned) (t_real / 295),
                         (unsigned) (interp_costo / 295), (unsigned) vb_i0, (unsigned) vb_i1,
-                        (unsigned) ((leer_contador_ciclos() - c_i) / 295));
+                        (unsigned) ((read_cycle_counter() - c_i) / 295));
             }
         }
 #endif
@@ -205,9 +205,9 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #endif
     alimentar_perro_guardian();
     ps2_tiempos_frame_shown(dl);
-    render_ciclos += leer_contador_ciclos() - t0;
+    render_ciclos += read_cycle_counter() - t0;
 #ifdef SMK64_PROF
-    ciclos_prof[RENDER_PROF] += leer_contador_ciclos() - t0;
+    ciclos_prof[RENDER_PROF] += read_cycle_counter() - t0;
     prof_calls[RENDER_PROF]++;
 #endif
 
