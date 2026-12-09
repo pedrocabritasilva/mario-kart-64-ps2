@@ -656,7 +656,7 @@ static void band_start(int band)
             iSignalSema(flip_sema);
         }
     }
-    if (hires_cur < 0) {
+    if (hires_cur < 0 || band * band_h >= GS_HEIGHT) {
         return;
     }
     patch_band(hires_cur, band);
@@ -1883,5 +1883,5 @@ int gs_apply_pending_video_mode(void) {
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
     if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory"); __asm__ __volatile__("sync.l" ::: "memory");
-    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); uploads_lost = 1; return 1;
+    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); { extern void ps2_tmem_rebuild_atlas(void); ps2_tmem_rebuild_atlas(); } uploads_lost = 0; return 1;
 }
