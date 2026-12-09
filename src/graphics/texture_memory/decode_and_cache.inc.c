@@ -132,13 +132,13 @@ static u32 ilog2_ceil(u32 v)
 
 static u32 atlas_tbp;   /* bloque de 256 bytes donde empieza */
 /* Texturas con paleta nativas del GS */
-#define RENGLONES_POOL_CI   96
-#define RANURAS_IDX_CI   48  /* PSMT8 up to 64x64: 16 blocks each */
-#define RANURAS_CLUT_CI  64  /* 256-color CT32 CLUT: 4 blocks */
+#define RENGLONES_POOL_CI   64
+#define RANURAS_IDX_CI   36  /* PSMT8 up to 64x64: 16 blocks each */
+#define RANURAS_CLUT_CI  32  /* 256-color CT32 CLUT: 4 blocks */
 #define CI_CLUT_BASE   (RANURAS_IDX_CI * 16)
-#define CI4_IDX_SLOTS    96  /* PSMT4 up to 64x32: 4 blocks each */
-#define CI4_CLUT_SLOTS  128  /* 16-color CT32 CLUT: 1 block each */
-#define CI4_IDX_BASE   1024
+#define CI4_IDX_SLOTS    64  /* PSMT4 up to 64x32: 4 blocks each */
+#define CI4_CLUT_SLOTS   64  /* 16-color CT32 CLUT: 1 block each */
+#define CI4_IDX_BASE    704
 #define CI4_CLUT_BASE  (CI4_IDX_BASE + CI4_IDX_SLOTS * 4)
 static u32 ci_tbp;      /* 0: sin reserva */
 static u32 bg320_tbp;   /* 0: sin reserva (160 KB: 320x240 CT16S o PSMT8+CLUT) */
@@ -219,17 +219,17 @@ void tmem_begin_frame(void)
 #ifndef SMK64_SIN_CLUT
         if (renglones >= atlas_rows + RENGLONES_POOL_CI) {
             ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
-        } else if (atlas_rows >= 96 + RENGLONES_POOL_CI + 64) {
-            atlas_rows -= (RENGLONES_POOL_CI + 64);
+        } else if (atlas_rows >= 192 + RENGLONES_POOL_CI) {
+            atlas_rows -= RENGLONES_POOL_CI;
             ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
         }
 #endif
-        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 40) {
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 80) {
             bg320_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
         }
-        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 64) {
-            logo256_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI + 40) / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 112) {
+            logo256_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
             logo256_hash = 0;
         }
         if (renglones >= atlas_rows + RENGLONES_POOL_CI + 80) {
