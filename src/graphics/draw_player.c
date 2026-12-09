@@ -22,5 +22,5 @@
 #include "graphics/draw_objects.h"
 #include <assets/common_data.h>
 #include "graphics/sky_and_splitscreen.h"
-#include "draw_player/preparar_jugadores.inc.c"
-#include "draw_player/dibujar_kart_y_sombra.inc.c"
+#include "draw_player/prepare_players.inc.c"
+#include "draw_player/draw_kart_and_shadow.inc.c"

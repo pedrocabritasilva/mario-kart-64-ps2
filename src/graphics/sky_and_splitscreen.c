@@ -18,5 +18,5 @@
 #include "system/math_util.h"
 #include "system/main.h"
 #include "menus/menus.h"
-#include "sky_splitscreen/cielo_y_viewport.inc.c"
-#include "sky_splitscreen/pantallas_jugadores.inc.c"
+#include "sky_splitscreen/sky_and_viewport.inc.c"
+#include "sky_splitscreen/player_screens.inc.c"

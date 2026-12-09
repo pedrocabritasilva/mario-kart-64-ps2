@@ -42,5 +42,5 @@
 #ifdef TARGET_PS2
 #include "system/profiling.h"
 #endif
-#include "main_loop/tareas_y_mandos.inc.c"
-#include "main_loop/hilos_video_y_audio.inc.c"
+#include "main_loop/tasks_and_controllers.inc.c"
+#include "main_loop/video_and_audio_threads.inc.c"
