@@ -294,8 +294,8 @@ void funcion_8001CCEC(Jugador* jugador, Camara* camara, Vec3f parametro2, f32* p
     camara->desconocido_94.desconocido_8 = variable_v0;
     camara->desconocido_94.desconocido_0 = variable_f0;
     if (dato_80164678[index] == 2) {
-        mover_f32_hacia(&dato_80164A38[index], 20.0f, 0.1f);
-        mover_f32_hacia(&dato_80164A48[index], 1.5f, 0.1f);
+        mover_f32_hacia(&dato_80164A38[index], -14.0f, 0.1f);
+        mover_f32_hacia(&dato_80164A48[index], -1.2f, 0.1f);
         dato_80164A78[index] += 0.1;
         if (dato_80164A78[index] >= 1) {
             dato_80164A78[index] = 1;
@@ -526,8 +526,8 @@ void funcion_8001D944(Jugador* jugador, Camara* camara, Vec3f parametro2, f32* p
     camara->desconocido_94.desconocido_8 = variable_v0;
     camara->desconocido_94.desconocido_0 = variable_f0;
     if (dato_80164678[index] == 2) {
-        mover_f32_hacia(&dato_80164A38[index], 20.0f, 0.1f);
-        mover_f32_hacia(&dato_80164A48[index], 1.5f, 0.1f);
+        mover_f32_hacia(&dato_80164A38[index], -14.0f, 0.1f);
+        mover_f32_hacia(&dato_80164A48[index], -1.2f, 0.1f);
         dato_80164A78[index] += 0.1;
         if (dato_80164A78[index] >= 1) {
             dato_80164A78[index] = 1;

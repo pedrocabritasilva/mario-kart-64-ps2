@@ -18,43 +18,43 @@ extern s32 estado_juego;
 #include "debug/perf_meter.h"
 #endif
 
-enum { PUERTO_CERRADO, ESTABLE_ESPERA_PUERTO, MODO_ESPERA_PUERTO, MOTORES_ESPERA_PUERTO, LISTO_PUERTO };
+enum { PORT_CLOSED, PORT_WAIT_STABLE, PORT_WAIT_MODE, PORT_WAIT_ACTUATORS, PORT_READY };
 
 /* 256-byte buffer per connector (port and multitap slot), 64-byte aligned for XPADMAN */
-static char buffer_relleno[PUERTOS_MANDO_PS2][RANURAS_MULTITAP][256] __attribute__((aligned(64)));
-static u8 estado_conector[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
-static u8 intentos_modo[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
-static u8 tiene_motores[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
+static char s_pad_dma_buf[PUERTOS_MANDO_PS2][RANURAS_MULTITAP][256] __attribute__((aligned(64)));
+static u8 s_connector_state[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
+static u8 s_mode_retries[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
+static u8 s_has_actuators[PUERTOS_MANDO_PS2][RANURAS_MULTITAP];
 /* Last values sent to rumble motors (small, large) to avoid redundant calls each frame */
-static u8 motores_enviados[PUERTOS_MANDO_PS2][RANURAS_MULTITAP][2];
-static OSContPad s_rellenos[MAXCONTROLLERS];
-static int rellenos_inicializado;
-static int padman_ok;
+static u8 s_sent_actuators[PUERTOS_MANDO_PS2][RANURAS_MULTITAP][2];
+static OSContPad s_pads[MAXCONTROLLERS];
+static int s_pads_initialized;
+static int s_padman_ok;
 
 u8 __osContLastCmd;
 u8 __osMaxControllers = MAXCONTROLLERS;
 
-#define CENTRO_PALANCA   128
-#define ZONA_MUERTA_PALANCA 24
-#define MAX_PALANCA_N64  80 /* typical N64 analog stick range in MK64 */
+#define STICK_CENTER   128
+#define STICK_DEADZONE 24
+#define N64_STICK_MAX  80 /* typical N64 analog stick range in MK64 */
 
-static s8 convertir_eje(u8 crudo)
+static s8 convert_axis(u8 crudo)
 {
-    int v = (int) crudo - CENTRO_PALANCA;
+    int v = (int) crudo - STICK_CENTER;
     int sign = (v < 0) ? -1 : 1;
 
     v *= sign;
-    if (v < ZONA_MUERTA_PALANCA) {
+    if (v < STICK_DEADZONE) {
         return 0;
     }
-    v = (v - ZONA_MUERTA_PALANCA) * MAX_PALANCA_N64 / (127 - ZONA_MUERTA_PALANCA);
-    if (v > MAX_PALANCA_N64) {
-        v = MAX_PALANCA_N64;
+    v = (v - STICK_DEADZONE) * N64_STICK_MAX / (127 - STICK_DEADZONE);
+    if (v > N64_STICK_MAX) {
+        v = N64_STICK_MAX;
     }
     return (s8) (v * sign);
 }
 
-static void convertir(const struct padButtonStatus *in, int analogico, OSContPad *salida)
+static void convert_pad(const struct padButtonStatus *in, int analogico, OSContPad *salida)
 {
     u16 b = (u16) (0xFFFF ^ in->btns);
     u16 n = 0;
@@ -62,15 +62,15 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
     s8 sy = 0;
 
     if (b & PAD_CROSS) n |= A_BUTTON;
-    if (b & (PAD_SQUARE | PAD_CIRCLE)) n |= B_BUTTON;
+    if (b & PAD_SQUARE) n |= B_BUTTON;
     extern int ps2_misc_rear_view, ps2_misc_auto_accel, ps2_misc_auto_hold_item;
     if (estado_juego == 4) {
-        u16 item_btns = ps2_misc_rear_view ? (PAD_L1 | PAD_L2 | PAD_R2) : (PAD_TRIANGLE | PAD_L1 | PAD_L2 | PAD_R2);
+        u16 item_btns = ps2_misc_rear_view ? (PAD_CIRCLE | PAD_L2 | PAD_R2) : (PAD_TRIANGLE | PAD_CIRCLE | PAD_L2 | PAD_R2);
         if (b & item_btns) n |= Z_TRIG;
-        if (b & PAD_R1) n |= R_TRIG;
+        if (b & (PAD_L1 | PAD_R1)) n |= R_TRIG;
         if (ps2_misc_auto_accel && !(n & B_BUTTON)) n |= A_BUTTON;
     } else {
-        if (b & (PAD_L2 | PAD_R2)) n |= B_BUTTON;
+        if (b & (PAD_CIRCLE | PAD_L2 | PAD_R2)) n |= B_BUTTON;
         if (b & PAD_L1) n |= L_TRIG;
         if (b & PAD_R1) n |= R_TRIG;
     }
@@ -81,20 +81,20 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
     if (b & PAD_RIGHT)    n |= R_JPAD;
 
     if (analogico) {
-        sx = convertir_eje(in->ljoy_h);
-        sy = (s8) -convertir_eje(in->ljoy_v); /* N64: up is positive */
+        sx = convert_axis(in->ljoy_h);
+        sy = (s8) -convert_axis(in->ljoy_v); /* N64: up is positive */
 
         /* Right stick: Left = L_TRIG (race audio/HUD toggle), Up & Down = C-Up (no accidental item use) */
-        if (in->rjoy_h < CENTRO_PALANCA - 64) n |= L_TRIG;
-        if (in->rjoy_h > CENTRO_PALANCA + 64) n |= R_CBUTTONS;
-        if (in->rjoy_v < CENTRO_PALANCA - 64 || in->rjoy_v > CENTRO_PALANCA + 64) n |= U_CBUTTONS;
+        if (in->rjoy_h < STICK_CENTER - 64) n |= L_TRIG;
+        if (in->rjoy_h > STICK_CENTER + 64) n |= R_CBUTTONS;
+        if (in->rjoy_v < STICK_CENTER - 64 || in->rjoy_v > STICK_CENTER + 64) n |= U_CBUTTONS;
     }
 
     if (sx == 0 && sy == 0) {
-        if (b & PAD_LEFT)  sx = -MAX_PALANCA_N64;
-        if (b & PAD_RIGHT) sx = MAX_PALANCA_N64;
-        if (b & PAD_UP)    sy = MAX_PALANCA_N64;
-        if (b & PAD_DOWN)  sy = -MAX_PALANCA_N64;
+        if (b & PAD_LEFT)  sx = -N64_STICK_MAX;
+        if (b & PAD_RIGHT) sx = N64_STICK_MAX;
+        if (b & PAD_UP)    sy = N64_STICK_MAX;
+        if (b & PAD_DOWN)  sy = -N64_STICK_MAX;
     }
 
     salida->button = n;
@@ -104,7 +104,7 @@ static void convertir(const struct padButtonStatus *in, int analogico, OSContPad
 }
 
 /* Open active slots: all 4 with multitap connected, only slot 0 without it. */
-static void abrir_conectores(void)
+static void open_connectors(void)
 {
     int puerto, ranura;
 
@@ -112,17 +112,17 @@ static void abrir_conectores(void)
         int ranuras = multitap_conectado_ps2(puerto) ? RANURAS_MULTITAP : 1;
 
         for (ranura = 0; ranura < RANURAS_MULTITAP; ranura++) {
-            int abierto = estado_conector[puerto][ranura] != PUERTO_CERRADO;
+            int abierto = s_connector_state[puerto][ranura] != PORT_CLOSED;
 
             if (ranura < ranuras && !abierto) {
-                if (padPortOpen(puerto, ranura, buffer_relleno[puerto][ranura])) {
-                    estado_conector[puerto][ranura] = ESTABLE_ESPERA_PUERTO;
+                if (padPortOpen(puerto, ranura, s_pad_dma_buf[puerto][ranura])) {
+                    s_connector_state[puerto][ranura] = PORT_WAIT_STABLE;
                 } else {
                     registrar("padPortOpen(%d, %d) fallo", puerto, ranura);
                 }
             } else if (ranura >= ranuras && abierto) {
                 padPortClose(puerto, ranura);
-                estado_conector[puerto][ranura] = PUERTO_CERRADO;
+                s_connector_state[puerto][ranura] = PORT_CLOSED;
             }
         }
     }
@@ -130,45 +130,45 @@ static void abrir_conectores(void)
 
 void inicializar_mandos_ps2(void)
 {
-    if (rellenos_inicializado) {
+    if (s_pads_initialized) {
         return;
     }
-    padman_ok = cargar_modulos_mando_ps2();
-    if (padman_ok && padInit(0) != 1) {
+    s_padman_ok = cargar_modulos_mando_ps2();
+    if (s_padman_ok && padInit(0) != 1) {
         registrar("padInit fallo");
-        padman_ok = 0;
+        s_padman_ok = 0;
     }
-    if (padman_ok) {
+    if (s_padman_ok) {
         inicializar_multitap_ps2();
-        abrir_conectores();
+        open_connectors();
     }
-    memset(s_rellenos, 0, sizeof(s_rellenos));
-    rellenos_inicializado = 1;
+    memset(s_pads, 0, sizeof(s_pads));
+    s_pads_initialized = 1;
     inicializar_guiones_prueba();
 }
 
-/* Small motor on actuator 0 and large on 1 (DualShock). Advances to MOTORES_ESPERA_PUERTO or LISTO_PUERTO. */
-static void preparar_motores(int puerto, int ranura)
+/* Small motor on actuator 0 and large on 1 (DualShock). Advances to PORT_WAIT_ACTUATORS or PORT_READY. */
+static void prepare_actuators(int puerto, int ranura)
 {
     static const char alineacion[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
-    u8 *estado_c = &estado_conector[puerto][ranura];
+    u8 *estado_c = &s_connector_state[puerto][ranura];
 
-    tiene_motores[puerto][ranura] = 0;
-    motores_enviados[puerto][ranura][0] = 0;
-    motores_enviados[puerto][ranura][1] = 0;
+    s_has_actuators[puerto][ranura] = 0;
+    s_sent_actuators[puerto][ranura][0] = 0;
+    s_sent_actuators[puerto][ranura][1] = 0;
     if (padInfoAct(puerto, ranura, -1, 0) != 0 && padSetActAlign(puerto, ranura, alineacion) == 1) {
-        *estado_c = MOTORES_ESPERA_PUERTO;
-        intentos_modo[puerto][ranura] = 0;
+        *estado_c = PORT_WAIT_ACTUATORS;
+        s_mode_retries[puerto][ranura] = 0;
         return;
     }
-    *estado_c = LISTO_PUERTO;
+    *estado_c = PORT_READY;
 }
 
 /* Poll one connector. Returns 1 and outputs active-high raw buttons if a controller is ready. */
-static int sondear_conector(int puerto, int ranura, OSContPad *salida, u32 *crudos)
+static int poll_connector(int puerto, int ranura, OSContPad *salida, u32 *crudos)
 {
     struct padButtonStatus botones;
-    u8 *estado_c = &estado_conector[puerto][ranura];
+    u8 *estado_c = &s_connector_state[puerto][ranura];
     int estado;
 
     salida->button = 0;
@@ -176,39 +176,39 @@ static int sondear_conector(int puerto, int ranura, OSContPad *salida, u32 *crud
     salida->stick_y = 0;
     salida->errno = CONT_NO_RESPONSE_ERROR;
 
-    if (*estado_c == PUERTO_CERRADO) {
+    if (*estado_c == PORT_CLOSED) {
         return 0;
     }
 
     estado = padGetState(puerto, ranura);
     if (estado == PAD_STATE_DISCONN) {
-        *estado_c = ESTABLE_ESPERA_PUERTO;
-        tiene_motores[puerto][ranura] = 0;
+        *estado_c = PORT_WAIT_STABLE;
+        s_has_actuators[puerto][ranura] = 0;
         return 0;
     }
     if (estado != PAD_STATE_STABLE && estado != PAD_STATE_FINDCTP1) {
         return 0;
     }
 
-    if (*estado_c == ESTABLE_ESPERA_PUERTO) {
+    if (*estado_c == PORT_WAIT_STABLE) {
         /* Newly connected controller: lock analog mode if supported */
         if (padInfoMode(puerto, ranura, PAD_MODECUREXID, 0) != 0 &&
             padSetMainMode(puerto, ranura, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK) == 1) {
-            *estado_c = MODO_ESPERA_PUERTO;
-            intentos_modo[puerto][ranura] = 0;
+            *estado_c = PORT_WAIT_MODE;
+            s_mode_retries[puerto][ranura] = 0;
             return 0;
         }
-        preparar_motores(puerto, ranura);
+        prepare_actuators(puerto, ranura);
         return 0;
-    } else if (*estado_c == MODO_ESPERA_PUERTO) {
-        if (padGetReqState(puerto, ranura) != PAD_RSTAT_BUSY || ++intentos_modo[puerto][ranura] > 120) {
-            preparar_motores(puerto, ranura);
+    } else if (*estado_c == PORT_WAIT_MODE) {
+        if (padGetReqState(puerto, ranura) != PAD_RSTAT_BUSY || ++s_mode_retries[puerto][ranura] > 120) {
+            prepare_actuators(puerto, ranura);
         }
         return 0;
-    } else if (*estado_c == MOTORES_ESPERA_PUERTO) {
-        if (padGetReqState(puerto, ranura) != PAD_RSTAT_BUSY || ++intentos_modo[puerto][ranura] > 120) {
-            tiene_motores[puerto][ranura] = padGetReqState(puerto, ranura) != PAD_RSTAT_FAILED;
-            *estado_c = LISTO_PUERTO;
+    } else if (*estado_c == PORT_WAIT_ACTUATORS) {
+        if (padGetReqState(puerto, ranura) != PAD_RSTAT_BUSY || ++s_mode_retries[puerto][ranura] > 120) {
+            s_has_actuators[puerto][ranura] = padGetReqState(puerto, ranura) != PAD_RSTAT_FAILED;
+            *estado_c = PORT_READY;
         }
         return 0;
     }
@@ -219,14 +219,14 @@ static int sondear_conector(int puerto, int ranura, OSContPad *salida, u32 *crud
     {
         int id = padInfoMode(puerto, ranura, PAD_MODECURID, 0);
 
-        convertir(&botones, id == PAD_TYPE_DUALSHOCK || id == PAD_TYPE_ANALOG, salida);
+        convert_pad(&botones, id == PAD_TYPE_DUALSHOCK || id == PAD_TYPE_ANALOG, salida);
     }
     *crudos = 0xFFFFu ^ botones.btns;
     return 1;
 }
 
 #ifdef SMK64_DEV
-static void registrar_conectores(void)
+static void log_connectors(void)
 {
     static u32 cantidad_registro;
     int puerto, ranura;
@@ -239,12 +239,12 @@ static void registrar_conectores(void)
             struct padButtonStatus b;
             int r;
 
-            if (estado_conector[puerto][ranura] == PUERTO_CERRADO) {
+            if (s_connector_state[puerto][ranura] == PORT_CLOSED) {
                 continue;
             }
             r = padRead(puerto, ranura, &b);
             registrar("pad%d%c estado %d/%d leido %d ok %02x modo %02x btns %04x ejes %d,%d id %d", puerto + 1, 'A' + ranura,
-                      estado_conector[puerto][ranura], padGetState(puerto, ranura), r, b.ok, b.mode, b.btns, b.ljoy_h,
+                      s_connector_state[puerto][ranura], padGetState(puerto, ranura), r, b.ok, b.mode, b.btns, b.ljoy_h,
                       b.ljoy_v, padInfoMode(puerto, ranura, PAD_MODECURID, 0));
         }
     }
@@ -252,12 +252,12 @@ static void registrar_conectores(void)
 #endif
 
 /* Solo llama a padSetActDirect cuando cambia algo: cada llamada es una peticion al IOP. */
-static void mover_motores(int puerto, int ranura, u8 pequeno, u8 grande)
+static void update_actuators(int puerto, int ranura, u8 pequeno, u8 grande)
 {
     char accion[6] = { 0, 0, 0, 0, 0, 0 };
-    u8 *enviados = motores_enviados[puerto][ranura];
+    u8 *enviados = s_sent_actuators[puerto][ranura];
 
-    if (!tiene_motores[puerto][ranura] || estado_conector[puerto][ranura] != LISTO_PUERTO ||
+    if (!s_has_actuators[puerto][ranura] || s_connector_state[puerto][ranura] != PORT_READY ||
         (enviados[0] == pequeno && enviados[1] == grande)) {
         return;
     }
@@ -269,19 +269,19 @@ static void mover_motores(int puerto, int ranura, u8 pequeno, u8 grande)
     }
 }
 
-static u32 pad_crudos_p1 = 0;
+static u32 s_raw_pad_p1 = 0;
 void leer_mandos_ps2(void)
 {
     int jugador;
     u8 vib_pequeno[MAXCONTROLLERS];
     u8 vib_grande[MAXCONTROLLERS];
 
-    if (padman_ok && vigilar_multitap_ps2()) {
-        abrir_conectores();
+    if (s_padman_ok && vigilar_multitap_ps2()) {
+        open_connectors();
     }
 #ifdef SMK64_DEV
-    if (padman_ok) {
-        registrar_conectores();
+    if (s_padman_ok) {
+        log_connectors();
     }
 #endif
     calcular_vibracion(vib_pequeno, vib_grande);
@@ -290,24 +290,25 @@ void leer_mandos_ps2(void)
         u32 crudos = 0;
 
         if (!conector_jugador_ps2(jugador, &puerto, &ranura) ||
-            !sondear_conector(puerto, ranura, &s_rellenos[jugador], &crudos)) {
-            memset(&s_rellenos[jugador], 0, sizeof(OSContPad));
-            s_rellenos[jugador].errno = CONT_NO_RESPONSE_ERROR;
+            !poll_connector(puerto, ranura, &s_pads[jugador], &crudos)) {
+            memset(&s_pads[jugador], 0, sizeof(OSContPad));
+            s_pads[jugador].errno = CONT_NO_RESPONSE_ERROR;
             continue;
         }
-        if (padman_ok) {
-            mover_motores(puerto, ranura, vib_pequeno[jugador], vib_grande[jugador]);
+        if (s_padman_ok) {
+            update_actuators(puerto, ranura, vib_pequeno[jugador], vib_grande[jugador]);
         }
-        if (jugador == 0) { pad_crudos_p1 = crudos;
+        if (jugador == 0) { s_raw_pad_p1 = crudos;
             /* R3 solo (sin L3, que con R3 es el medidor): 60 FPS si/no. */
             extern int ps2_misc_auto_hold_item; extern s16 juego_en_pausa;
             static u8 auto_hold_on = 0; static u16 prev_z = 0;
-            u16 cur_z = s_rellenos[0].button & Z_TRIG;
+            u16 cur_z = s_pads[0].button & Z_TRIG;
             if (!ps2_misc_auto_hold_item || estado_juego != 4 || juego_en_pausa != 0) { auto_hold_on = 0; } else {
                 if (cur_z && !prev_z) {
-                    if (!auto_hold_on) { auto_hold_on = 1; } else { auto_hold_on = 0; s_rellenos[0].button &= ~Z_TRIG; }
+                    auto_hold_on ^= 1u;
+                    if (!auto_hold_on) { s_pads[0].button &= ~Z_TRIG; }
                 } else if (auto_hold_on) {
-                    s_rellenos[0].button |= Z_TRIG;
+                    s_pads[0].button |= Z_TRIG;
                 }
             }
             prev_z = cur_z;
@@ -316,8 +317,8 @@ void leer_mandos_ps2(void)
 #endif
         }
     }
-    ps2_video_menu_input(pad_crudos_p1); if (ps2_video_menu_is_open()) { memset(&s_rellenos, 0, sizeof(OSContPad)); } if (guion_prueba_activo()) {
-        avanzar_guion_prueba(s_rellenos); /* el guion sustituye a los mandos */
+    ps2_video_menu_input(s_raw_pad_p1); if (ps2_video_menu_is_open()) { memset(&s_pads, 0, sizeof(OSContPad)); } if (guion_prueba_activo()) {
+        avanzar_guion_prueba(s_pads); /* el guion sustituye a los mandos */
     }
 }
 
@@ -335,7 +336,7 @@ s32 osContInit(OSMesgQueue *mq, u8 *bitpattern, OSContStatus *situacion)
 
         memset(&situacion[puerto], 0, sizeof(OSContStatus));
         /* Con un guion de pruebas (DEV) los 4 mandos existen */
-        if ((padman_ok && conector_jugador_ps2(puerto, &p, &r) && estado_conector[p][r] != PUERTO_CERRADO) ||
+        if ((s_padman_ok && conector_jugador_ps2(puerto, &p, &r) && s_connector_state[p][r] != PORT_CLOSED) ||
             guion_prueba_activo()) {
             bits |= (u8) (1 << puerto);
             situacion[puerto].type = CONT_TYPE_NORMAL;
@@ -358,7 +359,7 @@ s32 osContStartReadData(OSMesgQueue *mq)
 
 void osContGetReadData(OSContPad *relleno)
 {
-    memcpy(relleno, s_rellenos, sizeof(OSContPad) * MAXCONTROLLERS);
+    memcpy(relleno, s_pads, sizeof(OSContPad) * MAXCONTROLLERS);
 }
 
 s32 osContStartQuery(OSMesgQueue *mq)
