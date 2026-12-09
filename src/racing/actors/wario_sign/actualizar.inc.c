@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 
 void actualizar_actor_wario_cartel(struct Actor* parametro0) {
     parametro0->rot[1] += GRADOS(1);

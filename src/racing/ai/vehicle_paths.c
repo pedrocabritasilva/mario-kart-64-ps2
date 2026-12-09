@@ -2,7 +2,7 @@
 
 #include "game/camino.h"
 #include "system/ps2_system.h"
-#include "racing/caminos_vehiculos.h"
+#include "racing/vehicle_paths.h"
 
 typedef struct {
     s16 x;

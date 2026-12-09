@@ -8,7 +8,7 @@
 #include "system/math_util.h"
 #include "graphics/sky_and_splitscreen.h"
 #include "graphics/draw_objects.h"
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 #include "menus/menu_items.h"
 #include "ending/podium_actors.h"
 #include "ending/ceremony_and_credits.h"

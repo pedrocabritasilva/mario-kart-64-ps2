@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 
 void actualizar_actor_paso_a_nivel(struct PasoANivel* cruce) {
     if (es_cruce_disparado_por_indice[cruce->id_cruce] != 0) {

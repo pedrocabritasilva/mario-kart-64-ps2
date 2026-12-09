@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 
 void actualizar_actor_caja_item_globo_aerostatico(struct CajaItem* caja_item) {
     switch (caja_item->state) {

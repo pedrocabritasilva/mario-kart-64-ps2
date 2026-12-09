@@ -5,17 +5,17 @@
 #include <libc/math.h>
 #include <game/mk64.h>
 
-#include "racing/camara.h"
-#include "racing/preparacion_carrera.h"
+#include "racing/camera.h"
+#include "racing/race_setup.h"
 #include "system/math_util.h"
 #include "memory/memory.h"
 #include "game/camino.h"
 #include "graphics/draw_player.h"
-#include "racing/colision.h"
-#include "racing/objetos_y_efectos.h"
-#include "racing/ia_vehiculos_y_camara.h"
+#include "racing/collision.h"
+#include "racing/objects_and_effects.h"
+#include "racing/vehicle_and_camera_ai.h"
 #include "system/main.h"
-#include "racing/aparicion_jugadores.h"
+#include "racing/spawn_players.h"
 
 #include <game/pista.h>
 #include "camera/player_camera.inc.c"

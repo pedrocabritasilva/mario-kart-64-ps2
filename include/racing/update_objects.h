@@ -1,9 +1,9 @@
 #ifndef CARRERA_ACTUALIZAR_OBJETOS_H
 #define CARRERA_ACTUALIZAR_OBJETOS_H
 
-#include "animacion.h"
+#include "animation.h"
 #include <game/estructuras_comunes.h>
-#include "camara.h"
+#include "camera.h"
 #include "game/objetos.h"
 
 void funcion_80077D5C(s32);

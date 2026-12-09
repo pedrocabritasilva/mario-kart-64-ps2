@@ -2,7 +2,7 @@
 #define GRAFICOS_CIELO_Y_PANTALLA_DIVIDIDA_H
 
 #include <PR/gbi.h>
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 
 #define G_LIMPIEZA_TODOS_MODOS 0xFFFFFFFF
 

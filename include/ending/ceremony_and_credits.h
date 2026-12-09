@@ -2,7 +2,7 @@
 #define CEREMONIA_CEREMONIA_Y_CREDITOS_H
 
 #include <game/estructuras_comunes.h>
-#include "racing/camara.h"
+#include "racing/camera.h"
 
 struct struct_80283431 {
     Vec3f desconocido0;

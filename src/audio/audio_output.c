@@ -10,8 +10,8 @@
 #include <PR/os.h>
 
 #include "system/ps2_system.h"
-#include "audio/salida_audio.h"
-#include "audio/microcodigo_audio.h"
+#include "audio/audio_output.h"
+#include "audio/audio_microcode.h"
 #ifdef SMK64_MEDIDOR
 #include "debug/perf_meter.h"
 #endif

@@ -1,11 +1,11 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include "audio/sintesis.h"
-#include "audio/monton.h"
-#include "audio/datos.h"
-#include "audio/carga.h"
-#include "audio/reproductor_secuencias.h"
-#include "audio/interno.h"
+#include "audio/synthesis.h"
+#include "audio/heap.h"
+#include "audio/data.h"
+#include "audio/load.h"
+#include "audio/seq_player.h"
+#include "audio/internal.h"
 #include "PR/abi.h"
 
 #define a_conjunto_carga_buffer_par(pkt, c, apagado)                                               \

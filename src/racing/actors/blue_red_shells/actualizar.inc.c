@@ -1,9 +1,9 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 #include <game/camino.h>
 #include <game/definiciones.h>
 #include <system/main.h>
-#include <racing/actores_extendidos.h>
-#include <racing/preparacion_carrera.h>
+#include <racing/actors_extended.h>
+#include <racing/race_setup.h>
 
 void funcion_802B3B44(struct ActorCaparazon* caparazon) {
     u16 punto_camino_actual;

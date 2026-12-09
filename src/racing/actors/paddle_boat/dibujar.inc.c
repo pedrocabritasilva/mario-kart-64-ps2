@@ -2,9 +2,9 @@ extern int ps2_misc_disable_lod;
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/tipos_actores.h>
-#include "racing/camara.h"
+#include "racing/camera.h"
 #include "system/main.h"
-#include "racing/actores.h"
+#include "racing/actors.h"
 #include "assets/courses/all_course_data.h"
 #include <PR/gbi.h>
 

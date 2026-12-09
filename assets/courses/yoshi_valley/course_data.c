@@ -4,7 +4,7 @@
 #include <game/tipos_actores.h>
 #include <game/camino.h>
 #include <game/pista.h>
-#include <racing/animacion.h>
+#include <racing/animation.h>
 #include <game/mk64.h>
 
 #include "displaylists.inc.h"

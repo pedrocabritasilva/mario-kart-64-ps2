@@ -11,7 +11,7 @@
 
 #include "system/ps2_system.h"
 #include "graphics/f3dex_interpreter.h"
-#include "audio/salida_audio.h"
+#include "audio/audio_output.h"
 #include "system/ps2_save.h"
 #include "system/phase_timer.h"
 

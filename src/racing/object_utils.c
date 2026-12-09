@@ -4,17 +4,17 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "racing/utilidades_objetos.h"
-#include "racing/camara.h"
+#include "racing/object_utils.h"
+#include "racing/camera.h"
 #include "game/objetos.h"
 #include "system/math_util.h"
 #include "system/math_util_2.h"
 #include "memory/memory.h"
-#include "racing/actualizar_objetos.h"
-#include "racing/colision.h"
-#include "audio/externo.h"
+#include "racing/update_objects.h"
+#include "racing/collision.h"
+#include "audio/external.h"
 #include "system/main.h"
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 #include "game/definiciones.h"
 #include "object_utils/distances_and_angles.inc.c"
 #include "object_utils/position_and_origin.inc.c"

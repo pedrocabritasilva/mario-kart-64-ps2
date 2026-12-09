@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 
 void actualizar_motor_tren_actor(struct AutomovilTren* parametro0) {
     parametro0->rot_rueda -= GRADOS(9);

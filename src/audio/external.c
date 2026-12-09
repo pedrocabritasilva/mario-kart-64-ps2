@@ -4,15 +4,15 @@
 #include <game/mk64.h>
 #include <game/pista.h>
 
-#include "racing/camara.h"
+#include "racing/camera.h"
 #include "system/math_util_2.h"
 #include <game/sonidos.h>
-#include "audio/externo.h"
-#include "audio/carga.h"
-#include "audio/datos.h"
-#include "audio/puerto_eu.h"
-#include "racing/preparacion_carrera.h"
-#include "racing/ia_vehiculos_y_camara.h"
+#include "audio/external.h"
+#include "audio/load.h"
+#include "audio/data.h"
+#include "audio/eu_port.h"
+#include "racing/race_setup.h"
+#include "racing/vehicle_and_camera_ai.h"
 #include "menus/menu_items.h"
 #include "game/ids_musica.h"
 #include "external/audio_session.inc.c"

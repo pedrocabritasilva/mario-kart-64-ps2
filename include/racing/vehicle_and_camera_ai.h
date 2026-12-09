@@ -2,7 +2,7 @@
 #define CARRERA_IA_VEHICULOS_Y_CAMARA_H
 
 #include "game/vehiculos.h"
-#include "camara.h"
+#include "camera.h"
 #include "game/camino.h"
 #include <assets/common_data.h>
 

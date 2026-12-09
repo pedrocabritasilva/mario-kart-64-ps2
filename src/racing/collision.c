@@ -8,9 +8,9 @@
 
 #include "system/main.h"
 #include "memory/memory.h"
-#include "racing/colision.h"
+#include "racing/collision.h"
 #include "system/math_util.h"
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include <game/definiciones.h>
 #include "collision/surfaces.inc.c"
 #include "collision/walls_and_triangles.inc.c"

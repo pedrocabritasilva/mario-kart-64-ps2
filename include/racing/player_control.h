@@ -2,7 +2,7 @@
 #define CARRERA_CONTROL_JUGADOR_H
 
 #include <game/estructuras_comunes.h>
-#include "camara.h"
+#include "camera.h"
 
 void funcion_8002E594(Jugador*, Camara*, s8, s8);
 

@@ -1,8 +1,8 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 #include <system/main.h>
-#include <racing/preparacion_carrera.h>
+#include <racing/race_setup.h>
 #include <game/definiciones.h>
-#include "racing/colision.h"
+#include "racing/collision.h"
 
 void actualizar_actor_caparazon_verde(struct ActorCaparazon* caparazon) {
     Jugador* jugador;

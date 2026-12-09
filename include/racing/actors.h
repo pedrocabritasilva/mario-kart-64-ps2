@@ -2,8 +2,8 @@
 #define CARRERA_ACTORES_H
 
 #include "game/tipos_actores.h"
-#include "racing/preparacion_carrera.h"
-#include "racing/camara.h"
+#include "racing/race_setup.h"
+#include "racing/camera.h"
 
 #define FIN_DE_DATOS_APARICION -0x8000
 

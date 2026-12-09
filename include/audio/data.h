@@ -1,7 +1,7 @@
 #ifndef AUDIO_DATOS_H
 #define AUDIO_DATOS_H
 
-#include "interno.h"
+#include "internal.h"
 
 #define AUDIO_BLOQUEO_SIN_INICIALIZAR 0
 #define BLOQUEO_AUDIO_NO_CARGANDO 0x76557364

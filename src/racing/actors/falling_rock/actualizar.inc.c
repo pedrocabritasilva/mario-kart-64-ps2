@@ -1,5 +1,5 @@
-#include <racing/actores.h>
-#include <racing/preparacion_carrera.h>
+#include <racing/actors.h>
+#include <racing/race_setup.h>
 #include <system/main.h>
 #include "assets/courses/choco_mountain/course_data.h"
 

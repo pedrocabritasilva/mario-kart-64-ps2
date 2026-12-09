@@ -12,12 +12,12 @@
 
 #include "system/ps2_system.h"
 #include "system/profiling.h"
-#include "audio/salida_audio.h"
-#include "audio/microcodigo_audio.h"
+#include "audio/audio_output.h"
+#include "audio/audio_microcode.h"
 #include "debug/test_scripts.h"
 #include "graphics/f3dex_interpreter.h"
 #include "menus/menu_items.h"
-#include "racing/camara.h"
+#include "racing/camera.h"
 #include "debug/mem_stats.h"
 
 extern s32 estado_juego;

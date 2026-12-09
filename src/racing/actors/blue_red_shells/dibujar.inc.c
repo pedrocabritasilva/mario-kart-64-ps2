@@ -1,5 +1,5 @@
 extern int ps2_misc_disable_lod;
-#include <racing/actores.h>
+#include <racing/actors.h>
 #include <PR/gbi.h>
 
 void renderizar_actor_caparazon_rojo(Camara* camara, Mat4 matriz, struct ActorCaparazon* caparazon) {

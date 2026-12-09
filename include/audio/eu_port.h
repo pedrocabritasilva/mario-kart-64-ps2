@@ -1,7 +1,7 @@
 #ifndef AUDIO_PUERTO_EU_H
 #define AUDIO_PUERTO_EU_H
 
-#include "audio/interno.h"
+#include "audio/internal.h"
 
 #define MUESTRAS_A_SOBREPRODUCCION 0x10
 #define EXTRA_EN_BUFFER_AI_MUESTRAS_OBJETIVO 0x40

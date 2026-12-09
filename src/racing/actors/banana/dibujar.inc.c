@@ -1,6 +1,6 @@
 extern int ps2_misc_disable_lod;
-#include <racing/actores.h>
-#include <racing/preparacion_carrera.h>
+#include <racing/actors.h>
+#include <racing/race_setup.h>
 #include <PR/gbi.h>
 
 void renderizar_banana_actor(Camara* camara, SIN_USO Mat4 parametro1, struct BananaActor* banana) {

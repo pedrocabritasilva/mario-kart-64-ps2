@@ -1,7 +1,7 @@
 #ifndef AUDIO_SINTESIS_H
 #define AUDIO_SINTESIS_H
 
-#include "audio/interno.h"
+#include "audio/internal.h"
 #include <PR/abi.h>
 
 #define LARGO_PREDETERMINADO_1CH 0x180

@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 
 void actualizar_actor_yoshi_huevo(struct YoshiValleyHuevo* huevo) {
     huevo->rot_camino += 0x5B;

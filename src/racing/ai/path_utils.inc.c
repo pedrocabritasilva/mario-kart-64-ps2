@@ -4,7 +4,7 @@
 #include <game/camino.h>
 #include <game/pista.h>
 #include "system/main.h"
-#include "racing/ia_vehiculos_y_camara.h"
+#include "racing/vehicle_and_camera_ai.h"
 
 bool son_en_curva(SIN_USO s32 parametro0, u16 indice_punto_camino) {
     s16 cosa = actual_pista_consecutivo_curva_cantidades_camino[indice_punto_camino];

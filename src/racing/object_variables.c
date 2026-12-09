@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 
 s16 dato_8018CFE0;
 f32 dato_8018CFE4;

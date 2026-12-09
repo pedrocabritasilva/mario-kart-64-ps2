@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 #include <system/main.h>
 
 void actualizar_actor_caja_item_falsa(struct CajaItemFalsa* caja_item_falsa) {

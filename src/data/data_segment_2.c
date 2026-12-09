@@ -1,7 +1,7 @@
 #include <game/macros.h>
 #include <PR/ultratypes.h>
 #include <PR/gbi.h>
-#include "data/segmento_datos_2.h"
+#include "data/data_segment_2.h"
 #include <assets/startup_logo.h>
 
 Gfx dato_02007650[] = {

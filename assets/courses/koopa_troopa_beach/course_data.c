@@ -5,7 +5,7 @@
 #include <game/camino.h>
 #include <game/pista.h>
 #include <game/mk64.h>
-#include <racing/animacion.h>
+#include <racing/animation.h>
 
 #include "displaylists.inc.h"
 #include "textures.linkonly.h"

@@ -1,7 +1,7 @@
 #ifndef CARRERA_APARICION_JUGADORES_H
 #define CARRERA_APARICION_JUGADORES_H
 
-#include "camara.h"
+#include "camera.h"
 #include <game/estructuras_comunes.h>
 
 void aparecer_jugador(Jugador*, s8, f32, f32, f32, f32, u16, s16);

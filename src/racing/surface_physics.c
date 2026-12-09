@@ -5,9 +5,9 @@
 
 #include "system/math_util.h"
 #include <game/estructuras_comunes.h>
-#include "racing/control_jugador.h"
-#include "racing/efectos.h"
-#include "racing/fisica_superficie.h"
+#include "racing/player_control.h"
+#include "racing/effects.h"
+#include "racing/surface_physics.h"
 #include "game/definiciones.h"
 
 void funcion_8003DC40(Jugador* jugador) {

@@ -1,13 +1,13 @@
 #include <ultra64.h>
 #include <game/macros.h>
 
-#include "audio/datos.h"
-#include "audio/efectos.h"
-#include "audio/monton.h"
-#include "audio/carga.h"
-#include "audio/sintesis.h"
-#include "audio/reproduccion.h"
-#include "audio/reproductor_secuencias.h"
+#include "audio/data.h"
+#include "audio/effects.h"
+#include "audio/heap.h"
+#include "audio/load.h"
+#include "audio/synthesis.h"
+#include "audio/playback.h"
+#include "audio/seq_player.h"
 
 s16 g_volumen;
 s8 reverb_usar;

@@ -1,7 +1,7 @@
 #ifndef AUDIO_EFECTOS_H
 #define AUDIO_EFECTOS_H
 
-#include "audio/interno.h"
+#include "audio/internal.h"
 
 #ifdef TARGET_N64
 #define ENDIAN_GRANDE_ES 1

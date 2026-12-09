@@ -2,8 +2,8 @@
 #include <game/macros.h>
 #include <game/mk64.h>
 
-#include "audio/datos.h"
-#include "audio/efectos.h"
+#include "audio/data.h"
+#include "audio/effects.h"
 
 s16 olas_diente_sierra[256] = {
     0,      1023,   2047,   3071,   4095,   5119,   6143,   7167,   8191,   9215,   10239,  11263,  12287,  13311,

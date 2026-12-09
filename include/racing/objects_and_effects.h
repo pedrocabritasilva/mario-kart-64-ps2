@@ -3,7 +3,7 @@
 
 #include <game/estructuras_comunes.h>
 #include "game/objetos.h"
-#include "camara.h"
+#include "camera.h"
 
 #define RENDER_PANTALLA_MODO_1J_JUGADOR_UNO JUGADOR_UNO + MODO_PANTALLA_1P
 #define RENDER_PANTALLA_MODO_2J_HORIZONTAL_JUGADOR_UNO JUGADOR_UNO + PANTALLA_MODO_2J_PANTALLA_DIVIDIDA_HORIZONTAL

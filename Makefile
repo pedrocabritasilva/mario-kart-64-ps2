@@ -165,7 +165,7 @@ PS2_SRC := \
   src/system/tkmk00.c src/system/mio0.c $(EXTRA_SRC)
 
 # Caminos 2D del tren y del barco, calculados al compilar
-CAMINOS := $(BUILD)/tabla_caminos_vehiculos.h
+CAMINOS := $(BUILD)/tabla_vehicle_paths.h
 CAMINOS_SRC := assets/courses/kalimari_desert/course_data.c assets/courses/dks_jungle_parkway/course_data.c
 
 CODE_OBJS := $(addprefix $(OBJDIR)/,$(JUEGO_SRC:.c=.o) $(LIBULTRA_SRC:.c=.o) $(PS2_SRC:.c=.o)) \
@@ -239,7 +239,7 @@ test: $(CAMINOS)
 	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iinclude -Iinclude/libultra \
 	    -o $(PRUEBAS)/test_combiner tools/tests/test_combiner.c src/graphics/color_combiner.c -lm
 	$(V)$(PRUEBAS)/test_combiner
-	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
+	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_vehicle_paths.h"' \
 	    -o $(PRUEBAS)/test_vehicle_paths tools/tests/test_vehicle_paths.c -lm
 	$(V)$(PRUEBAS)/test_vehicle_paths
 

@@ -2,12 +2,12 @@
 #include <game/macros.h>
 #include <PR/ucode.h>
 
-#include "audio/sintesis.h"
-#include "audio/reproductor_secuencias.h"
-#include "audio/puerto_eu.h"
-#include "audio/carga.h"
-#include "audio/monton.h"
-#include "audio/datos.h"
+#include "audio/synthesis.h"
+#include "audio/seq_player.h"
+#include "audio/eu_port.h"
+#include "audio/load.h"
+#include "audio/heap.h"
+#include "audio/data.h"
 
 OSMesgQueue dato_801937C0;
 OSMesgQueue dato_801937D8;

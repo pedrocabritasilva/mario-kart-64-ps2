@@ -4,7 +4,7 @@
 #include <game/macros.h>
 #include <ultra64.h>
 #include <game/tipos_actores.h>
-#include "camara.h"
+#include "camera.h"
 
 struct desconocido_struct_800DC5EC {
      struct Mando* mandos;

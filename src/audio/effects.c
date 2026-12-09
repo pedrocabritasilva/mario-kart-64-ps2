@@ -1,11 +1,11 @@
 #include <ultra64.h>
 #include <game/macros.h>
 
-#include "audio/reproductor_secuencias.h"
-#include "audio/efectos.h"
-#include "audio/interno.h"
-#include "audio/carga.h"
-#include "audio/datos.h"
+#include "audio/seq_player.h"
+#include "audio/effects.h"
+#include "audio/internal.h"
+#include "audio/load.h"
+#include "audio/data.h"
 
 void procesar_sonido_canal_secuencia(struct CanalSecuencia* sec_canal, s32 recalcular_volumen) {
     f32 volumen_canal;

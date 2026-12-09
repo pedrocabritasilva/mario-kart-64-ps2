@@ -19,8 +19,8 @@ typedef struct {
      s32 longitud_frame;
 } AnimacionMk;
 
-#include "data/textures/segmento_2.h"
+#include "data/textures/segment_2.h"
 
-#include "data/textures/menus_y_personajes.h"
+#include "data/textures/menus_and_characters.h"
 
 #endif

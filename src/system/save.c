@@ -8,8 +8,8 @@
 #include "menus/menu_items.h"
 #include "menus/menus.h"
 #include "game/datos_guardado.h"
-#include "racing/repeticiones.h"
-#include "racing/objetos_y_efectos.h"
+#include "racing/replays.h"
+#include "racing/objects_and_effects.h"
 
 /* * macros ** */
 #define CODIGO_EMPRESA_PFS(c0, c1) ((u16) (((c0) << 8) | ((c1))))

@@ -1,5 +1,5 @@
 #include <ultra64.h>
-#include "racing/ia_vehiculos_y_camara.h"
+#include "racing/vehicle_and_camera_ai.h"
 #include <game/definiciones.h>
 #include <game/macros.h>
 

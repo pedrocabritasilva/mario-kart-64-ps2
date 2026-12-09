@@ -2,7 +2,7 @@
 #define AUDIO_CARGA_H
 
 #include <PR/ultratypes.h>
-#include "audio/interno.h"
+#include "audio/internal.h"
 
 #define AUDIO_FRAME_DMA_COLA_TAMANIO 0x40
 

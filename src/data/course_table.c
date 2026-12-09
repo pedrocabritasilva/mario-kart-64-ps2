@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <game/macros.h>
-#include "data/tabla_pistas.h"
+#include "data/course_table.h"
 #include "assets/courses/all_course_models.h"
 #include "assets/courses/all_packed_displaylists.h"
 

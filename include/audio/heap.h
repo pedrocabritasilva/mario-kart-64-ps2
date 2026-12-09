@@ -3,7 +3,7 @@
 
 #include <PR/ultratypes.h>
 
-#include "interno.h"
+#include "internal.h"
 
 #define SONIDO_SITUACION_CARGA_NO_CARGADO 0
 #define SONIDO_SITUACION_CARGA_EN_PROGRESO 1

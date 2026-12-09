@@ -1,7 +1,7 @@
 #ifndef GRAFICOS_DIBUJAR_PISTAS_H
 #define GRAFICOS_DIBUJAR_PISTAS_H
 
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 
 void funcion_8029122C(struct desconocido_struct_800DC5EC*, s32);
 s32 funcion_80290C20(Camara*);

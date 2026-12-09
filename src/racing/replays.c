@@ -7,13 +7,13 @@
 #include <game/pista.h>
 
 #include "system/main.h"
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include "memory/buffers.h"
 #include "system/save.h"
-#include "racing/repeticiones.h"
-#include "racing/inicio_hud_y_objetos.h"
+#include "racing/replays.h"
+#include "racing/init_hud_and_objects.h"
 #include "menus/menu_items.h"
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 #include "graphics/kart_textures.h"
 
 extern s32 mio0encode(s32 entrada, s32, s32);

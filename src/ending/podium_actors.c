@@ -11,9 +11,9 @@
 #include "graphics/draw_objects.h"
 #include "ending/podium_actors.h"
 #include "ending/ceremony_camera.h"
-#include "racing/control_jugador.h"
-#include "racing/objetos_y_efectos.h"
-#include "racing/ia_vehiculos_y_camara.h"
+#include "racing/player_control.h"
+#include "racing/objects_and_effects.h"
+#include "racing/vehicle_and_camera_ai.h"
 #include "ending/draw_podium.h"
 #include "system/math_util.h"
 

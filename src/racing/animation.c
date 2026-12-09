@@ -2,11 +2,11 @@
 #include <game/macros.h>
 #include <game/mk64.h>
 #include "system/math_util.h"
-#include "racing/animacion.h"
+#include "racing/animation.h"
 #include "memory/memory.h"
 #include <system/main.h>
 #include <PR/gbi.h>
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 
 Vec3s animacion_pos_original;
 s16 es_no_el_primer;

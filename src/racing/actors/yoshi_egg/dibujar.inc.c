@@ -1,6 +1,6 @@
 extern int ps2_misc_disable_lod;
-#include <racing/camara.h>
-#include <racing/actores.h>
+#include <racing/camera.h>
+#include <racing/actors.h>
 #include <game/definiciones.h>
 #include <system/main.h>
 #include "assets/courses/yoshi_valley/course_data.h"

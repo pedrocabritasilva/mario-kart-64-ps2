@@ -1,4 +1,4 @@
-#include "data/metadatos_caminos.h"
+#include "data/path_metadata.h"
 #include "assets/courses/all_course_data.h"
 #include <assets/ceremony_data.h>
 

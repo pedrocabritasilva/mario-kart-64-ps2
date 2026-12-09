@@ -4,7 +4,7 @@
 #include <game/mk64.h>
 #include <game/definiciones.h>
 #include "system/main.h"
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include "input/rumble.h"
 
 /* Un golpe de vibracion: al activarse alguno de los efectos, los motores se encienden unos frames. */

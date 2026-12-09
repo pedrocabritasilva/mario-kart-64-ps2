@@ -2,12 +2,12 @@
 #include <string.h>
 
 #include <ultra64.h>
-#include "audio/interno.h"
-#include "audio/carga.h"
-#include "audio/monton.h"
+#include "audio/internal.h"
+#include "audio/load.h"
+#include "audio/heap.h"
 
 #include "system/ps2_system.h"
-#include "audio/salida_audio.h"
+#include "audio/audio_output.h"
 #include "debug/audio_monitor.h"
 
 extern u8 dato_800EA188[][6];

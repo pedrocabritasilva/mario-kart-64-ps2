@@ -1,10 +1,10 @@
 #include <game/tipos_actores.h>
 #include "system/main.h"
-#include "racing/preparacion_carrera.h"
-#include "racing/camara_espectador.h"
-#include "racing/camara.h"
+#include "racing/race_setup.h"
+#include "racing/spectator_camera.h"
+#include "racing/camera.h"
 #include "system/math_util.h"
-#include "racing/colision.h"
+#include "racing/collision.h"
 
 void funcion_800914A0(void) {
     dato_80152308 = copia_jugador_uno->desconocido_006 + 7;

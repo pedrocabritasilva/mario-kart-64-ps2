@@ -1,8 +1,8 @@
 #ifndef AJUSTES_H_SESION_AUDIO
 #define AJUSTES_H_SESION_AUDIO
 
-#include "audio/interno.h"
-#include "audio/datos.h"
+#include "audio/internal.h"
+#include "audio/data.h"
 #include "memory/audio_heap.h"
 
 struct EUAjustesReverb ajustes_reverb[] = {

@@ -1,4 +1,4 @@
-#include <racing/actores.h>
+#include <racing/actors.h>
 
 void actualizar_actor_planta_piranha(struct PlantaPiranha* parametro0) {
     if ((parametro0->flags & 0x800) == 0) {

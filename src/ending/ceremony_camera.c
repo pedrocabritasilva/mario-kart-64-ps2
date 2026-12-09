@@ -4,7 +4,7 @@
 #include <game/estructuras_comunes.h>
 
 #include "ending/ceremony_camera.h"
-#include "racing/camara.h"
+#include "racing/camera.h"
 #include "system/math_util.h"
 #include "ending/ceremony_and_credits.h"
 #include "system/main.h"

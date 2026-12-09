@@ -8,19 +8,19 @@
 #include <game/definiciones.h>
 #include <PR/gbi.h>
 
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include "system/main.h"
 #include "system/math_util.h"
 #include "memory/memory.h"
-#include "racing/actores_extendidos.h"
-#include "racing/actores.h"
+#include "racing/actors_extended.h"
+#include "racing/actors.h"
 #include "game/camino.h"
 #include "game/macros.h"
-#include "racing/ia_vehiculos_y_camara.h"
-#include "racing/actualizar_objetos.h"
-#include "racing/efectos.h"
-#include "racing/colision.h"
-#include "audio/externo.h"
+#include "racing/vehicle_and_camera_ai.h"
+#include "racing/update_objects.h"
+#include "racing/effects.h"
+#include "racing/collision.h"
+#include "audio/external.h"
 #include <assets/common_data.h>
 #include "assets/courses/all_course_data.h"
 #include "system/main.h"

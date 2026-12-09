@@ -1,5 +1,5 @@
 extern int ps2_misc_disable_lod;
-#include <racing/actores.h>
+#include <racing/actors.h>
 #include <PR/gbi.h>
 #include <system/main.h>
 #include "assets/courses/dks_jungle_parkway/course_data.h"

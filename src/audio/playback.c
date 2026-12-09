@@ -1,14 +1,14 @@
 #include <ultra64.h>
 #include <game/macros.h>
 
-#include "audio/interno.h"
-#include "audio/reproduccion.h"
-#include "audio/carga.h"
-#include "audio/monton.h"
-#include "audio/externo.h"
-#include "audio/efectos.h"
-#include "audio/datos.h"
-#include "audio/reproductor_secuencias.h"
+#include "audio/internal.h"
+#include "audio/playback.h"
+#include "audio/load.h"
+#include "audio/heap.h"
+#include "audio/external.h"
+#include "audio/effects.h"
+#include "audio/data.h"
+#include "audio/seq_player.h"
 
 #ifdef TARGET_PS2
 extern u32 notas_robadas, sonidos_sin_nota, notas_tomadas_apagandose;

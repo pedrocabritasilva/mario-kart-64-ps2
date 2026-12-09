@@ -5,7 +5,7 @@
 void ps2_kart_mio0decode(u8* orig_, u8* dst);
 #define mio0decode ps2_kart_mio0decode
 #endif
-#include "racing/aparicion_jugadores.h"
+#include "racing/spawn_players.h"
 
 s8 framebuffer_renderizado_por_jugador[] = { 0x00, 0x02, 0x00, 0x01, 0x00, 0x01, 0x00, 0x02 };
 

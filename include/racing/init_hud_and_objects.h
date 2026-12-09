@@ -2,7 +2,7 @@
 #define CARRERA_INICIO_HUD_Y_OBJETOS_H
 
 #include <game/estructuras_comunes.h>
-#include "actualizar_objetos.h"
+#include "update_objects.h"
 
 void inicializar_hud(void);
 void reiniciar_variable_objeto(void);

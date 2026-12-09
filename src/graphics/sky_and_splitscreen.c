@@ -5,15 +5,15 @@
 #include <game/pista.h>
 
 #include "graphics/sky_and_splitscreen.h"
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include <game/estructuras_comunes.h>
 #include "memory/memory.h"
-#include "racing/camara.h"
+#include "racing/camera.h"
 #include <assets/common_data.h>
 #include "graphics/draw_player.h"
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 #include "menus/menu_items.h"
-#include "racing/actores.h"
+#include "racing/actors.h"
 #include "graphics/draw_courses.h"
 #include "system/math_util.h"
 #include "system/main.h"

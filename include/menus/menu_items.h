@@ -2,7 +2,7 @@
 #define MENUS_ELEMENTOS_MENU_H
 
 #include <game/estructuras_comunes.h>
-#include "data/texturas.h"
+#include "data/textures.h"
 #include "system/main.h"
 
 extern u32 _course_mario_raceway_dl_mio0SegmentRomStart[];

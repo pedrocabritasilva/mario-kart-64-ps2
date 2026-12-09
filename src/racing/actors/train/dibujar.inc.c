@@ -1,5 +1,5 @@
 extern int ps2_misc_disable_lod;
-#include <racing/actores.h>
+#include <racing/actors.h>
 #include <PR/gbi.h>
 #include <system/main.h>
 #include "assets/courses/kalimari_desert/course_data.h"

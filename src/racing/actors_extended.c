@@ -2,18 +2,18 @@
 #include <game/macros.h>
 #include <game/definiciones.h>
 #include <game/tipos_actores.h>
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include "system/math_util.h"
 #include "memory/memory.h"
 #include "game/camino.h"
-#include "racing/ia_vehiculos_y_camara.h"
+#include "racing/vehicle_and_camera_ai.h"
 #include "menus/menu_items.h"
-#include "racing/colision.h"
-#include "racing/actores.h"
-#include "racing/actores_extendidos.h"
-#include "audio/externo.h"
-#include "racing/actualizar_objetos.h"
-#include "racing/efectos.h"
+#include "racing/collision.h"
+#include "racing/actors.h"
+#include "racing/actors_extended.h"
+#include "audio/external.h"
+#include "racing/update_objects.h"
+#include "racing/effects.h"
 #include "game/sonidos.h"
 
 void copiar_colision(Colision* orig_, Colision* dest) {

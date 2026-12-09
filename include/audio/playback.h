@@ -3,7 +3,7 @@
 
 #include <PR/ultratypes.h>
 
-#include "interno.h"
+#include "internal.h"
 
 #define CAPA_RESERVA_NOTA 1
 #define CANAL_RESERVA_NOTA 2

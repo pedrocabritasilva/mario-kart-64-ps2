@@ -1,6 +1,6 @@
 extern int ps2_misc_disable_lod;
-#include <racing/actores.h>
-#include <racing/preparacion_carrera.h>
+#include <racing/actors.h>
+#include <racing/race_setup.h>
 #include <PR/gbi.h>
 #include <system/main.h>
 

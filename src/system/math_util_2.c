@@ -7,11 +7,11 @@
 #include "game/objetos.h"
 
 #include "memory/memory.h"
-#include "racing/colision.h"
+#include "racing/collision.h"
 #include "graphics/draw_player.h"
-#include "racing/objetos_y_efectos.h"
+#include "racing/objects_and_effects.h"
 #include "game/definiciones.h"
-#include "racing/camara.h"
+#include "racing/camera.h"
 
 #pragma intrinsic(sqrtf)
 

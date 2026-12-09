@@ -6,13 +6,13 @@
 #include <game/pista.h>
 
 #include "graphics/draw_courses.h"
-#include "racing/preparacion_carrera.h"
+#include "racing/race_setup.h"
 #include "system/main.h"
-#include "racing/actores.h"
+#include "racing/actors.h"
 #include "system/math_util.h"
 #include "memory/memory.h"
 #include "ending/ceremony_load.h"
-#include "racing/colision.h"
+#include "racing/collision.h"
 #include "graphics/sky_and_splitscreen.h"
 #include "assets/courses/all_course_data.h"
 #include "assets/courses/all_packed_displaylists.h"

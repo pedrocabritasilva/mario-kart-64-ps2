@@ -6,7 +6,7 @@
 #include <game/tipos_actores.h>
 #include <game/camino.h>
 #include <game/pista.h>
-#include "racing/animacion.h"
+#include "racing/animation.h"
 
 extern Gfx d_circuito_sherbet_land_dl_0[];
 extern Gfx d_circuito_sherbet_tierra_dl_C0[];

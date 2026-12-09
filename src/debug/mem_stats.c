@@ -4,9 +4,9 @@
 
 #include <ultra64.h>
 
-#include "audio/datos.h"
-#include "audio/monton.h"
-#include "racing/preparacion_carrera.h"
+#include "audio/data.h"
+#include "audio/heap.h"
+#include "racing/race_setup.h"
 #include "graphics/texture_memory.h"
 #include "debug/mem_stats.h"
 

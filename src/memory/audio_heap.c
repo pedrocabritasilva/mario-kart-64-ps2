@@ -3,6 +3,6 @@
 #include <game/mk64.h>
 
 #include "memory/audio_heap.h"
-#include "audio/datos.h"
+#include "audio/data.h"
 
 ALIGNED8 u8 monton_audio[DOBLE_TAMANIO_EN_64_BIT(TAMANIO_MONTON_AUDIO)];

@@ -3,7 +3,7 @@
 
 #include <game/estructuras_comunes.h>
 #include "memory/buffers.h"
-#include "racing/camara.h"
+#include "racing/camera.h"
 
 #define ALGUN_MATEMATICA_PUNTERO_TEXTURA 0x800
 

@@ -3,7 +3,7 @@
 
 #include <PR/ultratypes.h>
 
-#include "audio/interno.h"
+#include "audio/internal.h"
 
 #define ESPECIAL_ES_PORTAMENTO(x) ((x).mode & 0x80)
 #define MODO_PORTAMENTO(x) ((x).mode & ~0x80)

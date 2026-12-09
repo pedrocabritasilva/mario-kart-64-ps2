@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include <PR/abi.h>
 
-#include "audio/microcodigo_audio.h"
+#include "audio/audio_microcode.h"
 #ifdef SMK64_DEV
 #include "system/ps2_system.h"
 #endif

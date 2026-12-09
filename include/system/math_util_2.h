@@ -2,7 +2,7 @@
 #define SISTEMA_MATEMATICAS_2_H
 
 #include <game/estructuras_comunes.h>
-#include "racing/camara.h"
+#include "racing/camera.h"
 
 void operador_o(s32*, s32);
 void operador_y_no(s32*, s32);

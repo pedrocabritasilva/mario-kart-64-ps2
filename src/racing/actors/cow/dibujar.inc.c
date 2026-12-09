@@ -1,6 +1,6 @@
 extern int ps2_misc_disable_lod;
-#include <racing/camara.h>
-#include <racing/actores.h>
+#include <racing/camera.h>
+#include <racing/actors.h>
 #include <system/main.h>
 #include <PR/gbi.h>
 #include "assets/courses/moo_moo_farm/course_data.h"

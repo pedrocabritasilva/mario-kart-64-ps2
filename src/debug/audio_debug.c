@@ -1,7 +1,7 @@
 #ifdef SMK64_DEV
 #include <ultra64.h>
-#include "audio/interno.h"
-#include "audio/carga.h"
+#include "audio/internal.h"
+#include "audio/load.h"
 
 void registrar(const char *fmt, ...);
 

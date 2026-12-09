@@ -2,7 +2,7 @@
 #define CARRERA_UTILIDADES_OBJETOS_H
 
 #include <game/estructuras_comunes.h>
-#include "camara.h"
+#include "camera.h"
 #include "game/objetos.h"
 
 void funcion_80086E70(s32);

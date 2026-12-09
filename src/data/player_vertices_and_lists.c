@@ -1,4 +1,4 @@
-#include "data/vertices_jugadores_y_listas.h"
+#include "data/player_vertices_and_lists.h"
 
 Vtx vtx_jugador_uno[] = {
     { { { 9, 18, -6 }, 0, { 4032, 0 }, { 0xFF, 0xFF, 0xFF, 0xFF } } },
