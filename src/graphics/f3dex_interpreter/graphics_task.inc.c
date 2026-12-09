@@ -51,7 +51,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     gs_begin_packet(GS_PACKET_REAL, interp_planned ? s_disp : s_disp ^ 1, 0);
     gs_set_overflow_hook(interp_planned ? cancelar_gancho_interp : NULL);
     tmem_begin_frame();
-    empezar_frame_pantallas_gigantes();
+    begin_giant_screens_frame();
     reiniciar_estado_rsp();
 #ifdef SMK64_GFX_TRACE
     if ((s_frame % 120) == 100) {
@@ -88,7 +88,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #ifdef SMK64_DEV
     diag_frame = 0;
 #endif
-    terminar_frame_pantallas_gigantes();
+    end_giant_screens_frame();
 #ifdef SMK64_DEV
     if (dl_volcado != NULL) {
         char nombre[32];
@@ -106,7 +106,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     ps2_video_menu_draw();
     gs_finish_packet(negro);
     gs_set_overflow_hook(NULL);
-    if (gs_apply_pending_video_mode()) { reiniciar_pantallas_gigantes(); ps2_video_menu_invalidate_texture(); { extern void ps2_meter_invalidate_texture(void); ps2_meter_invalidate_texture(); } update_ps2_screen_params(); }
+    if (gs_apply_pending_video_mode()) { reset_giant_screens(); ps2_video_menu_invalidate_texture(); { extern void ps2_meter_invalidate_texture(void); ps2_meter_invalidate_texture(); } update_ps2_screen_params(); }
     s_recording = 0;
     if (desborde_descarte) {
         mtx_tab[act_mtx].valido = 0;

@@ -187,9 +187,9 @@ void preparar_carrera(void) {
         siguiente_libre_memoria_direccion = libre_memoria_reinicio_ancla;
 #ifdef TARGET_PS2
         {
-            void reiniciar_pantallas_gigantes(void);
+            void reset_giant_screens(void);
 
-            reiniciar_pantallas_gigantes();
+            reset_giant_screens();
         }
 #endif
         cargar_circuito(id_circuito_actual);

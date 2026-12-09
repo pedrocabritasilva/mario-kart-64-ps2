@@ -209,7 +209,7 @@ static u32 edad_franja(u32 c0, u32 cols, u32 y, u32 h)
 
 static void tmem_invalidate_vram(void);
 
-void ps2_tmem_rebuild_atlas(void) { extern void gs_invalidate_state(void); extern void reiniciar_pantallas_gigantes(void); extern void ps2_interp_reset_estado(void); tmem_invalidate_vram(); atlas_rows = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; gs_invalidate_state(); reiniciar_pantallas_gigantes(); ps2_interp_reset_estado(); }
+void ps2_tmem_rebuild_atlas(void) { extern void gs_invalidate_state(void); extern void reset_giant_screens(void); extern void ps2_interp_reset_estado(void); tmem_invalidate_vram(); atlas_rows = 0; ci_tbp = 0; bg320_hash = 0; logo256_hash = 0; gs_invalidate_state(); reset_giant_screens(); ps2_interp_reset_estado(); }
 
 void tmem_begin_frame(void)
 {
@@ -225,17 +225,17 @@ void tmem_begin_frame(void)
 #ifndef SMK64_SIN_CLUT
         if (renglones >= atlas_rows + RENGLONES_POOL_CI) {
             ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
-        } else if (atlas_rows >= 160 + RENGLONES_POOL_CI) {
-            atlas_rows -= RENGLONES_POOL_CI;
+        } else if (atlas_rows >= 96 + RENGLONES_POOL_CI + 64) {
+            atlas_rows -= (RENGLONES_POOL_CI + 64);
             ci_tbp = atlas_tbp + (atlas_rows / 32) * ATLAS_TBW * 32;
         }
 #endif
-        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 80) {
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 40) {
             bg320_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI) / 32) * ATLAS_TBW * 32;
             bg320_hash = 0;
         }
-        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 112) {
-            logo256_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI + 80) / 32) * ATLAS_TBW * 32;
+        if (renglones >= atlas_rows + RENGLONES_POOL_CI + 64) {
+            logo256_tbp = atlas_tbp + ((atlas_rows + RENGLONES_POOL_CI + 40) / 32) * ATLAS_TBW * 32;
             logo256_hash = 0;
         }
         if (renglones >= atlas_rows + RENGLONES_POOL_CI + 80) {

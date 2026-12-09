@@ -15,16 +15,16 @@ typedef struct {
     int x, y, w, h;
     int pendiente;
     int valido;
-} Ranura;
+} GiantSlot;
 
-static Ranura ranuras[RANURAS_MAX];
+static GiantSlot ranuras[RANURAS_MAX];
 
-void reiniciar_pantallas_gigantes(void)
+void reset_giant_screens(void)
 {
     memset(ranuras, 0, sizeof(ranuras));
 }
 
-void copiar_pantalla_gigante(int x, int y, int w, int h, const void *objetivo)
+void copy_giant_screen(int x, int y, int w, int h, const void *objetivo)
 {
     int i, liberar_ranura = -1;
 
@@ -65,7 +65,7 @@ static void copiar_pendientes(void)
     int i;
 
     for (i = 0; i < RANURAS_MAX; i++) {
-        Ranura *s = &ranuras[i];
+        GiantSlot *s = &ranuras[i];
 
         if (!s->pendiente) {
             continue;
@@ -78,21 +78,21 @@ static void copiar_pendientes(void)
     }
 }
 
-void empezar_frame_pantallas_gigantes(void)
+void begin_giant_screens_frame(void)
 {
     if (!gs_hires()) {
         copiar_pendientes();
     }
 }
 
-void terminar_frame_pantallas_gigantes(void)
+void end_giant_screens_frame(void)
 {
     if (gs_hires()) {
         copiar_pendientes();
     }
 }
 
-int buscar_pantalla_gigante(const void *orig_, TextureInfo *salida)
+int find_giant_screen(const void *orig_, TextureInfo *salida)
 {
     const u8 *p = (const u8 *) orig_;
     int i;
@@ -101,7 +101,7 @@ int buscar_pantalla_gigante(const void *orig_, TextureInfo *salida)
         return 0;
     }
     for (i = 0; i < RANURAS_MAX; i++) {
-        Ranura *s = &ranuras[i];
+        GiantSlot *s = &ranuras[i];
 
         if (!s->valido || p < s->target || p >= s->target + s->bytes) {
             continue;

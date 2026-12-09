@@ -508,10 +508,10 @@ void funcion_802A74BC(void) {
 }
 
 #ifdef TARGET_PS2
-void copiar_pantalla_gigante(int x, int y, int w, int h, const void* objetivo);
+void copy_giant_screen(int x, int y, int w, int h, const void* objetivo);
 
 void copiar_framebuffer(s32 parametro0, s32 parametro1, s32 ancho, s32 altura, SIN_USO u16* origen, u16* objetivo) {
-    copiar_pantalla_gigante(parametro0, parametro1, ancho, altura, objetivo);
+    copy_giant_screen(parametro0, parametro1, ancho, altura, objetivo);
 }
 #else
 void copiar_framebuffer(s32 parametro0, s32 parametro1, s32 ancho, s32 altura, u16* origen, u16* objetivo) {

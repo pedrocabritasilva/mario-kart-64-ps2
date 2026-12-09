@@ -12,7 +12,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, Textu
     int de_pendiente;
 
     /* Pantallas gigantes */
-    if (buscar_pantalla_gigante(load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1)), salida)) {
+    if (find_giant_screen(load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1)), salida)) {
         return 1;
     }
 
