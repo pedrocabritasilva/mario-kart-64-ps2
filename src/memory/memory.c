@@ -7,4 +7,4 @@
 
 #include "memory/memory.h"
 #include "racing_memory/pools_and_segments.inc.c"
-#include "racing_memory/descomprimir_pista.inc.c"
+#include "racing_memory/decompress_course.inc.c"

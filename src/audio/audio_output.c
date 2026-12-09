@@ -24,7 +24,7 @@ extern u32 tamanio_irx_audsrv;
 /* Datos del microsrc de audio (big-endian). */
 extern u8 datos_microcodigo_audio[];
 
-/* Contadores del reparto de notas del motor (reproduccion.c) */
+/* Contadores del reparto de notas del motor (playback.c) */
 u32 notas_robadas, sonidos_sin_nota, notas_tomadas_apagandose;
 
 #define TASA_SALIDA 48000

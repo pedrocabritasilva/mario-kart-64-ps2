@@ -120,9 +120,9 @@ JUEGO_SRC := \
   src/racing/actualizar_objetos.c src/racing/utilidades_objetos.c src/racing/efectos.c \
   src/racing/camara_espectador.c src/graphics/lights_vertices_800AF9B0.c src/menus/menus.c \
   src/system/save.c \
-  src/audio/sintesis.c src/audio/monton.c src/audio/carga.c src/audio/reproduccion.c \
-  src/audio/efectos.c src/audio/reproductor_secuencias.c src/audio/externo.c \
-  src/audio/puerto_eu.c src/audio/datos.c src/audio/ajustes_sesion.c \
+  src/audio/synthesis.c src/audio/heap.c src/audio/load.c src/audio/playback.c \
+  src/audio/effects.c src/audio/seq_player.c src/audio/external.c \
+  src/audio/eu_port.c src/audio/data.c src/audio/session_settings.c \
   src/data/metadatos_caminos.c src/data/atributos_kart.c src/data/vertices_jugadores_y_listas.c \
   src/data/lights_800E45C0.c src/data/vertices_800E8700.c \
   src/memory/memory_pool.c src/memory/random.c src/memory/buffers.c \
@@ -152,7 +152,7 @@ LIBULTRA_SRC := \
 
 # Capa de PS2: lo que en la N64 hacia el hardware
 PS2_SRC := \
-  src/audio/salida_audio.c src/audio/microcodigo_audio.c src/debug/audio_debug.c \
+  src/audio/audio_output.c src/audio/audio_microcode.c src/debug/audio_debug.c \
   src/debug/audio_monitor.c src/debug/test_scripts.c src/graphics/color_combiner.c \
   src/debug/debug.c src/system/decompress.c src/graphics/f3dex_interpreter.c \
   src/graphics/gs_renderer.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/ps2_boot.c \

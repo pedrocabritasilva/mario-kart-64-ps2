@@ -9,5 +9,5 @@
 #include "audio/efectos.h"
 #include "audio/reproduccion.h"
 #include "audio/externo.h"
-#include "seq_player/canales_y_capas.inc.c"
-#include "seq_player/procesar_secuencias.inc.c"
+#include "seq_player/channels_and_layers.inc.c"
+#include "seq_player/process_sequences.inc.c"

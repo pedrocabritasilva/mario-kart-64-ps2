@@ -20,6 +20,6 @@
 #include <game/sonidos.h>
 #include "racing/aparicion_jugadores.h"
 #include "game/ids_musica.h"
-#include "menus/tablas_menus.inc.c"
-#include "menus/menus_principales.inc.c"
-#include "menus/estados_menu.inc.c"
+#include "menus/menu_tables.inc.c"
+#include "menus/main_menus.inc.c"
+#include "menus/menu_states.inc.c"

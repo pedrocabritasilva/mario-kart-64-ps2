@@ -16,5 +16,5 @@
 #include "racing/objetos_y_efectos.h"
 #include "game/definiciones.h"
 #include "game/ids_musica.h"
-#include "ending_credits/splines_y_vectores.inc.c"
-#include "ending_credits/cinematica.inc.c"
+#include "ending_credits/splines_and_vectors.inc.c"
+#include "ending_credits/cinematics.inc.c"

@@ -16,7 +16,7 @@ extern u32 notas_robadas, sonidos_sin_nota;
 
 int ps2_audio_monitor_canal_banco(int indice_canal)
 {
-    /* externo.c reparte los canales banco por banco (dato_80192C38) */
+    /* external.c reparte los canales banco por banco (dato_80192C38) */
     const u8 *per = dato_800EA188[dato_800EA1C0 < 4 ? dato_800EA1C0 : 0];
     int b, primer = 0;
 
