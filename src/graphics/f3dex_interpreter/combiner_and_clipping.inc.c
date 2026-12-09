@@ -353,8 +353,9 @@ static void draw_triangle_pair(int a0, int a1, int a2, int b0, int b1, int b2)
         }
         if (!St.gs.textured || ((va0->agregar_necesitar | va1->agregar_necesitar | va2->agregar_necesitar | vb0->agregar_necesitar | vb1->agregar_necesitar | vb2->agregar_necesitar) == 0 && (va0->k_s | va0->k_t | va1->k_s | va1->k_t | va2->k_s | va2->k_t | vb0->k_s | vb0->k_t | vb1->k_s | vb1->k_t | vb2->k_s | vb2->k_t) == 0)) {
             EMPEZAR_PROF(EMITIR_PROF);
-            if (draw_a) gs_triangle_packed(va0->gif, va1->gif, va2->gif);
-            if (draw_b) gs_triangle_packed(vb0->gif, vb1->gif, vb2->gif);
+            if (draw_a & draw_b) gs_triangle_pair_packed(va0->gif, va1->gif, va2->gif, vb0->gif, vb1->gif, vb2->gif);
+            else if (draw_a) gs_triangle_packed(va0->gif, va1->gif, va2->gif);
+            else gs_triangle_packed(vb0->gif, vb1->gif, vb2->gif);
             FIN_PROF(EMITIR_PROF);
             return;
         }

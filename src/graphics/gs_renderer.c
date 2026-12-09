@@ -1420,6 +1420,31 @@ void gs_triangle_packed(const u128 *a, const u128 *b, const u128 *c)
     gs_stats.triangles++;
 }
 
+void gs_triangle_pair_packed(const u128 *a0, const u128 *a1, const u128 *a2, const u128 *b0, const u128 *b1, const u128 *b2)
+{
+    reserve(21);
+    open_prims(PRIM_TRIANGLE);
+    if (prim_regs == 3) {
+        cur[0].q = a0[0]; cur[1].q = a0[1]; cur[2].q = a0[2];
+        cur[3].q = a1[0]; cur[4].q = a1[1]; cur[5].q = a1[2];
+        cur[6].q = a2[0]; cur[7].q = a2[1]; cur[8].q = a2[2];
+        cur[9].q = b0[0]; cur[10].q = b0[1]; cur[11].q = b0[2];
+        cur[12].q = b1[0]; cur[13].q = b1[1]; cur[14].q = b1[2];
+        cur[15].q = b2[0]; cur[16].q = b2[1]; cur[17].q = b2[2];
+        cur += 18;
+    } else {
+        cur[0].q = a0[1]; cur[1].q = a0[2];
+        cur[2].q = a1[1]; cur[3].q = a1[2];
+        cur[4].q = a2[1]; cur[5].q = a2[2];
+        cur[6].q = b0[1]; cur[7].q = b0[2];
+        cur[8].q = b1[1]; cur[9].q = b1[2];
+        cur[10].q = b2[1]; cur[11].q = b2[2];
+        cur += 12;
+    }
+    prim_nloop += 6;
+    gs_stats.triangles += 2;
+}
+
 void gs_triangle(const GsVertex *v0, const GsVertex *v1, const GsVertex *v2)
 {
     reserve(12);

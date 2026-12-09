@@ -116,6 +116,7 @@ void gs_apply_state(const GsState *st);
 void gs_triangle(const GsVertex *v0, const GsVertex *v1, const GsVertex *v2);
 void gs_pack_vertex(const GsVertex *v, u128 out[3]);
 void gs_triangle_packed(const u128 *a, const u128 *b, const u128 *c);
+void gs_triangle_pair_packed(const u128 *a0, const u128 *a1, const u128 *a2, const u128 *b0, const u128 *b1, const u128 *b2);
 void gs_sprite(const GsVertex *tl, const GsVertex *br);
 void gs_clear_z(void);
 void gs_fill_rect(int x0, int y0, int x1, int y1, u8 r, u8 g, u8 b);

@@ -428,7 +428,7 @@ static struct {
     int afecta;
 } cc_memo;
 
-static void analizar_cc(int dos_ciclo)
+static void analyze_cc(int dos_ciclo)
 {
     if (!cc_memo.valido || cc_memo.c0 != St.combinacion0 || cc_memo.c1 != St.combinacion1 ||
         cc_memo.dos_ciclo != (u32) dos_ciclo) {
@@ -492,7 +492,7 @@ static int afecta_rgb_texel(void)
     return ccx[entrada_ccx()].afecta;
 }
 
-static int agregar_posible_pasada(void)
+static int can_add_pass(void)
 {
     int i = entrada_ccx();
 
@@ -635,7 +635,7 @@ static inline int equal_palabras(const void *a, const void *b, int n)
     return d == 0;
 }
 
-static void actualizar_generaciones_vertice(int es_rect)
+static void update_vertex_generations(int es_rect)
 {
     static struct {
         u32 c0, c1, om_h;
@@ -727,10 +727,10 @@ static void actualizar_generaciones_vertice(int es_rect)
 typedef struct VtxColor VtxColor;
 static void combinar_color(const u8 sombreado[4], VtxColor *o);
 
-static int agregar_posible_pasada(void);
+static int can_add_pass(void);
 
 /* Prepara el estado del GS para dibujar con el tile dado. */
-static void construir_impl_estado(int tile, int es_rect);
+static void build_state_impl(int tile, int es_rect);
 
 typedef struct {
     GsState gs;
@@ -767,7 +767,7 @@ static void build_state(int tile, int es_rect)
         if (pos_rec_estado < rec_n_estado && rec_estado[pos_rec_estado].comprobacion == comprobar_estado(tile, es_rect)) {
             const RecEstado *r = &rec_estado[pos_rec_estado++];
 
-            analizar_cc(((St.om_h >> G_MDSFT_CYCLETYPE) & 3) == 1);
+            analyze_cc(((St.om_h >> G_MDSFT_CYCLETYPE) & 3) == 1);
             St.gs = r->gs;
             St.tex = r->tex;
             St.valido_tex = r->valido_tex;
@@ -806,7 +806,7 @@ static void build_state(int tile, int es_rect)
     {
         u32 cc0 = gen_cc, pj0 = gen_proy;
 
-        construir_impl_estado(tile, es_rect);
+        build_state_impl(tile, es_rect);
         if (pasada_para_estado == 1 && ok_rec_estado) {
             if (rec_n_estado < MAX_REC_ESTADO) {
                 RecEstado *r = &rec_estado[rec_n_estado++];
@@ -873,7 +873,7 @@ static int preparar_textura_2(int indice_tile, int tlut, int banderas)
 }
 
 #if defined(SMK64_PROF) || defined(SMK64_MEDIDOR)
-/* Inside construir_impl_estado: 0 combiner analysis, 1 afecta_rgb_texel, 2 agregar_posible_pasada,
+/* Inside build_state_impl: 0 combiner analysis, 1 afecta_rgb_texel, 2 can_add_pass,
    3 gs_apply_state, 4 vertex generations */
 u32 prof_x[8], prof_xn[8], prof_xt;
 #define EMPEZAR_PX() (prof_xt = ahora_prof())
@@ -882,8 +882,29 @@ u32 prof_x[8], prof_xn[8], prof_xt;
 #define EMPEZAR_PX() ((void) 0)
 #define FIN_PX(i) ((void) 0)
 #endif
-static void construir_impl_estado(int tile, int es_rect)
+typedef struct {
+    u32 om_l, om_h, c0, c1, geom, fogc;
+    u8 tex_en, es_rect, blend_a, decal, niebla_en, mezcla_alpha, agregar_dividir, valid;
+    GsState gs;
+} UntexStateMemo;
+static UntexStateMemo untex_memo[32];
+
+static void build_state_impl(int tile, int es_rect)
 {
+    u32 fog_pack = (u32)St.fogc[0] | ((u32)St.fogc[1] << 8) | ((u32)St.fogc[2] << 16);
+    if (!St.tex_en && !es_rect) {
+        u32 idx = ((St.om_l >> 3) ^ (St.om_h >> 12) ^ St.combinacion0 ^ St.combinacion1 ^ St.geom) & 31u;
+        UntexStateMemo *um = &untex_memo[idx];
+        if (um->valid && um->om_l == St.om_l && um->om_h == St.om_h && um->c0 == St.combinacion0 && um->c1 == St.combinacion1 && um->geom == St.geom && um->fogc == fog_pack && um->blend_a == St.mezcla[3] && !um->tex_en && !um->es_rect) {
+            St.gs = um->gs; decal = um->decal; niebla_en = um->niebla_en; mezcla_alpha = um->mezcla_alpha;
+            prim_texturizado = 0; alpha_desde_tex = 0; agregar_dividir = um->agregar_dividir;
+            St.valido_tex = 0;
+            gs_apply_state(&St.gs);
+            St.sucio_estado = 0;
+            update_vertex_generations(0);
+            return;
+        }
+    }
     GsState *st = &St.gs;
     u32 l = St.om_l;
     int ciclo = (St.om_h >> G_MDSFT_CYCLETYPE) & 3;
@@ -895,7 +916,7 @@ static void construir_impl_estado(int tile, int es_rect)
     int filter;
 
     EMPEZAR_PX();
-    analizar_cc(ciclo == 1);
+    analyze_cc(ciclo == 1);
     FIN_PX(0);
     decal = ZMODE(l) == 3;
 
@@ -1007,7 +1028,7 @@ static void construir_impl_estado(int tile, int es_rect)
             int app;
 
             EMPEZAR_PX();
-            app = agregar_dividir && estado_anticipado && agregar_posible_pasada();
+            app = agregar_dividir && estado_anticipado && can_add_pass();
             FIN_PX(2);
             if (app) {
                 TextureInfo blanco;
@@ -1041,8 +1062,16 @@ static void construir_impl_estado(int tile, int es_rect)
     EMPEZAR_PX();
     gs_apply_state(st);
     FIN_PX(3);
+    if (!St.tex_en && !es_rect && !prim_texturizado) {
+        u32 idx = ((St.om_l >> 3) ^ (St.om_h >> 12) ^ St.combinacion0 ^ St.combinacion1 ^ St.geom) & 31u;
+        UntexStateMemo *um = &untex_memo[idx];
+        um->om_l = St.om_l; um->om_h = St.om_h; um->c0 = St.combinacion0; um->c1 = St.combinacion1;
+        um->geom = St.geom; um->fogc = fog_pack; um->blend_a = St.mezcla[3]; um->tex_en = 0; um->es_rect = 0;
+        um->decal = (u8)decal; um->niebla_en = (u8)niebla_en; um->mezcla_alpha = (u8)mezcla_alpha;
+        um->agregar_dividir = (u8)agregar_dividir; um->gs = St.gs; um->valid = 1;
+    }
     St.sucio_estado = 0;
     EMPEZAR_PX();
-    actualizar_generaciones_vertice(es_rect);
+    update_vertex_generations(es_rect);
     FIN_PX(4);
 }
