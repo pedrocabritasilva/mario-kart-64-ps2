@@ -639,7 +639,7 @@ static u32 crtc_line(void);
 
 static void band_start(int band)
 {
-    if (en_panico_ps2 || hires_paused) {
+    if (ps2_in_panic || hires_paused) {
         return;
     }
     /* Switch on the first pass after band 0's turn, even if band 0 itself was late: if the switch
@@ -833,7 +833,7 @@ void gs_on_vblank(void)
         iSignalSema(flip_sema); /* lets gs_wait_flip notice a flip that never comes */
         return;
     }
-    if (en_panico_ps2) {
+    if (ps2_in_panic) {
         return; /* the crash screen is what is showing: do not change DISPFB */
     }
     since_flip++;

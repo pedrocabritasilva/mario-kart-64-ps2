@@ -51,8 +51,8 @@ void registrar(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 /* Lineas periodicas de perfilado */
 void rend_registro_ps2(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 /* 1 desde que se muestra la pantalla de fallo */
-extern volatile int en_panico_ps2;
-int en_panico_depuracion_ps2(void);
+extern volatile int ps2_in_panic;
+int ps2_debug_in_panic(void);
 void detener_por_error(const char *mens) __attribute__((noreturn));
 void inicializar_depuracion(void);
 void marcar_punto_control(const char *where);

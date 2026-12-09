@@ -14,6 +14,9 @@
 #include "graphics/gs_renderer.h"
 #include "system/ps2_system.h"
 #include "system/phase_timer.h"
+#ifndef SMK64_BUILD_ID
+#define SMK64_BUILD_ID "dev"
+#endif
 
 #define LINEAS_REGISTRO 32
 #define ANCHO_REGISTRO 200
@@ -23,13 +26,13 @@
 
 static char registro[LINEAS_REGISTRO][ANCHO_REGISTRO];
 static int siguiente_registro;
-volatile int en_panico_ps2;
+volatile int ps2_in_panic;
 
 /* Punto de control por hilo del EE (id < 64). */
 #define RANURAS_CKPT 64
 static const char *volatile punto_control[RANURAS_CKPT];
 
-static void mostrar_pantalla(const char *titulo);
+static void show_crash_screen(const char *titulo);
 
 #if defined(SMK64_DEV) || defined(SMK64_DEBUG)
 #define REGISTRO_A_PRINTF 1
@@ -47,7 +50,7 @@ void bloquear_host(void)
     if (host_sema < 0) {
         return;
     }
-    if (en_panico_ps2) {
+    if (ps2_in_panic) {
         /* Si el hilo que tenia el cerrojo es el que fallo, no esperar. */
         PollSema(host_sema);
         return;
@@ -100,7 +103,7 @@ static void escribir_host(const char *line)
     if (n > 0) {
         largo_host += (n < lugar) ? n : lugar - 1; /* snprintf da la longitud sin recortar */
     }
-    if (en_panico_ps2 || strstr(line, "PANIC") != NULL || strstr(line, "hang") != NULL ||
+    if (ps2_in_panic || strstr(line, "PANIC") != NULL || strstr(line, "hang") != NULL ||
         strstr(line, "GIF") != NULL || contador_vblank() - host_vaciado >= 60) {
         vaciar_host();
     }
@@ -231,7 +234,7 @@ void marcar_punto_control(const char *where)
     if (cantidad_punto_control == SMK64_CKPT_STOP) {
         ChangeThreadPriority(id, 0);
         registrar("stopped at checkpoint %d: %s", cantidad_punto_control, where);
-        mostrar_pantalla("DIAGNOSTIC STOP");
+        show_crash_screen("DIAGNOSTIC STOP");
         for (;;) {
         }
     }
@@ -288,7 +291,7 @@ static int linea_hilo(int id, char *salida, int size)
     return 1;
 }
 
-static void linea_pantalla(int *renglon, const char *text)
+static void crash_screen_line(int *renglon, const char *text)
 {
     char buf[COLS_PANTALLA + 1];
 
@@ -301,7 +304,7 @@ static void linea_pantalla(int *renglon, const char *text)
     (*renglon)++;
 }
 
-static void mostrar_pantalla(const char *titulo)
+static void show_crash_screen(const char *titulo)
 {
     char line[ANCHO_REGISTRO];
     const char *group = ps2_tiempos_activo_grupo();
@@ -312,28 +315,28 @@ static void mostrar_pantalla(const char *titulo)
     scr_setbgcolor(0x00400000); /* azul oscuro: distinto de cualquier frame del juego */
     scr_clear();
 
-    snprintf(line, sizeof(line), " SMK64 PS2 %s - %s  (VBlank %u)", PS2_BUILD_ID, titulo,
+    snprintf(line, sizeof(line), " SMK64 PS2 %s - %s  (VBlank %u)", SMK64_BUILD_ID, titulo,
              (unsigned) contador_vblank());
-    linea_pantalla(&renglon, line);
+    crash_screen_line(&renglon, line);
     if (estado_gif[0] != '\0') {
-        linea_pantalla(&renglon, estado_gif);
+        crash_screen_line(&renglon, estado_gif);
     }
     if (group != NULL) {
         snprintf(line, sizeof(line), " Phase: %s, after: %s", group, ps2_tiempos_ultimo_paso());
-        linea_pantalla(&renglon, line);
+        crash_screen_line(&renglon, line);
     }
     if (ps2_gfx_cuelgue_info(line, sizeof(line))) {
-        linea_pantalla(&renglon, line);
+        crash_screen_line(&renglon, line);
     }
-    linea_pantalla(&renglon, "");
-    linea_pantalla(&renglon, "id pri state  wait   pc       last checkpoint");
+    crash_screen_line(&renglon, "");
+    crash_screen_line(&renglon, "id pri state  wait   pc       last checkpoint");
     for (i = 1; i < 64 && renglon < RENGLONES_PANTALLA - 6; i++) {
         if (linea_hilo(i, line, sizeof(line))) {
-            linea_pantalla(&renglon, line);
+            crash_screen_line(&renglon, line);
         }
     }
-    linea_pantalla(&renglon, "");
-    linea_pantalla(&renglon, "Log (most recent last):");
+    crash_screen_line(&renglon, "");
+    crash_screen_line(&renglon, "Log (most recent last):");
     /* Las ultimas lineas del registro que quepan. */
     registrar_renglones = RENGLONES_PANTALLA - 1 - renglon;
     cantidad = 0;
@@ -350,7 +353,7 @@ static void mostrar_pantalla(const char *titulo)
         const char *l = registro[(primer + i) % LINEAS_REGISTRO];
 
         if (l[0] != '\0') {
-            linea_pantalla(&renglon, l);
+            crash_screen_line(&renglon, l);
         }
     }
     {
@@ -409,25 +412,25 @@ void detener_por_gif_trabado(const char *por_que)
 
 void detener_por_error(const char *mens)
 {
-    if (en_panico_ps2) {
+    if (ps2_in_panic) {
         for (;;) {
             SleepThread();
         }
     }
-    en_panico_ps2 = 1;
+    ps2_in_panic = 1;
     registrar("PANIC: %s", mens);
     /* Nada mas debe correr */
     ChangeThreadPriority(GetThreadId(), 0);
-    mostrar_pantalla("ERROR");
+    show_crash_screen("ERROR");
     freeze_others();
     for (;;) {
         SleepThread();
     }
 }
 
-int en_panico_depuracion_ps2(void)
+int ps2_debug_in_panic(void)
 {
-    return en_panico_ps2;
+    return ps2_in_panic;
 }
 
 #define SEGUNDOS_PERRO_GUARDIAN      6
@@ -488,12 +491,12 @@ static void hilo_perro(void *parametro)
         if (alimentacion != ultimo) {
             ultimo = alimentacion;
             trabado = 0;
-        } else if (++trabado >= limite && !en_panico_ps2) {
+        } else if (++trabado >= limite && !ps2_in_panic) {
             char titulo[48];
 
-            en_panico_ps2 = 1;
+            ps2_in_panic = 1;
             snprintf(titulo, sizeof(titulo), "HANG (no frames in %d s)", limite);
-            mostrar_pantalla(titulo);
+            show_crash_screen(titulo);
             freeze_others();
             registrar("no frames in %d s: hang", limite);
             if (estado_gif[0] != '\0') {

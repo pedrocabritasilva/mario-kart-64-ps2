@@ -57,8 +57,7 @@ void renderizar_menus(MenuItem* parametro0) {
                 funcion_800A0EB8(parametro0, parametro0->type - 0xD8);
                 break;
             case MENU_ITEM_IU_INICIO_FONDO:
-                display_list_cabeza = renderizar_texturas_menu(
-                    display_list_cabeza, fondo_texturas_menu[ps2_get_start_screen_mode()], parametro0->column, parametro0->row);
+                { extern int ps2_get_start_screen_raw_mode(void); int sm_raw = ps2_get_start_screen_raw_mode(); display_list_cabeza = renderizar_texturas_menu(display_list_cabeza, fondo_texturas_menu[ps2_get_start_screen_mode()], parametro0->column, parametro0->row); if (sm_raw == 2) { gDPSetPrimColor(display_list_cabeza++, 0, 0, 210, 235, 255, 110); gDPFillRectangle(display_list_cabeza++, 0, 0, 320, 240); } }
                 break;
             case MENU_ITEM_IU_LOGO_Y_COPYRIGHT:
                 renderizar_logo_juego((parametro0->column + 0xA0), (parametro0->row + 0x47));
