@@ -882,29 +882,8 @@ u32 prof_x[8], prof_xn[8], prof_xt;
 #define EMPEZAR_PX() ((void) 0)
 #define FIN_PX(i) ((void) 0)
 #endif
-typedef struct {
-    u32 om_l, om_h, c0, c1, geom, fogc;
-    u8 tex_en, es_rect, blend_a, decal, niebla_en, mezcla_alpha, agregar_dividir, valid;
-    GsState gs;
-} UntexStateMemo;
-static UntexStateMemo untex_memo[32];
-
 static void build_state_impl(int tile, int es_rect)
 {
-    u32 fog_pack = (u32)St.fogc[0] | ((u32)St.fogc[1] << 8) | ((u32)St.fogc[2] << 16);
-    if (!St.tex_en && !es_rect) {
-        u32 idx = ((St.om_l >> 3) ^ (St.om_h >> 12) ^ St.combinacion0 ^ St.combinacion1 ^ St.geom) & 31u;
-        UntexStateMemo *um = &untex_memo[idx];
-        if (um->valid && um->om_l == St.om_l && um->om_h == St.om_h && um->c0 == St.combinacion0 && um->c1 == St.combinacion1 && um->geom == St.geom && um->fogc == fog_pack && um->blend_a == St.mezcla[3] && !um->tex_en && !um->es_rect) {
-            St.gs = um->gs; decal = um->decal; niebla_en = um->niebla_en; mezcla_alpha = um->mezcla_alpha;
-            prim_texturizado = 0; alpha_desde_tex = 0; agregar_dividir = um->agregar_dividir;
-            St.valido_tex = 0;
-            gs_apply_state(&St.gs);
-            St.sucio_estado = 0;
-            update_vertex_generations(0);
-            return;
-        }
-    }
     GsState *st = &St.gs;
     u32 l = St.om_l;
     int ciclo = (St.om_h >> G_MDSFT_CYCLETYPE) & 3;
@@ -1062,14 +1041,6 @@ static void build_state_impl(int tile, int es_rect)
     EMPEZAR_PX();
     gs_apply_state(st);
     FIN_PX(3);
-    if (!St.tex_en && !es_rect && !prim_texturizado) {
-        u32 idx = ((St.om_l >> 3) ^ (St.om_h >> 12) ^ St.combinacion0 ^ St.combinacion1 ^ St.geom) & 31u;
-        UntexStateMemo *um = &untex_memo[idx];
-        um->om_l = St.om_l; um->om_h = St.om_h; um->c0 = St.combinacion0; um->c1 = St.combinacion1;
-        um->geom = St.geom; um->fogc = fog_pack; um->blend_a = St.mezcla[3]; um->tex_en = 0; um->es_rect = 0;
-        um->decal = (u8)decal; um->niebla_en = (u8)niebla_en; um->mezcla_alpha = (u8)mezcla_alpha;
-        um->agregar_dividir = (u8)agregar_dividir; um->gs = St.gs; um->valid = 1;
-    }
     St.sucio_estado = 0;
     EMPEZAR_PX();
     update_vertex_generations(es_rect);
