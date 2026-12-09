@@ -747,7 +747,7 @@ s32 es_punto_camino_en_rango(u16 punto_camino, u16 punto_camino_actual, u16 rang
     return variable_v1;
 }
 
-#include "control_velocidad_cpu.inc.c"
+#include "cpu_speed_control.inc.c"
 
 bool funcion_800088D8(s32 id_jugador, s16 parametro1, s16 parametro2) {
     Jugador* jugador;

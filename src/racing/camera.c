@@ -18,5 +18,5 @@
 #include "racing/aparicion_jugadores.h"
 
 #include <game/pista.h>
-#include "camera/camara_jugador.inc.c"
-#include "camera/efectos_camara.inc.c"
+#include "camera/player_camera.inc.c"
+#include "camera/camera_effects.inc.c"

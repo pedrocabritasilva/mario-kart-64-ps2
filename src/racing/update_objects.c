@@ -32,7 +32,7 @@
 #include <assets/ceremony_data.h>
 #include "ending/ceremony_and_credits.h"
 #include "menus/menus.h"
-#include "data/otras_texturas.h"
+#include "data/other_textures.h"
 #include "data/vertices_jugadores_y_listas.h"
 #include "memory/memory.h"
 #include "update_objects/ventana_item_y_objetos.inc.c"

@@ -3,7 +3,7 @@
 
 #include <PR/gbi.h>
 #include "game/curvas.h"
-#include "data/otras_texturas.h"
+#include "data/other_textures.h"
 #include "game/objetos.h"
 
 extern Vtx vtx_jugador_uno[];

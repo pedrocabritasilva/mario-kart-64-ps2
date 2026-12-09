@@ -25,5 +25,5 @@
 #include "math.h"
 #include "menus/menus.h"
 #include "game/ids_musica.h"
-#include "race_logic/estado_carrera.inc.c"
-#include "race_logic/fin_carrera_y_demo.inc.c"
+#include "race_logic/race_state.inc.c"
+#include "race_logic/race_end_and_demo.inc.c"

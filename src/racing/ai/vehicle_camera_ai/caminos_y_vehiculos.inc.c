@@ -801,11 +801,11 @@ void funcion_8000B140(s32 id_jugador) {
     }
 }
 
-#include "utilidades_camino.inc.c"
+#include "path_utils.inc.c"
 
-#include "kart_bomba.inc.c"
+#include "bomb_kart.inc.c"
 
-#include "utilidades_actores.inc.c"
+#include "actor_utils.inc.c"
 
 void funcion_8000F0E0(void) {
     s32 i;

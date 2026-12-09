@@ -25,5 +25,5 @@
 #include "menus/menu_items.h"
 #include "racing/efectos.h"
 #include "game/decodificacion.h"
-#include "spawn_players/aparecer_jugadores.inc.c"
-#include "spawn_players/camaras_iniciales.inc.c"
+#include "spawn_players/spawn_players_impl.inc.c"
+#include "spawn_players/initial_cameras.inc.c"

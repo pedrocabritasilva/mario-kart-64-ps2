@@ -22,7 +22,7 @@
 #include "assets/courses/all_course_data.h"
 #include "assets/courses/all_packed_displaylists.h"
 #include "menus/menus.h"
-#include "data/otras_texturas.h"
+#include "data/other_textures.h"
 
 extern s32 temporizador_demo;
 extern s16 dato_802BA048;

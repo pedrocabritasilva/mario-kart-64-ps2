@@ -34,7 +34,7 @@ extern u16 modo_demo;
 extern Jugador jugadores[];
 extern s8 menu_principal_seleccion;
 extern s8 seleccion_menu_sub;
-extern u16 dato_8015F894; /* fase de la pantalla de resultados (logica_carrera.c) */
+extern u16 dato_8015F894; /* fase de la pantalla de resultados (race_logic.c) */
 extern s8 cantidad_jugador;
 extern s8 juego_modo_menu_columna[];
 extern s8 juego_modo_sub_menu_columna[4][3];
@@ -574,7 +574,7 @@ static void aplicar_autopiloto(void)
     if (!autopiloto || estado_juego != CARRERA) {
         return;
     }
-    /* Lo mismo que hace el juego al cruzar la meta (logica_carrera.c) */
+    /* Lo mismo que hace el juego al cruzar la meta (race_logic.c) */
     for (i = 0; i < seleccion_cantidad_jugador_1 && i < MAXCONTROLLERS; i++) {
         Jugador *p = &jugadores[i];
 

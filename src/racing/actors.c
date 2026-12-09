@@ -24,7 +24,7 @@
 #include <assets/common_data.h>
 #include "assets/courses/all_course_data.h"
 #include "system/main.h"
-#include "data/otras_texturas.h"
-#include "actors/actores_basicos.inc.c"
-#include "actors/aparicion_actores.inc.c"
-#include "actors/colision_actores.inc.c"
+#include "data/other_textures.h"
+#include "actors/basic_actors.inc.c"
+#include "actors/spawn_actors.inc.c"
+#include "actors/actor_collision.inc.c"

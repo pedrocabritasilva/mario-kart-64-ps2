@@ -136,7 +136,7 @@ void ps2_kart_mio0decode(u8* orig_, u8* dst) {
     mio0decode(orig_, dst);
 }
 
-/* Para la cache de texturas (memoria_texturas.c) */
+/* Para la cache de texturas (memoria_textures.c) */
 int ps2_kart_sprite_clave(const void* p, u32 largo, u32* clave) {
     uintptr_t apagado = (uintptr_t) p - (uintptr_t) &dato_802BFB80;
     s32 d;

@@ -18,6 +18,6 @@
 #include "racing/aparicion_jugadores.h"
 #include "menus/menu_items.h"
 #include <game/pista.h>
-#include "effects/efectos_basicos.inc.c"
-#include "effects/rayo_estrella_y_rampas.inc.c"
-#include "effects/evitar_items.inc.c"
+#include "effects/basic_effects.inc.c"
+#include "effects/lightning_star_and_ramps.inc.c"
+#include "effects/avoid_items.inc.c"

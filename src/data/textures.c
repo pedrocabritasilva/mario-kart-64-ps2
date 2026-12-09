@@ -1,0 +1,5 @@
+#include "data/texturas.h"
+#include "textures/course_previews.inc.c"
+#include "textures/letter_font.inc.c"
+#include "textures/fonts_and_menus.inc.c"
+#include "textures/menu_animations.inc.c"

@@ -1,5 +1,0 @@
-#include "data/texturas.h"
-#include "textures/vistas_previas_pistas.inc.c"
-#include "textures/fuente_letras.inc.c"
-#include "textures/fuentes_y_menus.inc.c"
-#include "textures/animaciones_menu.inc.c"

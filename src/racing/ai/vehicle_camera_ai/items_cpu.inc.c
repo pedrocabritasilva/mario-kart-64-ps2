@@ -153,7 +153,7 @@ void funcion_8001AAAC(s16 parametro0, s16 parametro1, s16 parametro2) {
     }
 }
 
-#include "estrategia_items_cpu.inc.c"
+#include "cpu_item_strategy.inc.c"
 
 void cpu_usar_item_estrategia(s32 id_jugador) {
     Jugador* jugador = &jugador_uno[id_jugador];

@@ -242,11 +242,11 @@ void inicializar_jugadores(void) {
     copiar_comportamiento_cpu_circuitos();
 }
 
-#include "calculo_camino.inc.c"
+#include "path_calculation.inc.c"
 
-#include "utilidades_comportamiento.inc.c"
+#include "behavior_utils.inc.c"
 
-#include "utilidades_vehiculos.inc.c"
+#include "vehicle_utils.inc.c"
 
 void funcion_80014D30(s32 id_camara, s32 indice_camino) {
     s16 punto_camino_camara;

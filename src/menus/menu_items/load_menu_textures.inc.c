@@ -736,7 +736,7 @@ void copiar_segmento_mio0_dma(u64* datos, size_t nbytes, void* vaddr) {
     osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
 }
 
-void texturas_tkmk00_dma(u64* datos, size_t nbytes, void* vaddr) {
+void tkmk00_textures_dma(u64* datos, size_t nbytes, void* vaddr) {
     OSIoMesg mb;
     OSMesg mens;
 

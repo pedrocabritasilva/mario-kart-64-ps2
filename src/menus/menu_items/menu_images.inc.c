@@ -79,7 +79,7 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                     break;
                 case CARGA_MENU_IMG_TKMK00_UNA_VEZ:
                 case CARGA_MENU_IMG_TKMK00_FORZAR:
-                    texturas_tkmk00_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
+                    tkmk00_textures_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
                     break;
             }
 
@@ -358,7 +358,7 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
     if (variable_a3 % 8) {
         variable_a3 = ((variable_a3 / 8) * 8) + 8;
     }
-    texturas_tkmk00_dma(sp24, variable_a3, buffer_comprimido_menu);
+    tkmk00_textures_dma(sp24, variable_a3, buffer_comprimido_menu);
     tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer, &buffer_textura_menu[temporal_v1], 1);
     mapa_textura_menu[parametro1].textura_datos = sp24;
 }

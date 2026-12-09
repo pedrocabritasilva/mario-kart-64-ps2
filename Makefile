@@ -111,32 +111,32 @@ LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -
 # --- Codigo (en este orden de enlace) ------------------------------------------------
 
 JUEGO_SRC := \
-  src/system/main.c src/racing/preparacion_carrera.c src/system/profiler.c \
-  src/system/crash_screen.c src/racing/animacion.c src/racing/repeticiones.c \
-  src/racing/camara.c src/graphics/draw_player.c src/graphics/kart_textures.c \
-  src/racing/control_jugador.c src/racing/aparicion_jugadores.c src/racing/fisica_superficie.c \
+  src/system/main.c src/racing/race_setup.c src/system/profiler.c \
+  src/system/crash_screen.c src/racing/animation.c src/racing/replays.c \
+  src/racing/camera.c src/graphics/draw_player.c src/graphics/kart_textures.c \
+  src/racing/player_control.c src/racing/spawn_players.c src/racing/surface_physics.c \
   src/graphics/gbi_macros.c src/system/math_util_2.c src/graphics/draw_objects.c \
-  src/racing/objetos_y_efectos.c src/racing/variables_objetos.c src/racing/inicio_hud_y_objetos.c \
-  src/racing/actualizar_objetos.c src/racing/utilidades_objetos.c src/racing/efectos.c \
-  src/racing/camara_espectador.c src/graphics/lights_vertices_800AF9B0.c src/menus/menus.c \
+  src/racing/objects_and_effects.c src/racing/object_variables.c src/racing/init_hud_and_objects.c \
+  src/racing/update_objects.c src/racing/object_utils.c src/racing/effects.c \
+  src/racing/spectator_camera.c src/graphics/lights_vertices_800AF9B0.c src/menus/menus.c \
   src/system/save.c \
   src/audio/synthesis.c src/audio/heap.c src/audio/load.c src/audio/playback.c \
   src/audio/effects.c src/audio/seq_player.c src/audio/external.c \
   src/audio/eu_port.c src/audio/data.c src/audio/session_settings.c \
-  src/data/metadatos_caminos.c src/data/atributos_kart.c src/data/vertices_jugadores_y_listas.c \
+  src/data/path_metadata.c src/data/kart_attributes.c src/data/player_vertices_and_lists.c \
   src/data/lights_800E45C0.c src/data/vertices_800E8700.c \
   src/memory/memory_pool.c src/memory/random.c src/memory/buffers.c \
   src/memory/gfx_output_buffer.c src/memory/audio_heap.c src/memory/trig_tables.c \
-  src/racing/logica_carrera.c src/graphics/draw_courses.c src/racing/actores.c \
-  src/graphics/sky_and_splitscreen.c src/memory/memory.c src/racing/colision.c \
-  src/racing/actores_extendidos.c src/system/math_util.c \
-  src/data/tabla_pistas.c \
+  src/racing/race_logic.c src/graphics/draw_courses.c src/racing/actors.c \
+  src/graphics/sky_and_splitscreen.c src/memory/memory.c src/racing/collision.c \
+  src/racing/actors_extended.c src/system/math_util.c \
+  src/data/course_table.c \
   src/ending/credits_loop.c src/ending/podium_actors.c src/ending/ceremony_camera.c \
   src/ending/ceremony_load.c src/ending/draw_podium.c src/ending/ceremony_and_credits.c \
   src/ending/ceremony_rdp_init.c
 
 # Texto japones: el juego lo espera en EUC-JP (tambien sus partes .inc.c)
-JP_SRC := src/racing/ai/ia_vehiculos_y_camara.c src/menus/menu_items.c src/ending/credits.c
+JP_SRC := src/racing/ai/vehicle_and_camera_ai.c src/menus/menu_items.c src/ending/credits.c
 JP_PARTES := $(foreach f,$(JP_SRC),$(wildcard $(basename $(f))/*.inc.c))
 
 # libultra portable (matematicas, printf, cadenas, tablas)
@@ -161,7 +161,7 @@ PS2_SRC := \
   src/system/rsp_tasks.c src/debug/cpu_sampler.c src/system/ps2_save.c \
   src/system/segments.c src/system/double_precision.c src/system/phase_timer.c \
   src/graphics/texture_memory.c src/graphics/giant_screens.c src/graphics/ps2_video_menu.c src/debug/screen_text.c \
-  src/racing/ai/caminos_vehiculos.c \
+  src/racing/ai/vehicle_paths.c \
   src/system/tkmk00.c src/system/mio0.c $(EXTRA_SRC)
 
 # Caminos 2D del tren y del barco, calculados al compilar
@@ -169,7 +169,7 @@ CAMINOS := $(BUILD)/tabla_caminos_vehiculos.h
 CAMINOS_SRC := assets/courses/kalimari_desert/course_data.c assets/courses/dks_jungle_parkway/course_data.c
 
 CODE_OBJS := $(addprefix $(OBJDIR)/,$(JUEGO_SRC:.c=.o) $(LIBULTRA_SRC:.c=.o) $(PS2_SRC:.c=.o)) \
-             $(OBJDIR)/src/data/datos_embebidos.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
+             $(OBJDIR)/src/data/embedded_data.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
 
 # --- Datos de la ROM --------------------------------------------------------------
 
@@ -180,9 +180,9 @@ PISTAS := mario_raceway choco_mountain bowsers_castle banshee_boardwalk yoshi_va
 KARTS := luigi mario yoshi peach wario toad donkey_kong bowser
 
 ROM_ASM := $(addprefix src/data/karts/kart_,$(addsuffix .s,$(KARTS))) \
-           src/data/otras_texturas.s src/data/texturas_seleccion.s src/data/texturas_fuentes.s \
-           src/data/texturas_tkmk00.s src/data/secuencias_musica.s src/data/conjuntos_instrumentos.s
-ROM_C    := src/data/texturas.c src/data/segmento_datos_2.c assets/courses/staff_ghosts.c \
+           src/data/other_textures.s src/data/select_textures.s src/data/font_textures.s \
+           src/data/tkmk00_textures.s src/data/music_sequences.s src/data/instrument_sets.s
+ROM_C    := src/data/textures.c src/data/data_segment_2.c assets/courses/staff_ghosts.c \
             $(foreach p,$(PISTAS),assets/courses/$(p)/course_offsets.c)
 
 MIO0_ELFS := $(BUILD)/assets/common/common_data.elf \
@@ -324,7 +324,7 @@ $(BUILD)/icono_partida.ico: tools/create_icon.py
 	@mkdir -p $(dir $@)
 	$(V)$(PYTHON) $< $@
 
-$(OBJDIR)/src/data/datos_embebidos.o: src/data/datos_embebidos.s $(BUILD)/icono_partida.ico
+$(OBJDIR)/src/data/embedded_data.o: src/data/embedded_data.s $(BUILD)/icono_partida.ico
 	@mkdir -p $(dir $@)
 	$(V)$(AS) $(ASFLAGS) -I$(PS2SDK)/iop/irx -I$(BUILD) --MD $(@:.o=.d) -o $@ $<
 
