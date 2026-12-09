@@ -8,5 +8,5 @@
 #include "memory/trig_tables.h"
 #include "math.h"
 #include "memory/memory.h"
-#include "math/vectores_y_matrices.inc.c"
-#include "math/angulos_y_aleatorio.inc.c"
+#include "math/vectors_and_matrices.inc.c"
+#include "math/angles_and_random.inc.c"

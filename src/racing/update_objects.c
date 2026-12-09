@@ -36,7 +36,7 @@
 #include "data/player_vertices_and_lists.h"
 #include "memory/memory.h"
 #include "update_objects/ventana_item_y_objetos.inc.c"
-#include "update_objects/humo_tren_y_barco.inc.c"
+#include "update_objects/train_and_boat_smoke.inc.c"
 #include "update_objects/llamas_humo_y_hojas.inc.c"
 #include "update_objects/nubes_estrellas_y_lakitu.inc.c"
 #include "update_objects/items_cheep_cheep_y_boos.inc.c"

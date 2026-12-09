@@ -57,7 +57,7 @@ def find_includes(dirs):
                             continue
                         prev = found.get(inc)
                         if prev is not None and prev != width:
-                            sys.exit('invertir_texturas: %s declarado con anchos distintos' % inc)
+                            sys.exit('endian_swap_textures: %s declarado con anchos distintos' % inc)
                         found[inc] = width
     return found
 
@@ -74,7 +74,7 @@ def main():
     written = 0
     for inc, width in sorted(includes.items()):
         if not os.path.exists(inc):
-            sys.exit('invertir_texturas: no existe %s (¿faltan los assets?)' % inc)
+            sys.exit('endian_swap_textures: no existe %s (¿faltan los assets?)' % inc)
         dst = os.path.join(out_dir, inc)
         src_mtime = os.path.getmtime(inc)
         if os.path.exists(dst) and os.path.getmtime(dst) >= src_mtime:
@@ -82,7 +82,7 @@ def main():
         with open(inc, encoding='utf-8', errors='replace') as f:
             text = f.read()
         if re.search(r'[A-Za-z_]{2,}', HEX_RE.sub('', text)):
-            sys.exit('invertir_texturas: %s no es un array de datos puro' % inc)
+            sys.exit('endian_swap_textures: %s no es un array de datos puro' % inc)
         text = HEX_RE.sub(lambda m: swap_value(m, width), text)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, 'w') as f:
@@ -96,7 +96,7 @@ def main():
             if name.endswith('.inc.c') and path not in wanted:
                 os.remove(path)
                 removed += 1
-    print('invertir_texturas: %d includes u16/u32, %d regenerados, %d obsoletos borrados'
+    print('endian_swap_textures: %d includes u16/u32, %d regenerated, %d obsolete removed'
           % (len(includes), written, removed))
     if stamp and (written or removed or not os.path.exists(stamp)):
         with open(stamp, 'w'):

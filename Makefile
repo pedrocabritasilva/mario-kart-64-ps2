@@ -93,7 +93,7 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
 OPT      ?= -O2 -fno-math-errno -ffinite-math-only
-CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
+CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -ffunction-sections -fdata-sections -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
 ASFLAGS  := -G0 -msingle-float -march=r5900 -I include/game -I . -I $(BUILD) --defsym VERSION_US=1
 
@@ -435,16 +435,16 @@ $(BUILD)/rom.bin: $(BUILD)/rom.elf
 	$(V)$(OBJCOPY) -O binary $< $@
 	@echo "  ROM     $$(stat -c %s $@) bytes"
 
-# ROM entera (monolitico) o solo la cabecera (el resto en MK64ROM.BIN)
-$(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN &: $(BUILD)/rom.bin $(BUILD)/rom.elf tools/split_rom.py
+# ROM entera (monolitico) o solo la header (el resto en MK64ROM.BIN)
+$(BUILD)/rom_header.bin $(BUILD)/MK64ROM.BIN &: $(BUILD)/rom.bin $(BUILD)/rom.elf tools/split_rom.py
 	$(V)$(PYTHON) tools/split_rom.py $(BUILD)/rom.bin \
 	    0x$$($(NM) $(BUILD)/rom.elf | awk '/ __rom_stream_start$$/ {print $$1}') \
-	    $(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN
+	    $(BUILD)/rom_header.bin $(BUILD)/MK64ROM.BIN
 
 $(BUILD)/rom_blob_full.o: $(BUILD)/rom.bin
 	$(V)printf '.section .rom_blob, "a"\n.balign 16\n.incbin "$<"\n' | $(AS) $(ASFLAGS) -o $@ -
 
-$(BUILD)/rom_blob_head.o: $(BUILD)/rom_cabecera.bin
+$(BUILD)/rom_blob_head.o: $(BUILD)/rom_header.bin
 	$(V)printf '.section .rom_blob, "a"\n.balign 16\n.incbin "$<"\n' | $(AS) $(ASFLAGS) -o $@ -
 
 ROM_BLOB := $(BUILD)/rom_blob_$(if $(filter 1,$(ROM_STREAM)),head,full).o
@@ -466,7 +466,7 @@ $(ELF): $(CODE_OBJS) $(BUILD)/src/system/poweroff_irx.o $(ROM_BLOB) $(BUILD)/rom
 	    -o $@ $(CODE_OBJS) $(BUILD)/src/system/poweroff_irx.o $(ROM_BLOB) $(LIBS)
 	$(V)$(STRIP) -o $(OBJDIR)/SLUS_999.99 $@
 	$(V)$(if $(filter-out $(BUILD),$(OBJDIR)),$(if $(filter 1,$(ROM_STREAM)),cp $(BUILD)/MK64ROM.BIN $(OBJDIR)/MK64ROM.BIN,rm -f $(OBJDIR)/MK64ROM.BIN),true)
-	@echo "  OK      $@ ($$(stat -c %s $(OBJDIR)/SLUS_999.99) bytes sin simbolos$(if $(filter 1,$(ROM_STREAM)), + MK64ROM.BIN $$(stat -c %s $(OBJDIR)/MK64ROM.BIN) bytes))"
+	@echo "  OK      $@ ($$(stat -c %s $(OBJDIR)/SLUS_999.99) bytes stripped$(if $(filter 1,$(ROM_STREAM)), + MK64ROM.BIN $$(stat -c %s $(OBJDIR)/MK64ROM.BIN) bytes))"
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Parte la ROM en la cabecera (va en el ELF) y MK64ROM.BIN (se carga del disco).
+"""Parte la ROM en la header (va in ELF) y MK64ROM.BIN (se carga del disco).
 
-    split_rom.py rom.bin <desplazamiento> cabecera.bin MK64ROM.BIN
+    split_rom.py rom.bin <desplazamiento> header.bin MK64ROM.BIN
 """
 import sys
 
@@ -21,7 +21,7 @@ def main():
         f.write(rom[:offset])
     with open(sys.argv[4], 'wb') as f:
         f.write(tail)
-    print('  ROM     cabecera %d KB en el ELF, %s %d KB' % (offset // 1024, sys.argv[4].split('/')[-1],
+    print('  ROM     header %d KB in ELF, %s %d KB' % (offset // 1024, sys.argv[4].split('/')[-1],
                                                           len(tail) // 1024))
 
 
