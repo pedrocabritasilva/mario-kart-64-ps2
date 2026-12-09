@@ -1,85 +1,79 @@
 // Decodificar y cache
 
-static void decode_row(const TileRdp *tile, u32 t, u32 cantidad, u32 *salida, const u32 *lut, int es_ia16, u32 blanco)
+static void decode_row(const TileRdp *tile, u32 t, u32 count, u32 *out, const u32 *lut, int is_ia16, u32 white_mask)
 {
     u32 base = tile->tmem * 8 + t * tile->line * 8;
-    u32 intercambiar = (t & 1) ? 4 : 0;
+    u32 swap_halves = (t & 1) ? 4 : 0;
     u32 s = 0;
-
-    /* base es multiplo de 8 */
-    u32 palabra = base >> 3;
+    u32 word_idx = base >> 3;
 
     switch (tile->siz) {
         case G_IM_SIZ_4b:
-            for (; s + 16 <= cantidad; s += 16, palabra++) {
-                u64 v = tmem_64[palabra & (PALABRAS_TMEM - 1)];
+            for (; s + 16 <= count; s += 16, word_idx++) {
+                u64 v = tmem_64[word_idx & (PALABRAS_TMEM - 1)];
                 u32 k;
-
-                if (intercambiar) {
-                    v = intercambiar_mitades(v);
-                }
+                if (swap_halves) v = swap_u64_halves(v);
                 for (k = 0; k < 8; k++, v >>= 8) {
-                    salida[s + k * 2] = lut[(v >> 4) & 0xF];
-                    salida[s + k * 2 + 1] = lut[v & 0xF];
+                    out[s + k * 2] = lut[(v >> 4) & 0xF];
+                    out[s + k * 2 + 1] = lut[v & 0xF];
                 }
             }
-            for (; s + 1 < cantidad; s += 2) {
-                u32 n = s_tmem[((base + (s >> 1)) ^ intercambiar) & 0xFFF];
-
-                salida[s] = lut[n >> 4];
-                salida[s + 1] = lut[n & 0xF];
+            for (; s + 1 < count; s += 2) {
+                u32 n = s_tmem[((base + (s >> 1)) ^ swap_halves) & 0xFFF];
+                out[s] = lut[n >> 4];
+                out[s + 1] = lut[n & 0xF];
             }
-            if (s < cantidad) {
-                salida[s] = lut[s_tmem[((base + (s >> 1)) ^ intercambiar) & 0xFFF] >> 4];
+            if (s < count) {
+                out[s] = lut[s_tmem[((base + (s >> 1)) ^ swap_halves) & 0xFFF] >> 4];
             }
             break;
         case G_IM_SIZ_8b:
-            for (; s + 8 <= cantidad; s += 8, palabra++) {
-                u64 v = tmem_64[palabra & (PALABRAS_TMEM - 1)];
-
-                if (intercambiar) {
-                    v = intercambiar_mitades(v);
-                }
-                salida[s] = lut[v & 0xFF];
-                salida[s + 1] = lut[(v >> 8) & 0xFF];
-                salida[s + 2] = lut[(v >> 16) & 0xFF];
-                salida[s + 3] = lut[(v >> 24) & 0xFF];
-                salida[s + 4] = lut[(v >> 32) & 0xFF];
-                salida[s + 5] = lut[(v >> 40) & 0xFF];
-                salida[s + 6] = lut[(v >> 48) & 0xFF];
-                salida[s + 7] = lut[v >> 56];
+            for (; s + 8 <= count; s += 8, word_idx++) {
+                u64 v = tmem_64[word_idx & (PALABRAS_TMEM - 1)];
+                if (swap_halves) v = swap_u64_halves(v);
+                out[s] = lut[v & 0xFF];
+                out[s + 1] = lut[(v >> 8) & 0xFF];
+                out[s + 2] = lut[(v >> 16) & 0xFF];
+                out[s + 3] = lut[(v >> 24) & 0xFF];
+                out[s + 4] = lut[(v >> 32) & 0xFF];
+                out[s + 5] = lut[(v >> 40) & 0xFF];
+                out[s + 6] = lut[(v >> 48) & 0xFF];
+                out[s + 7] = lut[v >> 56];
             }
-            for (; s < cantidad; s++) {
-                salida[s] = lut[s_tmem[((base + s) ^ intercambiar) & 0xFFF]];
+            for (; s < count; s++) {
+                out[s] = lut[s_tmem[((base + s) ^ swap_halves) & 0xFFF]];
             }
             break;
         case G_IM_SIZ_16b:
-            /* Cada texel son dos bytes en orden big endian */
-            for (; s + 4 <= cantidad; s += 4, palabra++) {
-                u64 v = tmem_64[palabra & (PALABRAS_TMEM - 1)];
-                u32 k;
-
-                if (intercambiar) {
-                    v = intercambiar_mitades(v);
+            if (is_ia16) {
+                for (; s + 4 <= count; s += 4, word_idx++) {
+                    u64 v = tmem_64[word_idx & (PALABRAS_TMEM - 1)];
+                    if (swap_halves) v = swap_u64_halves(v);
+                    out[s]     = from_ia16(__builtin_bswap16((u16)v)) | white_mask;
+                    out[s + 1] = from_ia16(__builtin_bswap16((u16)(v >> 16))) | white_mask;
+                    out[s + 2] = from_ia16(__builtin_bswap16((u16)(v >> 32))) | white_mask;
+                    out[s + 3] = from_ia16(__builtin_bswap16((u16)(v >> 48))) | white_mask;
                 }
-                for (k = 0; k < 4; k++, v >>= 16) {
-                    u32 c = ((u32) (v & 0xFF) << 8) | ((u32) (v >> 8) & 0xFF);
-
-                    salida[s + k] = (es_ia16 ? from_ia16(c) : desde_rgba16(c)) | blanco;
+            } else {
+                for (; s + 4 <= count; s += 4, word_idx++) {
+                    u64 v = tmem_64[word_idx & (PALABRAS_TMEM - 1)];
+                    if (swap_halves) v = swap_u64_halves(v);
+                    out[s]     = from_rgba16(__builtin_bswap16((u16)v)) | white_mask;
+                    out[s + 1] = from_rgba16(__builtin_bswap16((u16)(v >> 16))) | white_mask;
+                    out[s + 2] = from_rgba16(__builtin_bswap16((u16)(v >> 32))) | white_mask;
+                    out[s + 3] = from_rgba16(__builtin_bswap16((u16)(v >> 48))) | white_mask;
                 }
             }
-            for (; s < cantidad; s++) {
-                u32 c = tmem16((base + s * 2) ^ intercambiar);
-
-                salida[s] = (es_ia16 ? from_ia16(c) : desde_rgba16(c)) | blanco;
+            for (; s < count; s++) {
+                u32 c = tmem16((base + s * 2) ^ swap_halves);
+                out[s] = (is_ia16 ? from_ia16(c) : from_rgba16(c)) | white_mask;
             }
             break;
         default:
-            for (s = 0; s < cantidad; s++) {
-                u32 a = ((base + s * 2) ^ intercambiar) & 0x7FF;
+            for (s = 0; s < count; s++) {
+                u32 a = ((base + s * 2) ^ swap_halves) & 0x7FF;
 
-                salida[s] = (s_tmem[a] | (s_tmem[a + 1] << 8) | (s_tmem[0x800 + a] << 16) | alpha_gs[s_tmem[0x800 + a + 1]]) |
-                         blanco;
+                out[s] = (s_tmem[a] | (s_tmem[a + 1] << 8) | (s_tmem[0x800 + a] << 16) | alpha_gs[s_tmem[0x800 + a + 1]]) | white_mask;
             }
             break;
     }
@@ -103,7 +97,7 @@ typedef struct {
 } CacheEntry;
 
 static CacheEntry s_cache[TAMANIO_CACHE];
-static u32 decodificacion[MAX_DECODIFICACION] __attribute__((aligned(16)));
+static u32 decode_buf[MAX_DECODIFICACION] __attribute__((aligned(16)));
 
 /* Memo de las ultimas preparaciones */
 #define TAMANIO_MEMO 512
@@ -608,7 +602,7 @@ static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32
 
     apply_pending_loads();
 #ifdef SMK64_TMEM_CHECK
-    comparar_con_sombra(0, TAMANIO_TMEM, "decodificacion");
+    comparar_con_sombra(0, TAMANIO_TMEM, "decode_buf");
 #endif
     /* Tabla por formato */
     if (tile->siz == G_IM_SIZ_4b || tile->siz == G_IM_SIZ_8b) {
@@ -619,7 +613,7 @@ static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32
             for (x = 0; x < n; x++) {
                 u32 e = tmem16((primer + x) * 8);
 
-                lut_buf[x] = ((tlut_modo == 3) ? from_ia16(e) : desde_rgba16(e)) | blanco;
+                lut_buf[x] = ((tlut_modo == 3) ? from_ia16(e) : from_rgba16(e)) | blanco;
             }
             lut = lut_buf;
         } else {
@@ -646,11 +640,11 @@ static void decode_texture(const TileRdp *tile, int tlut_modo, int banderas, u32
     }
 
     for (y = 0; y < decrementar_h; y++) {
-        u32 *renglon = &decodificacion[y * arriba_w];
+        u32 *renglon = &decode_buf[y * arriba_w];
 
         if (mir_t && y >= medio_h) {
             /* Filas espejadas */
-            memcpy(renglon, &decodificacion[(decrementar_h - 1 - y) * arriba_w], arriba_w * 4);
+            memcpy(renglon, &decode_buf[(decrementar_h - 1 - y) * arriba_w], arriba_w * 4);
             continue;
         }
         decode_row(tile, y, medio_w, renglon, lut, es_ia16, blanco);
@@ -823,7 +817,7 @@ static u32 content_key(const TileRdp *tile, int tlut_modo, u32 h, u32 decrementa
                 apply_pending_loads();
                 *de_pendiente = 0;
                 for (w = 0; w < r->words; w++, acc += r->dxt) {
-                    u64 v = (acc & 0x800) ? intercambiar_mitades(r->src[w]) : r->src[w];
+                    u64 v = (acc & 0x800) ? swap_u64_halves(r->src[w]) : r->src[w];
 
                     if (tmem_64[r->start + w] != v) {
                         if (errores++ < 20) {
@@ -966,7 +960,7 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
                 u32 s;
                 for (s = 0; s < decrementar_w; s += 8, palabra++) {
                     u64 v = tmem_64[palabra & (PALABRAS_TMEM - 1)];
-                    dst[s / 8] = (y & 1) ? intercambiar_mitades(v) : v;
+                    dst[s / 8] = (y & 1) ? swap_u64_halves(v) : v;
                 }
             }
             gs_upload_image(ci_tbp + ii * 16, 1, GS_PSM_T8, 0, 0, ci_buf, decrementar_w, decrementar_h, decrementar_w * decrementar_h);
@@ -999,7 +993,7 @@ static int prepare_ci(const TileRdp *tile, int tlut_modo, int banderas, u32 decr
             if (tile->fmt == G_IM_FMT_CI) {
                 u32 idx = (tile->siz == G_IM_SIZ_4b) ? (tile->palette * 16u + x) : x;
                 u32 e = tmem16((256 + idx) * 8);
-                ci_clut_buf[pos] = ((tlut_modo == 3) ? from_ia16(e) : desde_rgba16(e)) | blanco;
+                ci_clut_buf[pos] = ((tlut_modo == 3) ? from_ia16(e) : from_rgba16(e)) | blanco;
             } else if (tile->fmt == G_IM_FMT_I) {
                 u32 v = (tile->siz == G_IM_SIZ_8b) ? x : ((x << 4) | x);
                 ci_clut_buf[pos] = (v | (v << 8) | (v << 16) | (alpha_gs[v] << 24)) | blanco;

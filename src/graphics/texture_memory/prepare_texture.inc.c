@@ -133,7 +133,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, Textu
                                            envolver_t ? ay : ay + decrementar_h - 1);
             }
             e->valido = 1;
-            gs_upload_texture_rect(atlas_tbp, ATLAS_TBW, ax, ay, decodificacion, arriba_w, decrementar_h);
+            gs_upload_texture_rect(atlas_tbp, ATLAS_TBW, ax, ay, decode_buf, arriba_w, decrementar_h);
         }
         estadisticas_tmem.decodificaciones++;
         FIN_PROF(DECODIFICACION_PROF);
@@ -165,7 +165,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, Textu
                 bloquear_host();
                 f = fopen(path, "wb");
                 if (f) {
-                    fwrite(decodificacion, 4, arriba_w * decrementar_h, f);
+                    fwrite(decode_buf, 4, arriba_w * decrementar_h, f);
                     fclose(f);
                 }
                 desbloquear_host();
@@ -175,9 +175,9 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, Textu
 #endif
 #ifdef SMK64_GFX_TRACE
         registrar("tex fmt%d siz%d %ux%u tmem%u line%u tlut%d: %08x %08x %08x %08x", tile->fmt, tile->siz,
-                (unsigned) decrementar_w, (unsigned) decrementar_h, tile->tmem, tile->line, tlut_modo, (unsigned) decodificacion[0],
-                (unsigned) decodificacion[decrementar_w / 2], (unsigned) decodificacion[arriba_w * (decrementar_h / 2) + decrementar_w / 2],
-                (unsigned) decodificacion[arriba_w * (decrementar_h - 1)]);
+                (unsigned) decrementar_w, (unsigned) decrementar_h, tile->tmem, tile->line, tlut_modo, (unsigned) decode_buf[0],
+                (unsigned) decode_buf[decrementar_w / 2], (unsigned) decode_buf[arriba_w * (decrementar_h / 2) + decrementar_w / 2],
+                (unsigned) decode_buf[arriba_w * (decrementar_h - 1)]);
 #endif
     }
 

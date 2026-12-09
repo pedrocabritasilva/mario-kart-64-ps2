@@ -156,7 +156,7 @@ static inline u64 cargar_u64(const u8 *p)
     return v;
 }
 
-static inline u64 intercambiar_mitades(u64 v)
+static inline u64 swap_u64_halves(u64 v)
 {
     return (v >> 32) | (v << 32);
 }
@@ -370,7 +370,7 @@ static void aplicar_carga(RegistroCarga *r)
         u64 v = r->src[w];
 
         /* dxt cuenta las filas: en las impares se cruzan las mitades. */
-        dst[w] = (acc & 0x800) ? intercambiar_mitades(v) : v;
+        dst[w] = (acc & 0x800) ? swap_u64_halves(v) : v;
         acc += r->dxt;
     }
     r->pendiente = 0;
@@ -610,7 +610,7 @@ void tmem_cargar_bloque(u32 w0, u32 w1)
             cargas_pendientes++;
 #ifdef SMK64_TMEM_CHECK
             for (w = 0; w < n; w++, acc += dxt) {
-                SOMBRA64(empezar + w, (acc & 0x800) ? intercambiar_mitades(r->src[w]) : r->src[w]);
+                SOMBRA64(empezar + w, (acc & 0x800) ? swap_u64_halves(r->src[w]) : r->src[w]);
             }
 #endif
             return;
@@ -623,7 +623,7 @@ void tmem_cargar_bloque(u32 w0, u32 w1)
             u64 v = cargar_u64(orig_ + w * 8);
 
             if (acc & 0x800) {
-                v = intercambiar_mitades(v);
+                v = swap_u64_halves(v);
             }
             tmem_64[(t->tmem + w) & (PALABRAS_TMEM - 1)] = v;
             SOMBRA64((t->tmem + w) & (PALABRAS_TMEM - 1), v);
@@ -732,15 +732,15 @@ void tmem_cargar_tile(u32 w0, u32 w1)
                 for (; s + 8 <= bpr; s += 8, dw++) {
                     u64 v = *p64++;
 
-                    tmem_64[dw & (PALABRAS_TMEM - 1)] = intercambiar ? intercambiar_mitades(v) : v;
-                    SOMBRA64(dw & (PALABRAS_TMEM - 1), intercambiar ? intercambiar_mitades(v) : v);
+                    tmem_64[dw & (PALABRAS_TMEM - 1)] = intercambiar ? swap_u64_halves(v) : v;
+                    SOMBRA64(dw & (PALABRAS_TMEM - 1), intercambiar ? swap_u64_halves(v) : v);
                 }
             }
             for (; s + 8 <= bpr; s += 8) {
                 u64 v = cargar_u64(p + s);
 
-                tmem_64[((renglon_dst + s) >> 3) & (PALABRAS_TMEM - 1)] = intercambiar ? intercambiar_mitades(v) : v;
-                SOMBRA64(((renglon_dst + s) >> 3) & (PALABRAS_TMEM - 1), intercambiar ? intercambiar_mitades(v) : v);
+                tmem_64[((renglon_dst + s) >> 3) & (PALABRAS_TMEM - 1)] = intercambiar ? swap_u64_halves(v) : v;
+                SOMBRA64(((renglon_dst + s) >> 3) & (PALABRAS_TMEM - 1), intercambiar ? swap_u64_halves(v) : v);
             }
             for (; s < bpr; s++) {
                 escribir_tmem((renglon_dst + s) ^ intercambiar, p[s]);
@@ -869,7 +869,7 @@ static void inicializar_luts(void)
     }
 }
 
-static inline u32 desde_rgba16(u32 c)
+static inline u32 from_rgba16(u32 c)
 {
     u32 r = (c >> 11) & 0x1F;
     u32 g = (c >> 6) & 0x1F;
