@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Crea el icono de la partida en la Memory Card.
 
-    crear_icono.py salida.ico
+    create_icon.py salida.ico
 """
 import struct
 import sys

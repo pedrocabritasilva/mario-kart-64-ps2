@@ -33,7 +33,7 @@ Probado en PCSX2 (con BIOS real) y en Play!. Todavía sin probar en una PS2 real
 ## Compilar
 
 ```bash
-. tools/entorno.sh
+. tools/env.sh
 make -j8
 make iso
 ```

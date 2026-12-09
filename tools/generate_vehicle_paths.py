@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Precalcula los caminos 2D del tren y del barco con la aritmetica de la N64.
 
-    generar_caminos_vehiculos.py salida.h
+    generate_vehicle_paths.py salida.h
 """
 import math
 import os
@@ -85,7 +85,7 @@ def main():
         sys.exit(__doc__)
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     lines = [
-        "/* Generado por tools/generar_caminos_vehiculos.py: no editar. Caminos 2D del",
+        "/* Generado por tools/generate_vehicle_paths.py: no editar. Caminos 2D del",
         " * tren y del barco con la aritmetica de la N64; por camino: n, c, n pares",
         " * (posX, posZ) de origen y c pares (x, z) sin espejo. Termina en 0. */",
     ]

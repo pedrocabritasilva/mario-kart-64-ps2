@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pasa los bancos de instrumentos y la tabla de muestras a little-endian.
 
-    invertir_audio.py bancos.bin muestras.bin salida_bancos.bin salida_muestras.bin
+    endian_swap_audio.py bancos.bin muestras.bin salida_bancos.bin salida_muestras.bin
 """
 import struct
 import sys

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copia las texturas u16/u32 con los bytes invertidos para el EE.
 
-    invertir_texturas.py [--stamp sello] <salida> <carpeta> [<carpeta> ...]
+    endian_swap_textures.py [--stamp sello] <salida> <carpeta> [<carpeta> ...]
 """
 import os
 import re

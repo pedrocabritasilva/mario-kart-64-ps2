@@ -1,7 +1,7 @@
-# Carga el toolchain de PS2: . tools/entorno.sh
+# Carga el toolchain de PS2: . tools/env.sh
 # : "${PS2DEV:=/usr/local/ps2dev}"
 if [ ! -x "$PS2DEV/ee/bin/mips64r5900el-ps2-elf-gcc" ]; then
-    echo "entorno.sh: no hay toolchain de PS2 en $PS2DEV" >&2
+    echo "env.sh: no hay toolchain de PS2 en $PS2DEV" >&2
     return 1 2>/dev/null || exit 1
 fi
 export PS2DEV

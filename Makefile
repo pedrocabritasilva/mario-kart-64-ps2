@@ -9,7 +9,7 @@
 #   make clean           borra build/ps2
 
 ifeq ($(PS2SDK),)
-  $(error PS2SDK no definido: ejecuta '. tools/entorno.sh')
+  $(error PS2SDK no definido: ejecuta '. tools/env.sh')
 endif
 PS2DEV ?= /usr/local/ps2dev
 
@@ -25,7 +25,7 @@ PYTHON  ?= python3
 
 HERRAMIENTAS := build/tools
 MIO0TOOL     := $(HERRAMIENTAS)/mio0
-DLPACKER     := $(HERRAMIENTAS)/empaquetador_listas
+DLPACKER     := $(HERRAMIENTAS)/displaylist_packer
 
 V ?= @
 ifeq ($(V),1)
@@ -237,11 +237,11 @@ PRUEBAS := $(BUILD)/pruebas
 test: $(CAMINOS)
 	@mkdir -p $(PRUEBAS)
 	$(V)gcc -std=gnu99 -Wall -Wextra -O1 -D_LANGUAGE_C -DF3DEX_GBI -DTARGET_PS2 -Iinclude -Iinclude/libultra \
-	    -o $(PRUEBAS)/prueba_combinador tools/tests/prueba_combinador.c src/graphics/color_combiner.c -lm
-	$(V)$(PRUEBAS)/prueba_combinador
+	    -o $(PRUEBAS)/test_combiner tools/tests/test_combiner.c src/graphics/color_combiner.c -lm
+	$(V)$(PRUEBAS)/test_combiner
 	$(V)gcc -std=gnu99 -Wall -O2 -fno-math-errno -ffinite-math-only -fno-math-errno -ffinite-math-only -ffp-contract=off -I$(BUILD) -DTABLA='"tabla_caminos_vehiculos.h"' \
-	    -o $(PRUEBAS)/prueba_caminos_vehiculos tools/tests/prueba_caminos_vehiculos.c -lm
-	$(V)$(PRUEBAS)/prueba_caminos_vehiculos
+	    -o $(PRUEBAS)/test_vehicle_paths tools/tests/test_vehicle_paths.c -lm
+	$(V)$(PRUEBAS)/test_vehicle_paths
 
 # --- PC Tools -----------------------------------------------------------------------
 
@@ -251,16 +251,16 @@ $(MIO0TOOL): src/system/mio0.c include/system/mio0.h
 	@mkdir -p $(dir $@)
 	$(V)gcc $(HOST_CFLAGS) -DMIO0_STANDALONE $< -o $@
 
-$(DLPACKER): tools/empaquetador_listas.c
+$(DLPACKER): tools/displaylist_packer.c
 	@mkdir -p $(dir $@)
 	$(V)gcc $(HOST_CFLAGS) -Wno-unused-result -Iinclude/libultra -DF3DEX_GBI=1 -D_LANGUAGE_C=1 $< -o $@
 
 # --- Texturas u16 con los bytes invertidos -------------------------------------------
 
 SWAP_SOURCES := $(shell find src assets -name '*.c' 2>/dev/null)
-$(SWAP_STAMP): tools/invertir_texturas.py $(SWAP_SOURCES)
+$(SWAP_STAMP): tools/endian_swap_textures.py $(SWAP_SOURCES)
 	@mkdir -p $(dir $@)
-	$(V)$(PYTHON) tools/invertir_texturas.py --stamp $@ $(BUILD)/be src assets
+	$(V)$(PYTHON) tools/endian_swap_textures.py --stamp $@ $(BUILD)/be src assets
 
 # --- Compilacion ----------------------------------------------------------------------
 
@@ -320,7 +320,7 @@ $(BUILD)/%.o: %.c $(FLAGS_STAMP) $(SWAP_STAMP)
 	@echo "  CC      $<"
 	$(V)$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
-$(BUILD)/icono_partida.ico: tools/crear_icono.py
+$(BUILD)/icono_partida.ico: tools/create_icon.py
 	@mkdir -p $(dir $@)
 	$(V)$(PYTHON) $< $@
 
@@ -328,10 +328,10 @@ $(OBJDIR)/src/data/datos_embebidos.o: src/data/datos_embebidos.s $(BUILD)/icono_
 	@mkdir -p $(dir $@)
 	$(V)$(AS) $(ASFLAGS) -I$(PS2SDK)/iop/irx -I$(BUILD) --MD $(@:.o=.d) -o $@ $<
 
-$(CAMINOS): tools/generar_caminos_vehiculos.py $(CAMINOS_SRC)
+$(CAMINOS): tools/generate_vehicle_paths.py $(CAMINOS_SRC)
 	@mkdir -p $(dir $@)
 	@echo "  GEN     $@"
-	$(V)$(PYTHON) tools/generar_caminos_vehiculos.py $@
+	$(V)$(PYTHON) tools/generate_vehicle_paths.py $@
 $(OBJDIR)/src/racing/ai/caminos_vehiculos.o: $(CAMINOS)
 
 $(BUILD)/%.o: %.s
@@ -413,9 +413,9 @@ $(BUILD)/%.mio0.o: $(BUILD)/%.mio0.s
 # --- Audio: bancos pasados a little-endian --------------------------------------------
 
 $(BUILD)/sound/instrument_banks.le.bin $(BUILD)/sound/audio_samples.le.bin &: \
-        assets/sound/instrument_banks.bin assets/sound/audio_samples.bin tools/invertir_audio.py
+        assets/sound/instrument_banks.bin assets/sound/audio_samples.bin tools/endian_swap_audio.py
 	@mkdir -p $(BUILD)/sound
-	$(V)$(PYTHON) tools/invertir_audio.py assets/sound/instrument_banks.bin assets/sound/audio_samples.bin \
+	$(V)$(PYTHON) tools/endian_swap_audio.py assets/sound/instrument_banks.bin assets/sound/audio_samples.bin \
 	    $(BUILD)/sound/instrument_banks.le.bin $(BUILD)/sound/audio_samples.le.bin
 
 $(BUILD)/sound/%.o: $(BUILD)/sound/%.le.bin
@@ -423,9 +423,9 @@ $(BUILD)/sound/%.o: $(BUILD)/sound/%.le.bin
 
 # --- La ROM ------------------------------------------------------------------------------
 
-$(BUILD)/rom.ld: tools/generar_rom_ld.py
+$(BUILD)/rom.ld: tools/generate_rom_ld.py
 	@mkdir -p $(dir $@)
-	$(V)$(PYTHON) tools/generar_rom_ld.py $(BUILD) > $@
+	$(V)$(PYTHON) tools/generate_rom_ld.py $(BUILD) > $@
 
 $(BUILD)/rom.elf: $(BUILD)/rom.ld $(ROM_OBJS) $(MIO0_ELFS)
 	@echo "  LD      rom.elf"
@@ -436,8 +436,8 @@ $(BUILD)/rom.bin: $(BUILD)/rom.elf
 	@echo "  ROM     $$(stat -c %s $@) bytes"
 
 # ROM entera (monolitico) o solo la cabecera (el resto en MK64ROM.BIN)
-$(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN &: $(BUILD)/rom.bin $(BUILD)/rom.elf tools/partir_rom.py
-	$(V)$(PYTHON) tools/partir_rom.py $(BUILD)/rom.bin \
+$(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN &: $(BUILD)/rom.bin $(BUILD)/rom.elf tools/split_rom.py
+	$(V)$(PYTHON) tools/split_rom.py $(BUILD)/rom.bin \
 	    0x$$($(NM) $(BUILD)/rom.elf | awk '/ __rom_stream_start$$/ {print $$1}') \
 	    $(BUILD)/rom_cabecera.bin $(BUILD)/MK64ROM.BIN
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera el script del enlazador de la ROM: cada bloque en su direccion segmentada.
 
-    generar_rom_ld.py <carpeta_build> > rom.ld
+    generate_rom_ld.py <carpeta_build> > rom.ld
 """
 import sys
 
@@ -64,7 +64,7 @@ def main():
     b = sys.argv[1]
     out = []
     w = out.append
-    w('/* Generado por tools/generar_rom_ld.py: no editar. */')
+    w('/* Generado por tools/generate_rom_ld.py: no editar. */')
     w('OUTPUT_ARCH(mips:5900)')
     w('SECTIONS')
     w('{')
