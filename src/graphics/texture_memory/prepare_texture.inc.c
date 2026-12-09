@@ -42,7 +42,7 @@ static int prepare_tmem_impl(int indice_tile, int tlut_modo, int banderas, Textu
 
     {
         const u8 *cur_orig = load_source_at(tile->tmem & (TAMANIO_TMEM / 8 - 1));
-        u32 cur_sig = (cur_orig != NULL && (((uintptr_t)cur_orig & 3u) == 0)) ? (((const u32 *)cur_orig)[0] ^ ((const u32 *)cur_orig)[1]) : 0u;
+        u32 cur_sig = (cur_orig != NULL && (((uintptr_t)cur_orig & 3u) == 0)) ? (((const u32 *)cur_orig)[8] ^ ((const u32 *)cur_orig)[9] ^ 0xA5A55A5Au) : 0u;
         u32 mb = ((k0 ^ semilla ^ ((u32)(uintptr_t)cur_orig >> 3)) & 255u) * 2u;
         for (x = 0; x < 2; x++) {
             m = &memo[mb + x];
@@ -191,7 +191,7 @@ encontrado:
         m->seed = semilla;
         m->e = e;
         m->orig = ins_orig;
-        m->orig_sig = (ins_orig != NULL && (((uintptr_t)ins_orig & 3u) == 0)) ? (((const u32 *)ins_orig)[0] ^ ((const u32 *)ins_orig)[1]) : 0u;
+        m->orig_sig = (ins_orig != NULL && (((uintptr_t)ins_orig & 3u) == 0)) ? (((const u32 *)ins_orig)[8] ^ ((const u32 *)ins_orig)[9] ^ 0xA5A55A5Au) : 0u;
         m->ek0 = e->key[0];
         m->ek1 = e->key[1];
     }

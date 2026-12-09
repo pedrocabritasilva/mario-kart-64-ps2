@@ -758,7 +758,7 @@ TexturaMenu seg2_batalla_titulo_textura[5] = {
 };
 
 TexturaMenu dato_02004E80[2] = {
-    { 1, textura_ok, 31, 19, 265, 208, 0x0, 0 },
+    { 1, textura_ok, 31, 19, 0, 0, 0x0, 0 },
     { 0, NULL, 0, 0, 0, 0, 0, 0 },
 };
 

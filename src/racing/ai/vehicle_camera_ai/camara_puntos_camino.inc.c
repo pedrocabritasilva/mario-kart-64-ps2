@@ -524,7 +524,6 @@ alable:
     camara->pos[0] = dato_801645F8[id_camara];
     camara->pos[1] = dato_80164618[id_camara];
     camara->pos[2] = dato_80164638[id_camara];
-    { extern int ps2_is_rear_view_active(int); if (ps2_is_rear_view_active(id_camara)) { camara->pos[0] = 2.0f * jugador->pos[0] - camara->pos[0]; camara->pos[2] = 2.0f * jugador->pos[2] - camara->pos[2]; } }
     camara->mirar_a[0] = jugador->pos[0];
     camara->mirar_a[1] = jugador->pos[1] + 6.0;
     camara->mirar_a[2] = jugador->pos[2];

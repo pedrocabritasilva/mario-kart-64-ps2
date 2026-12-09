@@ -738,7 +738,6 @@ void funcion_8001E45C(Camara* camara, Jugador* jugador, s8 parametro2) {
     camara->algun_banderas_bit &= 0xFFFB;
     comprobar_colision_envolvente(&camara->colision, temporal_, sp84, sp80, sp7_c);
 
-    { extern int ps2_is_rear_view_active(int); if (ps2_is_rear_view_active((int)(camara - camaras))) { sp84 = 2.0f * jugador->pos[0] - sp84; sp7_c = 2.0f * jugador->pos[2] - sp7_c; } }
     camara->pos[0] = sp84;
     camara->pos[1] = sp80;
     camara->pos[2] = sp7_c;
@@ -865,7 +864,6 @@ void funcion_8001EA0C(Camara* camara, Jugador* jugador, s8 parametro2) {
     camara->algun_banderas_bit &= 0xFFFB;
     comprobar_colision_envolvente(&camara->colision, temporal_, sp84, sp80, sp7_c);
 
-    { extern int ps2_is_rear_view_active(int); if (ps2_is_rear_view_active((int)(camara - camaras))) { sp84 = 2.0f * jugador->pos[0] - sp84; sp7_c = 2.0f * jugador->pos[2] - sp7_c; } }
     camara->pos[0] = sp84;
     camara->pos[1] = sp80;
     camara->pos[2] = sp7_c;

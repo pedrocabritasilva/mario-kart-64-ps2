@@ -750,8 +750,16 @@ void renderizar_pantalla_jugador_uno_1j(void) {
     gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_persp[0]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-    { extern int ps2_is_rear_view_active(int); int rv = ps2_is_rear_view_active(0); float ex = rv ? (2.0f * camara->mirar_a[0] - camara->pos[0]) : camara->pos[0]; float ez = rv ? (2.0f * camara->mirar_a[2] - camara->pos[2]) : camara->pos[2];
-      guLookAt(&gfx_pool->mtx_mirar_a[0], ex, camara->pos[1], ez, camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]); }
+    extern int ps2_is_rear_view_active(int);
+    int rv_active = ps2_is_rear_view_active(0);
+    float rv_orig_x = camara->pos[0], rv_orig_z = camara->pos[2];
+    s16 rv_orig_yaw = camara->rot[1];
+    if (rv_active) {
+        camara->pos[0] = 2.0f * camara->mirar_a[0] - rv_orig_x;
+        camara->pos[2] = 2.0f * camara->mirar_a[2] - rv_orig_z;
+        camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
+    }
+    guLookAt(&gfx_pool->mtx_mirar_a[0], camara->pos[0], camara->pos[1], camara->pos[2], camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]);
     if (dato_800DC5C8 == 0) {
         gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_mirar_a[0]),
                   G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
@@ -780,6 +788,7 @@ void renderizar_pantalla_jugador_uno_1j(void) {
         funcion_80058C20(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
     }
     funcion_80093A5C(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
+    if (rv_active) { camara->pos[0] = rv_orig_x; camara->pos[2] = rv_orig_z; camara->rot[1] = rv_orig_yaw; }
     if (dato_800DC5B8 != 0) {
         renderizar_hud(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
     }
@@ -812,8 +821,16 @@ void renderizar_vertical_pantalla_jugador_uno_2j(void) {
     gSPPerspNormalize(display_list_cabeza++, norma_persp);
     gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_persp[0]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    { extern int ps2_is_rear_view_active(int); int rv = ps2_is_rear_view_active(0); float ex = rv ? (2.0f * camara->mirar_a[0] - camara->pos[0]) : camara->pos[0]; float ez = rv ? (2.0f * camara->mirar_a[2] - camara->pos[2]) : camara->pos[2];
-      guLookAt(&gfx_pool->mtx_mirar_a[0], ex, camara->pos[1], ez, camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]); }
+    extern int ps2_is_rear_view_active(int);
+    int rv_active = ps2_is_rear_view_active(0);
+    float rv_orig_x = camara->pos[0], rv_orig_z = camara->pos[2];
+    s16 rv_orig_yaw = camara->rot[1];
+    if (rv_active) {
+        camara->pos[0] = 2.0f * camara->mirar_a[0] - rv_orig_x;
+        camara->pos[2] = 2.0f * camara->mirar_a[2] - rv_orig_z;
+        camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
+    }
+    guLookAt(&gfx_pool->mtx_mirar_a[0], camara->pos[0], camara->pos[1], camara->pos[2], camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]);
 
     if (dato_800DC5C8 == 0) {
 
