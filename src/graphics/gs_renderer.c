@@ -149,6 +149,7 @@ typedef struct {
 } BandFixup;
 
 static int hires;
+static int active_bands = HIRES_BANDS;
 static int band_h;             /* lines per band, multiple of 64 (CT16S/Z16S page height) */
 static u32 band_base;          /* FBP of band 0 */
 static u32 band_pages;         /* 8 KB pages per band */
@@ -586,7 +587,7 @@ static void patch_band(int slot, int band)
     const BandFixup *f = band_fixups[slot];
     int y0 = band * band_h, y1 = y0 + band_h - 1, i;
     u64 fbp = band_base + band * band_pages;
-    u64 zbp = band_base + ((band + 1) % HIRES_BANDS) * band_pages;
+    u64 zbp = band_base + ((band + 1) % active_bands) * band_pages;
     u64 ofy = (u64) (y0 * 16 + (render_field == 0 ? band_field_offset : 0));
 
     if (y1 > GS_HEIGHT - 1) {
@@ -708,8 +709,8 @@ static void band_poll(void)
 
     hires_last_lines = line;
     /* In trigger order: bands 1 and 2 during the display, band 0 while the CRTC shows band 2 */
-    for (band = 1; band <= HIRES_BANDS; band++) {
-        int b = band % HIRES_BANDS;
+    for (band = 1; band <= active_bands; band++) {
+        int b = band % active_bands;
 
         if (!(bands_fired & (1u << b)) && line >= band_trigger[b]) {
             bands_fired |= 1u << b;
@@ -749,12 +750,13 @@ static void hires_init(void)
     u32 y_start;
     int band, i;
 
-    band_h = ((GS_HEIGHT + HIRES_BANDS - 1) / HIRES_BANDS + 63) & ~63;
+    active_bands = (s_gs->Mode == GS_MODE_DTV_720P) ? 2 : HIRES_BANDS;
+    band_h = ((GS_HEIGHT + active_bands - 1) / active_bands + 63) & ~63;
     band_pages = (u32) (band_h / 64) * (GS_WIDTH / 64);
     band_base = s_gs->ScreenBuffer[0] / 8192;
     /* gsKit allocated one W x H buffer: pad it to whole bands */
-    if (band_pages * 8192 * HIRES_BANDS > fb_bytes) {
-        gsKit_vram_alloc(s_gs, band_pages * 8192 * HIRES_BANDS - fb_bytes, GSKIT_ALLOC_SYSBUFFER);
+    if (band_pages * 8192 * active_bands > fb_bytes) {
+        gsKit_vram_alloc(s_gs, band_pages * 8192 * active_bands - fb_bytes, GSKIT_ALLOC_SYSBUFFER);
     }
     s_gs->ZBuffer = 0; /* every ZBUF write is a band fixup */
     band_field_offset = (s_gs->Interlace == GS_INTERLACED && s_gs->Field == GS_FRAME) ? 8 : 0;
@@ -764,8 +766,8 @@ static void hires_init(void)
     if (s_gs->Interlace == GS_INTERLACED) {
         y_start /= 2;
     }
-    for (band = 0; band < HIRES_BANDS; band++) {
-        u32 scan = (u32) ((band + HIRES_BANDS - 1) % HIRES_BANDS) * band_h * (s_gs->MagV + 1);
+    for (band = 0; band < active_bands; band++) {
+        u32 scan = (u32) ((band + active_bands - 1) % active_bands) * band_h * (s_gs->MagV + 1);
 
         /* As in gsHires: halved only in FIELD mode. Halving it in 1080i too (FRAME, MagV 1) looks
            right on paper but put the passes out of step with the CRTC on real hardware. */
@@ -1787,7 +1789,7 @@ int gs_hires_capture(const char *path)
 
     hires_paused = 1;
     wait_gif();
-    for (band = 0; band < HIRES_BANDS; band++) {
+    for (band = 0; band < active_bands; band++) {
         int lines = GS_HEIGHT - band * band_h, row;
 
         lines = lines > band_h ? band_h : lines;

@@ -280,7 +280,7 @@ static inline void transform_vu0(const Vtx_t *in, float *salida)
 {
     u64 tmp;
 
-    __asm__ __volatile__("ld %0, 0(%1)\n\t"
+    __asm__ __volatile__("ld %0, %2\n\t"
                          "pextlh %0, %0, %0\n\t"
                          "psraw %0, %0, 16\n\t"
                          "qmtc2 %0, $vf8\n\t"
@@ -289,10 +289,9 @@ static inline void transform_vu0(const Vtx_t *in, float *salida)
                          "vmadday.xyzw $ACC, $vf5, $vf8y\n\t"
                          "vmaddaz.xyzw $ACC, $vf6, $vf8z\n\t"
                          "vmaddw.xyzw $vf9, $vf7, $vf0w\n\t"
-                         "sqc2 $vf9, 0(%2)\n\t"
-                         : "=&r"(tmp)
-                         : "r"(in), "r"(salida)
-                         : "memory");
+                         "sqc2 $vf9, %1\n\t"
+                         : "=&r"(tmp), "=m"(*(u128 *)salida)
+                         : "m"(*(const u64 *)in));
 }
 
 static void load_vertices(const Vtx *orig_, int n, int dst)
