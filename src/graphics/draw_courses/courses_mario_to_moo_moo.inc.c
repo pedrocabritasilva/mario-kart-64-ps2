@@ -292,6 +292,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
             gDPSetTextureFilter(display_list_cabeza++, G_TF_BILERP);
             gDPSetTexturePersp(display_list_cabeza++, G_TP_PERSP);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_INTER, G_RM_NOOP2);
 
             identidad_mtxf(matriz);
             fijar_posicion_render(matriz, 0);

@@ -776,8 +776,8 @@ void renderizar_pantalla_jugador_uno_1j(void) {
         identidad_mtxf(matriz);
         fijar_posicion_render(matriz, 0);
     }
-    renderizar_actores_circuito(dato_800DC5EC);
     renderizar_jugadores_en_pantalla_uno();
+    renderizar_actores_circuito(dato_800DC5EC);
     renderizar_objeto(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
     funcion_8029122C(dato_800DC5EC, JUGADOR_UNO);
     funcion_80021B0C();

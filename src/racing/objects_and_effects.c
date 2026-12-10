@@ -39,3 +39,4 @@
 #include "objects_effects/drift_particles.inc.c"
 #include "objects_effects/particles_and_onomatopoeia.inc.c"
 #include "objects_effects/battle_balloons.inc.c"
+#include "racing/ps2_horn_effect.inc.c"

@@ -553,6 +553,7 @@ void funcion_8006D194(Jugador* jugador, s8 indice_jugador, s8 parametro2) {
     } else if ((jugador->graficos_kart & SILBATO) == SILBATO) {
         funcion_80062AA8(jugador, indice_jugador, parametro2, 1);
     }
+    { extern void ps2_render_horn_wind(Jugador*, s8, s8); ps2_render_horn_wind(jugador, indice_jugador, parametro2); }
 }
 
 void funcion_8006D474(Jugador* jugador, s8 id_jugador, s8 id_pantalla) {

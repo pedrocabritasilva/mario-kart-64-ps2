@@ -898,7 +898,8 @@ static int ps2_has_held_item(Jugador* j) {
     for (k = 0; k < TAMANIO_LISTA_ACTOR; k++) {
         struct Actor* a = &lista_actor[k];
         if (!a->flags) continue;
-        if ((a->type == ACTOR_CAPARAZON_VERDE || a->type == ACTOR_CAPARAZON_ROJO || a->type == ACTOR_BANANA) && ((struct ActorCaparazon*)a)->id_jugador == pid && ((struct ActorCaparazon*)a)->state < CAPARAZON_MOVIENDO) return 1;
+        if ((a->type == ACTOR_CAPARAZON_VERDE || a->type == ACTOR_CAPARAZON_ROJO) && ((struct ActorCaparazon*)a)->id_jugador == pid && ((struct ActorCaparazon*)a)->state < CAPARAZON_MOVIENDO) return 1;
+        if ((a->type == ACTOR_BANANA) && (a->rot[0] == pid) && (((struct BananaActor*)a)->state == BANANA_MANTENIDO)) return 1;
     }
     return 0;
 }
@@ -925,30 +926,31 @@ void comprobar_item_usar_jugador(void) {
                 }
             }
 
-            { static u8 trail_release_cd[4] = {0,0,0,0}; int pidx = jugador - jugador_uno;
-              if (jugador->disparadores & EFECTO_ITEM_ARRASTRE) { if (pidx >= 0 && pidx < 4) trail_release_cd[pidx] = 8; }
-              else if (pidx >= 0 && pidx < 4 && trail_release_cd[pidx] > 0) { trail_release_cd[pidx]--; }
+            { static u8 auto_hold_lockout[4] = {0,0,0,0}; int pidx = jugador - jugador_uno;
+              int holding_now = ps2_has_held_item(jugador);
+              if (holding_now) { if (pidx >= 0 && pidx < 4) auto_hold_lockout[pidx] = 20; }
+              else if (pidx >= 0 && pidx < 4 && auto_hold_lockout[pidx] > 0) { auto_hold_lockout[pidx]--; }
               if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual != NINGUNO_ITEM) &&
-                ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && ((jugador->disparadores & EFECTO_ITEM_ARRASTRE) == 0) &&
-                (pidx < 0 || pidx >= 4 || trail_release_cd[pidx] == 0)) {
+                ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !holding_now) {
                 extern int ps2_misc_auto_hold_item;
                 s32 it = jugador->copia_item_actual;
                 int is_holdable = (it == ITEM_BANANA || it == GRUPO_BANANA_ITEM || it == ITEM_CAPARAZON_VERDE || it == ITEM_CAPARAZON_ROJO || it == TRIPLE_ITEM_CAPARAZON_VERDE || it == TRIPLE_ITEM_CAPARAZON_ROJO || it == ITEM_CAJA_ITEM_FALSA);
-                if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && !ps2_has_held_item(jugador)) {
+                if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && (pidx < 0 || pidx >= 4 || auto_hold_lockout[pidx] == 0)) {
+                    auto_hold_lockout[pidx] = 20;
                     item_usar_jugador(jugador);
                 } else if ((mando->boton_pulsado & Z_TRIG) != 0) {
                     mando->boton_pulsado &= ~Z_TRIG;
                     item_usar_jugador(jugador);
                 }
               } else if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual == NINGUNO_ITEM) &&
-                         ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !ps2_has_held_item(jugador) &&
+                         ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !holding_now &&
                          ((mando->boton_pulsado & Z_TRIG) != 0)) {
                 extern int ps2_misc_mk8_horn;
-                s32 ridx = ventana_item_objeto_por_id_jugador[jugador - jugador_uno];
-                if (ps2_misc_mk8_horn && (ridx < 0 || lista_objeto[ridx].state == 0) && !(jugador->graficos_kart & SILBATO)) {
+                extern void ps2_trigger_horn(Jugador*, s32);
+                s32 ridx = ventana_item_objeto_por_id_jugador[pidx];
+                if (ps2_misc_mk8_horn && (ridx < 0 || lista_objeto[ridx].state == 0)) {
                     mando->boton_pulsado &= ~Z_TRIG;
-                    jugador->graficos_kart |= SILBATO;
-                    funcion_800C9060((u8)(jugador - jugador_uno), SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x70, 0x18));
+                    ps2_trigger_horn(jugador, pidx);
                 }
               }
             }
