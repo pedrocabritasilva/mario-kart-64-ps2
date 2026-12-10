@@ -92,7 +92,7 @@ void renderizar_wario_stadium(struct desconocido_struct_800DC5EC* parametro0) {
 
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x0700A228));
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000A88));
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);

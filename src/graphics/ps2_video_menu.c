@@ -1,3 +1,4 @@
+static int screenshot_hide = 0;
 #include <stdio.h>
 #include <string.h>
 #include <kernel.h>
@@ -19,7 +20,7 @@
 #define SMK64_BUILD_DATE ""
 #endif
 int smk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
-int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0, ps2_misc_shell_behaviour = 1, ps2_misc_mirror_mode = 0, ps2_misc_200cc = 0, ps2_misc_all_cup = 0;
+int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0, ps2_misc_shell_behaviour = 1, ps2_misc_mirror_mode = 0, ps2_misc_200cc = 0, ps2_misc_all_cup = 0, ps2_misc_mk8_horn = 1;
 extern s32 estado_juego, seleccion_menu; extern s16 juego_en_pausa;
 extern char smk64_boot_elf[];
 extern void funcion_800C9F90(u8), funcion_8028DF00(void), funcion_8028FBD4(void);
@@ -27,7 +28,7 @@ extern int is_extra_mode_unlocked(void);
 extern unsigned char poweroff_irx[]; extern unsigned int size_poweroff_irx; extern int ps2_rom_is_loaded(void); extern void leer_mandos_ps2(void);
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
 enum { V_OUT = 0, V_PRE, V_SCANLINES, V_REBUILD, V_RATIO, V_60FPS, V_SAVE, V_COUNT };
-enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_200CC, M_ALLCUP, M_COUNT };
+enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_200CC, M_ALLCUP, M_HORN, M_SCREENSHOT, M_COUNT };
 enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_START_SCR, D_MIRROR, D_INFO, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
 static int pending_open = 0, tab = TAB_VIDEO, out_idx = 4, pre_idx = 0, scanline_idx = 0, fskip_mode = 0, fskip_cnt = 0, fskip_auto_cd = 0, tint_mode = 0;
 static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1, confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
@@ -121,6 +122,8 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == M_LOD && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_disable_lod = !ps2_misc_disable_lod; text_dirty = 1; }
         else if (cursor == M_200CC && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_200cc = !ps2_misc_200cc; text_dirty = 1; }
         else if (cursor == M_ALLCUP && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_all_cup = !ps2_misc_all_cup; text_dirty = 1; }
+        else if (cursor == M_HORN && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_mk8_horn = !ps2_misc_mk8_horn; text_dirty = 1; }
+        else if (cursor == M_SCREENSHOT && (newly_pressed & (PAD_CROSS | PAD_CIRCLE))) { screenshot_hide = 1; }
         else if (cursor == M_RUBBER && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_no_rubberband = !ps2_misc_no_rubberband; text_dirty = 1; }
         else if (cursor == M_SHELL && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_shell_behaviour = !ps2_misc_shell_behaviour; text_dirty = 1; }
     } else {
@@ -170,6 +173,8 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s VARIABLE LOD:    < %s >", (cursor == M_LOD) ? ">" : " ", !ps2_misc_disable_lod ? "ON (N64)" : "OFF"); text_write_line(&menu_tex, 8, line, (cursor == M_LOD) ? TEXT_YELLOW : (ps2_misc_disable_lod ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s 200CC MODE:      < %s >", (cursor == M_200CC) ? ">" : " ", ps2_misc_200cc ? "ON" : "OFF"); text_write_line(&menu_tex, 9, line, (cursor == M_200CC) ? TEXT_YELLOW : (ps2_misc_200cc ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s ALL-CUP TOUR:    < %s >", (cursor == M_ALLCUP) ? ">" : " ", ps2_misc_all_cup ? "ON" : "OFF"); text_write_line(&menu_tex, 10, line, (cursor == M_ALLCUP) ? TEXT_YELLOW : (ps2_misc_all_cup ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s MK8 HORN:        < %s >", (cursor == M_HORN) ? ">" : " ", ps2_misc_mk8_horn ? "ON" : "OFF"); text_write_line(&menu_tex, 11, line, (cursor == M_HORN) ? TEXT_YELLOW : (ps2_misc_mk8_horn ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s SCREENSHOT MODE", (cursor == M_SCREENSHOT) ? ">" : " "); text_write_line(&menu_tex, 12, line, (cursor == M_SCREENSHOT) ? TEXT_YELLOW : TEXT_GREEN);
     } else {
         snprintf(line, sizeof(line), " %s PERF HUD:     < %s >", (cursor == D_PERF) ? ">" : " ", pn[mm & 3]); text_write_line(&menu_tex, 2, line, (cursor == D_PERF) ? TEXT_YELLOW : (mm ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s PERF HUD BG TRANSP: < %s >", (cursor == D_TRANSP) ? ">" : " ", ps2_perf_bg_transp ? "ON" : "OFF"); text_write_line(&menu_tex, 3, line, (cursor == D_TRANSP) ? TEXT_YELLOW : (ps2_perf_bg_transp ? TEXT_GREEN : TEXT_WHITE));
@@ -208,16 +213,16 @@ static void draw_mk64_frame(float x, float y, float w, float h) {
     a.x = x; a.y = y; b.x = x + w; b.y = y + h; a.r=b.r=0x08; a.g=b.g=0x10; a.b=b.b=0x28; a.a=b.a=0x72; gs_sprite(&a, &b);
 }
 void ps2_video_menu_draw(void) {
-    int lines = 12; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
-    if (!menu_open && !(boot_stamp_frames > 0 || show_build_hash)) return;
+    int lines = 14; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
+    if ((!menu_open || screenshot_hide) && !(boot_stamp_frames > 0 || show_build_hash)) return;
     if (text_dirty || !tex_initialized) refresh_menu_text();
     if (menu_tex.upload_pending) { gs_upload_texture(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, menu_tex.pixels, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT); menu_tex.upload_pending = 0; }
-    if (!menu_open) {
+    if (!menu_open || screenshot_hide) {
         sy = gs_scale_y; if (sy < 1.0f) sy = 1.0f; sx = sy * (gs_scale_x / gs_scale_y); if (smk64_widescreen) sx /= ((16.0f / 9.0f) / (4.0f / 3.0f));
         memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
         st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);
-        { int slen = (int)(strlen(SMK64_BUILD_ID) + strlen(SMK64_BUILD_DATE) + 10); float sw = (float)(slen * 8) * sx; memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = (float)GS_WIDTH - sw - 16.0f; a.y = (float)GS_HEIGHT - (float)TEXT_LINE_HEIGHT * sy - 16.0f; a.q = 1.0f; a.a = 0x80; }
+        memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = 16.0f; a.y = (float)GS_HEIGHT - (float)TEXT_LINE_HEIGHT * sy - 16.0f; a.q = 1.0f; a.a = 0x80;
         b = a; b.x = a.x + (float)TEXT_TEX_WIDTH * sx; b.y = a.y + (float)TEXT_LINE_HEIGHT * sy; b.s = 1.0f; b.t = (float)TEXT_LINE_HEIGHT / (float)(1 << TEXT_GS_HEIGHT_LOG2); gs_sprite(&a, &b);
         return;
     }

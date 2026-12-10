@@ -892,6 +892,17 @@ void item_usar_jugador(Jugador* jugador) {
     consumir_item(id_jugador);
 }
 
+static int ps2_has_held_item(Jugador* j) {
+    s32 pid = j - jugador_uno, k;
+    if (j->disparadores & EFECTO_ITEM_ARRASTRE) return 1;
+    for (k = 0; k < TAMANIO_LISTA_ACTOR; k++) {
+        struct Actor* a = &lista_actor[k];
+        if (!a->flags) continue;
+        if ((a->type == ACTOR_CAPARAZON_VERDE || a->type == ACTOR_CAPARAZON_ROJO || a->type == ACTOR_BANANA) && ((struct ActorCaparazon*)a)->id_jugador == pid && ((struct ActorCaparazon*)a)->state < CAPARAZON_MOVIENDO) return 1;
+    }
+    return 0;
+}
+
 void comprobar_item_usar_jugador(void) {
     Jugador* jugador;
     struct Mando* objetivo;
@@ -923,11 +934,21 @@ void comprobar_item_usar_jugador(void) {
                 extern int ps2_misc_auto_hold_item;
                 s32 it = jugador->copia_item_actual;
                 int is_holdable = (it == ITEM_BANANA || it == GRUPO_BANANA_ITEM || it == ITEM_CAPARAZON_VERDE || it == ITEM_CAPARAZON_ROJO || it == TRIPLE_ITEM_CAPARAZON_VERDE || it == TRIPLE_ITEM_CAPARAZON_ROJO || it == ITEM_CAJA_ITEM_FALSA);
-                if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && !(jugador->disparadores & EFECTO_ITEM_ARRASTRE) && (lista_actores_vigente[jugador - jugador_uno].indice_actor <= 0)) {
+                if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && !ps2_has_held_item(jugador)) {
                     item_usar_jugador(jugador);
                 } else if ((mando->boton_pulsado & Z_TRIG) != 0) {
                     mando->boton_pulsado &= ~Z_TRIG;
                     item_usar_jugador(jugador);
+                }
+              } else if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual == NINGUNO_ITEM) &&
+                         ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !ps2_has_held_item(jugador) &&
+                         ((mando->boton_pulsado & Z_TRIG) != 0)) {
+                extern int ps2_misc_mk8_horn;
+                s32 ridx = ventana_item_objeto_por_id_jugador[jugador - jugador_uno];
+                if (ps2_misc_mk8_horn && (ridx < 0 || lista_objeto[ridx].state == 0) && !(jugador->graficos_kart & SILBATO)) {
+                    mando->boton_pulsado &= ~Z_TRIG;
+                    jugador->graficos_kart |= SILBATO;
+                    funcion_800C9060((u8)(jugador - jugador_uno), SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x70, 0x18));
                 }
               }
             }

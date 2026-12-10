@@ -684,10 +684,16 @@ void renderizar_caparazon_actor(Camara* camara, Mat4 matriz, struct ActorCaparaz
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
 
+    if (caparazon->state < CAPARAZON_MOVIENDO) {
+        gSPClearGeometryMode(display_list_cabeza++, G_ZBUFFER);
+    }
     if (temporal_t8 < 8) {
         gSPDisplayList(display_list_cabeza++, dato_0D005338);
     } else {
         gSPDisplayList(display_list_cabeza++, dato_0D005368);
+    }
+    if (caparazon->state < CAPARAZON_MOVIENDO) {
+        gSPSetGeometryMode(display_list_cabeza++, G_ZBUFFER);
     }
 }
 
