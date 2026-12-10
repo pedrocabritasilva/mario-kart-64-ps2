@@ -925,7 +925,7 @@ static void build_state_impl(int tile, int es_rect)
     niebla_en = (ciclo == 1) && (((mezclar_bits >> 14) & 3) == G_BL_CLR_FOG) && (St.geom & G_FOG);
     mezcla_alpha = 0;
     alfa_dither = 0;
-    if ((l & FORCE_BL) || m == G_BL_CLR_MEM) {
+    if ((l & FORCE_BL) || m == G_BL_CLR_MEM || ((l & ZMODE_XLU) == ZMODE_XLU)) {
         if (m == G_BL_CLR_MEM && b == G_BL_1MA) {
             st->alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
             mezcla_alpha = 1;

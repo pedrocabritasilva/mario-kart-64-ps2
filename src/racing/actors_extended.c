@@ -923,7 +923,7 @@ void comprobar_item_usar_jugador(void) {
                 extern int ps2_misc_auto_hold_item;
                 s32 it = jugador->copia_item_actual;
                 int is_holdable = (it == ITEM_BANANA || it == GRUPO_BANANA_ITEM || it == ITEM_CAPARAZON_VERDE || it == ITEM_CAPARAZON_ROJO || it == TRIPLE_ITEM_CAPARAZON_VERDE || it == TRIPLE_ITEM_CAPARAZON_ROJO || it == ITEM_CAJA_ITEM_FALSA);
-                if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && !(jugador->disparadores & EFECTO_ITEM_ARRASTRE)) {
+                if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && !(jugador->disparadores & EFECTO_ITEM_ARRASTRE) && (lista_actores_vigente[jugador - jugador_uno].indice_actor <= 0)) {
                     item_usar_jugador(jugador);
                 } else if ((mando->boton_pulsado & Z_TRIG) != 0) {
                     mando->boton_pulsado &= ~Z_TRIG;

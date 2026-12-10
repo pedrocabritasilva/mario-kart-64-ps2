@@ -674,11 +674,6 @@ void renderizar_caparazon_actor(Camara* camara, Mat4 matriz, struct ActorCaparaz
     matriz[3][0] = caparazon->pos[0];
     matriz[3][1] = (caparazon->pos[1] - caparazon->tamanio_caja_envolvente) + 1.0f;
     matriz[3][2] = caparazon->pos[2];
-    if (caparazon->state < CAPARAZON_MOVIENDO) {
-        f32 cdx = camara->pos[0] - matriz[3][0], cdy = camara->pos[1] - matriz[3][1], cdz = camara->pos[2] - matriz[3][2];
-        f32 clen = sqrtf((cdx * cdx) + (cdy * cdy) + (cdz * cdz));
-        if (clen > 1.0f) { matriz[3][0] += (cdx / clen) * 9.0f; matriz[3][1] += (cdy / clen) * 9.0f; matriz[3][2] += (cdz / clen) * 9.0f; }
-    }
 
     max_objetos_alcanzado = fijar_posicion_render(matriz, 0) == 0;
     if (max_objetos_alcanzado) {
