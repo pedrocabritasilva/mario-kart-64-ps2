@@ -16,7 +16,7 @@ void renderizar_toads_turnpike(struct desconocido_struct_800DC5EC* parametro0) {
 
     renderizar_segmentos_circuito((uintptr_t) d_circuito_toads_turnpike_lista_dl, parametro0);
 
-    gDPSetRenderMode(display_list_cabeza++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_PASS2);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000000));
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000068));
@@ -47,7 +47,7 @@ void renderizar_kalimari_desert(struct desconocido_struct_800DC5EC* parametro0) 
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07008330));
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000998));
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000270));
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);
@@ -92,7 +92,7 @@ void renderizar_wario_stadium(struct desconocido_struct_800DC5EC* parametro0) {
 
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x0700A228));
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000A88));
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);
@@ -198,7 +198,7 @@ void renderizar_dks_jungle_parkway(struct desconocido_struct_800DC5EC* parametro
 
     gSPTexture(display_list_cabeza++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     renderizar_segmentos_circuito((uintptr_t) d_circuito_dks_jungle_parkway_lista_dl_desconocido, parametro0);
 
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);

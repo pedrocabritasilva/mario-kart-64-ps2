@@ -557,7 +557,7 @@ void renderizar_mario_raceway(struct desconocido_struct_800DC5EC* parametro0) {
 
     renderizar_segmentos_circuito((uintptr_t) mario_raceway_dls, parametro0);
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000450));
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000240));
@@ -596,7 +596,7 @@ void renderizar_choco_mountain(struct desconocido_struct_800DC5EC* parametro0) {
     renderizar_segmentos_circuito((uintptr_t) choco_mountain_dls, parametro0);
 
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_PASS2);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000448));
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x070005D8));
@@ -629,7 +629,7 @@ void renderizar_bowsers_castle(struct desconocido_struct_800DC5EC* parametro0) {
     renderizar_segmentos_circuito((uintptr_t) bowsers_castle_dls, parametro0);
 
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000248));
 }
 
@@ -664,7 +664,7 @@ void renderizar_banshee_boardwalk(struct desconocido_struct_800DC5EC* parametro0
 
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPClearGeometryMode(display_list_cabeza++, G_LIGHTING);
     gSPSetGeometryMode(display_list_cabeza++, G_SHADE | G_SHADING_SMOOTH);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000580));
@@ -729,7 +729,7 @@ void renderizar_koopa_troopa_beach(struct desconocido_struct_800DC5EC* parametro
     renderizar_segmentos_circuito((uintptr_t) d_circuito_koopa_troopa_beach_lista1_dl, parametro0);
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x070002C0));
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gDPPipeSync(display_list_cabeza++);
@@ -755,7 +755,7 @@ void renderizar_royal_raceway(struct desconocido_struct_800DC5EC* parametro0) {
 
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x070011A8));
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x070008A0));
     gSPSetGeometryMode(display_list_cabeza++, G_CULL_BACK);
@@ -783,7 +783,7 @@ void renderizar_luigi_raceway(struct desconocido_struct_800DC5EC* parametro0) {
     renderizar_segmentos_circuito((uintptr_t) luigi_raceway_dls, parametro0);
 
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x070000E0));
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x07000068));
 
@@ -895,6 +895,6 @@ void renderizar_moo_moo_farm(struct desconocido_struct_800DC5EC* parametro0) {
             gSPDisplayList(display_list_cabeza++, d_circuito_moo_moo_farm_dl_14060);
     }
     gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
+    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE | ZMODE_DEC, G_RM_AA_ZB_TEX_EDGE2 | ZMODE_DEC);
     gSPDisplayList(display_list_cabeza++, ((uintptr_t) 0x070010C0));
 }

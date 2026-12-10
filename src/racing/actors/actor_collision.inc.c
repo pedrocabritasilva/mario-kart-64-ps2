@@ -260,9 +260,9 @@ void evaluar_colision_entre_actor_jugador(Jugador* jugador, struct Actor* actor)
 
     temporal_lo = jugador - jugador_uno;
     switch (actor->type) {
-        case ACTOR_YOSHI_HUEVO:
+        case ACTOR_YOSHI_EGG:
             if (!(jugador->efectos & BOO_EFECTO) && !(jugador->type & INVISIBLE_JUGADOR_O_BOMBA)) {
-                colision_yoshi_huevo(jugador, (struct YoshiValleyHuevo*) actor);
+                colision_yoshi_egg(jugador, (struct YoshiValleyEgg*) actor);
             }
             break;
         case ACTOR_BANANA:
@@ -614,10 +614,21 @@ void renderizar_cajas_item(struct desconocido_struct_800DC5EC* parametro0) {
     s32 i;
     dato_8015F8DC = 0;
 
-    for (i = 0; i < TAMANIO_LISTA_ACTOR; i++) {
+    f32 fwd_x = camara->mirar_a[0] - camara->pos[0], fwd_z = camara->mirar_a[2] - camara->pos[2];
+      f32 fwd_len = sqrtf((fwd_x * fwd_x) + (fwd_z * fwd_z));
+      if (fwd_len > 0.001f) { fwd_x /= fwd_len; fwd_z /= fwd_len; }
+      for (i = 0; i < TAMANIO_LISTA_ACTOR; i++) {
+        f32 dx, dz, dot, dist_sq;
         actor = &lista_actor[i];
 
         if (actor->flags == 0) {
+            continue;
+        }
+        dx = actor->pos[0] - camara->pos[0];
+        dz = actor->pos[2] - camara->pos[2];
+        dot = (dx * fwd_x) + (dz * fwd_z);
+        dist_sq = (dx * dx) + (dz * dz);
+        if ((dot < -350.0f) || (dist_sq > 6760000.0f)) {
             continue;
         }
 
@@ -669,10 +680,21 @@ void renderizar_actores_circuito(struct desconocido_struct_800DC5EC* parametro0)
     }
     dato_8015F8E0 = 0;
 
-    for (i = 0; i < TAMANIO_LISTA_ACTOR; i++) {
+    f32 fwd_x = camara->mirar_a[0] - camara->pos[0], fwd_z = camara->mirar_a[2] - camara->pos[2];
+      f32 fwd_len = sqrtf((fwd_x * fwd_x) + (fwd_z * fwd_z));
+      if (fwd_len > 0.001f) { fwd_x /= fwd_len; fwd_z /= fwd_len; }
+      for (i = 0; i < TAMANIO_LISTA_ACTOR; i++) {
+        f32 dx, dz, dot, dist_sq;
         actor = &lista_actor[i];
 
         if (actor->flags == 0) {
+            continue;
+        }
+        dx = actor->pos[0] - camara->pos[0];
+        dz = actor->pos[2] - camara->pos[2];
+        dot = (dx * fwd_x) + (dz * fwd_z);
+        dist_sq = (dx * dx) + (dz * dz);
+        if ((dot < -350.0f) || (dist_sq > 6760000.0f)) {
             continue;
         }
         switch (actor->type) {
@@ -772,8 +794,8 @@ void renderizar_actores_circuito(struct desconocido_struct_800DC5EC* parametro0)
             case ACTOR_PASO_A_NIVEL:
                 renderizar_actor_paso_a_nivel(camara, (struct PasoANivel*) actor);
                 break;
-            case ACTOR_YOSHI_HUEVO:
-                renderizar_actor_yoshi_huevo(camara, dato_801502C0, (struct YoshiValleyHuevo*) actor, contador_camino);
+            case ACTOR_YOSHI_EGG:
+                render_actor_yoshi_egg(camara, dato_801502C0, (struct YoshiValleyEgg*) actor, contador_camino);
                 break;
         }
     }
@@ -873,8 +895,8 @@ void actualizar_actores_circuito(void) {
             case ARBUSTO_ACTOR_BOWSERS_CASTLE:
                 actualizar_planta_estatico_actor(actor);
                 break;
-            case ACTOR_YOSHI_HUEVO:
-                actualizar_actor_yoshi_huevo((struct YoshiValleyHuevo*) actor);
+            case ACTOR_YOSHI_EGG:
+                update_actor_yoshi_egg((struct YoshiValleyEgg*) actor);
                 break;
         }
     }

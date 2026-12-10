@@ -726,13 +726,17 @@ void actualizar_vehiculo_seguir_camino_punto(CosasVehiculo* vehiculo) {
                                vehiculo->algun_secuela_el_multiplicador, 0);
     }
     ajustar_angulo(&vehiculo->rotacion[1], variable_a1, 100);
-    temporal_f0_3 = vehiculo->position[0] - sp5_c;
-    temporal_f2_2 = vehiculo->position[2] - sp54;
-    sp34[0] = vehiculo->position[1];
-    sp34[1] = 0.0f;
-    sp34[2] = sqrtf((temporal_f0_3 * temporal_f0_3) + (temporal_f2_2 * temporal_f2_2));
-    cosa = obtener_angulo_xz_entre_puntos(sp40, sp34);
-    ajustar_angulo(&vehiculo->rotacion[0], -cosa, 100);
+    { f32 cdx = vehiculo->position[0] - camara1->pos[0], cdz = vehiculo->position[2] - camara1->pos[2];
+      if (((cdx * cdx) + (cdz * cdz)) < 3240000.0f) {
+        temporal_f0_3 = vehiculo->position[0] - sp5_c;
+        temporal_f2_2 = vehiculo->position[2] - sp54;
+        sp34[0] = vehiculo->position[1];
+        sp34[1] = 0.0f;
+        sp34[2] = sqrtf((temporal_f0_3 * temporal_f0_3) + (temporal_f2_2 * temporal_f2_2));
+        cosa = obtener_angulo_xz_entre_puntos(sp40, sp34);
+        ajustar_angulo(&vehiculo->rotacion[0], -cosa, 100);
+      }
+    }
     vehiculo->velocidad[0] = vehiculo->position[0] - sp5_c;
     vehiculo->velocidad[1] = vehiculo->position[1] - sp58;
     vehiculo->velocidad[2] = vehiculo->position[2] - sp54;

@@ -98,7 +98,7 @@ void inicializar_actor(struct Actor* actor, Vec3f pos_inicial, Vec3s rot_inicial
             actor->state = (s16) dato_802BA260;
             dato_802BA260 += 1;
             break;
-        case ACTOR_YOSHI_HUEVO:
+        case ACTOR_YOSHI_EGG:
             actor->flags |= 0x4000;
             actor->desconocido_08 = 70.0f;
             actor->tamanio_caja_envolvente = 20.0f;

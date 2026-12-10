@@ -326,7 +326,7 @@ void funcion_80003040(void) {
         case CIRCUITO_YOSHI_VALLEY:
             fijar_vec3f(posicion, -2300.0f, 0.0f, 634.0f);
             posicion[0] *= sentido_circuito;
-            agregar_actor_a_ranura_vacio(posicion, rotacion, velocidad, ACTOR_YOSHI_HUEVO);
+            agregar_actor_a_ranura_vacio(posicion, rotacion, velocidad, ACTOR_YOSHI_EGG);
             break;
         case CIRCUITO_MOO_MOO_FARM:
             texturas_dma(textura_izquierda_arboles_4, 0x3E8, 0x800);

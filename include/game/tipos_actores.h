@@ -14,7 +14,7 @@ enum TipoActor {
     ACTOR_BANANA,
     ACTOR_CAPARAZON_VERDE,
     ACTOR_CAPARAZON_ROJO,
-    ACTOR_YOSHI_HUEVO,
+    ACTOR_YOSHI_EGG,
     ACTOR_PLANTA_PIRANHA,
     actor_desconocido_0_x0_b,
     ACTOR_CAJA_ITEM,
@@ -155,7 +155,7 @@ struct DesconocidoActorAparicionDatos {
      s16 desconocido8;
 };
 
-struct YoshiValleyHuevo {
+struct YoshiValleyEgg {
      s16 type;
      s16 flags;
      s16 desconocido_04;
@@ -163,7 +163,7 @@ struct YoshiValleyHuevo {
      f32 radio_camino;
      f32 tamanio_caja_envolvente;
      s16 rot_camino;
-     s16 rot_huevo;
+     s16 rot_egg;
      s16 desconocido_14;
      s16 desconocido_16;
      Vec3f pos;

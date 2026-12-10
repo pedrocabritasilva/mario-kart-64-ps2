@@ -195,7 +195,7 @@ void aparecer_actores_circuito(void) {
             aparecer_todos_cajas_item(d_circuito_yoshi_valley_caja_item_apariciones);
             fijar_vec3f(posicion, -2300.0f, 0.0f, 634.0f);
             posicion[0] *= sentido_circuito;
-            agregar_actor_a_ranura_vacio(posicion, rotacion, velocidad, ACTOR_YOSHI_HUEVO);
+            agregar_actor_a_ranura_vacio(posicion, rotacion, velocidad, ACTOR_YOSHI_EGG);
             break;
         case CIRCUITO_FRAPPE_SNOWLAND:
             aparecer_follaje(d_circuito_frappe_snowland_apariciones_arbol);
@@ -699,7 +699,7 @@ bool colision_planta_piranha(Jugador* jugador, struct PlantaPiranha* planta) {
     return false;
 }
 
-bool colision_yoshi_huevo(Jugador* jugador, struct YoshiValleyHuevo* huevo) {
+bool colision_yoshi_egg(Jugador* jugador, struct YoshiValleyEgg* egg) {
     SIN_USO f32 relleno[5];
     f32 z_dist;
     f32 xz_dist;
@@ -709,7 +709,7 @@ bool colision_yoshi_huevo(Jugador* jugador, struct YoshiValleyHuevo* huevo) {
     f32 max_dist = 60.0f;
     f32 min_dist = 0.0f;
 
-    x_dist = huevo->pos[0] - jugador->pos[0];
+    x_dist = egg->pos[0] - jugador->pos[0];
     if ((x_dist < min_dist) && (x_dist < -max_dist)) {
         return false;
     }
@@ -717,7 +717,7 @@ bool colision_yoshi_huevo(Jugador* jugador, struct YoshiValleyHuevo* huevo) {
         return false;
     }
 
-    z_dist = huevo->pos[2] - jugador->pos[2];
+    z_dist = egg->pos[2] - jugador->pos[2];
     if ((z_dist < min_dist) && (z_dist < -max_dist)) {
         return false;
     }
@@ -731,20 +731,20 @@ bool colision_yoshi_huevo(Jugador* jugador, struct YoshiValleyHuevo* huevo) {
     }
     funcion_802977B0(jugador);
 
-    y_dist = jugador->pos[1] - huevo->pos[1];
+    y_dist = jugador->pos[1] - egg->pos[1];
     if (y_dist < min_dist) {
         return false;
     }
 
-    caja_total = jugador->tamanio_caja_envolvente + huevo->tamanio_caja_envolvente;
+    caja_total = jugador->tamanio_caja_envolvente + egg->tamanio_caja_envolvente;
     if (caja_total < xz_dist) {
         return false;
     }
 
     if ((jugador->type & HUMANO_JUGADOR) != 0) {
         if ((jugador->efectos & EFECTO_ESTRELLA) != 0) {
-            huevo->flags |= 0x400;
-            huevo->centro_camino[1] = 8.0f;
+            egg->flags |= 0x400;
+            egg->centro_camino[1] = 8.0f;
             funcion_800C98B8(jugador->pos, jugador->velocidad, SONIDO_CARGA_PARAMETRO(0x19, 0x01, 0x80, 0x10));
             funcion_800C90F4(jugador - jugador_uno, (jugador->id_personaje * 0x10) + SONIDO_CARGA_PARAMETRO(0x29, 0x00, 0x80, 0x0D));
         } else {
