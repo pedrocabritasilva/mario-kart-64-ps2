@@ -27,7 +27,7 @@ extern int tiene_modo_extra_desbloqueado(void);
 extern unsigned char poweroff_irx[]; extern unsigned int size_poweroff_irx; extern int ps2_rom_is_loaded(void); extern void leer_mandos_ps2(void);
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
 enum { V_OUT = 0, V_PRE, V_SCANLINES, V_REBUILD, V_RATIO, V_60FPS, V_SAVE, V_COUNT };
-enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_LOD, M_TINT, M_COUNT };
+enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_LOD, M_COUNT };
 enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_START_SCR, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
 static int pending_open = 0, tab = TAB_VIDEO, out_idx = 4, pre_idx = 0, scanline_idx = 0, fskip_mode = 0, fskip_cnt = 0, fskip_auto_cd = 0, tint_mode = 0;
 static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1, confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
@@ -121,7 +121,6 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == M_ROULETTE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_fast_roulette = !ps2_misc_fast_roulette; text_dirty = 1; }
         else if (cursor == M_LOD && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_disable_lod = !ps2_misc_disable_lod; text_dirty = 1; }
         else if (cursor == M_RUBBER && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_no_rubberband = !ps2_misc_no_rubberband; text_dirty = 1; }
-        else if (cursor == M_TINT) { if (newly_pressed & PAD_LEFT) { tint_mode = (tint_mode + 3) % 4; text_dirty = 1; } if (newly_pressed & (PAD_RIGHT | PAD_CROSS)) { tint_mode = (tint_mode + 1) % 4; text_dirty = 1; } }
     } else {
         if (cursor == D_PERF) { if (newly_pressed & PAD_LEFT) { ps2_meter_set_mode((ps2_meter_get_mode() + 3) % 4); text_dirty = 1; } if (newly_pressed & (PAD_RIGHT | PAD_CROSS)) { ps2_meter_set_mode((ps2_meter_get_mode() + 1) % 4); text_dirty = 1; } }
         else if (cursor == D_TRANSP && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_perf_bg_transp = !ps2_perf_bg_transp; text_dirty = 1; }
@@ -143,7 +142,6 @@ static void refresh_menu_text(void) {
     static const char *sl[5] = { "OFF", "25%", "50%", "75%", "100%" };
     static const char *pn[4] = { "OFF", "FPS ONLY", "COMPACT", "FULL DEBUG" };
     static const char *fn[5] = { "OFF", "AUTO", "1", "2", "3" };
-    static const char *tn[4] = { "NONE", "PINK TINT", "GREEN TINT", "BLUE TINT" };
     int active = gs_get_video_mode(), interp = ps2_gfx_interp_activado(), mm = ps2_meter_get_mode(), is_2x = (active == GS_VIDEO_FAKE_480P_320 || active == GS_VIDEO_FAKE_480P_704 || active == GS_VIDEO_FAKE_720P_1280);
     char line[TEXTO_COLUMNAS + 1];
     if (!tex_initialized) { memset(&menu_tex, 0, sizeof(menu_tex)); menu_tex.vram = gs_vram_video_menu(); tex_initialized = 1; }
@@ -163,10 +161,9 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s AUTO-HOLD ITEM:  < %s >", (cursor == M_HOLD) ? ">" : " ", ps2_misc_auto_hold_item ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 2, line, (cursor == M_HOLD) ? TEXTO_AMARILLO : (ps2_misc_auto_hold_item ? TEXTO_VERDE : TEXTO_BLANCO));
         snprintf(line, sizeof(line), " %s AUTO-ACCELERATE: < %s >", (cursor == M_ACCEL) ? ">" : " ", ps2_misc_auto_accel ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 3, line, (cursor == M_ACCEL) ? TEXTO_AMARILLO : (ps2_misc_auto_accel ? TEXTO_VERDE : TEXTO_BLANCO));
         snprintf(line, sizeof(line), " %s RUMBLE:          < %s >", (cursor == M_RUMBLE) ? ">" : " ", ps2_misc_rumble ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 4, line, (cursor == M_RUMBLE) ? TEXTO_AMARILLO : (ps2_misc_rumble ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s FAST ROULETTE:   < %s >", (cursor == M_ROULETTE) ? ">" : " ", ps2_misc_fast_roulette ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 5, line, (cursor == M_ROULETTE) ? TEXTO_AMARILLO : (ps2_misc_fast_roulette ? TEXTO_VERDE : TEXTO_BLANCO));
+        snprintf(line, sizeof(line), " %s STOPPABLE ROULETTE:< %s >", (cursor == M_ROULETTE) ? ">" : " ", ps2_misc_fast_roulette ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 5, line, (cursor == M_ROULETTE) ? TEXTO_AMARILLO : (ps2_misc_fast_roulette ? TEXTO_VERDE : TEXTO_BLANCO));
         snprintf(line, sizeof(line), " %s NO CPU RUBBERBAND:< %s >", (cursor == M_RUBBER) ? ">" : " ", ps2_misc_no_rubberband ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 6, line, (cursor == M_RUBBER) ? TEXTO_AMARILLO : (ps2_misc_no_rubberband ? TEXTO_VERDE : TEXTO_BLANCO));
         snprintf(line, sizeof(line), " %s LOD: < %s >", (cursor == M_LOD) ? ">" : " ", !ps2_misc_disable_lod ? "ENABLED (N64)" : "OFF"); texto_escribir_linea(&menu_tex, 7, line, (cursor == M_LOD) ? TEXTO_AMARILLO : (ps2_misc_disable_lod ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s PAUSE/MENU TINT: < %s >", (cursor == M_TINT) ? ">" : " ", tn[tint_mode % 4]); texto_escribir_linea(&menu_tex, 8, line, (cursor == M_TINT) ? TEXTO_AMARILLO : (tint_mode ? TEXTO_VERDE : TEXTO_BLANCO));
     } else {
         snprintf(line, sizeof(line), " %s PERF HUD:     < %s >", (cursor == D_PERF) ? ">" : " ", pn[mm & 3]); texto_escribir_linea(&menu_tex, 2, line, (cursor == D_PERF) ? TEXTO_AMARILLO : (mm ? TEXTO_VERDE : TEXTO_BLANCO));
         snprintf(line, sizeof(line), " %s PERF HUD BG TRANSP: < %s >", (cursor == D_TRANSP) ? ">" : " ", ps2_perf_bg_transp ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 3, line, (cursor == D_TRANSP) ? TEXTO_AMARILLO : (ps2_perf_bg_transp ? TEXTO_VERDE : TEXTO_BLANCO));
@@ -206,7 +203,6 @@ static void draw_mk64_frame(float x, float y, float w, float h) {
 }
 void ps2_video_menu_draw(void) {
     int lines = 12; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
-    draw_tint_backdrop();
     if (!menu_open && !(boot_stamp_frames > 0 || show_build_hash)) return;
     if (text_dirty || !tex_initialized) refresh_menu_text();
     if (menu_tex.pendiente_subir) { gs_upload_texture(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, menu_tex.pixeles, TEXTO_ANCHO_TEXTURA, TEXTO_ALTO_TEXTURA); menu_tex.pendiente_subir = 0; }

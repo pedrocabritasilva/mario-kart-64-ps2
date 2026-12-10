@@ -754,9 +754,11 @@ void funcion_80037CFC(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
             }
         }
         if ((jugador->kart_props & ARRIBA_ATRAS) != ARRIBA_ATRAS) {
-            if (mando->button & A_BUTTON) {
+            extern int ps2_misc_auto_accel;
+            int auto_throttle = (ps2_misc_auto_accel && (jugador == jugador_uno) && ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !(mando->button & B_BUTTON));
+            if ((mando->button & A_BUTTON) || auto_throttle) {
                 alternativo_acelerar_jugador(jugador);
-                detectar_triple_a_combo_a_pulsado(jugador);
+                if (mando->button & A_BUTTON) detectar_triple_a_combo_a_pulsado(jugador);
             } else {
                 if (seleccion_modo == BATALLA) {
                     alternativo_desacelerar_jugador(jugador, 2.0f);
