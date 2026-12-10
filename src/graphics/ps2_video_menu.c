@@ -217,7 +217,7 @@ void ps2_video_menu_draw(void) {
         memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
         st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);
-        { int slen = (int)(strlen(SMK64_BUILD_ID) + strlen(SMK64_BUILD_DATE) + 11); float sw = (float)(slen * 8) * sx; memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = (float)GS_WIDTH - sw - 12.0f * sx; a.y = (float)GS_HEIGHT - (float)TEXT_LINE_HEIGHT * sy - 16.0f; a.q = 1.0f; a.a = 0x80; }
+        { int slen = (int)(strlen(SMK64_BUILD_ID) + strlen(SMK64_BUILD_DATE) + 10); float bsx = 1.5f, bsy = 1.5f; float sw = (float)(slen * 8) * bsx; memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = (float)GS_WIDTH - sw - 20.0f; a.y = (float)GS_HEIGHT - (float)TEXT_LINE_HEIGHT * bsy - 14.0f; a.q = 1.0f; a.a = 0x80; sx = bsx; sy = bsy; }
         b = a; b.x = a.x + (float)TEXT_TEX_WIDTH * sx; b.y = a.y + (float)TEXT_LINE_HEIGHT * sy; b.s = 1.0f; b.t = (float)TEXT_LINE_HEIGHT / (float)(1 << TEXT_GS_HEIGHT_LOG2); gs_sprite(&a, &b);
         return;
     }

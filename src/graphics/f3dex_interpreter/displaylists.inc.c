@@ -111,7 +111,7 @@ static void ejecutar_dl(Gfx *dl)
             case OP_VTX:
 #ifdef SMK64_GFX_TRACE
                 if (tris_traza > 0) {
-                    const Vtx *vv = (const Vtx *) direccion_seg(w1);
+                    const Vtx *vv = (const Vtx *) seg_addr(w1);
 
                     registrar("vtx w0 %08x @%08x n%d v0 %d: (%d,%d,%d) tc %d,%d", (unsigned) w0, (unsigned) w1,
                             (int) ((w0 >> 10) & 0x3F), (int) (((w0 >> 16) & 0xFF) / 2), vv->v.ob[0], vv->v.ob[1],
@@ -128,7 +128,7 @@ static void ejecutar_dl(Gfx *dl)
                     }
                     stale_verts &= ~bits;
                     EMPEZAR_PROF(PROF_VTX);
-                    load_vertices((const Vtx *) direccion_seg(w1), n, d);
+                    load_vertices((const Vtx *) seg_addr(w1), n, d);
                     FIN_PROF(PROF_VTX);
                 }
                 break;
@@ -201,14 +201,14 @@ static void ejecutar_dl(Gfx *dl)
                 }
                 break;
             case OP_DL: {
-                Gfx *objetivo = (Gfx *) direccion_seg(w1);
+                Gfx *objetivo = (Gfx *) seg_addr(w1);
 
                 if (((w0 >> 16) & 0xFF) == G_DL_PUSH) {
                     if (sp >= PROFUNDIDAD_DL_MAX) {
                         break;
                     }
                     pila[sp++] = dl;
-                    if (descartar_en && saltear_sp < 0 && seg_estatico(w1)) {
+                    if (descartar_en && saltear_sp < 0 && is_static_seg(w1)) {
                         DlCullEntry *e = lookup_dlc(w1);
 
                         if (e != NULL && e->state == 1) {
@@ -230,7 +230,7 @@ static void ejecutar_dl(Gfx *dl)
                 }
                 break;
             case RAMA_Z_OP:
-                dl = (Gfx *) direccion_seg(St.mitad_rdp_1);
+                dl = (Gfx *) seg_addr(St.mitad_rdp_1);
                 break;
             case OP_RDPHALF_1:
                 St.mitad_rdp_1 = w1;
@@ -240,14 +240,14 @@ static void ejecutar_dl(Gfx *dl)
                 break;
 
             case G_SETCIMG:
-                St.cimg = (uintptr_t) direccion_seg(w1) & 0x1FFFFFFF;
+                St.cimg = (uintptr_t) seg_addr(w1) & 0x1FFFFFFF;
                 break;
             case G_SETZIMG:
-                St.zimg = (uintptr_t) direccion_seg(w1) & 0x1FFFFFFF;
+                St.zimg = (uintptr_t) seg_addr(w1) & 0x1FFFFFFF;
                 break;
             case G_SETTIMG:
                 DIAG_CC_TIMG(w1);
-                tmem_fijar_imagen(direccion_seg(w1), (w0 >> 21) & 7, (w0 >> 19) & 3, (w0 & 0xFFF) + 1);
+                tmem_fijar_imagen(seg_addr(w1), (w0 >> 21) & 7, (w0 >> 19) & 3, (w0 & 0xFFF) + 1);
                 break;
             case G_SETCOMBINE:
                 if ((w0 & 0x00FFFFFF) != St.combinacion0 || w1 != St.combinacion1) {
@@ -419,7 +419,7 @@ static void reiniciar_estado_rsp(void)
     }
     St.profundidad_mv = 0;
     St.valido_mvp = 0;
-    St.proporcion_recorte = 2;
+    St.clip_ratio = 2;
     St.escala_vp[0] = 160.0f;
     St.escala_vp[1] = 120.0f;
     St.escala_vp[2] = 511.0f;

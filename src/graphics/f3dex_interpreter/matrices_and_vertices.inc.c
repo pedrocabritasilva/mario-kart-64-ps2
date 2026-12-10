@@ -42,7 +42,7 @@ typedef struct {
     u8 r, g, b, a;      /* color de vertice o resultado de iluminacion */
     u8 niebla;             /* 0..255, factor de niebla del N64 */
     u8 clip;            /* bits de recorte (banda de guarda del GS) */
-    u8 rej;             /* fuera del volumen del RSP (proporcion_recorte veces la vista) */
+    u8 rej;             /* fuera del volumen del RSP (clip_ratio veces la vista) */
     u8 agregar_necesitar;         /* (cache) pide la pasada aditiva del combinador */
     s16 k_s, k_t;         /* (cache) periodo de la textura en que cae s / t */
     /* Caches por vertice */
@@ -157,7 +157,7 @@ static struct {
     u32 mitad_rdp_1;
 
     int sucio_estado;
-    int proporcion_recorte;
+    int clip_ratio;
     GsState gs;
     TextureInfo tex;
     int valido_tex;
@@ -183,7 +183,7 @@ static void bajo_seg(u32 direccion, uintptr_t a)
 }
 #endif
 
-static inline void *direccion_seg(u32 direccion)
+static inline void *seg_addr(u32 direccion)
 {
     uintptr_t a = St.seg[(direccion >> 24) & 0xF] + (direccion & 0x00FFFFFF);
 
@@ -298,7 +298,7 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
 {
     int i;
 
-    float proporcion = (float) St.proporcion_recorte;
+    float proporcion = (float) St.clip_ratio;
 
     update_mvp();
     if (St.geom & G_LIGHTING) {
@@ -396,7 +396,7 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
         if (cy > gw) recorte |= ARRIBA_RECORTE;
         if (cy < -gw) recorte |= BOT_RECORTE;
         o->clip = recorte;
-        /* El RSP recorta a proporcion_recorte veces la vista (in widescreen the view is wider) */
+        /* El RSP recorta a clip_ratio veces la vista (in widescreen the view is wider) */
         gw = proporcion * ws_ndc_x * cw;
         recorte &= RECORTE_CERCA;
         if (cx < -gw) recorte |= IZQUIERDA_RECORTE;
@@ -596,8 +596,8 @@ static u64 reg_tijera(void)
 static u64 tri_reg_tijera(void)
 {
     float sy = gs_scale_y;
-    float hw = (St.escala_vp[0] < 0 ? -St.escala_vp[0] : St.escala_vp[0]) * St.proporcion_recorte;
-    float hh = (St.escala_vp[1] < 0 ? -St.escala_vp[1] : St.escala_vp[1]) * St.proporcion_recorte;
+    float hw = (St.escala_vp[0] < 0 ? -St.escala_vp[0] : St.escala_vp[0]) * St.clip_ratio;
+    float hh = (St.escala_vp[1] < 0 ? -St.escala_vp[1] : St.escala_vp[1]) * St.clip_ratio;
     int x0, x1;
     int y0 = (int) ((St.vp_trans[1] - hh) * sy + 0.5f), y1 = (int) ((St.vp_trans[1] + hh) * sy + 0.5f);
 
@@ -606,8 +606,8 @@ static u64 tri_reg_tijera(void)
         x1 = (int) (ws_x_caja(St.vp_trans[0] + hw) + 0.5f);
     } else {
         /* Hor+: the clip ratio applies to the full-width viewport, not to the 4:3 part */
-        x0 = (int) (ws_vp_centre - ws_vp_half * St.proporcion_recorte + 0.5f);
-        x1 = (int) (ws_vp_centre + ws_vp_half * St.proporcion_recorte + 0.5f);
+        x0 = (int) (ws_vp_centre - ws_vp_half * St.clip_ratio + 0.5f);
+        x1 = (int) (ws_vp_centre + ws_vp_half * St.clip_ratio + 0.5f);
     }
 
     x0 = x0 > St.tijera[0] ? x0 : St.tijera[0];
@@ -754,7 +754,7 @@ static u32 comprobar_estado(int tile, int es_rect)
     memcpy(&amb, St.amb, 4);
     return St.combinacion0 ^ (St.combinacion1 * 3u) ^ (St.om_l * 5u) ^ (St.om_h * 7u) ^ (St.geom * 11u) ^ (prim * 13u) ^
            (amb * 17u) ^ ((u32) St.tex_tile << 3) ^ ((u32) tile << 8) ^ ((u32) es_rect << 12) ^ ((u32) St.tex_en << 13) ^
-           ((u32) St.tijera[2] << 16) ^ ((u32) St.tijera[3] << 22) ^ (u32) St.proporcion_recorte;
+           ((u32) St.tijera[2] << 16) ^ ((u32) St.tijera[3] << 22) ^ (u32) St.clip_ratio;
 }
 
 void ps2_interp_reset_estado(void) { St.sucio_estado = 1; rec_n_estado = 0; ok_rec_estado = 0; }

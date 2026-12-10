@@ -99,15 +99,15 @@ static void cmd_mtx(u32 w0, u32 w1, const Gfx *siguiente, Gfx **pila, int sp)
     u32 p = (w0 >> 16) & 0xFF;
     Mat4 m;
 
-    mtx_desde_n64(m, (const u32 *) direccion_seg(w1));
+    mtx_desde_n64(m, (const u32 *) seg_addr(w1));
     if (s_recording || pasada == INTERP_PASADA) {
-        interp_matrix(m, (uintptr_t) direccion_seg(w1), (p & G_MTX_PROJECTION) ? PROY_TIPO_MTX : MV_TIPO_MTX, siguiente, pila,
+        interp_matrix(m, (uintptr_t) seg_addr(w1), (p & G_MTX_PROJECTION) ? PROY_TIPO_MTX : MV_TIPO_MTX, siguiente, pila,
                       sp);
     }
 #ifdef SMK64_GFX_TRACE
     if (tris_traza > 0) {
         registrar("mtx p%x @%08x -> %p: %d %d %d %d / %d %d %d %d / %d %d %d %d (x1000)", (unsigned) p, (unsigned) w1,
-                direccion_seg(w1), (int) (m[0][0] * 1000), (int) (m[0][1] * 1000), (int) (m[0][2] * 1000),
+                seg_addr(w1), (int) (m[0][0] * 1000), (int) (m[0][1] * 1000), (int) (m[0][2] * 1000),
                 (int) (m[0][3] * 1000), (int) (m[1][1] * 1000), (int) (m[2][2] * 1000), (int) (m[2][3] * 1000),
                 (int) (m[3][3] * 1000), (int) (m[3][0] * 1000), (int) (m[3][1] * 1000), (int) (m[3][2] * 1000),
                 (int) (m[2][3] * 1000));
@@ -136,7 +136,7 @@ static void cmd_mtx(u32 w0, u32 w1, const Gfx *siguiente, Gfx **pila, int sp)
 static void cmd_movemem(u32 w0, u32 w1)
 {
     u32 idx = (w0 >> 16) & 0xFF;
-    const u8 *p = (const u8 *) direccion_seg(w1);
+    const u8 *p = (const u8 *) seg_addr(w1);
 
     if (idx == G_MV_VIEWPORT) {
         const Vp_t *vp = (const Vp_t *) p;
@@ -196,7 +196,7 @@ static void cmd_moveword(u32 w0, u32 w1)
             break;
         case G_MW_CLIP:
             if (desplazamiento == G_MWO_CLIP_RNX && (s16) (w1 & 0xFFFF) >= 1 && (s16) (w1 & 0xFFFF) <= 6) {
-                St.proporcion_recorte = (int) (s16) (w1 & 0xFFFF);
+                St.clip_ratio = (int) (s16) (w1 & 0xFFFF);
                 St.sucio_estado = 1;
             }
             break;
@@ -289,7 +289,7 @@ static int ram_ptr(uintptr_t a, u32 bytes)
 }
 
 /* Direccion segmentada de datos estaticos */
-static inline int seg_estatico(u32 w1)
+static inline int is_static_seg(u32 w1)
 {
     u32 seg = (w1 >> 24) & 0xFF;
 
@@ -299,7 +299,7 @@ static inline int seg_estatico(u32 w1)
 static int analyze_dlc(u32 direccion, DlCullEntry *e)
 {
     const Gfx *pila[8];
-    const Gfx *dl = (const Gfx *) direccion_seg(direccion);
+    const Gfx *dl = (const Gfx *) seg_addr(direccion);
     int sp = 0, nv = 0, pasos = 0;
     u64 cargado_2 = 0;
     float mn[3] = { 1e30f, 1e30f, 1e30f }, mx[3] = { -1e30f, -1e30f, -1e30f };
@@ -318,9 +318,9 @@ static int analyze_dlc(u32 direccion, DlCullEntry *e)
         switch (op) {
             case OP_VTX: {
                 int n = (w0 >> 10) & 0x3F, dst = ((w0 >> 16) & 0xFF) / 2, i;
-                const Vtx *v = (const Vtx *) direccion_seg(w1);
+                const Vtx *v = (const Vtx *) seg_addr(w1);
 
-                if (!seg_estatico(w1) || n == 0 || dst + n > MAX_VERTS || !ram_ptr((uintptr_t) v, n * sizeof(Vtx))) {
+                if (!is_static_seg(w1) || n == 0 || dst + n > MAX_VERTS || !ram_ptr((uintptr_t) v, n * sizeof(Vtx))) {
                     return 0;
                 }
                 for (i = 0; i < n; i++) {
@@ -362,7 +362,7 @@ static int analyze_dlc(u32 direccion, DlCullEntry *e)
                 break;
             }
             case OP_DL:
-                if (!seg_estatico(w1)) {
+                if (!is_static_seg(w1)) {
                     return 0;
                 }
                 if (((w0 >> 16) & 0xFF) == G_DL_PUSH) {
@@ -371,7 +371,7 @@ static int analyze_dlc(u32 direccion, DlCullEntry *e)
                     }
                     pila[sp++] = dl;
                 }
-                dl = (const Gfx *) direccion_seg(w1);
+                dl = (const Gfx *) seg_addr(w1);
                 break;
             case OP_ENDDL:
                 if (sp == 0) {
@@ -433,22 +433,20 @@ static DlCullEntry *lookup_dlc(u32 direccion)
 
 static int outside_dlc(const DlCullEntry *e)
 {
-    float r = (float) St.proporcion_recorte * 1.15f * ws_ndc_x;
+    float r = (float) St.clip_ratio * 1.35f * ws_ndc_x;
     float x = e->center[0], y = e->center[1], z = e->center[2];
-    float cx, cy, cz, cw, rw, rad_x, rad_y, rad_z;
+    float cx, cw, rw, rad_x, rad_w;
 
     update_mvp();
-    cx = x * St.mvp[0][0] + y * St.mvp[1][0] + z * St.mvp[2][0] + St.mvp[3][0];
-    cy = x * St.mvp[0][1] + y * St.mvp[1][1] + z * St.mvp[2][1] + St.mvp[3][1];
-    cz = x * St.mvp[0][2] + y * St.mvp[1][2] + z * St.mvp[2][2] + St.mvp[3][2];
     cw = x * St.mvp[0][3] + y * St.mvp[1][3] + z * St.mvp[2][3] + St.mvp[3][3];
-    rw = r * cw;
-    rad_x = e->radius * (fabsf(St.mvp[0][0]) + fabsf(St.mvp[1][0]) + fabsf(St.mvp[2][0]));
-    rad_y = e->radius * (fabsf(St.mvp[0][1]) + fabsf(St.mvp[1][1]) + fabsf(St.mvp[2][1]));
-    rad_z = e->radius * (fabsf(St.mvp[0][2]) + fabsf(St.mvp[1][2]) + fabsf(St.mvp[2][2]));
-    if (cx + rad_x < -rw || cx - rad_x > rw) return 1;
-    if (cy + rad_y < -rw || cy - rad_y > rw) return 1;
-    if (cz + rad_z < -cw || cz - rad_z > cw) return 1;
+    rad_w = e->radius * (fabsf(St.mvp[0][3]) + fabsf(St.mvp[1][3]) + fabsf(St.mvp[2][3]));
+    if (cw + rad_w < -60.0f) return 1;
+    if (cw - rad_w > 0.0f) {
+        cx = x * St.mvp[0][0] + y * St.mvp[1][0] + z * St.mvp[2][0] + St.mvp[3][0];
+        rad_x = e->radius * (fabsf(St.mvp[0][0]) + fabsf(St.mvp[1][0]) + fabsf(St.mvp[2][0]));
+        rw = r * (cw + rad_w);
+        if (cx + rad_x < -rw || cx - rad_x > rw) return 1;
+    }
     return 0;
 }
 

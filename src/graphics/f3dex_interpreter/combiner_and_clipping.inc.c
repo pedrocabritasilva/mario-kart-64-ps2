@@ -985,9 +985,9 @@ static u32 vtx_anticipacion(const Gfx *dl, Gfx **pila, int sp)
         dl++;
         switch (op) {
             case OP_VTX:
-                return direccion_norma((uintptr_t) direccion_seg(w1));
+                return direccion_norma((uintptr_t) seg_addr(w1));
             case OP_DL: {
-                const Gfx *objetivo = (const Gfx *) direccion_seg(w1);
+                const Gfx *objetivo = (const Gfx *) seg_addr(w1);
 
                 if (((w0 >> 16) & 0xFF) == G_DL_PUSH) {
                     if (lsp >= MAX_DL_PROFUNDIDAD_LA) {
@@ -1005,7 +1005,7 @@ static u32 vtx_anticipacion(const Gfx *dl, Gfx **pila, int sp)
                 mitad1 = w1;
                 break;
             case RAMA_Z_OP:
-                dl = (const Gfx *) direccion_seg(mitad1);
+                dl = (const Gfx *) seg_addr(mitad1);
                 break;
             case G_TEXRECT:
             case G_TEXRECTFLIP:

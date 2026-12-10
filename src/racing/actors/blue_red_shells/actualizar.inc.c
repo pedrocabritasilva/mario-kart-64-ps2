@@ -179,6 +179,8 @@ s16 funcion_802B3FD0(Jugador* duenio, struct ActorCaparazon* caparazon) {
 }
 
 void funcion_802B4104(struct ActorCaparazon* caparazon) {
+    extern int ps2_misc_shell_behaviour;
+    if (ps2_misc_shell_behaviour && (caparazon->type == AZUL_ACTOR_CAPARAZON_ESPINOSO)) return;
     if ((caparazon->desconocido30.distancia_superficie[0] < 0.0f) &&
         ((caparazon->desconocido30.desconocido48[1] < 0.25f) || (caparazon->desconocido30.desconocido48[1] > -0.25f))) {
         destruir_actor_destructible((struct Actor*) caparazon);
@@ -267,8 +269,8 @@ void actualizar_actor_rojo_caparazon_azul(struct ActorCaparazon* caparazon) {
                 mando->boton_apretado &= ~Z_TRIG;
                 if (ps2_misc_shell_behaviour && (relleno13 == ACTOR_CAPARAZON_ROJO) && (mando->palanca_y_crudo < -0x2D)) {
                     s16 back_yaw = jugador->rotacion[1] + jugador->desconocido_0C0;
-                    caparazon->type = ACTOR_CAPARAZON_VERDE;
                     caparazon->state = CAPARAZON_MOVIENDO;
+                    caparazon->algun_temporizador = -1;
                     caparazon->angulo_rot = back_yaw + GRADOS(180);
                     caparazon->velocidad[0] = 0.0f; caparazon->velocidad[1] = 0.0f; caparazon->velocidad[2] = -8.0f; vec3f_rotar_eje_y(caparazon->velocidad, back_yaw);
                     jugador->disparadores &= ~EFECTO_ITEM_ARRASTRE;
