@@ -385,19 +385,21 @@ u8 funcion_800B5508(s32 copa, s32 cc_gran_premio_puntos, s32 puntos_anotado) {
     return (cc_gran_premio_puntos | puntos_anotado);
 }
 
-bool es_completo_modo_cc(s32 modo_cc) {
+bool is_cc_mode_completed(s32 modo_cc) {
     if (datos_guardado.main.info_guardado.gran_premio_puntos[modo_cc] == 0xFF) {
         return true;
     }
     return false;
 }
 
-s32 tiene_modo_extra_desbloqueado(void) {
-    return es_completo_modo_cc(CC_150);
+s32 is_extra_mode_unlocked(void) {
+    extern int ps2_misc_mirror_mode;
+    if (ps2_misc_mirror_mode) return 1;
+    return is_cc_mode_completed(CC_150);
 }
 
-s32 tiene_modo_extra_completado(void) {
-    return es_completo_modo_cc(CC_EXTRA);
+s32 is_extra_mode_completed(void) {
+    return is_cc_mode_completed(CC_EXTRA);
 }
 
 void funcion_800B559C(s32 parametro0) {

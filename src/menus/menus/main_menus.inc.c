@@ -520,7 +520,7 @@ void menu_principal_act(struct Mando* mando, u16 idx_mando) {
                 }
                 if (boton_y_palanca & D_JPAD) {
                     cursor_movido = false;
-                    if (tiene_modo_extra_desbloqueado()) {
+                    if (is_extra_mode_unlocked()) {
                         if (modo_sub < juego_modo_jugador_columna_extra[cantidad_jugador - 1][juego_modo_menu_columna[cantidad_jugador - 1]]) {
                             cursor_movido = true;
                         }

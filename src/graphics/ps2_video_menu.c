@@ -19,16 +19,16 @@
 #define SMK64_BUILD_DATE ""
 #endif
 int smk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
-int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0, ps2_misc_shell_behaviour = 1;
+int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0, ps2_misc_shell_behaviour = 1, ps2_misc_mirror_mode = 0, ps2_misc_200cc = 0, ps2_misc_all_cup = 0;
 extern s32 estado_juego, seleccion_menu; extern s16 juego_en_pausa;
 extern char smk64_boot_elf[];
 extern void funcion_800C9F90(u8), funcion_8028DF00(void), funcion_8028FBD4(void);
-extern int tiene_modo_extra_desbloqueado(void);
+extern int is_extra_mode_unlocked(void);
 extern unsigned char poweroff_irx[]; extern unsigned int size_poweroff_irx; extern int ps2_rom_is_loaded(void); extern void leer_mandos_ps2(void);
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
 enum { V_OUT = 0, V_PRE, V_SCANLINES, V_REBUILD, V_RATIO, V_60FPS, V_SAVE, V_COUNT };
-enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_COUNT };
-enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_START_SCR, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
+enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_200CC, M_ALLCUP, M_COUNT };
+enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_START_SCR, D_MIRROR, D_INFO, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
 static int pending_open = 0, tab = TAB_VIDEO, out_idx = 4, pre_idx = 0, scanline_idx = 0, fskip_mode = 0, fskip_cnt = 0, fskip_auto_cd = 0, tint_mode = 0;
 static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1, confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
 static u32 prev_buttons = 0, raw_p1 = 0; static TextTexture menu_tex;
@@ -40,8 +40,7 @@ static const float tint_rgb[4][4] = { {128.0f,128.0f,128.0f,0.0f}, {248.0f,174.0
 #define OPEN_HOLD_FRAMES 30
 #define CONFIRM_FRAMES (8 * 60)
 #define RESET_COMBO (PAD_L1 | PAD_L2 | PAD_R1 | PAD_R2 | PAD_START | PAD_SELECT)
-int ps2_get_start_screen_mode(void) { int m = (start_screen_override >= 0) ? start_screen_override : tiene_modo_extra_desbloqueado(); return (m == 2) ? 1 : m; }
-int ps2_get_start_screen_raw_mode(void) { return (start_screen_override >= 0) ? start_screen_override : tiene_modo_extra_desbloqueado(); }
+int ps2_get_start_screen_mode(void) { return (start_screen_override >= 0) ? start_screen_override : is_extra_mode_unlocked(); }
 int ps2_video_menu_is_open(void) { return menu_open; }
 void ps2_video_menu_invalidate_texture(void) { tex_initialized = 0; text_dirty = 1; }
 int ps2_is_rear_view_active(int id_camara) { return (ps2_misc_rear_view && id_camara == 0 && estado_juego == 4 && !juego_en_pausa && !menu_open && (raw_p1 & PAD_TRIANGLE)); }
@@ -120,6 +119,8 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == M_RUMBLE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_rumble = !ps2_misc_rumble; text_dirty = 1; }
         else if (cursor == M_ROULETTE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_fast_roulette = !ps2_misc_fast_roulette; text_dirty = 1; }
         else if (cursor == M_LOD && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_disable_lod = !ps2_misc_disable_lod; text_dirty = 1; }
+        else if (cursor == M_200CC && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_200cc = !ps2_misc_200cc; text_dirty = 1; }
+        else if (cursor == M_ALLCUP && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_all_cup = !ps2_misc_all_cup; text_dirty = 1; }
         else if (cursor == M_RUBBER && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_no_rubberband = !ps2_misc_no_rubberband; text_dirty = 1; }
         else if (cursor == M_SHELL && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_shell_behaviour = !ps2_misc_shell_behaviour; text_dirty = 1; }
     } else {
@@ -127,7 +128,8 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == D_TRANSP && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_perf_bg_transp = !ps2_perf_bg_transp; text_dirty = 1; }
         else if (cursor == D_FSKIP) { if (newly_pressed & PAD_LEFT) { fskip_mode = (fskip_mode + 4) % 5; fskip_cnt = 0; text_dirty = 1; } if (newly_pressed & (PAD_RIGHT | PAD_CROSS)) { fskip_mode = (fskip_mode + 1) % 5; fskip_cnt = 0; text_dirty = 1; } }
         else if (cursor == D_HASH && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { show_build_hash = !show_build_hash; text_dirty = 1; }
-        else if (cursor == D_START_SCR) { int cur_s = ps2_get_start_screen_raw_mode(); if (newly_pressed & PAD_LEFT) { start_screen_override = (cur_s + 2) % 3; text_dirty = 1; } if (newly_pressed & (PAD_RIGHT | PAD_CROSS)) { start_screen_override = (cur_s + 1) % 3; text_dirty = 1; } }
+        else if (cursor == D_START_SCR && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { start_screen_override = ps2_get_start_screen_mode() ? 0 : 1; text_dirty = 1; }
+        else if (cursor == D_MIRROR && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_mirror_mode = !ps2_misc_mirror_mode; text_dirty = 1; }
         else if (cursor == D_RESTART && (newly_pressed & PAD_CROSS)) { SifExitRpc(); LoadExecPS2(smk64_boot_elf, 0, NULL); }
         else if (cursor == D_EXIT && (newly_pressed & PAD_CROSS)) { SifInitRpc(0); while(!SifIopReset("", 0)){} while(!SifIopSync()){} SifExitRpc(); LoadExecPS2("rom0:OSDSYS", 0, NULL); }
         else if (cursor == D_SHUTDOWN && (newly_pressed & PAD_CROSS)) { SifExecModuleBuffer(poweroff_irx, size_poweroff_irx, 0, NULL, NULL); poweroffInit(); poweroffShutdown(); }
@@ -166,12 +168,14 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s NO CPU RUBBERBAND:< %s >", (cursor == M_RUBBER) ? ">" : " ", ps2_misc_no_rubberband ? "ON" : "OFF"); text_write_line(&menu_tex, 6, line, (cursor == M_RUBBER) ? TEXT_YELLOW : (ps2_misc_no_rubberband ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s SHELL BEHAVIOUR: < %s >", (cursor == M_SHELL) ? ">" : " ", ps2_misc_shell_behaviour ? "MODERN" : "N64"); text_write_line(&menu_tex, 7, line, (cursor == M_SHELL) ? TEXT_YELLOW : (ps2_misc_shell_behaviour ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s VARIABLE LOD:    < %s >", (cursor == M_LOD) ? ">" : " ", !ps2_misc_disable_lod ? "ON (N64)" : "OFF"); text_write_line(&menu_tex, 8, line, (cursor == M_LOD) ? TEXT_YELLOW : (ps2_misc_disable_lod ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s 200CC MODE:      < %s >", (cursor == M_200CC) ? ">" : " ", ps2_misc_200cc ? "ON" : "OFF"); text_write_line(&menu_tex, 9, line, (cursor == M_200CC) ? TEXT_YELLOW : (ps2_misc_200cc ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s ALL-CUP TOUR:    < %s >", (cursor == M_ALLCUP) ? ">" : " ", ps2_misc_all_cup ? "ON" : "OFF"); text_write_line(&menu_tex, 10, line, (cursor == M_ALLCUP) ? TEXT_YELLOW : (ps2_misc_all_cup ? TEXT_GREEN : TEXT_WHITE));
     } else {
         snprintf(line, sizeof(line), " %s PERF HUD:     < %s >", (cursor == D_PERF) ? ">" : " ", pn[mm & 3]); text_write_line(&menu_tex, 2, line, (cursor == D_PERF) ? TEXT_YELLOW : (mm ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s PERF HUD BG TRANSP: < %s >", (cursor == D_TRANSP) ? ">" : " ", ps2_perf_bg_transp ? "ON" : "OFF"); text_write_line(&menu_tex, 3, line, (cursor == D_TRANSP) ? TEXT_YELLOW : (ps2_perf_bg_transp ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s FRAMESKIP:    < %s >", (cursor == D_FSKIP) ? ">" : " ", fn[fskip_mode % 5]); text_write_line(&menu_tex, 4, line, (cursor == D_FSKIP) ? TEXT_YELLOW : (fskip_mode ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s SHOW BUILD HASH: < %s >", (cursor == D_HASH) ? ">" : " ", show_build_hash ? "ON" : "OFF"); text_write_line(&menu_tex, 5, line, (cursor == D_HASH) ? TEXT_YELLOW : (show_build_hash ? TEXT_GREEN : TEXT_WHITE));
-        { static const char *sn[3] = { "DEFAULT", "GOLD CUPS", "MIRROR CUP" }; int sm = ps2_get_start_screen_raw_mode() % 3; snprintf(line, sizeof(line), " %s START SCREEN: < %s >", (cursor == D_START_SCR) ? ">" : " ", sn[sm]); text_write_line(&menu_tex, 6, line, (cursor == D_START_SCR) ? TEXT_YELLOW : (sm ? TEXT_GREEN : TEXT_WHITE)); }
+        { static const char *sn[3] = { "DEFAULT", "GOLD CUPS", "MIRROR CUP" }; int sm = ps2_get_start_screen_mode() % 3; snprintf(line, sizeof(line), " %s START SCREEN: < %s >", (cursor == D_START_SCR) ? ">" : " ", sn[sm]); text_write_line(&menu_tex, 6, line, (cursor == D_START_SCR) ? TEXT_YELLOW : (sm ? TEXT_GREEN : TEXT_WHITE)); }
         snprintf(line, sizeof(line), " %s RESTART .ELF/.ISO", (cursor == D_RESTART) ? ">" : " "); text_write_line(&menu_tex, 7, line, (cursor == D_RESTART) ? TEXT_YELLOW : TEXT_WHITE);
         snprintf(line, sizeof(line), " %s EXIT TO LOADER / OSD", (cursor == D_EXIT) ? ">" : " "); text_write_line(&menu_tex, 8, line, (cursor == D_EXIT) ? TEXT_YELLOW : TEXT_WHITE);
         snprintf(line, sizeof(line), " %s SHUTDOWN PS2", (cursor == D_SHUTDOWN) ? ">" : " "); text_write_line(&menu_tex, 9, line, (cursor == D_SHUTDOWN) ? TEXT_RED : TEXT_WHITE);

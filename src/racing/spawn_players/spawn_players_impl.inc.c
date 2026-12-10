@@ -63,7 +63,7 @@ void aparecer_jugador(Jugador* jugador, s8 indice_jugador, f32 renglon_inicial, 
             jugador->desconocido_084 = dato_800E2400[seleccion_cc][jugador->id_personaje];
             jugador->desconocido_088 = dato_800E24B4[seleccion_cc][jugador->id_personaje];
             jugador->desconocido_210 = dato_800E2568[seleccion_cc][jugador->id_personaje];
-            jugador->arriba_rapidez = tabla_rapidez_arriba[seleccion_cc][jugador->id_personaje];
+            { extern int ps2_misc_200cc; jugador->arriba_rapidez = tabla_rapidez_arriba[seleccion_cc][jugador->id_personaje] * (ps2_misc_200cc ? 1.22f : 1.0f); }
             break;
 
         case CONTRARRELOJ:

@@ -663,7 +663,7 @@ void preparar_menus(void) {
                 agregar_item_menu(MENU_ITEM_IU_OK, 0x0000015E, 0x000000C8, PRIORIDAD_ITEM_MENU_6);
                 agregar_item_menu(MENU_PRINCIPAL_GFX_DATOS, 0x0000015E, 0x000000C8, PRIORIDAD_ITEM_MENU_6);
                 agregar_item_menu(MENU_PRINCIPAL_GFX_OPCION, 0x0000015E, 0x000000C8, PRIORIDAD_ITEM_MENU_6);
-                if (tiene_modo_extra_desbloqueado() != 0) {
+                if (is_extra_mode_unlocked() != 0) {
                     agregar_item_menu(MENU_PRINCIPAL_CC_EXTRA, 0, 0, PRIORIDAD_ITEM_MENU_6);
                 }
                 agregar_item_menu(MENU_PRINCIPAL_150CC, 0, 0, PRIORIDAD_ITEM_MENU_6);

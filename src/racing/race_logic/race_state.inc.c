@@ -122,7 +122,14 @@ void funcion_8028E3A0(void) {
     if (dato_80150120) {
 
         if (indice_circuito_en_copa == CIRCUITO_CUATRO) {
-            modo_goto = FINAL;
+            extern int ps2_misc_all_cup;
+            if (ps2_misc_all_cup && seleccion_copa < COPA_ESPECIAL) {
+                seleccion_copa++;
+                indice_circuito_en_copa = CIRCUITO_UNO;
+                modo_goto = CARRERA;
+            } else {
+                modo_goto = FINAL;
+            }
         } else {
             dato_800DC544++;
             indice_circuito_en_copa++;
@@ -768,6 +775,19 @@ void funcion_8028F970(void) {
     s32 i;
 
     if (dato_8015F890) {
+        for (i = 0; i < 4; i++) {
+            Jugador* p = &jugadores[i];
+            struct Mando* ctrl = &mandos[i];
+            if ((p->type & HUMANO_JUGADOR) && !(p->type & CPU_JUGADOR) && (p->type & EXISTE_JUGADOR) &&
+                (ctrl->boton_pulsado & START_BUTTON) && !(ctrl->button & (R_TRIG | L_TRIG))) {
+                funcion_8028DF00();
+                juego_en_pausa = (ctrl - mando_uno) + 1;
+                ctrl->boton_pulsado = 0;
+                funcion_800C9F90(1);
+                pausa_disparado = 1;
+                return;
+            }
+        }
         return;
     }
 
