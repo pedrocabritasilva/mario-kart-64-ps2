@@ -321,6 +321,13 @@ void funcion_80023BF0(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 parame
 }
 
 void renderizar_sombra_jugador(Jugador* jugador, s8 id_jugador, s8 id_pantalla) {
+    { Camara* cam = &camara1[id_pantalla];
+      f32 sdx = jugador->pos[0] - cam->pos[0], sdz = jugador->pos[2] - cam->pos[2];
+      f32 sfx = cam->mirar_a[0] - cam->pos[0], sfz = cam->mirar_a[2] - cam->pos[2];
+      if (((sdx * sdx) + (sdz * sdz) > 4840000.0f) || (((sdx * sfx) + (sdz * sfz)) < -200.0f * sqrtf((sfx * sfx) + (sfz * sfz)))) {
+          return;
+      }
+    }
     Mat4 sp118;
     SIN_USO Mat4 relleno;
     Vec3f sp_cc;

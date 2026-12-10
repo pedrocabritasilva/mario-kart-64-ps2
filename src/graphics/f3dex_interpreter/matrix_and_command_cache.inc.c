@@ -265,21 +265,21 @@ static int cull_dl(u32 w0, u32 w1)
     return y_recorte != 0;
 }
 
-#define TAMANIO_DLC 4096
-#define DLC_MIN_VERTS 8
+#define DLC_CACHE_SIZE 4096
+#define DLC_MIN_VERTS 3
 
 typedef struct {
-    u32 addr;  /* direccion segmentada de la lista (G_DL) */
+    u32 addr;  /* segmented display list address (G_DL) */
     u16 gen;
-    u8 state;  /* 1: se puede descartar; 2: no */
-    float mn[3], mx[3];
-} DlDescarte;
+    u8 state;  /* 1: cullable; 2: always draw */
+    float center[3], radius;
+} DlCullEntry;
 
-static DlDescarte dlc[TAMANIO_DLC];
+static DlCullEntry dlc[DLC_CACHE_SIZE];
 static u16 gen_dlc = 1;
-static s32 circuito_dlc = -1;
-static u64 verts_viejo;   /* vertices que una lista descartada no cargo */
-static u32 dlc_descartado, dlc_tested, usa_viejo;
+static s32 dlc_course_id = -1;
+static u64 stale_verts;   /* vertices que una lista descartada no cargo */
+static u32 dlc_culled, dlc_tested, usa_viejo;
 
 extern s16 id_circuito_actual;
 
@@ -296,7 +296,7 @@ static inline int seg_estatico(u32 w1)
     return seg >= 2 && seg <= 15;
 }
 
-static int analyze_dlc(u32 direccion, DlDescarte *e)
+static int analyze_dlc(u32 direccion, DlCullEntry *e)
 {
     const Gfx *pila[8];
     const Gfx *dl = (const Gfx *) direccion_seg(direccion);
@@ -378,8 +378,12 @@ static int analyze_dlc(u32 direccion, DlDescarte *e)
                     if (nv < DLC_MIN_VERTS) {
                         return 0;
                     }
-                    memcpy(e->mn, mn, sizeof(mn));
-                    memcpy(e->mx, mx, sizeof(mx));
+                    { float dx = 0.5f * (mx[0] - mn[0]), dy = 0.5f * (mx[1] - mn[1]), dz = 0.5f * (mx[2] - mn[2]);
+                      e->center[0] = 0.5f * (mn[0] + mx[0]);
+                      e->center[1] = 0.5f * (mn[1] + mx[1]);
+                      e->center[2] = 0.5f * (mn[2] + mx[2]);
+                      e->radius = sqrtf(dx * dx + dy * dy + dz * dz);
+                    }
                     return 1;
                 }
                 dl = pila[--sp];
@@ -406,13 +410,13 @@ static int analyze_dlc(u32 direccion, DlDescarte *e)
     }
 }
 
-static DlDescarte *lookup_dlc(u32 direccion)
+static DlCullEntry *lookup_dlc(u32 direccion)
 {
     u32 h = (direccion * 0x9E3779B1u) >> 20;
     u32 i;
 
     for (i = 0; i < 16; i++) {
-        DlDescarte *e = &dlc[(h + i) & (TAMANIO_DLC - 1)];
+        DlCullEntry *e = &dlc[(h + i) & (DLC_CACHE_SIZE - 1)];
 
         if (e->gen != gen_dlc) {
             e->gen = gen_dlc;
@@ -427,32 +431,25 @@ static DlDescarte *lookup_dlc(u32 direccion)
     return NULL; /* tabla llena por aqui: se dibuja sin probar */
 }
 
-static int outside_dlc(const DlDescarte *e)
+static int outside_dlc(const DlCullEntry *e)
 {
-    float r = (float) St.proporcion_recorte * 1.25f * ws_ndc_x; /* widescreen: the view is wider */
-    u32 all = 0x1F;
-    int i;
+    float r = (float) St.proporcion_recorte * 1.15f * ws_ndc_x;
+    float x = e->center[0], y = e->center[1], z = e->center[2];
+    float cx, cy, cz, cw, rw, rad_x, rad_y, rad_z;
 
     update_mvp();
-    for (i = 0; i < 8 && all != 0; i++) {
-        float x = (i & 1) ? e->mx[0] : e->mn[0];
-        float y = (i & 2) ? e->mx[1] : e->mn[1];
-        float z = (i & 4) ? e->mx[2] : e->mn[2];
-        float cx = x * St.mvp[0][0] + y * St.mvp[1][0] + z * St.mvp[2][0] + St.mvp[3][0];
-        float cy = x * St.mvp[0][1] + y * St.mvp[1][1] + z * St.mvp[2][1] + St.mvp[3][1];
-        float cz = x * St.mvp[0][2] + y * St.mvp[1][2] + z * St.mvp[2][2] + St.mvp[3][2];
-        float cw = x * St.mvp[0][3] + y * St.mvp[1][3] + z * St.mvp[2][3] + St.mvp[3][3];
-        float rw = r * cw;
-        u32 c = 0;
-
-        if (cx < -rw) c |= 1;
-        if (cx > rw) c |= 2;
-        if (cy < -rw) c |= 4;
-        if (cy > rw) c |= 8;
-        if (cz < -cw) c |= 16;
-        all &= c;
-    }
-    return all != 0;
+    cx = x * St.mvp[0][0] + y * St.mvp[1][0] + z * St.mvp[2][0] + St.mvp[3][0];
+    cy = x * St.mvp[0][1] + y * St.mvp[1][1] + z * St.mvp[2][1] + St.mvp[3][1];
+    cz = x * St.mvp[0][2] + y * St.mvp[1][2] + z * St.mvp[2][2] + St.mvp[3][2];
+    cw = x * St.mvp[0][3] + y * St.mvp[1][3] + z * St.mvp[2][3] + St.mvp[3][3];
+    rw = r * cw;
+    rad_x = e->radius * (fabsf(St.mvp[0][0]) + fabsf(St.mvp[1][0]) + fabsf(St.mvp[2][0]));
+    rad_y = e->radius * (fabsf(St.mvp[0][1]) + fabsf(St.mvp[1][1]) + fabsf(St.mvp[2][1]));
+    rad_z = e->radius * (fabsf(St.mvp[0][2]) + fabsf(St.mvp[1][2]) + fabsf(St.mvp[2][2]));
+    if (cx + rad_x < -rw || cx - rad_x > rw) return 1;
+    if (cy + rad_y < -rw || cy - rad_y > rw) return 1;
+    if (cz + rad_z < -cw || cz - rad_z > cw) return 1;
+    return 0;
 }
 
 /* Al empezar cada tarea */
@@ -460,14 +457,14 @@ static void begin_dlc_frame(void)
 {
     s32 clave = (estado_juego == 4) ? id_circuito_actual : -1 - estado_juego;
 
-    if (clave != circuito_dlc) {
-        circuito_dlc = clave;
+    if (clave != dlc_course_id) {
+        dlc_course_id = clave;
         if (++gen_dlc == 0) {
             memset(dlc, 0, sizeof(dlc));
             gen_dlc = 1;
         }
     }
-    verts_viejo = 0;
+    stale_verts = 0;
 }
 
 /* Cargas repetidas */
@@ -521,7 +518,7 @@ static int tri_uses_stale_verts(u8 op, u32 w0, u32 w1)
             used |= (1ULL << (((w0 >> 16) & 0xFF) / 2 & 63)) | (1ULL << (((w0 >> 8) & 0xFF) / 2 & 63)) |
                     (1ULL << ((w0 & 0xFF) / 2 & 63));
         }
-        if ((used & verts_viejo) == 0) {
+        if ((used & stale_verts) == 0) {
             return 0;
         }
     }

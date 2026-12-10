@@ -123,10 +123,10 @@ static void ejecutar_dl(Gfx *dl)
                     u64 bits = (n >= 64 ? ~0ULL : ((1ULL << n) - 1)) << d;
 
                     if (saltear_sp >= 0) {
-                        verts_viejo |= bits;
+                        stale_verts |= bits;
                         break;
                     }
-                    verts_viejo &= ~bits;
+                    stale_verts &= ~bits;
                     EMPEZAR_PROF(PROF_VTX);
                     load_vertices((const Vtx *) direccion_seg(w1), n, d);
                     FIN_PROF(PROF_VTX);
@@ -135,7 +135,7 @@ static void ejecutar_dl(Gfx *dl)
             case OP_TRI1:
             case OP_TRI2:
             case CUAD_OP:
-                if (saltear_sp >= 0 || (verts_viejo != 0 && tri_uses_stale_verts(op, w0, w1))) {
+                if (saltear_sp >= 0 || (stale_verts != 0 && tri_uses_stale_verts(op, w0, w1))) {
                     break;
                 }
                 EMPEZAR_PROF(PROF_TRI);
@@ -209,12 +209,12 @@ static void ejecutar_dl(Gfx *dl)
                     }
                     pila[sp++] = dl;
                     if (descartar_en && saltear_sp < 0 && seg_estatico(w1)) {
-                        DlDescarte *e = lookup_dlc(w1);
+                        DlCullEntry *e = lookup_dlc(w1);
 
                         if (e != NULL && e->state == 1) {
                             dlc_tested++;
                             if (cull_decision(outside_dlc(e))) {
-                                dlc_descartado++;
+                                dlc_culled++;
                                 saltear_sp = sp;
                             }
                         }
@@ -408,7 +408,7 @@ static void reiniciar_estado_rsp(void)
 
     ultimo_carga.valido = 0;
     ultimo_prep.valido = 0;
-    verts_viejo = 0;
+    stale_verts = 0;
     memset(St.seg, 0, sizeof(St.seg));
     for (i = 0; i < 4; i++) {
         int j;
