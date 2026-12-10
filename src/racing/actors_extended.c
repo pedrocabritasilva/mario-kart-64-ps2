@@ -290,8 +290,7 @@ void actualizar_grupo_banana_actor(struct PadreGrupoBanana* grupo_banana) {
                 duenio->disparadores &= ~EFECTO_ITEM_ARRASTRE;
             } else if ((duenio->type & HUMANO_JUGADOR) != 0) {
                 mando = &mandos[grupo_banana->id_jugador];
-                if ((mando->boton_pulsado & Z_TRIG) != 0) {
-                    mando->boton_pulsado &= ~Z_TRIG;
+                if (input_action_pressed(grupo_banana->id_jugador, ACTION_USE_ITEM)) {
                     funcion_800C9060(duenio - jugador_uno, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
                     if ((mando->palanca_y_crudo >= 0x1F) &&
                         ((mando->palanca_x_crudo < 0x28) && (mando->palanca_x_crudo >= -0x27))) {
@@ -939,8 +938,7 @@ void comprobar_item_usar_jugador(void) {
                 if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && (pidx < 0 || pidx >= 4 || auto_hold_lockout[pidx] == 0)) {
                     auto_hold_lockout[pidx] = 20;
                     item_usar_jugador(jugador);
-                } else if (((mando->boton_pulsado & Z_TRIG) != 0) || input_action_pressed(pidx, ACTION_USE_ITEM)) {
-                    mando->boton_pulsado &= ~Z_TRIG;
+                } else if (input_action_pressed(pidx, ACTION_USE_ITEM)) {
                     item_usar_jugador(jugador);
                 }
               } else if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual == NINGUNO_ITEM) &&

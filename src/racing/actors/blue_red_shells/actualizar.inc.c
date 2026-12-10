@@ -264,9 +264,8 @@ void actualizar_actor_rojo_caparazon_azul(struct ActorCaparazon* caparazon) {
                 mando = mando_uno;
             }
 
-            if ((mando->boton_apretado & Z_TRIG) != 0) {
+            if (input_action_released(caparazon->id_jugador, ACTION_USE_ITEM)) {
                 extern int ps2_misc_shell_behaviour;
-                mando->boton_apretado &= ~Z_TRIG;
                 if (ps2_misc_shell_behaviour && (relleno13 == ACTOR_CAPARAZON_ROJO) && (mando->palanca_y_crudo < -0x2D)) {
                     s16 back_yaw = jugador->rotacion[1] + jugador->desconocido_0C0;
                     caparazon->state = CAPARAZON_MOVIENDO;

@@ -1,3 +1,4 @@
+#include "input/controllers.h"
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/definiciones.h>

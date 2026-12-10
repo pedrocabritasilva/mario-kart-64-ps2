@@ -241,7 +241,7 @@ void funcion_8007B34C(s32 id_jugador) {
     sp38 = &jugador_uno[id_jugador];
     sp40 = 0;
     variable_nuevo = &mando_uno[id_jugador];
-    { extern int ps2_misc_fast_roulette; if ((variable_nuevo->boton_pulsado & Z_TRIG) || ps2_misc_fast_roulette) { sp40 = 1; } }
+    { extern int ps2_misc_fast_roulette; if (input_action_pressed(id_jugador, ACTION_USE_ITEM) || ps2_misc_fast_roulette) { sp40 = 1; } }
     if (dato_80165888 != 0) {
         inicializar_objeto(temporal_s0, 0);
     }

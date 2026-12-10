@@ -66,11 +66,22 @@ int input_action_held(int player, GameInputAction action) {
     return (s_devices[player].raw_buttons & action_button_mask(action)) != 0;
 }
 
+static int action_raw_active(const PS2InputDevice *d, u16 raw, s8 rx, s8 ry, GameInputAction action) {
+    if (action == ACTION_CAMERA_TOGGLE) return (ry < -40) || (ry > 40);
+    if (action == ACTION_HUD_TOGGLE) return (rx < -40);
+    return (raw & action_button_mask(action)) != 0;
+}
+
 int input_action_pressed(int player, GameInputAction action) {
-    u16 m;
+    const PS2InputDevice *d;
     if (player < 0 || player >= MAXCONTROLLERS || !s_devices[player].connected) return 0;
-    m = action_button_mask(action);
-    return ((s_devices[player].raw_buttons & m) != 0) && ((s_devices[player].prev_raw_buttons & m) == 0);
+    d = &s_devices[player];
+    if (action == ACTION_CAMERA_TOGGLE || action == ACTION_HUD_TOGGLE) {
+        return input_action_held(player, action) &&
+               !action_raw_active(d, d->prev_raw_buttons, 0, 0, action);
+    }
+    return ((d->raw_buttons & action_button_mask(action)) != 0) &&
+           ((d->prev_raw_buttons & action_button_mask(action)) == 0);
 }
 
 int input_action_released(int player, GameInputAction action) {
@@ -130,7 +141,7 @@ static void open_connectors(void) {
 void ps2_init_controllers(void) {
     if (s_pads_initialized) return;
     s_padman_ok = ps2_load_pad_modules();
-    if (s_padman_ok && !ps2_is_pademu_active() && padInit(0) != 1) s_padman_ok = 0;
+    if (s_padman_ok && padInit(0) != 1) s_padman_ok = 0;
     if (s_padman_ok) { ps2_init_multitap(); open_connectors(); }
     memset(s_devices, 0, sizeof(s_devices));
     memset(s_pads, 0, sizeof(s_pads));

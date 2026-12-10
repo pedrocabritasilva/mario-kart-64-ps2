@@ -51,8 +51,7 @@ void actualizar_banana_actor(struct BananaActor* banana) {
                 } else {
                     mando = &mandos[banana->rot[0]];
                 }
-                if ((mando->boton_apretado & Z_TRIG) != 0) {
-                    mando->boton_apretado &= ~Z_TRIG;
+                if (input_action_released(banana->rot[0], ACTION_USE_ITEM)) {
                     banana->state = BANANA_SOLTADO;
                     banana->desconocido_04 = 0x00B4;
                     jugador->disparadores &= ~EFECTO_ITEM_ARRASTRE;

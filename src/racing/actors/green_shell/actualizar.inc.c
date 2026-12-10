@@ -51,8 +51,7 @@ void actualizar_actor_caparazon_verde(struct ActorCaparazon* caparazon) {
             }
             if ((jugador->type & HUMANO_JUGADOR) != 0) {
                 mando = &mandos[caparazon->id_jugador];
-                if ((mando->boton_apretado & Z_TRIG) != 0) {
-                    mando->boton_apretado &= ~Z_TRIG;
+                if (input_action_released(caparazon->id_jugador, ACTION_USE_ITEM)) {
                     if (mando->palanca_y_crudo < -0x2D) {
                         variable_f2 = 8.0f;
                         if (jugador->speed > 8.0f) {

@@ -37,8 +37,7 @@ void actualizar_actor_caja_item_falsa(struct CajaItemFalsa* caja_item_falsa) {
             temporal_v1_3 = &mandos[temporal_v1];
             if ((temporal_v0_4->type & HUMANO_JUGADOR) != 0) {
 
-                if ((temporal_v1_3->boton_apretado & Z_TRIG) != 0) {
-                    temporal_v1_3->boton_apretado &= ~Z_TRIG;
+                if (input_action_released(temporal_v1, ACTION_USE_ITEM)) {
                     funcion_802A1064(caja_item_falsa);
                     temporal_v0_4->disparadores &= ~EFECTO_ITEM_ARRASTRE;
                     funcion_800C9060((u8) (temporal_v0_4 - jugador_uno), SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));

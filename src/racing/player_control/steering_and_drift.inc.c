@@ -29,7 +29,7 @@ void funcion_80033AE0(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
            ((jugador->efectos & EFECTO_SALTO) != EFECTO_SALTO) &&
            (
              ((jugador->desconocido_0C0 / GRADOS(1) <= 6) && (jugador->desconocido_0C0 / GRADOS(1) >= -6)) ||
-             ((mando->button & R_TRIG) != R_TRIG)
+             !input_action_held(jugador - jugador_uno, ACTION_DRIFT)
            )
          ) ||
          (((jugador->speed / 18.0f) * 216.0f) <= 20.0f) ||
@@ -724,7 +724,7 @@ void funcion_80037CFC(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
         ((jugador->efectos & EFECTO_GOLPE_RAYO) != EFECTO_GOLPE_RAYO)) {
         if (((jugador->efectos & EFECTO_APLASTAMIENTO) != EFECTO_APLASTAMIENTO) &&
             ((jugador->efectos & EFECTO_EN_EL_AIRE) != EFECTO_EN_EL_AIRE) && ((jugador->efectos & EFECTO_SALTO) != EFECTO_SALTO) &&
-            ((jugador->efectos & EFECTO_DERRAPANDO) != EFECTO_DERRAPANDO) && (mando->boton_pulsado & R_TRIG)) {
+            ((jugador->efectos & EFECTO_DERRAPANDO) != EFECTO_DERRAPANDO) && input_action_pressed(jugador - jugador_uno, ACTION_DRIFT)) {
             salto_kart(jugador);
             if (((jugador->type & HUMANO_JUGADOR) == HUMANO_JUGADOR) &&
                 ((jugador->type & INVISIBLE_JUGADOR_O_BOMBA) != INVISIBLE_JUGADOR_O_BOMBA)) {
