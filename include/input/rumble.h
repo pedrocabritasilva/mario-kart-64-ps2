@@ -1,15 +1,13 @@
-#ifndef ENTRADA_VIBRACION_H
-#define ENTRADA_VIBRACION_H
+#ifndef INPUT_RUMBLE_H
+#define INPUT_RUMBLE_H
 
 #include <ultra64.h>
 #include <game/estructuras_comunes.h>
 
-/* La N64 no tenia vibracion en MK64: se saca de los efectos de cada jugador humano.
-   Se llama una vez por frame de juego y deja la fuerza de los dos motores del DualShock
-   (pequeno: 0/1, grande: 0-255) de cada jugador. */
-void calcular_vibracion(u8 pequeno[MAXCONTROLLERS], u8 grande[MAXCONTROLLERS]);
+/* Compute DualShock small (0/1) and large (0..255) motor intensities from active player effects. */
+void ps2_update_rumble(u8 small_motor[MAXCONTROLLERS], u8 large_motor[MAXCONTROLLERS]);
 
-/* Choque entre karts: el efecto que marca el juego se borra en el mismo frame y no se puede sondear. */
-void vibracion_choque_jugador(Jugador *jugador);
+/* Trigger a one-shot kart collision rumble impulse. */
+void ps2_trigger_collision_rumble(Jugador *player);
 
 #endif

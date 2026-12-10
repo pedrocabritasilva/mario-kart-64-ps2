@@ -1,27 +1,28 @@
-#ifndef ENTRADA_MULTITAP_H
-#define ENTRADA_MULTITAP_H
+#ifndef INPUT_MULTITAP_H
+#define INPUT_MULTITAP_H
 
-/* Conectores fisicos de la PS2: 2 puertos con 4 ranuras cada uno si hay multitap. */
-#define PUERTOS_MANDO_PS2 2
-#define RANURAS_MULTITAP 4
+/* Physical PS2 controller topology: 2 ports x up to 4 multitap/pademu slots. */
+#define PS2_PAD_PORTS 2
+#define PS2_MULTITAP_SLOTS 4
 
-/* Carga los modulos de mandos del IOP. Prueba primero la familia X de la BIOS (XSIO2MAN, XPADMAN,
-   XMTAPMAN), que es la que maneja el multitap; si no esta (BIOS muy antiguas) usa SIO2MAN y PADMAN.
-   Devuelve 1 si PADMAN o XPADMAN quedaron residentes. */
-int cargar_modulos_mando_ps2(void);
+/* Load IOP controller modules while preserving pre-resident OPL pademu USB/BT drivers. */
+int ps2_load_pad_modules(void);
 
-/* 1 si se cargo la familia X: la Memory Card tiene que usar XMCMAN y XMCSERV. */
-int modulos_mando_x_ps2(void);
+/* Returns 1 if X-series IOP modules are active (Memory Card must use XMCMAN/XMCSERV). */
+int ps2_using_x_pad_modules(void);
 
-/* Abre el multitap de los dos puertos y lee si esta conectado. */
-void inicializar_multitap_ps2(void);
+/* Returns 1 if an external pademu USB/Bluetooth pad driver was detected. */
+int ps2_is_pademu_active(void);
 
-/* Vuelve a mirar si se conecto o se quito un multitap (cada segundo). Devuelve 1 si cambio algo. */
-int vigilar_multitap_ps2(void);
+/* Initialize multitap hardware on both ports. */
+void ps2_init_multitap(void);
 
-int multitap_conectado_ps2(int puerto);
+/* Poll multitap connect/disconnect state once per second. Returns 1 if topology changed. */
+int ps2_poll_multitap(void);
 
-/* Conector fisico que maneja al jugador (0-3). 0 si ese jugador no tiene conector. */
-int conector_jugador_ps2(int jugador, int *puerto, int *ranura);
+int ps2_multitap_connected(int port);
+
+/* Map logical player (0..3) to physical (port, slot). Returns 0 if unmapped. */
+int ps2_player_connector(int player, int *port, int *slot);
 
 #endif

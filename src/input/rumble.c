@@ -10,13 +10,13 @@
 /* Un golpe de vibracion: al activarse alguno de los efectos, los motores se encienden unos frames. */
 typedef struct {
     u32 efectos;
-    u8 grande;
-    u8 pequeno;
+    u8 large;
+    u8 small;
     u8 frames;
-} GolpeVibracion;
+} RumbleImpulse;
 
 /* De mas fuerte a mas flojo: un golpe nuevo solo sustituye a otro si es al menos igual de fuerte. */
-static const GolpeVibracion golpes[] = {
+static const RumbleImpulse s_impulses[] = {
     { EFECTO_APLASTAMIENTO, 255, 1, 30 },
     { EFECTO_VUELCO_TERRENO | GOLPE_POR_EFECTO_ESTRELLA | EFECTO_ERROR_EXPLOSION, 255, 0, 28 },
     { EFECTO_GOLPE_RAYO, 200, 1, 24 },
@@ -34,34 +34,34 @@ static const GolpeVibracion golpes[] = {
 #define CHOQUE_FRAMES 10
 
 /* Fuera de la pista (pasto, arena o tierra de fuera, nieve blanda): vibracion suave mientras dure.
-   Base mas un poco por cada rueda fuera. Por debajo de ~60 el motor grande apenas gira. */
+   Base mas un poco por cada rueda fuera. Por debajo de ~60 el motor large apenas gira. */
 #define TERRENO_GRANDE_BASE 50
 #define TERRENO_GRANDE_RUEDA 10
 #define TERRENO_RAPIDEZ_MIN 1.0f
 
-static u32 efectos_ant[MAXCONTROLLERS];
-static u8 fuerza_grande[MAXCONTROLLERS];
-static u8 fuerza_pequeno[MAXCONTROLLERS];
-static u8 frames_restantes[MAXCONTROLLERS];
+static u32 s_prev_effects[MAXCONTROLLERS];
+static u8 s_large_strength[MAXCONTROLLERS];
+static u8 s_small_strength[MAXCONTROLLERS];
+static u8 s_frames_remaining[MAXCONTROLLERS];
 static u8 choque_pendiente[MAXCONTROLLERS];
 
-void vibracion_choque_jugador(Jugador *jugador)
+void ps2_trigger_collision_rumble(Jugador *player)
 {
-    s32 indice = jugador - jugadores;
+    s32 indice = player - jugadores;
 
     if (indice >= 0 && indice < MAXCONTROLLERS) {
         choque_pendiente[indice] = 1;
     }
 }
 
-static void empezar_golpe(int jugador, u8 grande, u8 pequeno, u8 frames)
+static void empezar_golpe(int player, u8 large, u8 small, u8 frames)
 {
-    if (frames_restantes[jugador] != 0 && grande < fuerza_grande[jugador]) {
+    if (s_frames_remaining[player] != 0 && large < s_large_strength[player]) {
         return;
     }
-    fuerza_grande[jugador] = grande;
-    fuerza_pequeno[jugador] = pequeno;
-    frames_restantes[jugador] = frames;
+    s_large_strength[player] = large;
+    s_small_strength[player] = small;
+    s_frames_remaining[player] = frames;
 }
 
 static int es_fuera_pista(u8 superficie)
@@ -100,61 +100,61 @@ static int vibracion_activa(void)
     return estado_juego == CARRERA && estado_carrera < HECHO_CARRERA && !juego_en_pausa && !modo_demo;
 }
 
-void calcular_vibracion(u8 pequeno[MAXCONTROLLERS], u8 grande[MAXCONTROLLERS])
+void ps2_update_rumble(u8 small[MAXCONTROLLERS], u8 large[MAXCONTROLLERS])
 {
-    int jugador;
+    int player;
 
     extern int ps2_misc_rumble;
-    memset(pequeno, 0, MAXCONTROLLERS);
-    memset(grande, 0, MAXCONTROLLERS);
+    memset(small, 0, MAXCONTROLLERS);
+    memset(large, 0, MAXCONTROLLERS);
     if (!ps2_misc_rumble) return;
 
     if (!vibracion_activa()) {
-        memset(efectos_ant, 0, sizeof(efectos_ant));
-        memset(frames_restantes, 0, sizeof(frames_restantes));
+        memset(s_prev_effects, 0, sizeof(s_prev_effects));
+        memset(s_frames_remaining, 0, sizeof(s_frames_remaining));
         memset(choque_pendiente, 0, sizeof(choque_pendiente));
         return;
     }
 
-    /* Los humanos son siempre los primeros jugadores y el jugador N usa el mando N.
+    /* Los humanos son siempre los primeros jugadores y el player N usa el mando N.
        Al cruzar la meta el juego pasa al humano a CPU_JUGADOR: desde ahi ya no conduce el. */
-    for (jugador = 0; jugador < MAXCONTROLLERS; jugador++) {
-        Jugador *j = &jugadores[jugador];
+    for (player = 0; player < MAXCONTROLLERS; player++) {
+        Jugador *j = &jugadores[player];
         u32 nuevos;
         s32 i;
 
-        if (jugador >= seleccion_cantidad_jugador_1 ||
+        if (player >= seleccion_cantidad_jugador_1 ||
             (j->type & (EXISTE_JUGADOR | HUMANO_JUGADOR | CPU_JUGADOR)) != (EXISTE_JUGADOR | HUMANO_JUGADOR)) {
-            efectos_ant[jugador] = 0;
-            frames_restantes[jugador] = 0;
-            choque_pendiente[jugador] = 0;
+            s_prev_effects[player] = 0;
+            s_frames_remaining[player] = 0;
+            choque_pendiente[player] = 0;
             continue;
         }
 
-        nuevos = j->efectos & ~efectos_ant[jugador];
-        for (i = 0; i < CANTIDAD_ARREGLO(golpes); i++) {
-            if (nuevos & golpes[i].efectos) {
-                empezar_golpe(jugador, golpes[i].grande, golpes[i].pequeno, golpes[i].frames);
+        nuevos = j->efectos & ~s_prev_effects[player];
+        for (i = 0; i < CANTIDAD_ARREGLO(s_impulses); i++) {
+            if (nuevos & s_impulses[i].efectos) {
+                empezar_golpe(player, s_impulses[i].large, s_impulses[i].small, s_impulses[i].frames);
                 break;
             }
         }
-        if ((efectos_ant[jugador] & EFECTO_EN_EL_AIRE) && !(j->efectos & EFECTO_EN_EL_AIRE)) {
-            empezar_golpe(jugador, ATERRIZAJE_GRANDE, 0, ATERRIZAJE_FRAMES);
+        if ((s_prev_effects[player] & EFECTO_EN_EL_AIRE) && !(j->efectos & EFECTO_EN_EL_AIRE)) {
+            empezar_golpe(player, ATERRIZAJE_GRANDE, 0, ATERRIZAJE_FRAMES);
         }
         /* El choque se repite cada frame mientras los karts se tocan: solo cuenta si no vibra ya */
-        if (choque_pendiente[jugador] && frames_restantes[jugador] == 0) {
-            empezar_golpe(jugador, CHOQUE_GRANDE, 0, CHOQUE_FRAMES);
+        if (choque_pendiente[player] && s_frames_remaining[player] == 0) {
+            empezar_golpe(player, CHOQUE_GRANDE, 0, CHOQUE_FRAMES);
         }
-        choque_pendiente[jugador] = 0;
-        efectos_ant[jugador] = j->efectos;
+        choque_pendiente[player] = 0;
+        s_prev_effects[player] = j->efectos;
 
-        grande[jugador] = vibracion_terreno(j);
-        if (frames_restantes[jugador] != 0) {
-            frames_restantes[jugador]--;
-            if (fuerza_grande[jugador] > grande[jugador]) {
-                grande[jugador] = fuerza_grande[jugador];
+        large[player] = vibracion_terreno(j);
+        if (s_frames_remaining[player] != 0) {
+            s_frames_remaining[player]--;
+            if (s_large_strength[player] > large[player]) {
+                large[player] = s_large_strength[player];
             }
-            pequeno[jugador] = fuerza_pequeno[jugador];
+            small[player] = s_small_strength[player];
         }
     }
 }

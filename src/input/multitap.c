@@ -1,3 +1,4 @@
+#include <libpad.h>
 #include <kernel.h>
 #include <libmtap.h>
 
@@ -6,110 +7,124 @@
 #include "system/ps2_system.h"
 #include "input/multitap.h"
 
-static int familia_x;
-static int mtap_cargado; /* sin XMTAPMAN, mtapInit() esperaria su servidor RPC para siempre */
-static int mtap_abierto[PUERTOS_MANDO_PS2];
-static int mtap_conectado[PUERTOS_MANDO_PS2];
-static u32 ultima_vigilancia;
+static int x_modules_loaded;
+static int mtap_loaded; /* sin XMTAPMAN, mtapInit() esperaria su servidor RPC para siempre */
+static int mtap_opened[PS2_PAD_PORTS];
+static int mtap_connected[PS2_PAD_PORTS];
+static u32 last_poll_time;
 
-int cargar_modulos_mando_ps2(void)
+static int s_pademu_detected = 0;
+
+int ps2_is_pademu_active(void)
 {
+    return s_pademu_detected;
+}
+
+int ps2_load_pad_modules(void)
+{
+    /* Preserve OPL pademu USB/Bluetooth hook if padInit(0) is already resident */
+    if (padInit(0) == 1) {
+        s_pademu_detected = 1;
+        x_modules_loaded = 1;
+        registrar("controllers: preserved pre-resident padman/pademu USB/BT driver");
+        return 1;
+    }
     /* La familia X va junta: XPADMAN y XMTAPMAN necesitan XSIO2MAN, y no se mezcla con SIO2MAN. */
     if (cargar_modulo_iop("rom0:XSIO2MAN")) {
-        familia_x = 1;
+        x_modules_loaded = 1;
         if (!cargar_modulo_iop("rom0:XPADMAN")) {
             return 0;
         }
-        mtap_cargado = cargar_modulo_iop("rom0:XMTAPMAN");
-        if (!mtap_cargado) {
-            registrar("mandos: sin XMTAPMAN, solo un mando por puerto");
+        mtap_loaded = cargar_modulo_iop("rom0:XMTAPMAN");
+        if (!mtap_loaded) {
+            registrar("mandos: sin XMTAPMAN, solo un mando por port");
         }
         return 1;
     }
-    familia_x = 0;
+    x_modules_loaded = 0;
     registrar("mandos: la BIOS no tiene XSIO2MAN, sin multitap");
     return cargar_modulo_iop("rom0:SIO2MAN") && cargar_modulo_iop("rom0:PADMAN");
 }
 
-int modulos_mando_x_ps2(void)
+int ps2_using_x_pad_modules(void)
 {
-    return familia_x;
+    return x_modules_loaded;
 }
 
-void inicializar_multitap_ps2(void)
+void ps2_init_multitap(void)
 {
-    int puerto;
+    int port;
 
-    if (!mtap_cargado || mtapInit() != 1) {
+    if (!mtap_loaded || mtapInit() != 1) {
         return;
     }
-    for (puerto = 0; puerto < PUERTOS_MANDO_PS2; puerto++) {
-        mtap_abierto[puerto] = mtapPortOpen(puerto) == 1;
-        mtap_conectado[puerto] = mtap_abierto[puerto] && mtapGetConnection(puerto) == 1;
-        registrar("multitap en el puerto %d: %s", puerto + 1,
-                  mtap_conectado[puerto] ? "conectado" : (mtap_abierto[puerto] ? "no" : "sin servicio"));
+    for (port = 0; port < PS2_PAD_PORTS; port++) {
+        mtap_opened[port] = mtapPortOpen(port) == 1;
+        mtap_connected[port] = mtap_opened[port] && mtapGetConnection(port) == 1;
+        registrar("multitap en el port %d: %s", port + 1,
+                  mtap_connected[port] ? "conectado" : (mtap_opened[port] ? "no" : "sin servicio"));
     }
-    ultima_vigilancia = contador_vblank();
+    last_poll_time = contador_vblank();
 }
 
-int vigilar_multitap_ps2(void)
+int ps2_poll_multitap(void)
 {
-    int puerto, cambio = 0;
+    int port, cambio = 0;
     u32 ahora = contador_vblank();
 
-    if (ahora - ultima_vigilancia < 60) {
+    if (ahora - last_poll_time < 60) {
         return 0;
     }
-    ultima_vigilancia = ahora;
-    for (puerto = 0; puerto < PUERTOS_MANDO_PS2; puerto++) {
+    last_poll_time = ahora;
+    for (port = 0; port < PS2_PAD_PORTS; port++) {
         int c;
 
-        if (!mtap_abierto[puerto]) {
+        if (!mtap_opened[port]) {
             continue;
         }
-        c = mtapGetConnection(puerto) == 1;
-        if (c != mtap_conectado[puerto]) {
-            mtap_conectado[puerto] = c;
+        c = mtapGetConnection(port) == 1;
+        if (c != mtap_connected[port]) {
+            mtap_connected[port] = c;
             cambio = 1;
-            registrar("multitap en el puerto %d: %s", puerto + 1, c ? "conectado" : "quitado");
+            registrar("multitap en el port %d: %s", port + 1, c ? "conectado" : "quitado");
         }
     }
     return cambio;
 }
 
-int multitap_conectado_ps2(int puerto)
+int ps2_multitap_connected(int port)
 {
-    return mtap_conectado[puerto];
+    return mtap_connected[port];
 }
 
-/* Asignacion fija por enchufe, como en los juegos de PS2 con multitap: cada jugador conserva su
+/* Asignacion fija por enchufe, como en los juegos de PS2 con multitap: cada player conserva su
    conector aunque otro mando se desconecte.
-     multitap en el puerto 1:  J1-J4 = 1A, 1B, 1C, 1D
+     multitap en el port 1:  J1-J4 = 1A, 1B, 1C, 1D
      multitap solo en el 2:    J1 = 1,  J2-J4 = 2A, 2B, 2C
      sin multitap:             J1 = 1,  J2 = 2 */
-int conector_jugador_ps2(int jugador, int *puerto, int *ranura)
+int ps2_player_connector(int player, int *port, int *slot)
 {
-    if (jugador < 0 || jugador >= RANURAS_MULTITAP) {
+    if (player < 0 || player >= PS2_MULTITAP_SLOTS) {
         return 0;
     }
-    if (mtap_conectado[0]) {
-        *puerto = 0;
-        *ranura = jugador;
+    if (mtap_connected[0]) {
+        *port = 0;
+        *slot = player;
         return 1;
     }
-    if (jugador == 0) {
-        *puerto = 0;
-        *ranura = 0;
+    if (player == 0) {
+        *port = 0;
+        *slot = 0;
         return 1;
     }
-    if (mtap_conectado[1]) {
-        *puerto = 1;
-        *ranura = jugador - 1;
+    if (mtap_connected[1]) {
+        *port = 1;
+        *slot = player - 1;
         return 1;
     }
-    if (jugador == 1) {
-        *puerto = 1;
-        *ranura = 0;
+    if (player == 1) {
+        *port = 1;
+        *slot = 0;
         return 1;
     }
     return 0;

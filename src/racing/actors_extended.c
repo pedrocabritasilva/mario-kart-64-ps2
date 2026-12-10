@@ -1,3 +1,4 @@
+#include "input/controllers.h"
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/definiciones.h>
@@ -938,7 +939,7 @@ void comprobar_item_usar_jugador(void) {
                 if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && is_holdable && (pidx < 0 || pidx >= 4 || auto_hold_lockout[pidx] == 0)) {
                     auto_hold_lockout[pidx] = 20;
                     item_usar_jugador(jugador);
-                } else if ((mando->boton_pulsado & Z_TRIG) != 0) {
+                } else if (((mando->boton_pulsado & Z_TRIG) != 0) || input_action_pressed(pidx, ACTION_USE_ITEM)) {
                     mando->boton_pulsado &= ~Z_TRIG;
                     item_usar_jugador(jugador);
                 }

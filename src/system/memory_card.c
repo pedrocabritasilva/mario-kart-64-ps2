@@ -391,7 +391,7 @@ void inicializar_memory_card(void)
     s32 tid;
     int devuelto;
 
-    int x = modulos_mando_x_ps2();
+    int x = ps2_using_x_pad_modules();
 
     /* SIO2MAN (o XSIO2MAN) ya lo cargo inicializar_mandos_ps2(); MCMAN tiene que ser de la misma familia. */
     if (!cargar_modulo_iop(x ? "rom0:XMCMAN" : "rom0:MCMAN") || !cargar_modulo_iop(x ? "rom0:XMCSERV" : "rom0:MCSERV") ||
