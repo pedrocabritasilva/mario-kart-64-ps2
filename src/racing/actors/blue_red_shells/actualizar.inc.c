@@ -263,12 +263,25 @@ void actualizar_actor_rojo_caparazon_azul(struct ActorCaparazon* caparazon) {
             }
 
             if ((mando->boton_apretado & Z_TRIG) != 0) {
+                extern int ps2_misc_shell_behaviour;
                 mando->boton_apretado &= ~Z_TRIG;
-                caparazon->state = CAPARAZON_SOLTADO;
-                if (jugador->desconocido_0C0 > 0) {
-                    caparazon->angulo_rot = GRADOS(170);
+                if (ps2_misc_shell_behaviour && (relleno13 == ACTOR_CAPARAZON_ROJO) && (mando->palanca_y_crudo < -0x2D)) {
+                    s16 back_yaw = jugador->rotacion[1] + jugador->desconocido_0C0;
+                    caparazon->type = ACTOR_CAPARAZON_VERDE;
+                    caparazon->state = CAPARAZON_MOVIENDO;
+                    caparazon->angulo_rot = back_yaw + GRADOS(180);
+                    caparazon->velocidad[0] = 0.0f; caparazon->velocidad[1] = 0.0f; caparazon->velocidad[2] = -8.0f; vec3f_rotar_eje_y(caparazon->velocidad, back_yaw);
+                    jugador->disparadores &= ~EFECTO_ITEM_ARRASTRE;
+                    funcion_800C9060(caparazon->id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x04));
+                    funcion_800C90F4(caparazon->id_jugador, (jugador->id_personaje * 0x10) + SONIDO_CARGA_PARAMETRO(0x29, 0x00, 0x80, 0x00));
+                    agregar_caparazon_verde_en_lista_actor_vigente((struct Actor*) caparazon - lista_actor);
                 } else {
-                    caparazon->angulo_rot = -GRADOS(170) - 1;
+                    caparazon->state = CAPARAZON_SOLTADO;
+                    if (jugador->desconocido_0C0 > 0) {
+                        caparazon->angulo_rot = GRADOS(170);
+                    } else {
+                        caparazon->angulo_rot = -GRADOS(170) - 1;
+                    }
                 }
             }
             break;

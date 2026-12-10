@@ -65,8 +65,9 @@ static void convert_pad(const struct padButtonStatus *in, int is_analog, OSContP
     if (b & PAD_SQUARE) n |= B_BUTTON;
     extern int ps2_misc_rear_view, ps2_misc_auto_accel, ps2_misc_auto_hold_item;
     if (estado_juego == 4) {
-        u16 item_btns = ps2_misc_rear_view ? (PAD_L1 | PAD_CIRCLE | PAD_L2 | PAD_R2) : (PAD_TRIANGLE | PAD_L1 | PAD_CIRCLE | PAD_L2 | PAD_R2);
-        if (b & item_btns) n |= Z_TRIG;
+        static u8 trig_hold = 0; u16 trig_raw = b & (PAD_L2 | PAD_R2); if (trig_raw) { trig_hold = 2; } else if (trig_hold > 0) { trig_hold--; trig_raw = 1; }
+        u16 item_btns = ps2_misc_rear_view ? (PAD_L1 | PAD_CIRCLE) : (PAD_TRIANGLE | PAD_L1 | PAD_CIRCLE);
+        if ((b & item_btns) || trig_raw) n |= Z_TRIG;
         if (b & PAD_R1) n |= R_TRIG;
     } else {
         if (b & (PAD_CIRCLE | PAD_L2 | PAD_R2)) n |= B_BUTTON;

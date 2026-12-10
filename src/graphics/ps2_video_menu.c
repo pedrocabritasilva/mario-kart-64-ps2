@@ -19,7 +19,7 @@
 #define SMK64_BUILD_DATE ""
 #endif
 int smk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
-int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0;
+int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0, ps2_misc_shell_behaviour = 1;
 extern s32 estado_juego, seleccion_menu; extern s16 juego_en_pausa;
 extern char smk64_boot_elf[];
 extern void funcion_800C9F90(u8), funcion_8028DF00(void), funcion_8028FBD4(void);
@@ -27,11 +27,11 @@ extern int tiene_modo_extra_desbloqueado(void);
 extern unsigned char poweroff_irx[]; extern unsigned int size_poweroff_irx; extern int ps2_rom_is_loaded(void); extern void leer_mandos_ps2(void);
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
 enum { V_OUT = 0, V_PRE, V_SCANLINES, V_REBUILD, V_RATIO, V_60FPS, V_SAVE, V_COUNT };
-enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_LOD, M_COUNT };
+enum { M_HOLD = 0, M_ACCEL, M_RUMBLE, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_COUNT };
 enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_START_SCR, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
 static int pending_open = 0, tab = TAB_VIDEO, out_idx = 4, pre_idx = 0, scanline_idx = 0, fskip_mode = 0, fskip_cnt = 0, fskip_auto_cd = 0, tint_mode = 0;
 static int menu_open = 0, cursor = 0, hold_frames = 0, reset_frames = 0, repeat_timer = 0, tex_initialized = 0, text_dirty = 1, confirm_timer = 0, prev_video_mode = -1, last_shown_sec = -1, muted_by_menu = 0;
-static u32 prev_buttons = 0, raw_p1 = 0; static TexturaTexto menu_tex;
+static u32 prev_buttons = 0, raw_p1 = 0; static TextTexture menu_tex;
 static int show_build_hash = 0, last_meter_mode = 3, start_screen_override = -1, cfg_loaded = 0, save_flash_frames = 0, rebuild_flash_frames = 0;
 static int boot_stamp_frames = 900;
 static float tint_cur_r = 128.0f, tint_cur_g = 128.0f, tint_cur_b = 128.0f, tint_cur_a = 0.0f;
@@ -121,6 +121,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == M_ROULETTE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_fast_roulette = !ps2_misc_fast_roulette; text_dirty = 1; }
         else if (cursor == M_LOD && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_disable_lod = !ps2_misc_disable_lod; text_dirty = 1; }
         else if (cursor == M_RUBBER && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_no_rubberband = !ps2_misc_no_rubberband; text_dirty = 1; }
+        else if (cursor == M_SHELL && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_shell_behaviour = !ps2_misc_shell_behaviour; text_dirty = 1; }
     } else {
         if (cursor == D_PERF) { if (newly_pressed & PAD_LEFT) { ps2_meter_set_mode((ps2_meter_get_mode() + 3) % 4); text_dirty = 1; } if (newly_pressed & (PAD_RIGHT | PAD_CROSS)) { ps2_meter_set_mode((ps2_meter_get_mode() + 1) % 4); text_dirty = 1; } }
         else if (cursor == D_TRANSP && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_perf_bg_transp = !ps2_perf_bg_transp; text_dirty = 1; }
@@ -143,38 +144,39 @@ static void refresh_menu_text(void) {
     static const char *pn[4] = { "OFF", "FPS ONLY", "COMPACT", "FULL DEBUG" };
     static const char *fn[5] = { "OFF", "AUTO", "1", "2", "3" };
     int active = gs_get_video_mode(), interp = ps2_gfx_interp_activado(), mm = ps2_meter_get_mode(), is_2x = (active == GS_VIDEO_FAKE_480P_320 || active == GS_VIDEO_FAKE_480P_704 || active == GS_VIDEO_FAKE_720P_1280);
-    char line[TEXTO_COLUMNAS + 1];
+    char line[TEXT_COLUMNS + 1];
     if (!tex_initialized) { memset(&menu_tex, 0, sizeof(menu_tex)); menu_tex.vram = gs_vram_video_menu(); tex_initialized = 1; }
-    texto_limpiar(&menu_tex);
-    if (!menu_open) { snprintf(line, sizeof(line), " MK64PS2 %s %s", SMK64_BUILD_ID, SMK64_BUILD_DATE); texto_escribir_linea(&menu_tex, 0, line, TEXTO_AMARILLO); text_dirty = 0; return; }
-    if (confirm_timer > 0) { int sec = (confirm_timer + 59) / 60; texto_escribir_linea(&menu_tex, 0, "  MARIO KART 64 - VIDEO OPTIONS", TEXTO_AMARILLO); texto_escribir_linea(&menu_tex, 3, "  KEEP THESE VIDEO SETTINGS?", TEXTO_AMARILLO); snprintf(line, sizeof(line), "  REVERTING IN %d SECONDS...", sec); texto_escribir_linea(&menu_tex, 5, line, TEXTO_ROJO); texto_escribir_linea(&menu_tex, 8, "  [X] KEEP      [O] REVERT NOW", TEXTO_VERDE); text_dirty = 0; return; }
-    texto_escribir_linea(&menu_tex, 0, (tab == TAB_VIDEO) ? " [VIDEO]   misc     debug   [L1/R1]" : ((tab == TAB_MISC) ? "  video   [MISC]    debug   [L1/R1]" : "  video    misc    [DEBUG]  [L1/R1]"), TEXTO_AMARILLO);
+    text_clear(&menu_tex);
+    if (!menu_open) { snprintf(line, sizeof(line), " MK64PS2 %s %s", SMK64_BUILD_ID, SMK64_BUILD_DATE); text_write_line(&menu_tex, 0, line, TEXT_YELLOW); text_dirty = 0; return; }
+    if (confirm_timer > 0) { int sec = (confirm_timer + 59) / 60; text_write_line(&menu_tex, 0, "  MARIO KART 64 - VIDEO OPTIONS", TEXT_YELLOW); text_write_line(&menu_tex, 3, "  KEEP THESE VIDEO SETTINGS?", TEXT_YELLOW); snprintf(line, sizeof(line), "  REVERTING IN %d SECONDS...", sec); text_write_line(&menu_tex, 5, line, TEXT_RED); text_write_line(&menu_tex, 8, "  [X] KEEP      [O] REVERT NOW", TEXT_GREEN); text_dirty = 0; return; }
+    text_write_line(&menu_tex, 0, (tab == TAB_VIDEO) ? " [VIDEO]   misc     debug   [L1/R1]" : ((tab == TAB_MISC) ? "  video   [MISC]    debug   [L1/R1]" : "  video    misc    [DEBUG]  [L1/R1]"), TEXT_YELLOW);
     if (tab == TAB_VIDEO) {
-        snprintf(line, sizeof(line), " %s OUTPUT:    < %s >", (cursor == V_OUT) ? ">" : " ", onm[out_idx]); texto_escribir_linea(&menu_tex, 2, line, (cursor == V_OUT) ? TEXTO_AMARILLO : ((mc == active) ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s PRESET:    %s", (cursor == V_PRE) ? ">" : " ", pnm[out_idx][pre_idx]); texto_escribir_linea(&menu_tex, 3, line, (cursor == V_PRE) ? TEXTO_AMARILLO : ((mc == active) ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), is_2x ? " %s SCANLINES: < %s >" : " %s SCANLINES:   %s", (cursor == V_SCANLINES) ? ">" : " ", is_2x ? sl[scanline_idx] : "N/A (ON LD MODES)"); texto_escribir_linea(&menu_tex, 4, line, !is_2x ? TEXTO_BLANCO : ((cursor == V_SCANLINES) ? TEXTO_AMARILLO : (scanline_idx ? TEXTO_VERDE : TEXTO_BLANCO)));
-        snprintf(line, sizeof(line), " %s REBUILD TEXTURE ATLAS%s", (cursor == V_REBUILD) ? ">" : " ", (rebuild_flash_frames > 0) ? " (DONE!)" : ""); texto_escribir_linea(&menu_tex, 5, line, (rebuild_flash_frames > 0) ? TEXTO_VERDE : ((cursor == V_REBUILD) ? TEXTO_AMARILLO : TEXTO_BLANCO));
-        { static const char *rn[3] = { "4:3", "16:9 CENTERED", "16:9 FULL" }; int r = !smk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); snprintf(line, sizeof(line), " %s RATIO: < %s >", (cursor == V_RATIO) ? ">" : " ", rn[r]); texto_escribir_linea(&menu_tex, 6, line, (cursor == V_RATIO) ? TEXTO_AMARILLO : (r ? TEXTO_VERDE : TEXTO_BLANCO)); }
-        snprintf(line, sizeof(line), " %s 60 FPS:      %s", (cursor == V_60FPS) ? ">" : " ", interp ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 7, line, (cursor == V_60FPS) ? TEXTO_AMARILLO : (interp ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s SAVE SETTINGS (MC0)%s", (cursor == V_SAVE) ? ">" : " ", (save_flash_frames > 0) ? " (SAVED!)" : ""); texto_escribir_linea(&menu_tex, 8, line, (save_flash_frames > 0) ? TEXTO_VERDE : ((cursor == V_SAVE) ? TEXTO_AMARILLO : TEXTO_BLANCO));
+        snprintf(line, sizeof(line), " %s OUTPUT:    < %s >", (cursor == V_OUT) ? ">" : " ", onm[out_idx]); text_write_line(&menu_tex, 2, line, (cursor == V_OUT) ? TEXT_YELLOW : ((mc == active) ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s PRESET:    %s", (cursor == V_PRE) ? ">" : " ", pnm[out_idx][pre_idx]); text_write_line(&menu_tex, 3, line, (cursor == V_PRE) ? TEXT_YELLOW : ((mc == active) ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), is_2x ? " %s SCANLINES: < %s >" : " %s SCANLINES:   %s", (cursor == V_SCANLINES) ? ">" : " ", is_2x ? sl[scanline_idx] : "N/A (ON LD MODES)"); text_write_line(&menu_tex, 4, line, !is_2x ? TEXT_WHITE : ((cursor == V_SCANLINES) ? TEXT_YELLOW : (scanline_idx ? TEXT_GREEN : TEXT_WHITE)));
+        snprintf(line, sizeof(line), " %s REBUILD TEXTURE ATLAS%s", (cursor == V_REBUILD) ? ">" : " ", (rebuild_flash_frames > 0) ? " (DONE!)" : ""); text_write_line(&menu_tex, 5, line, (rebuild_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_REBUILD) ? TEXT_YELLOW : TEXT_WHITE));
+        { static const char *rn[3] = { "4:3", "16:9 CENTERED", "16:9 FULL" }; int r = !smk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); snprintf(line, sizeof(line), " %s RATIO: < %s >", (cursor == V_RATIO) ? ">" : " ", rn[r]); text_write_line(&menu_tex, 6, line, (cursor == V_RATIO) ? TEXT_YELLOW : (r ? TEXT_GREEN : TEXT_WHITE)); }
+        snprintf(line, sizeof(line), " %s 60 FPS:      %s", (cursor == V_60FPS) ? ">" : " ", interp ? "ON" : "OFF"); text_write_line(&menu_tex, 7, line, (cursor == V_60FPS) ? TEXT_YELLOW : (interp ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s SAVE SETTINGS (MC0)%s", (cursor == V_SAVE) ? ">" : " ", (save_flash_frames > 0) ? " (SAVED!)" : ""); text_write_line(&menu_tex, 8, line, (save_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_SAVE) ? TEXT_YELLOW : TEXT_WHITE));
     } else if (tab == TAB_MISC) {
-        snprintf(line, sizeof(line), " %s AUTO-HOLD ITEM:  < %s >", (cursor == M_HOLD) ? ">" : " ", ps2_misc_auto_hold_item ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 2, line, (cursor == M_HOLD) ? TEXTO_AMARILLO : (ps2_misc_auto_hold_item ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s AUTO-ACCELERATE: < %s >", (cursor == M_ACCEL) ? ">" : " ", ps2_misc_auto_accel ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 3, line, (cursor == M_ACCEL) ? TEXTO_AMARILLO : (ps2_misc_auto_accel ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s RUMBLE:          < %s >", (cursor == M_RUMBLE) ? ">" : " ", ps2_misc_rumble ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 4, line, (cursor == M_RUMBLE) ? TEXTO_AMARILLO : (ps2_misc_rumble ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s STOPPABLE ROULETTE:< %s >", (cursor == M_ROULETTE) ? ">" : " ", ps2_misc_fast_roulette ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 5, line, (cursor == M_ROULETTE) ? TEXTO_AMARILLO : (ps2_misc_fast_roulette ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s NO CPU RUBBERBAND:< %s >", (cursor == M_RUBBER) ? ">" : " ", ps2_misc_no_rubberband ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 6, line, (cursor == M_RUBBER) ? TEXTO_AMARILLO : (ps2_misc_no_rubberband ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s LOD: < %s >", (cursor == M_LOD) ? ">" : " ", !ps2_misc_disable_lod ? "ENABLED (N64)" : "OFF"); texto_escribir_linea(&menu_tex, 7, line, (cursor == M_LOD) ? TEXTO_AMARILLO : (ps2_misc_disable_lod ? TEXTO_VERDE : TEXTO_BLANCO));
+        snprintf(line, sizeof(line), " %s AUTO-HOLD ITEM:  < %s >", (cursor == M_HOLD) ? ">" : " ", ps2_misc_auto_hold_item ? "ON" : "OFF"); text_write_line(&menu_tex, 2, line, (cursor == M_HOLD) ? TEXT_YELLOW : (ps2_misc_auto_hold_item ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s AUTO-ACCELERATE: < %s >", (cursor == M_ACCEL) ? ">" : " ", ps2_misc_auto_accel ? "ON" : "OFF"); text_write_line(&menu_tex, 3, line, (cursor == M_ACCEL) ? TEXT_YELLOW : (ps2_misc_auto_accel ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s RUMBLE:          < %s >", (cursor == M_RUMBLE) ? ">" : " ", ps2_misc_rumble ? "ON" : "OFF"); text_write_line(&menu_tex, 4, line, (cursor == M_RUMBLE) ? TEXT_YELLOW : (ps2_misc_rumble ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s STOPPABLE ROULETTE:< %s >", (cursor == M_ROULETTE) ? ">" : " ", ps2_misc_fast_roulette ? "ON" : "OFF"); text_write_line(&menu_tex, 5, line, (cursor == M_ROULETTE) ? TEXT_YELLOW : (ps2_misc_fast_roulette ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s NO CPU RUBBERBAND:< %s >", (cursor == M_RUBBER) ? ">" : " ", ps2_misc_no_rubberband ? "ON" : "OFF"); text_write_line(&menu_tex, 6, line, (cursor == M_RUBBER) ? TEXT_YELLOW : (ps2_misc_no_rubberband ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s SHELL BEHAVIOUR: < %s >", (cursor == M_SHELL) ? ">" : " ", ps2_misc_shell_behaviour ? "MODERN" : "N64"); text_write_line(&menu_tex, 7, line, (cursor == M_SHELL) ? TEXT_YELLOW : (ps2_misc_shell_behaviour ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s VARIABLE LOD:    < %s >", (cursor == M_LOD) ? ">" : " ", !ps2_misc_disable_lod ? "ON (N64)" : "OFF"); text_write_line(&menu_tex, 8, line, (cursor == M_LOD) ? TEXT_YELLOW : (ps2_misc_disable_lod ? TEXT_GREEN : TEXT_WHITE));
     } else {
-        snprintf(line, sizeof(line), " %s PERF HUD:     < %s >", (cursor == D_PERF) ? ">" : " ", pn[mm & 3]); texto_escribir_linea(&menu_tex, 2, line, (cursor == D_PERF) ? TEXTO_AMARILLO : (mm ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s PERF HUD BG TRANSP: < %s >", (cursor == D_TRANSP) ? ">" : " ", ps2_perf_bg_transp ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 3, line, (cursor == D_TRANSP) ? TEXTO_AMARILLO : (ps2_perf_bg_transp ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s FRAMESKIP:    < %s >", (cursor == D_FSKIP) ? ">" : " ", fn[fskip_mode % 5]); texto_escribir_linea(&menu_tex, 4, line, (cursor == D_FSKIP) ? TEXTO_AMARILLO : (fskip_mode ? TEXTO_VERDE : TEXTO_BLANCO));
-        snprintf(line, sizeof(line), " %s SHOW BUILD HASH: < %s >", (cursor == D_HASH) ? ">" : " ", show_build_hash ? "ON" : "OFF"); texto_escribir_linea(&menu_tex, 5, line, (cursor == D_HASH) ? TEXTO_AMARILLO : (show_build_hash ? TEXTO_VERDE : TEXTO_BLANCO));
-        { static const char *sn[3] = { "DEFAULT", "GOLD CUPS", "MIRROR CUP" }; int sm = ps2_get_start_screen_raw_mode() % 3; snprintf(line, sizeof(line), " %s START SCREEN: < %s >", (cursor == D_START_SCR) ? ">" : " ", sn[sm]); texto_escribir_linea(&menu_tex, 6, line, (cursor == D_START_SCR) ? TEXTO_AMARILLO : (sm ? TEXTO_VERDE : TEXTO_BLANCO)); }
-        snprintf(line, sizeof(line), " %s RESTART .ELF/.ISO", (cursor == D_RESTART) ? ">" : " "); texto_escribir_linea(&menu_tex, 7, line, (cursor == D_RESTART) ? TEXTO_AMARILLO : TEXTO_BLANCO);
-        snprintf(line, sizeof(line), " %s EXIT TO LOADER / OSD", (cursor == D_EXIT) ? ">" : " "); texto_escribir_linea(&menu_tex, 8, line, (cursor == D_EXIT) ? TEXTO_AMARILLO : TEXTO_BLANCO);
-        snprintf(line, sizeof(line), " %s SHUTDOWN PS2", (cursor == D_SHUTDOWN) ? ">" : " "); texto_escribir_linea(&menu_tex, 9, line, (cursor == D_SHUTDOWN) ? TEXTO_ROJO : TEXTO_BLANCO);
+        snprintf(line, sizeof(line), " %s PERF HUD:     < %s >", (cursor == D_PERF) ? ">" : " ", pn[mm & 3]); text_write_line(&menu_tex, 2, line, (cursor == D_PERF) ? TEXT_YELLOW : (mm ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s PERF HUD BG TRANSP: < %s >", (cursor == D_TRANSP) ? ">" : " ", ps2_perf_bg_transp ? "ON" : "OFF"); text_write_line(&menu_tex, 3, line, (cursor == D_TRANSP) ? TEXT_YELLOW : (ps2_perf_bg_transp ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s FRAMESKIP:    < %s >", (cursor == D_FSKIP) ? ">" : " ", fn[fskip_mode % 5]); text_write_line(&menu_tex, 4, line, (cursor == D_FSKIP) ? TEXT_YELLOW : (fskip_mode ? TEXT_GREEN : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s SHOW BUILD HASH: < %s >", (cursor == D_HASH) ? ">" : " ", show_build_hash ? "ON" : "OFF"); text_write_line(&menu_tex, 5, line, (cursor == D_HASH) ? TEXT_YELLOW : (show_build_hash ? TEXT_GREEN : TEXT_WHITE));
+        { static const char *sn[3] = { "DEFAULT", "GOLD CUPS", "MIRROR CUP" }; int sm = ps2_get_start_screen_raw_mode() % 3; snprintf(line, sizeof(line), " %s START SCREEN: < %s >", (cursor == D_START_SCR) ? ">" : " ", sn[sm]); text_write_line(&menu_tex, 6, line, (cursor == D_START_SCR) ? TEXT_YELLOW : (sm ? TEXT_GREEN : TEXT_WHITE)); }
+        snprintf(line, sizeof(line), " %s RESTART .ELF/.ISO", (cursor == D_RESTART) ? ">" : " "); text_write_line(&menu_tex, 7, line, (cursor == D_RESTART) ? TEXT_YELLOW : TEXT_WHITE);
+        snprintf(line, sizeof(line), " %s EXIT TO LOADER / OSD", (cursor == D_EXIT) ? ">" : " "); text_write_line(&menu_tex, 8, line, (cursor == D_EXIT) ? TEXT_YELLOW : TEXT_WHITE);
+        snprintf(line, sizeof(line), " %s SHUTDOWN PS2", (cursor == D_SHUTDOWN) ? ">" : " "); text_write_line(&menu_tex, 9, line, (cursor == D_SHUTDOWN) ? TEXT_RED : TEXT_WHITE);
     }
-    texto_escribir_linea(&menu_tex, 11, " [L/R] SET [X] OK [O] EXIT  [ALL4]480I", TEXTO_BLANCO);
+    text_write_line(&menu_tex, 11, " [L/R] SET [X] OK [O] EXIT  [ALL4]480I", TEXT_WHITE);
     text_dirty = 0;
 }
 static void draw_tint_backdrop(void) {
@@ -205,26 +207,26 @@ void ps2_video_menu_draw(void) {
     int lines = 12; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
     if (!menu_open && !(boot_stamp_frames > 0 || show_build_hash)) return;
     if (text_dirty || !tex_initialized) refresh_menu_text();
-    if (menu_tex.pendiente_subir) { gs_upload_texture(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, menu_tex.pixeles, TEXTO_ANCHO_TEXTURA, TEXTO_ALTO_TEXTURA); menu_tex.pendiente_subir = 0; }
+    if (menu_tex.upload_pending) { gs_upload_texture(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, menu_tex.pixels, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT); menu_tex.upload_pending = 0; }
     if (!menu_open) {
         sy = gs_scale_y; if (sy < 1.0f) sy = 1.0f; sx = sy * (gs_scale_x / gs_scale_y); if (smk64_widescreen) sx /= ((16.0f / 9.0f) / (4.0f / 3.0f));
         memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-        st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, GS_PSM_CT32, 8, TEXTO_ALTO_GS_LOG2, 1, 1, 0, 0, 0, 0, 0);
+        st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
         st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);
-        memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = (float)GS_WIDTH - (float)TEXTO_ANCHO_TEXTURA * sx - 12.0f * sx; a.y = (float)GS_HEIGHT - (float)TEXTO_ALTO_LINEA * sy - 16.0f; a.q = 1.0f; a.a = 0x80;
-        b = a; b.x = a.x + (float)TEXTO_ANCHO_TEXTURA * sx; b.y = a.y + (float)TEXTO_ALTO_LINEA * sy; b.s = 1.0f; b.t = (float)TEXTO_ALTO_LINEA / (float)(1 << TEXTO_ALTO_GS_LOG2); gs_sprite(&a, &b);
+        { int slen = (int)(strlen(SMK64_BUILD_ID) + strlen(SMK64_BUILD_DATE) + 11); float sw = (float)(slen * 8) * sx; memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = (float)GS_WIDTH - sw - 12.0f * sx; a.y = (float)GS_HEIGHT - (float)TEXT_LINE_HEIGHT * sy - 16.0f; a.q = 1.0f; a.a = 0x80; }
+        b = a; b.x = a.x + (float)TEXT_TEX_WIDTH * sx; b.y = a.y + (float)TEXT_LINE_HEIGHT * sy; b.s = 1.0f; b.t = (float)TEXT_LINE_HEIGHT / (float)(1 << TEXT_GS_HEIGHT_LOG2); gs_sprite(&a, &b);
         return;
     }
     sx = (GS_WIDTH <= 320) ? 1.0f : ((GS_WIDTH <= 960) ? 2.0f : ((GS_WIDTH <= 1280) ? 3.0f : 4.0f)); sy = (GS_HEIGHT <= 240) ? 1.0f : ((GS_HEIGHT <= 540) ? 2.0f : 3.0f);
-    bw = 264.0f * sx; bh = (float)(lines * TEXTO_ALTO_LINEA) * sy + 8.0f * sy;
+    bw = 264.0f * sx; bh = (float)(lines * TEXT_LINE_HEIGHT) * sy + 8.0f * sy;
     x = ((float)GS_WIDTH - bw) * 0.5f; y = ((float)GS_HEIGHT - bh) * 0.5f;
     draw_mk64_frame(x, y, bw, bh);
     memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-    st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXTO_ANCHO_TEXTURA / 64, GS_PSM_CT32, 8, TEXTO_ALTO_GS_LOG2, 1, 1, 0, 0, 0, 0, 0);
+    st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);
     memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = x + 4.0f*sx; a.y = y + 4.0f*sy; a.q = 1.0f; a.a = 0x80;
-    b = a; b.x = a.x + (float)TEXTO_ANCHO_TEXTURA * sx; b.y = a.y + (float)(lines * TEXTO_ALTO_LINEA) * sy;
-    b.s = 1.0f; b.t = (float)(lines * TEXTO_ALTO_LINEA) / (float)(1 << TEXTO_ALTO_GS_LOG2); gs_sprite(&a, &b);
+    b = a; b.x = a.x + (float)TEXT_TEX_WIDTH * sx; b.y = a.y + (float)(lines * TEXT_LINE_HEIGHT) * sy;
+    b.s = 1.0f; b.t = (float)(lines * TEXT_LINE_HEIGHT) / (float)(1 << TEXT_GS_HEIGHT_LOG2); gs_sprite(&a, &b);
 }
 
 void ps2_boot_splash_run(void) {

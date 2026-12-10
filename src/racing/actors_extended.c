@@ -421,22 +421,26 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
                 if (padre->indices_caparazon[0] > 0.0f) {
                     caparazon = (struct ActorCaparazon*) &lista_actor[(s16) padre->indices_caparazon[0]];
                     if ((caparazon->angulo_rot < GRADOS(5)) || (caparazon->angulo_rot > -GRADOS(5))) {
-                        algun_velocidad[0] = 0;
-                        algun_velocidad[1] = 0;
-                        algun_velocidad[2] = 8;
-                        vec3f_rotar_eje_y(algun_velocidad, jugador->rotacion[1] + jugador->desconocido_0C0);
-                        caparazon->velocidad[0] = algun_velocidad[0];
-                        caparazon->velocidad[1] = algun_velocidad[1];
-                        caparazon->velocidad[2] = algun_velocidad[2];
-                        caparazon->state = CAPARAZON_MOVIENDO;
-                        caparazon->algun_temporizador = 0x001E;
-                        funcion_800C9060(padre->id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x04));
-                        funcion_800C90F4(padre->id_jugador,
-                                      (jugador->id_personaje * 0x10) + SONIDO_CARGA_PARAMETRO(0x29, 0x00, 0x80, 0x00));
-                        if (padre->type == TRIPLE_ACTOR_CAPARAZON_ROJO) {
-                            agregar_caparazon_rojo_en_lista_actor_vigente(padre->indices_caparazon[0]);
-                        } else {
-                            agregar_caparazon_verde_en_lista_actor_vigente(padre->indices_caparazon[0]);
+                        { extern int ps2_misc_shell_behaviour;
+                          int throw_back = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
+                          algun_velocidad[0] = 0;
+                          algun_velocidad[1] = 0;
+                          algun_velocidad[2] = throw_back ? -8 : 8;
+                          vec3f_rotar_eje_y(algun_velocidad, jugador->rotacion[1] + jugador->desconocido_0C0);
+                          caparazon->velocidad[0] = algun_velocidad[0];
+                          caparazon->velocidad[1] = algun_velocidad[1];
+                          caparazon->velocidad[2] = algun_velocidad[2];
+                          caparazon->state = CAPARAZON_MOVIENDO;
+                          caparazon->algun_temporizador = 0x001E;
+                          funcion_800C9060(padre->id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x04));
+                          funcion_800C90F4(padre->id_jugador,
+                                        (jugador->id_personaje * 0x10) + SONIDO_CARGA_PARAMETRO(0x29, 0x00, 0x80, 0x00));
+                          if (padre->type == TRIPLE_ACTOR_CAPARAZON_ROJO && !throw_back) {
+                              agregar_caparazon_rojo_en_lista_actor_vigente(padre->indices_caparazon[0]);
+                          } else {
+                              if (padre->type == TRIPLE_ACTOR_CAPARAZON_ROJO) caparazon->type = ACTOR_CAPARAZON_VERDE;
+                              agregar_caparazon_verde_en_lista_actor_vigente(padre->indices_caparazon[0]);
+                          }
                         }
                         padre->indices_caparazon[0] = -1.0f;
                         padre->disponible_caparazones -= 1;
@@ -917,7 +921,7 @@ void comprobar_item_usar_jugador(void) {
             }
 
             if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual != NINGUNO_ITEM) &&
-                ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0)) {
+                ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && ((jugador->disparadores & EFECTO_ITEM_ARRASTRE) == 0)) {
                 extern int ps2_misc_auto_hold_item;
                 s32 it = jugador->copia_item_actual;
                 int is_holdable = (it == ITEM_BANANA || it == GRUPO_BANANA_ITEM || it == ITEM_CAPARAZON_VERDE || it == ITEM_CAPARAZON_ROJO || it == TRIPLE_ITEM_CAPARAZON_VERDE || it == TRIPLE_ITEM_CAPARAZON_ROJO || it == ITEM_CAJA_ITEM_FALSA);

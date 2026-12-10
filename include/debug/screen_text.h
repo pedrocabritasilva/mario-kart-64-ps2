@@ -3,30 +3,30 @@
 
 #include <tamtypes.h>
 
-#define TEXTO_ANCHO_TEXTURA 256
+#define TEXT_TEX_WIDTH 256
 /* 96 filas */
-#define TEXTO_ALTO_TEXTURA  96
-#define TEXTO_ALTO_GS_LOG2  7
+#define TEXT_TEX_HEIGHT  96
+#define TEXT_GS_HEIGHT_LOG2  7
 #define TEXTO_ANCHO_LETRA   6 /* 5 de glifo + 1 de separacion */
-#define TEXTO_ALTO_LINEA    8 /* 7 de glifo + 1 de separacion */
-#define TEXTO_COLUMNAS      (TEXTO_ANCHO_TEXTURA / TEXTO_ANCHO_LETRA)
-#define TEXTO_LINEAS        (TEXTO_ALTO_TEXTURA / TEXTO_ALTO_LINEA)
+#define TEXT_LINE_HEIGHT    8 /* 7 de glifo + 1 de separacion */
+#define TEXT_COLUMNS      (TEXT_TEX_WIDTH / TEXTO_ANCHO_LETRA)
+#define TEXTO_LINEAS        (TEXT_TEX_HEIGHT / TEXT_LINE_HEIGHT)
 
 /* Colores CT32 (A en el byte alto */
-#define TEXTO_BLANCO   0x80FFFFFFu
-#define TEXTO_VERDE    0x8040FF40u
-#define TEXTO_AMARILLO 0x8000E0FFu
-#define TEXTO_ROJO     0x800080FFu
+#define TEXT_WHITE   0x80FFFFFFu
+#define TEXT_GREEN    0x8040FF40u
+#define TEXT_YELLOW 0x8000E0FFu
+#define TEXT_RED     0x800080FFu
 
 typedef struct {
-    u32 pixeles[TEXTO_ANCHO_TEXTURA * TEXTO_ALTO_TEXTURA] __attribute__((aligned(16)));
+    u32 pixels[TEXT_TEX_WIDTH * TEXT_TEX_HEIGHT] __attribute__((aligned(16)));
     u32 vram;          /* direccion en bytes de la copia en VRAM */
-    int pendiente_subir;
-} __attribute__((aligned(64))) TexturaTexto;
+    int upload_pending;
+} __attribute__((aligned(64))) TextTexture;
 
-void texto_limpiar(TexturaTexto *tex);
-/* Escribe una linea (se corta en TEXTO_COLUMNAS) */
-void texto_escribir_linea(TexturaTexto *tex, int linea, const char *cadena, u32 color);
-void texto_dibujar(TexturaTexto *tex, float x, float y, int lineas);
+void text_clear(TextTexture *tex);
+/* Escribe una linea (se corta en TEXT_COLUMNS) */
+void text_write_line(TextTexture *tex, int linea, const char *cadena, u32 color);
+void texto_dibujar(TextTexture *tex, float x, float y, int lineas);
 
 #endif

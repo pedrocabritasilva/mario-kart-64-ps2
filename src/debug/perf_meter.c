@@ -79,7 +79,7 @@ static u32 espera_dma_frame;
 static volatile u32 ciclos_audio_total;
 static u32 audio_inicio_frame;
 
-static TexturaTexto texto;
+static TextTexture texto;
 static int texto_rendimiento; /* la textura tiene el panel de rendimiento (no el de audio) */
 #ifdef SMK64_DEV
 static u32 ventanas_registro;
@@ -223,8 +223,8 @@ static u32 color_fps(u32 fps_x_100)
 {
     /* Game logic runs at 30 Hz maximum */
     extern int ps2_gfx_interp_activado(void); u32 tgt = ps2_gfx_interp_activado() ? 5800u : 2950u, warn = ps2_gfx_interp_activado() ? 5000u : 2500u;
-    if (fps_x_100 >= tgt) return TEXTO_VERDE;
-    return (fps_x_100 >= warn) ? TEXTO_AMARILLO : TEXTO_ROJO;
+    if (fps_x_100 >= tgt) return TEXT_GREEN;
+    return (fps_x_100 >= warn) ? TEXT_YELLOW : TEXT_RED;
 }
 
 static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
@@ -251,7 +251,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     u32 frames = v->frames ? v->frames : 1;
     Acumulado *a = &acumulado;
     EstadisticasMemoria mem;
-    char linea[TEXTO_COLUMNAS + 8];
+    char linea[TEXT_COLUMNS + 8];
     char t1[16], t2[16], t3[16], t4[16];
     u32 fps_promedio;
     u32 cola_ms = (v->cola_audio_minima == ~0u) ? 0 : v->cola_audio_minima / AUDIO_BYTES_POR_MS;
@@ -282,33 +282,33 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     } else {
         { extern int ps2_gfx_interp_activado(void); if (modo_panel == 1) snprintf(linea, sizeof(linea), "FPS %s", t1); else snprintf(linea, sizeof(linea), "FPS %s MIN %s MAX %s AVG %s", t1, t2, t3, t4); }
     }
-    texto_escribir_linea(&texto, 0, linea, color_fps(fps));
+    text_write_line(&texto, 0, linea, color_fps(fps));
 
     decimas(t1, sizeof(t1), ciclos_a_decimas_ms(transcurrido, frames));
     decimas(t2, sizeof(t2), ciclos_a_decimas_ms(v->periodo_maximo, 1));
     snprintf(linea, sizeof(linea), "FRAME %s MS  PEAK %s  CPU %u%%", t1, t2, (unsigned) pct_cpu);
-    texto_escribir_linea(&texto, 1, linea, pct_cpu >= 90 ? TEXTO_AMARILLO : TEXTO_BLANCO);
+    text_write_line(&texto, 1, linea, pct_cpu >= 90 ? TEXT_YELLOW : TEXT_WHITE);
 
     decimas(t1, sizeof(t1), ciclos_a_decimas_ms(v->render_ciclos, frames));
     decimas(t2, sizeof(t2), ciclos_a_decimas_ms(v->ciclos_audio, frames));
     decimas(t3, sizeof(t3), ciclos_a_decimas_ms(v->ciclos_espera_gs, frames));
     decimas(t4, sizeof(t4), ciclos_a_decimas_ms(v->ciclos_espera_dma, frames));
     snprintf(linea, sizeof(linea), "MS/F GFX %s AUD %s GS %s DMA %s", t1, t2, t3, t4);
-    texto_escribir_linea(&texto, 2, linea, TEXTO_BLANCO);
+    text_write_line(&texto, 2, linea, TEXT_WHITE);
 
     snprintf(linea, sizeof(linea), "CPU%% VIDEO %u GAME %u AUDIO %u IDLE %u", (unsigned) pct_video,
              (unsigned) pct_juego, (unsigned) pct_audio, (unsigned) pct_libre);
-    texto_escribir_linea(&texto, 3, linea, pct_libre < 10 ? TEXTO_AMARILLO : TEXTO_BLANCO);
+    text_write_line(&texto, 3, linea, pct_libre < 10 ? TEXT_YELLOW : TEXT_WHITE);
 
     snprintf(linea, sizeof(linea), "DMA %u/F %uKB/F UPLOADS %u/F %uKB/F", (unsigned) (v->envios / frames),
              (unsigned) (v->bytes_paquete / frames / 1024), (unsigned) (v->subidas / frames),
              (unsigned) (v->bytes_subidas / frames / 1024));
-    texto_escribir_linea(&texto, 4, linea, TEXTO_BLANCO);
+    text_write_line(&texto, 4, linea, TEXT_WHITE);
 
     snprintf(linea, sizeof(linea), "TRIS %u RECT %u TEX %u %u/%uKB", (unsigned) (v->triangulos / frames),
              (unsigned) (v->rectangulos / frames), (unsigned) mem.texturas_entradas,
              (unsigned) (mem.texturas_bytes / 1024), (unsigned) (mem.texturas_capacidad / 1024));
-    texto_escribir_linea(&texto, 5, linea, TEXTO_BLANCO);
+    text_write_line(&texto, 5, linea, TEXT_WHITE);
 
     /* State rebuilds and texture lookups per frame; inside the rebuild: combiner analysis, GS state
        emission, vertex generations (ms per frame) */
@@ -317,7 +317,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     decimas(t3, sizeof(t3), ciclos_a_decimas_ms(prof_x[4] - px_inicio[4], frames));
     snprintf(linea, sizeof(linea), "ST %u PR %u CC %s AP %s GEN %s", (unsigned) ((prof_calls[ESTADO_PROF] - estado_n_inicio) / frames),
              (unsigned) ((prof_calls[PREPARAR_PROF] - prep_n_inicio) / frames), t1, t2, t3);
-    texto_escribir_linea(&texto, 6, linea, TEXTO_BLANCO);
+    text_write_line(&texto, 6, linea, TEXT_WHITE);
 
     /* TEX split: TMEM loads, cache lookups, decodes (and how many), KB hashed for cache keys */
     (void) cola_ms;
@@ -327,7 +327,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     snprintf(linea, sizeof(linea), "LD %s PR %s DEC %s %u HASH %uK", t1, t2, t3,
              (unsigned) ((estadisticas_tmem.decodificaciones - decod_inicio) / frames),
              (unsigned) ((estadisticas_tmem.bytes_firmas + estadisticas_tmem.hash_bytes - hash_inicio) / frames / 1024));
-    texto_escribir_linea(&texto, 7, linea, a->cortes_audio != 0 ? TEXTO_AMARILLO : TEXTO_BLANCO);
+    text_write_line(&texto, 7, linea, a->cortes_audio != 0 ? TEXT_YELLOW : TEXT_WHITE);
 
     progreso_rom_ps2(&rom_cargados, &rom_total);
     if (gs_hires()) {
@@ -338,11 +338,11 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
         snprintf(linea, sizeof(linea), "B %u %u %u HS %u R %u A%u L%u C%u", (unsigned) d[0], (unsigned) d[1],
                  (unsigned) d[2], (unsigned) d[3], (unsigned) d[4], (unsigned) d[5],
                  (unsigned) gs_stats.band_overruns, (unsigned) gs_stats.dropped);
-        texto_escribir_linea(&texto, 8, linea, gs_stats.band_overruns != 0 || gs_stats.dropped != 0 ? TEXTO_AMARILLO : TEXTO_BLANCO);
+        text_write_line(&texto, 8, linea, gs_stats.band_overruns != 0 || gs_stats.dropped != 0 ? TEXT_YELLOW : TEXT_WHITE);
     } else {
         snprintf(linea, sizeof(linea), "OTHER THREADS %u%%  ROM IN RAM %u%%", (unsigned) pct_otros,
                  (unsigned) (rom_total != 0 ? rom_cargados * 100 / rom_total : 100));
-        texto_escribir_linea(&texto, 8, linea, (rom_total != 0 && rom_cargados < rom_total) ? TEXTO_AMARILLO : TEXTO_BLANCO);
+        text_write_line(&texto, 8, linea, (rom_total != 0 && rom_cargados < rom_total) ? TEXT_YELLOW : TEXT_WHITE);
     }
 
     /* Inside TRI: per-vertex colour combiner, CPU clipping (and clipped triangles per frame), GS
@@ -352,12 +352,12 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
     decimas(t3, sizeof(t3), ciclos_a_decimas_ms(ciclos_seccion(EMITIR_PROF), frames));
     snprintf(linea, sizeof(linea), "COMB %s CLIP %s (%u/F) EMIT %s", t1, t2,
              (unsigned) ((prof_calls[RECORTE_PROF] - recortes_inicio) / frames), t3);
-    texto_escribir_linea(&texto, 9, linea, TEXTO_BLANCO);
+    text_write_line(&texto, 9, linea, TEXT_WHITE);
     decimas(t1, sizeof(t1), ciclos_a_decimas_ms(ciclos_seccion(JUEGO_PROF), frames));
     decimas(t2, sizeof(t2), ciclos_a_decimas_ms(ciclos_seccion(PROF_AUDIOGAME), frames));
     decimas(t3, sizeof(t3), ciclos_a_decimas_ms(ciclos_seccion(PROF_DL), frames));
     snprintf(linea, sizeof(linea), "GAME %s AUDJ %s DL %s", t1, t2, t3);
-    texto_escribir_linea(&texto, 10, linea, TEXTO_BLANCO);
+    text_write_line(&texto, 10, linea, TEXT_WHITE);
 
     {
         char t5[16];
@@ -370,7 +370,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
         decimas(t4, sizeof(t4), ciclos_a_decimas_ms(ciclos_seccion(ESTADO_PROF), frames));
         decimas(t5, sizeof(t5), ciclos_a_decimas_ms(ciclos_seccion(ENVIO_PROF), frames));
         snprintf(linea, sizeof(linea), "VTX %s TRI %s TEX %s EST %s ENV %s", t1, t2, t3, t4, t5);
-        texto_escribir_linea(&texto, 11, linea, TEXTO_BLANCO);
+        text_write_line(&texto, 11, linea, TEXT_WHITE);
     }
 
 #ifdef SMK64_DEV
@@ -409,8 +409,8 @@ void medidor_inicio_frame(void)
     if (!iniciado) {
         iniciado = 1;
         texto.vram = gs_vram_meter();
-        texto_limpiar(&texto);
-        texto_escribir_linea(&texto, 0, "MEASURING...", TEXTO_BLANCO);
+        text_clear(&texto);
+        text_write_line(&texto, 0, "MEASURING...", TEXT_WHITE);
         reiniciar_acumulado();
         empezar_ventana(ahora);
         anterior_inicio_frame = ahora;
@@ -442,7 +442,7 @@ void medidor_dibujar(void)
 {
     extern int ps2_video_menu_is_open(void);
     if (!iniciado || modo_panel == PANEL_OCULTO || ps2_video_menu_is_open()) {
-        if (iniciado) texto.pendiente_subir = 1;
+        if (iniciado) texto.upload_pending = 1;
         texto_rendimiento = 1;
         return;
     }
@@ -457,9 +457,9 @@ void medidor_dibujar(void)
             char lineas[MEDIDOR_LINEAS][64];
             int i, n = ps2_audio_monitor_lineas(lineas, MEDIDOR_LINEAS);
 
-            texto_limpiar(&texto);
+            text_clear(&texto);
             for (i = 0; i < n; i++) {
-                texto_escribir_linea(&texto, i, lineas[i], TEXTO_BLANCO);
+                text_write_line(&texto, i, lineas[i], TEXT_WHITE);
             }
         }
         texto_dibujar(&texto, 16.0f, 16.0f, MEDIDOR_LINEAS);
@@ -492,5 +492,5 @@ void medidor_fin_frame(void)
 }
 
 int ps2_meter_get_mode(void) { return modo_panel; }
-void ps2_meter_invalidate_texture(void) { if (iniciado) { texto.vram = gs_vram_meter(); texto.pendiente_subir = 1; reiniciar_pendiente = 1; } }
-void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == 0 && iniciado) { memset(texto.pixeles, 0, sizeof(texto.pixeles)); texto_limpiar(&texto); } else if (mode >= 1) reiniciar_pendiente = 1; }
+void ps2_meter_invalidate_texture(void) { if (iniciado) { texto.vram = gs_vram_meter(); texto.upload_pending = 1; reiniciar_pendiente = 1; } }
+void ps2_meter_set_mode(int mode) { modo_panel = mode; if (mode == 0 && iniciado) { memset(texto.pixels, 0, sizeof(texto.pixels)); text_clear(&texto); } else if (mode >= 1) reiniciar_pendiente = 1; }
