@@ -38,5 +38,6 @@ const PS2InputDevice *ps2_get_input_device(int player);
 int input_action_held(int player, GameInputAction action);
 int input_action_pressed(int player, GameInputAction action);
 int input_action_released(int player, GameInputAction action);
+int input_any_pressed(int player);
 
 #endif

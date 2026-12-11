@@ -123,7 +123,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
         else if (cursor == M_200CC && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_200cc = !ps2_misc_200cc; text_dirty = 1; }
         else if (cursor == M_ALLCUP && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_all_cup = !ps2_misc_all_cup; text_dirty = 1; }
         else if (cursor == M_HORN && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_mk8_horn = !ps2_misc_mk8_horn; text_dirty = 1; }
-        else if (cursor == M_SCREENSHOT && (newly_pressed & (PAD_CROSS | PAD_CIRCLE))) { screenshot_hide = 1; }
+        else if (cursor == M_SCREENSHOT && (newly_pressed & PAD_CROSS)) { screenshot_hide = 1; prev_buttons = raw_buttons; return; }
         else if (cursor == M_RUBBER && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_no_rubberband = !ps2_misc_no_rubberband; text_dirty = 1; }
         else if (cursor == M_SHELL && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_shell_behaviour = !ps2_misc_shell_behaviour; text_dirty = 1; }
     } else {

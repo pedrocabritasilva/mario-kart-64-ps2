@@ -508,7 +508,7 @@ s32 usar_item_grupo_banana(Jugador* jugador) {
     s16 indice_actor;
     struct PadreGrupoBanana* banana_grupo;
 
-    indice_actor = agregar_actor_a_ranura_vacio(pos_inicial, rot_inicial, velocidad_inicial, GRUPO_BANANA_ACTOR);
+    indice_actor = agregar_actor_a_ranura_vacio(pos_inicial, rot_inicial, velocidad_inicial, BANANA_GRUPO_BANANA);
     if (indice_actor < 0) {
         return indice_actor;
     }

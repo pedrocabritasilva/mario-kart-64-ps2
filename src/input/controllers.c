@@ -48,8 +48,8 @@ static u16 action_button_mask(GameInputAction action) {
         case ACTION_BRAKE:      return PAD_SQUARE;
         case ACTION_DRIFT:      return PAD_R1;
         case ACTION_USE_ITEM:
-        case ACTION_HORN:       return ps2_misc_rear_view ? (PAD_L2 | PAD_R2 | PAD_CIRCLE) : (PAD_TRIANGLE | PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE);
-        case ACTION_REARVIEW:   return ps2_misc_rear_view ? PAD_L1 : 0;
+        case ACTION_HORN:       return ps2_misc_rear_view ? (PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE) : (PAD_TRIANGLE | PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE);
+        case ACTION_REARVIEW:   return ps2_misc_rear_view ? PAD_TRIANGLE : 0;
         case ACTION_PAUSE:      return PAD_START;
         default:                return 0;
     }
@@ -80,15 +80,19 @@ int input_action_pressed(int player, GameInputAction action) {
         return input_action_held(player, action) &&
                !action_raw_active(d, d->prev_raw_buttons, 0, 0, action);
     }
-    return ((d->raw_buttons & action_button_mask(action)) != 0) &&
-           ((d->prev_raw_buttons & action_button_mask(action)) == 0);
+    { u16 m = action_button_mask(action); return ((d->raw_buttons & ~d->prev_raw_buttons) & m) != 0; }
+}
+
+int input_any_pressed(int player) {
+    if (player < 0 || player >= MAXCONTROLLERS || !s_devices[player].connected) return 0;
+    return (s_devices[player].raw_buttons & ~s_devices[player].prev_raw_buttons) != 0;
 }
 
 int input_action_released(int player, GameInputAction action) {
     u16 m;
     if (player < 0 || player >= MAXCONTROLLERS || !s_devices[player].connected) return 0;
     m = action_button_mask(action);
-    return ((s_devices[player].raw_buttons & m) == 0) && ((s_devices[player].prev_raw_buttons & m) != 0);
+    return ((~s_devices[player].raw_buttons & s_devices[player].prev_raw_buttons) & m) != 0;
 }
 
 static void build_legacy_n64_pad(const PS2InputDevice *dev, OSContPad *out) {

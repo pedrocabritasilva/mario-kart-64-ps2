@@ -5,7 +5,7 @@
 
 #define TEXT_TEX_WIDTH 256
 /* 96 filas */
-#define TEXT_TEX_HEIGHT  96
+#define TEXT_TEX_HEIGHT  128
 #define TEXT_GS_HEIGHT_LOG2  7
 #define TEXTO_ANCHO_LETRA   6 /* 5 de glifo + 1 de separacion */
 #define TEXT_LINE_HEIGHT    8 /* 7 de glifo + 1 de separacion */
