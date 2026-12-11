@@ -239,7 +239,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             gDPPipeSync(display_list_cabeza++);
             gSPTexture(display_list_cabeza++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
             gSPClearGeometryMode(display_list_cabeza++, G_LIGHTING);
-            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_DECAL, G_RM_AA_ZB_XLU_DECAL2);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
             gDPSetBlendMask(display_list_cabeza++, 0xFF);
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
             gSPDisplayList(display_list_cabeza++, 0x07000878);
@@ -251,7 +251,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             gDPPipeSync(display_list_cabeza++);
             gSPTexture(display_list_cabeza++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
             gSPClearGeometryMode(display_list_cabeza++, G_LIGHTING);
-            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_DECAL, G_RM_AA_ZB_XLU_DECAL2);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
             gDPSetBlendMask(display_list_cabeza++, 0xFF);
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
 
@@ -273,7 +273,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             trasladar_mtxf(matriz, vector);
             fijar_posicion_render(matriz, 0);
 
-            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_DECAL, G_RM_AA_ZB_XLU_DECAL2);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
             gDPSetBlendMask(display_list_cabeza++, 0xFF);
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
             gSPClearGeometryMode(display_list_cabeza++, G_CULL_BACK);
@@ -292,7 +292,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
             gDPSetTextureFilter(display_list_cabeza++, G_TF_BILERP);
             gDPSetTexturePersp(display_list_cabeza++, G_TP_PERSP);
-            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_DECAL, G_RM_AA_ZB_XLU_DECAL2);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
 
             identidad_mtxf(matriz);
             fijar_posicion_render(matriz, 0);
@@ -321,7 +321,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             gDPPipeSync(display_list_cabeza++);
             gSPTexture(display_list_cabeza++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
             gSPClearGeometryMode(display_list_cabeza++, G_LIGHTING);
-            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_DECAL, G_RM_AA_ZB_XLU_DECAL2);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
             gDPSetBlendMask(display_list_cabeza++, 0xFF);
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
             gDPSetTextureFilter(display_list_cabeza++, G_TF_BILERP);
@@ -352,7 +352,7 @@ void funcion_8029122C(struct desconocido_struct_800DC5EC* parametro0, s32 id_jug
             fijar_posicion_render(matriz, 0);
 
             gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);
-            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_DECAL, G_RM_AA_ZB_XLU_DECAL2);
+            gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2);
 
             if (contador_camino < 17) {
                 gDPSetCombineMode(display_list_cabeza++, G_CC_MODULATEIA, G_CC_MODULATEIA);

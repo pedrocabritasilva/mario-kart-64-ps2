@@ -898,10 +898,24 @@ static int ps2_has_held_item(Jugador* j) {
     for (k = 0; k < TAMANIO_LISTA_ACTOR; k++) {
         struct Actor* a = &lista_actor[k];
         if (!a->flags) continue;
+        if ((a->type == TRIPLE_ACTOR_CAPARAZON_VERDE || a->type == TRIPLE_ACTOR_CAPARAZON_ROJO || a->type == BANANA_GRUPO_BANANA) && ((struct ActorCaparazon*)a)->id_jugador == pid) return 1;
         if ((a->type == ACTOR_CAPARAZON_VERDE || a->type == ACTOR_CAPARAZON_ROJO) && ((struct ActorCaparazon*)a)->id_jugador == pid && ((struct ActorCaparazon*)a)->state < CAPARAZON_MOVIENDO) return 1;
         if ((a->type == ACTOR_BANANA) && (a->rot[0] == pid) && (((struct BananaActor*)a)->state == BANANA_MANTENIDO)) return 1;
     }
     return 0;
+}
+
+static void ps2_discard_held_items(Jugador* j) {
+    s32 pid = j - jugador_uno, k;
+    j->copia_item_actual = NINGUNO_ITEM;
+    j->disparadores &= ~EFECTO_ITEM_ARRASTRE;
+    for (k = 0; k < TAMANIO_LISTA_ACTOR; k++) {
+        struct Actor* a = &lista_actor[k];
+        if (!a->flags) continue;
+        if ((a->type == TRIPLE_ACTOR_CAPARAZON_VERDE || a->type == TRIPLE_ACTOR_CAPARAZON_ROJO || a->type == BANANA_GRUPO_BANANA) && ((struct ActorCaparazon*)a)->id_jugador == pid) destruir_actor(a);
+        else if ((a->type == ACTOR_CAPARAZON_VERDE || a->type == ACTOR_CAPARAZON_ROJO) && ((struct ActorCaparazon*)a)->id_jugador == pid && ((struct ActorCaparazon*)a)->state < CAPARAZON_MOVIENDO) destruir_actor(a);
+        else if ((a->type == ACTOR_BANANA) && (a->rot[0] == pid) && (((struct BananaActor*)a)->state == BANANA_MANTENIDO)) destruir_actor(a);
+    }
 }
 
 void comprobar_item_usar_jugador(void) {
@@ -913,6 +927,7 @@ void comprobar_item_usar_jugador(void) {
     for (jugador = &jugadores[0], mando_bucle = &mandos[0], objetivo = &mandos[4]; mando_bucle != objetivo;
          jugador++, mando_bucle++) {
         mando = mando_bucle;
+        if ((jugador == jugador_uno) && (((jugador->type & CPU_JUGADOR) != 0) || (estado_juego != 4))) { if (ps2_has_held_item(jugador) || jugador->copia_item_actual != NINGUNO_ITEM) ps2_discard_held_items(jugador); continue; }
         if (evitar_usar_item(jugador) == false) {
             if ((jugador->type & INVISIBLE_JUGADOR_O_BOMBA) != 0) {
                 if ((jugador - jugador_dos) == 0) {

@@ -811,6 +811,8 @@ void renderizar_actores_circuito(struct desconocido_struct_800DC5EC* parametro0)
 
 void actualizar_actores_circuito(void) {
     struct Actor* actor;
+    extern int ps2_video_menu_is_open(void);
+    if (ps2_video_menu_is_open()) return;
     s32 i;
     for (i = 0; i < TAMANIO_LISTA_ACTOR; i++) {
 

@@ -755,8 +755,8 @@ void renderizar_pantalla_jugador_uno_1j(void) {
     float rv_orig_x = camara->pos[0], rv_orig_z = camara->pos[2];
     s16 rv_orig_yaw = camara->rot[1];
     if (rv_active) {
-        camara->pos[0] = camara->mirar_a[0] + (camara->mirar_a[0] - rv_orig_x) * ((dato_800DC5A8 >= 2) ? 0.35f : 0.22f);
-        camara->pos[2] = camara->mirar_a[2] + (camara->mirar_a[2] - rv_orig_z) * ((dato_800DC5A8 >= 2) ? 0.35f : 0.22f);
+        camara->pos[0] = camara->mirar_a[0] + (camara->mirar_a[0] - rv_orig_x) * 0.35f;
+        camara->pos[2] = camara->mirar_a[2] + (camara->mirar_a[2] - rv_orig_z) * 0.35f;
         camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
     }
     guLookAt(&gfx_pool->mtx_mirar_a[0], camara->pos[0], camara->pos[1], camara->pos[2], camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]);
@@ -776,10 +776,10 @@ void renderizar_pantalla_jugador_uno_1j(void) {
         identidad_mtxf(matriz);
         fijar_posicion_render(matriz, 0);
     }
+    funcion_8029122C(dato_800DC5EC, JUGADOR_UNO);
     renderizar_jugadores_en_pantalla_uno();
     renderizar_actores_circuito(dato_800DC5EC);
     renderizar_objeto(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
-    funcion_8029122C(dato_800DC5EC, JUGADOR_UNO);
     funcion_80021B0C();
     renderizar_cajas_item(dato_800DC5EC);
     renderizar_efecto_nieve_jugador(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
@@ -826,8 +826,8 @@ void renderizar_vertical_pantalla_jugador_uno_2j(void) {
     float rv_orig_x = camara->pos[0], rv_orig_z = camara->pos[2];
     s16 rv_orig_yaw = camara->rot[1];
     if (rv_active) {
-        camara->pos[0] = camara->mirar_a[0] + (camara->mirar_a[0] - rv_orig_x) * ((dato_800DC5A8 >= 2) ? 0.35f : 0.22f);
-        camara->pos[2] = camara->mirar_a[2] + (camara->mirar_a[2] - rv_orig_z) * ((dato_800DC5A8 >= 2) ? 0.35f : 0.22f);
+        camara->pos[0] = camara->mirar_a[0] + (camara->mirar_a[0] - rv_orig_x) * 0.35f;
+        camara->pos[2] = camara->mirar_a[2] + (camara->mirar_a[2] - rv_orig_z) * 0.35f;
         camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
     }
     guLookAt(&gfx_pool->mtx_mirar_a[0], camara->pos[0], camara->pos[1], camara->pos[2], camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]);
