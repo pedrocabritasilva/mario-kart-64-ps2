@@ -1,131 +1,93 @@
-# Mario Kart 64 PS2 Port
+# Mario Kart 64 PS2 (HD / Widescreen / QoL Edition)
 
-Port de Mario Kart 64 a PlayStation 2. Incluye el juego descompilado, una capa
-que reemplaza el hardware de la N64 con el de la PS2 y todos los assets
-(texturas, pistas, karts, música y efectos) ya extraídos. No hace falta la ROM
-para compilar.
+Decompiled **Mario Kart 64** port for **PlayStation 2**, featuring live in-game video resolution switching (`240p` to `1080i`), `16:9` widescreen support, `60 FPS` frame interpolation, DualShock rumble, `pademu` USB/Bluetooth controller support, and modern gameplay QoL options. No external N64 ROM is required to build.
 
-Probado en PCSX2 (con BIOS real) y en Play!. Todavía sin probar en una PS2 real.
+All credit for the original PS2 port goes to [anthoo582](https://github.com), and [freshollie](https://github.com) for the initial HD, widescreen, and rumble work.
 
-## Características
+## Features
 
-- Las 20 pistas, los 8 personajes y todos los modos: Gran Premio, Contrarreloj,
-  VS de 2 a 4 jugadores y Batalla.
-- Multitap de PS2: 3 y 4 jugadores con un multitap (SCPH-10090 o SCPH-70110).
-- Audio original: las muestras de la ROM mezcladas con la misma aritmética que
-  la N64, con salida a 48 kHz.
-- 60 FPS de fábrica (R3 los apaga y los vuelve a prender). Agrega un cuadro
-  intermedio solo si sobra CPU con margen; la lógica sigue a 30 Hz como en el
-  original. Si en una carrera el intermedio provoca tirones, pasa a 30 FPS estables
-  (unos segundos, y desde el tercer tirón hasta la carrera siguiente).
-- 2 a 4 jugadores: si una imagen tarda más de lo previsto, la física da un paso
-  más por imagen para que la carrera no vaya en cámara lenta.
-- Guardado en Memory Card.
-- Pantalla de fallo con el estado de cada hilo si el juego se cuelga.
+- **Full Game:** All 20 tracks, 8 drivers, and modes (Grand Prix, Time Trials, 2–4P VS, and Battle Mode), plus **All-Cup Tour** and **200cc** modes.
+- **Live In-Game Video & Misc Menu (`Select`):** Switch output resolutions (`240p`, `480i`, `480p`, `720p`, `1080i`), scanline presets, `4:3` / `16:9` aspect ratios, and `60 FPS` interpolation on the fly without rebooting.
+- **Modern QoL & Controls:**
+  - **Rearview Mirror (`Triangle`):** Instant rear camera with centered driver framing.
+  - **Auto-Hold Item & Smart Shell Behaviour:** Automatically trails holdable items behind your kart (with automatic post-race cleanup) and lets you throw Red Shells backward by holding Down.
+  - **MK8 Horn:** Honk with a visual wind puff when your item slot is empty.
+  - **Auto-Accelerate, Stoppable Item Roulette, & CPU Rubberbanding Toggle.**
+- **Controller & Multitap Support:** Works with DualShock 1/2, PS2 Multitap (`SCPH-10090` / `SCPH-70110`) for up to 4 players, and **OPL `PADEMU` USB / Bluetooth** controllers.
+- **Native PS2 Audio & Saves:** Original N64 audio sequences mixed at 48 kHz via `audsrv`, with Memory Card save support.
 
-## Requisitos
+## Internal Rendering Resolutions
 
-- Toolchain de PS2 ([ps2dev](https://github.com/ps2dev/ps2dev)): `mips64r5900el-ps2-elf-gcc`,
-  ps2sdk y gsKit, instalados en `/usr/local/ps2dev` o en `$PS2DEV`.
-- `gcc`, `make`, `python3` e `iconv` en el PC.
-- `mkisofs` (cdrtools; `brew install cdrtools` en macOS), solo para `make iso`.
+| Mode | PS2 GS Signal | Render Resolution | Render Method |
+|---|---|---|---|
+| `240p` | `GS_MODE_NTSC` (Non-Int) | `320 x 224` (`320/704 LD`) | Single-pass |
+| `480i` | `GS_MODE_NTSC` (Interlaced) | `704 x 452` | Single-pass |
+| `480p` | `GS_MODE_DTV_480P` (Prog) | `704 x 452` (`640` / `848`) | Single-pass |
+| `720p` | `GS_MODE_DTV_720P` (Prog) | `1280 x 720` (`1280x360 LD`) | 3-band hires |
+| `1080i` | `GS_MODE_DTV_1080I` (Int) | `1920 x 540` / field (`1280` / `960`) | 3-band hires |
 
-## Compilar
+- `480p`, `720p`, and `1080i` require component cables or a compatible PS2-to-HDMI adapter.
+- `60 FPS` mode interpolates frames between the original `30 Hz` physics ticks and automatically steps down if a heavy scene drops frames.
+
+## Controls
+
+| Action | DualShock 1 / 2 | Notes |
+|---|---|---|
+| **Accelerate** | `Cross (X)` | Or hands-free via `Auto-Accelerate` in `[MISC]` |
+| **Brake / Reverse** | `Square` | — |
+| **Hop / Drift** | `R1` | — |
+| **Use Item / MK8 Horn** | `L1`, `L2`, `R2`, `Circle` | Horns when item slot is empty and roulette is idle |
+| **Rearview Mirror** | `Triangle` | Toggleable in `[MISC]` |
+| **Steering** | `Left Stick` / `D-Pad` | — |
+| **Camera Distance** | `Right Stick Up / Down` | — |
+| **HUD / Minimap Toggle** | `Right Stick Left` | — |
+| **Pause** | `Start` | — |
+| **PS2 Video & Misc Menu** | `Select` | Opens live Video, Misc, and Debug settings |
+| **Toggle Performance HUD** | `R3` | Cycles FPS / Compact / Full Debug overlay |
+| **Emergency 480i Reset** | Hold `X + Square + Triangle + Circle` | Failsafe reset to `480i` if an unsupported mode is selected |
+
+## Multitap & PADEMU Topology
+
+| Setup | Player 1 | Player 2 | Player 3 | Player 4 |
+|---|---|---|---|---|
+| **Multitap on Port 1 (or PADEMU)** | `1-A` | `1-B` | `1-C` | `1-D` |
+| **Multitap only on Port 2** | `Port 1` | `2-A` | `2-B` | `2-C` |
+| **Standard Ports 1 & 2** | `Port 1` | `Port 2` | — | — |
+
+## Building from Source
+
+### Requirements
+- PS2 toolchain ([ps2dev](https://github.com)): `mips64r5900el-ps2-elf-gcc`, `ps2sdk`, and `gsKit` installed in `/usr/local/ps2dev` or `$PS2DEV`.
+- Host tools: `gcc`, `make`, `python3`, `iconv`, and `mkisofs` (`cdrtools`).
+
+### Build Commands
 
 ```bash
 . tools/env.sh
-make -j8
+make -j\$(nproc)
 make iso
 ```
 
-`make` deja `build/ps2/SLUS_999.99` y `build/ps2/SMK64ROM.BIN`. `make iso` deja
-`releases/SLUS_999.99.SuperMarioKart64.iso`.
+`make` outputs `build/ps2/mk64.elf` and `MK64ROM.BIN`. `make iso` packages the bootable image into `releases/SLUS_999.99.MarioKart64PS2_<commit>.iso` and copies an OPL-ready image to `releases/disc/OPL/CD/`.
 
-| Comando | Qué hace |
+| Command | Description |
 |---|---|
-| `make DEBUG=1` | Panel de rendimiento en pantalla (L3 + R3) y registro por `printf` |
-| `make DEV=1` | DEBUG + registro y guiones de prueba por `host:` (emuladores) |
-| `make DEBUG=1 DEBUG_AUDIO=1` | DEBUG + página de audio en el panel |
-| `make MONOLITICO=1` | Un solo ELF con toda la ROM adentro (uLaunchELF sin ISO) |
-| `make EXTRA_DEFINES=-DFILTRADO_TEXTURAS=0` | Texturas sin suavizado (vecino más cercano) |
-| `make DEV=1 EXTRA_DEFINES=-DSMK64_DIAG_CC` | DEV + registro de los colores que el GS no reproduce igual que el RDP |
-| `make test` | Pruebas en el PC (combinador de color, caminos del tren y del barco) |
-| `make clean` | Borra `build/` |
+| `make DEBUG=1` | Enables on-screen performance profiler and `printf` logging |
+| `make MONOLITICO=1` | Builds a standalone ELF with the ROM embedded (for `uLaunchELF` without ISO) |
+| `make test` | Runs host-side unit tests (color combiner, train/boat paths) |
+| `make clean` | Removes `build/` |
 
-## Ejecutar
+## Project Structure
 
-- **PCSX2**: abrir la ISO de `releases/`.
-- **OPL**: copiar la ISO a la carpeta `CD/` del USB, HDD o SMB. `make iso` deja
-  una copia con el nombre que espera OPL en `releases/disc/OPL/CD/`.
-  Lanzado desde OPL, el juego no reinicia el IOP (OPL ya lo dejó listo), lo que
-  ahorra volver a montar el USB, el HDD o la red. A cambio no hay VMC, PADEMU ni
-  IGR de OPL: la partida se guarda en la Memory Card física.
-- **uLaunchELF**: `SLUS_999.99` necesita `SMK64ROM.BIN` al lado; si no, usar el
-  ELF de `make MONOLITICO=1`.
-
-### Controles
-
-| N64 | DualShock 2 |
+| Directory | Contents |
 |---|---|
-| A / B | Cruz / Cuadrado |
-| Z | L1 o L2 |
-| R | R1 o R2 |
-| L | Select |
-| Start | Start |
-| Stick / cruceta | Stick izquierdo / cruceta |
-| C arriba / abajo | Triángulo / Círculo |
-| C izquierda / derecha | Stick derecho |
-| — | R3: 60 FPS sí/no · L3 + R3: panel (solo DEBUG) |
-
-### Multitap
-
-Cada jugador queda fijo a su conector, aunque otro mando se desconecte:
-
-| Multitap | Jugador 1 | Jugador 2 | Jugador 3 | Jugador 4 |
-|---|---|---|---|---|
-| En el puerto 1 | 1-A | 1-B | 1-C | 1-D |
-| Solo en el puerto 2 | Puerto 1 | 2-A | 2-B | 2-C |
-| Sin multitap | Puerto 1 | Puerto 2 | — | — |
-
-El multitap se detecta al arrancar y se vuelve a comprobar una vez por segundo. Usa
-los módulos XSIO2MAN, XPADMAN, XMTAPMAN, XMCMAN y XMCSERV de la BIOS; si la BIOS no
-los trae, el juego carga SIO2MAN y PADMAN y funciona con dos mandos.
-
-## Estructura
-
-| Carpeta | Contenido |
-|---|---|
-| `src/system/` | Arranque, bucle principal, hilos, retrazo, carga de la ROM, guardado, descompresión |
-| `src/system/libultra/` | Parte portable de libultra (conserva sus nombres originales) |
-| `src/graphics/` | Intérprete de listas de dibujo, memoria de texturas, combinador de color, salida al GS, dibujo de jugadores, objetos y pistas |
-| `src/audio/` | Motor de sonido del juego, microcódigo de audio en C y salida por audsrv |
-| `src/racing/` | Lógica de carrera, física, colisiones, cámara, objetos, actores e IA |
-| `src/menus/`, `src/ending/` | Menús; podio y créditos |
-| `src/input/` | Mandos |
-| `src/memory/` | Pools, buffers y tablas |
-| `src/debug/` | Registro, guiones de prueba y panel de rendimiento (DEBUG/DEV) |
-| `src/data/` | Tablas del juego y listas de assets binarios (`.s`) |
-| `include/` | Cabeceras por área. `include/libultra/` es la API de la N64, sin traducir |
-| `assets/courses/` | Las 20 pistas: modelos, listas de dibujo, vértices y metadatos |
-| `assets/textures/` | Karts, personajes, Lakitu, objetos, menús, HUD y texturas de pistas |
-| `assets/sound/` | Bancos de instrumentos, muestras y la música (`sequences/*.m64`) |
-| `assets/common/`, `assets/ending/`, `assets/startup_logo/` | Bloques de datos que la ROM guarda comprimidos |
-| `config/` | Scripts del enlazador |
-| `tools/` | Scripts del build (ROM, ISO, texturas, audio), compresor y pruebas |
-
-El código se enlaza en RAM como en la N64. La "ROM" se arma aparte: cada bloque
-de datos se enlaza en su dirección segmentada, se comprime con MIO0 y se guarda
-en `SMK64ROM.BIN`, que el juego carga en segundo plano durante el logo.
-
-## Contribuir
-
-- Nombres en español y en `snake_case`. Los tipos van en `PascalCase` y las
-  constantes en `MAYUSCULAS`.
-- La API de libultra, el SDK de PS2 y los símbolos del enlazador conservan sus
-  nombres originales.
-- Funciones y datos sin identificar se llaman `funcion_<dirección>` y
-  `dato_<dirección>`, con la dirección original de la N64.
-- Comentarios cortos.
-- Ningún archivo de código pasa de 1000 líneas. Si una parte crece, va a un
-  archivo propio.
-- Antes de enviar un cambio: `make clean && make` y `make test`.
+| `src/system/` | Boot sequence, main loop, threads, VBlank sync, ROM loader, Memory Card saves |
+| `src/system/libultra/` | Portable `libultra` compatibility layer |
+| `src/graphics/` | F3DEX display list interpreter, texture cache, color combiner, GS renderer, PS2 Video Menu |
+| `src/audio/` | N64 sound engine, C audio microcode, `audsrv` 48 kHz output |
+| `src/racing/` | Race logic, kart physics, collisions, camera, items, actors, AI, MK8 horn |
+| `src/menus/`, `src/ending/` | Title/character/track menus, podium ceremony, and credits |
+| `src/input/` | Device-agnostic PS2 controller layer (`PS2InputDevice`, `GameInputAction`, multitap, `pademu`, rumble) |
+| `src/debug/` | Performance HUD, screen text renderer, crash screen, memory stats |
+| `include/` | Public headers grouped by subsystem |
+| `assets/` | Extracted tracks, textures, sound banks, and sequences |
