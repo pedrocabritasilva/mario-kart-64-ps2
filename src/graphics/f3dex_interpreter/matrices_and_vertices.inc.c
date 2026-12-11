@@ -976,7 +976,7 @@ static void build_state_impl(int tile, int es_rect)
         aref = 1;
     }
     st->test = GS_SETREG_TEST(ate, ate ? 5 : 1, aref, 0, 0, 0, 1, zcmp ? 2 : 1);
-    st->zbuf = gs_zbuf_value(zupd && !mezcla_alpha);
+    st->zbuf = gs_zbuf_value(zupd && !mezcla_alpha && ((l & 0x0C00) == 0));
     st->scissor = es_rect ? reg_tijera() : tri_reg_tijera();
     st->fogcol = (u64) St.fogc[0] | ((u64) St.fogc[1] << 8) | ((u64) St.fogc[2] << 16);
 

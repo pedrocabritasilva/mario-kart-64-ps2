@@ -44,7 +44,7 @@ static const float tint_rgb[4][4] = { {128.0f,128.0f,128.0f,0.0f}, {248.0f,174.0
 int ps2_get_start_screen_mode(void) { return (start_screen_override >= 0) ? start_screen_override : is_extra_mode_unlocked(); }
 int ps2_video_menu_is_open(void) { return menu_open; }
 void ps2_video_menu_invalidate_texture(void) { tex_initialized = 0; text_dirty = 1; }
-int ps2_is_rear_view_active(int id_camara) { return (ps2_misc_rear_view && id_camara == 0 && estado_juego == 4 && !juego_en_pausa && !menu_open && (raw_p1 & PAD_TRIANGLE)); }
+int ps2_is_rear_view_active(int id_camara) { return (ps2_misc_rear_view && id_camara == 0 && estado_juego == 4 && !juego_en_pausa && (!menu_open || screenshot_hide) && (raw_p1 & PAD_TRIANGLE)); }
 int ps2_frameskip_should_skip(u32 ultimo_periodo) {
     if (fskip_mode == 0) { fskip_cnt = 0; fskip_auto_cd = 0; return 0; }
     if (fskip_mode == 1) { if (fskip_auto_cd > 0) { fskip_auto_cd--; return 0; } if (ultimo_periodo > 2) { fskip_auto_cd = 1; return 1; } return 0; }
@@ -93,6 +93,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
     if (save_flash_frames > 0 && --save_flash_frames == 0) text_dirty = 1;
     if ((raw_buttons & RESET_COMBO) == RESET_COMBO) { if (++reset_frames >= OPEN_HOLD_FRAMES) { reset_frames = 0; close_video_menu(); confirm_timer = 0; if (estado_juego == 4) { juego_en_pausa = 0; funcion_8028FBD4(); seleccion_menu = 0; } else { extern u16 reinicio_suave_was; extern s32 siguiente_estado_juego; reinicio_suave_was = 1; siguiente_estado_juego = 0; } } prev_buttons = raw_buttons; return; } else reset_frames = 0;
     if (!menu_open) { if (pending_open || (newly_pressed & PAD_SELECT)) { do_open_menu(); prev_buttons = raw_buttons; return; } if (combo_held) { if (++hold_frames >= OPEN_HOLD_FRAMES) { hold_frames = 0; confirm_timer = 0; gs_request_video_mode(GS_VIDEO_480I); } } else hold_frames = 0; prev_buttons = raw_buttons; return; }
+    if (screenshot_hide) { if (newly_pressed != 0) { screenshot_hide = 0; text_dirty = 1; } prev_buttons = raw_buttons; return; }
     if (confirm_timer > 0) { int sec = (confirm_timer + 59) / 60; if (sec != last_shown_sec) { last_shown_sec = sec; text_dirty = 1; } if (newly_pressed & PAD_CROSS) { confirm_timer = 0; prev_video_mode = -1; text_dirty = 1; } else if (--confirm_timer <= 0 || (newly_pressed & (PAD_CIRCLE | PAD_TRIANGLE | PAD_START))) { confirm_timer = 0; if (prev_video_mode >= 0) { gs_request_video_mode(prev_video_mode); if (prev_video_mode == GS_VIDEO_FAKE_480P_320 || prev_video_mode == GS_VIDEO_FAKE_480P_704 || prev_video_mode == GS_VIDEO_FAKE_720P_1280) { scanline_idx = 1; ps2_scanline_alpha = 0x20; } else { ps2_scanline_alpha = 0; } { int o, q; static const int oc[5]={3,1,3,2,3}; static const int om[5][5]={{GS_VIDEO_240P,GS_VIDEO_FAKE_480P_320,GS_VIDEO_FAKE_480P_704},{GS_VIDEO_480I},{GS_VIDEO_480P,GS_VIDEO_480P_640,GS_VIDEO_480P_848},{GS_VIDEO_720P,GS_VIDEO_FAKE_720P_1280},{GS_VIDEO_1080I,GS_VIDEO_FAKE_1080I_1280,GS_VIDEO_FAKE_1080I_960}}; for(o=0;o<5;o++) for(q=0;q<oc[o];q++) if(om[o][q]==prev_video_mode){out_idx=o;pre_idx=q;} } prev_video_mode = -1; } text_dirty = 1; } prev_buttons = raw_buttons; return; }
     if (newly_pressed & PAD_L1) { tab = (tab + TAB_COUNT - 1) % TAB_COUNT; cursor = 0; text_dirty = 1; }
     if (newly_pressed & PAD_R1) { tab = (tab + 1) % TAB_COUNT; cursor = 0; text_dirty = 1; }
