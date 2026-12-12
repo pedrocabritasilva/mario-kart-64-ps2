@@ -27,6 +27,7 @@ static u8 s_has_actuators[PS2_PAD_PORTS][PS2_MULTITAP_SLOTS];
 static u8 s_sent_actuators[PS2_PAD_PORTS][PS2_MULTITAP_SLOTS][2];
 static PS2InputDevice s_devices[MAXCONTROLLERS];
 static u8 s_btn_hold_ticks[MAXCONTROLLERS][16];
+static u8 s_item_gate_cd[MAXCONTROLLERS], s_horn_gate_cd[MAXCONTROLLERS];
 static OSContPad s_pads[MAXCONTROLLERS];
 static int s_pads_initialized, s_padman_ok;
 u8 __osContLastCmd, __osMaxControllers = MAXCONTROLLERS;
@@ -113,6 +114,16 @@ int input_action_pressed(int player, GameInputAction action) {
     { u16 m = action_button_mask(player, action); return ((d->raw_buttons & ~d->prev_raw_buttons) & m) != 0; }
 }
 
+int input_consume_item_action(int player) {
+    if (player < 0 || player >= MAXCONTROLLERS || s_item_gate_cd[player] > 0) return 0;
+    if (input_action_pressed(player, ACTION_USE_ITEM)) { s_item_gate_cd[player] = 3; s_horn_gate_cd[player] = 15; return 1; }
+    return 0;
+}
+int input_consume_horn_action(int player) {
+    if (player < 0 || player >= MAXCONTROLLERS || s_horn_gate_cd[player] > 0 || s_item_gate_cd[player] > 0) return 0;
+    if (input_action_pressed(player, ACTION_HORN)) { s_horn_gate_cd[player] = 15; return 1; }
+    return 0;
+}
 int input_any_pressed(int player) {
     if (player < 0 || player >= MAXCONTROLLERS || !s_devices[player].connected) return 0;
     return (s_devices[player].raw_buttons & ~s_devices[player].prev_raw_buttons) != 0;
@@ -249,6 +260,8 @@ void ps2_read_controllers(void) {
     if (s_padman_ok && ps2_poll_multitap()) open_connectors();
     ps2_update_rumble(vib_small, vib_large);
     for (player = 0; player < MAXCONTROLLERS; player++) {
+        if (s_item_gate_cd[player] > 0) s_item_gate_cd[player]--;
+        if (s_horn_gate_cd[player] > 0) s_horn_gate_cd[player]--;
         int port, slot;
         if (!ps2_player_connector(player, &port, &slot) || !poll_connector(port, slot, &s_devices[player], &s_pads[player])) {
             s_devices[player].connected = 0; s_devices[player].prev_raw_buttons = s_devices[player].raw_buttons; s_devices[player].raw_buttons = 0;

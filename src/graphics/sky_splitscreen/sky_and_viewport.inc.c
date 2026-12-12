@@ -759,10 +759,11 @@ void renderizar_pantalla_jugador_uno_1j(void) {
         float dx = rv_orig_x - jugador_uno->pos[0];
         float dz = rv_orig_z - jugador_uno->pos[2];
         camara->mirar_a[0] = jugador_uno->pos[0];
-        camara->mirar_a[1] = jugador_uno->pos[1] + 11.0f;
+        /* N64 Y is up: lowering mirar_a[1] (+7.5) vs pos[1] (+22.0) pitches camera down to lift driver in frame */
+        camara->mirar_a[1] = jugador_uno->pos[1] + 7.5f;
         camara->mirar_a[2] = jugador_uno->pos[2];
         camara->pos[0] = jugador_uno->pos[0] - (dx * 0.75f);
-        camara->pos[1] = jugador_uno->pos[1] + 18.0f;
+        camara->pos[1] = jugador_uno->pos[1] + 22.0f;
         camara->pos[2] = jugador_uno->pos[2] - (dz * 0.75f);
         camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
     }

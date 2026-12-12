@@ -29,7 +29,7 @@
 #define MTX_EFECTO_POOL_TAMANIO_MAX MTX_EFECTO_POOL_TAMANIO + 100
 #endif
 
-#define GFX_TAMANIO_POOL 7500
+#define GFX_TAMANIO_POOL 20000
 
 struct GfxPool {
      Mtx pantalla_mtx;

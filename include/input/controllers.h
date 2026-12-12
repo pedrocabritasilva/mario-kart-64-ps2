@@ -37,6 +37,8 @@ const PS2InputDevice *ps2_get_input_device(int player);
 /* Semantic action queries (device-agnostic across DS1, DS2, and pademu USB/BT) */
 int input_action_held(int player, GameInputAction action);
 int input_action_pressed(int player, GameInputAction action);
+int input_consume_item_action(int player);
+int input_consume_horn_action(int player);
 int input_action_released(int player, GameInputAction action);
 int input_any_pressed(int player);
 u16 input_get_binding(int player, GameInputAction action);
