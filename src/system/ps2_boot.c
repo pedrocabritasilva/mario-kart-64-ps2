@@ -22,7 +22,7 @@ extern void funcion_principal(void);
 
 #ifdef SMK64_BOOT_STOP
 #include <debug/game_debug.h>
-static void detener_arranque(int etapa)
+static void detener_boot(int etapa)
 {
     if (etapa == SMK64_BOOT_STOP) {
         init_scr();
@@ -32,7 +32,7 @@ static void detener_arranque(int etapa)
         }
     }
 }
-#define ETAPA(n) detener_arranque(n)
+#define ETAPA(n) detener_boot(n)
 #else
 #define ETAPA(n) do { } while (0)
 #endif
@@ -69,12 +69,12 @@ static void reiniciar_iop(void)
 #define OPL_MAGIA_0 0x4D614730u
 #define OPL_MAGIA_1 0x4D616731u
 
-static int lanzado_por_opl(const char *camino_arranque)
+static int lanzado_por_opl(const char *camino_boot)
 {
     const volatile u32 *p;
 
     /* OPL arranca el juego como un disco */
-    if (camino_arranque == NULL || strncmp(camino_arranque, "cdrom", 5) != 0) {
+    if (camino_boot == NULL || strncmp(camino_boot, "cdrom", 5) != 0) {
         return 0;
     }
     for (p = (const volatile u32 *) 0x00084000; p < (const volatile u32 *) 0x000FFFF8; p++) {
@@ -126,8 +126,8 @@ int main(int argc, char *argv[])
 {
 
     ETAPA(0);
-    empezar_tiempos_ps2("arranque");
-    /* Antes del reinicio del IOP: si algo se cuelga ahi, el perro guardian muestra la pantalla de fallo
+    empezar_tiempos_ps2("boot");
+    /* Antes del IOP reset: si algo se cuelga ahi, el perro guardian muestra la pantalla de fallo
        en lugar de dejar la ultima imagen del cargador (OPL: "Loading config..."). */
     inicializar_depuracion();
 #ifndef SMK64_NO_IOP_RESET
@@ -140,7 +140,7 @@ int main(int argc, char *argv[])
 #else
     SifInitRpc(0);
 #endif
-    marcar_tiempos_ps2("reinicio del IOP");
+    marcar_tiempos_ps2("IOP reset");
     ChangeThreadPriority(GetThreadId(), PRIORIDAD_HILO_PRINCIPAL);
     ETAPA(1);
     ETAPA(2);
@@ -148,20 +148,20 @@ int main(int argc, char *argv[])
     if (!inicializar_rom_ps2(argc > 0 ? argv[0] : NULL)) {
         detener_por_error("missing MK64ROM.BIN: use the full ISO (or monolithic ELF via uLaunchELF)");
     }
-    marcar_tiempos_ps2("datos del disco: inicio de la carga");
+    marcar_tiempos_ps2("disc data: load started");
 
     inicializar_hilos();
     inicializar_hardware_libultra();
     guardar_segmentos_iniciales();
-    marcar_tiempos_ps2("depuracion, hilos, segmentos");
+    marcar_tiempos_ps2("debug, threads, segments");
     ETAPA(3);
     inicializar_renderizador();
-    marcar_tiempos_ps2("GS y texturas");
+    marcar_tiempos_ps2("GS and textures");
     ETAPA(4);
     ps2_init_controllers();
-    marcar_tiempos_ps2("mandos (XSIO2MAN, XPADMAN, XMTAPMAN o SIO2MAN, PADMAN)");
+    marcar_tiempos_ps2("controllers (XSIO2MAN/XPADMAN/XMTAPMAN or SIO2MAN/PADMAN)");
     inicializar_memory_card();  /* necesita (X)SIO2MAN, que carga ps2_init_controllers */
-    marcar_tiempos_ps2("memory card (MCMAN, MCSERV; la lectura sigue en segundo plano)");
+    marcar_tiempos_ps2("memory card (MCMAN, MCSERV; background read active)");
     ETAPA(5);
     inicializar_ps2_audio();
     marcar_tiempos_ps2("audio (LIBSD, AUDSRV)");

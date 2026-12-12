@@ -358,12 +358,26 @@ static void show_crash_screen(const char *titulo)
     }
     {
         extern char smk64_boot_elf[];
-        int sec;
-        for (sec = 15; sec > 0; sec--) {
-            snprintf(line, sizeof(line), " Auto-restarting in %ds...", sec);
+        extern unsigned char poweroff_irx[];
+        extern unsigned int size_poweroff_irx;
+        extern void ps2_read_controllers(void);
+        extern int input_action_held(int, int);
+        int tick;
+        for (tick = 15 * 20; tick > 0; tick--) {
+            int sec = (tick + 19) / 20;
+            ps2_read_controllers();
+            if (input_action_held(0, 0)) {
+                scr_setXY(0, RENGLONES_PANTALLA - 1);
+                scr_printf("%-78s", " Shutting down PS2...");
+                SifExecModuleBuffer(poweroff_irx, size_poweroff_irx, 0, NULL, NULL);
+                poweroffInit();
+                poweroffShutdown();
+                for (;;) SleepThread();
+            }
+            snprintf(line, sizeof(line), " Auto-restarting in %ds...   X - Give up (shutdown PS2)", sec);
             scr_setXY(0, RENGLONES_PANTALLA - 1);
             scr_printf("%-78s", line);
-            DelayThread(1000000);
+            DelayThread(50000);
         }
         SifExitRpc();
         LoadExecPS2(smk64_boot_elf, 0, NULL);

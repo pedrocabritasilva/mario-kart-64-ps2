@@ -240,16 +240,51 @@ void ps2_video_menu_draw(void) {
     b.s = 1.0f; b.t = (float)(lines * TEXT_LINE_HEIGHT) / (float)(1 << TEXT_GS_HEIGHT_LOG2); gs_sprite(&a, &b);
 }
 
-#include "ps2_boot_splash.h"
 #include "input/controllers.h"
+#include <libcdvd.h>
+#include <delaythread.h>
+#include <stdlib.h>
 
 void ps2_boot_splash_run(void) {
-#if HAS_PS2_BOOT_SPLASH
-    extern unsigned char ps2_boot_splash_data[];
+    const int W = 704, H = 448;
+    const size_t bytes = (size_t)W * (size_t)H * 4u;
+    const u32 sectors = (u32)((bytes + 2047u) / 2048u);
+    u8 *buf = (u8 *)memalign(64, (size_t)sectors * 2048u);
+    int loaded = 0;
     static TextTexture splash_tex;
     const u32 splash_vram = 0x2A0000u;
     int frame = 0, chosen_mode = -1, last_drawn_mode = -2;
     const char *msg = NULL;
+
+    if (!buf) return;
+    while (!ps2_rom_is_loaded()) {
+        DelayThread(1000);
+    }
+    {
+        sceCdlFILE fp;
+        sceCdRMode mode = { 0, SCECdSpinNom, SCECdSecS2048, 0 };
+        if (sceCdSearchFile(&fp, "\\SPLASH.RAW;1") == 1 && fp.size >= bytes) {
+            if (sceCdRead(fp.lsn, sectors, buf, &mode) == 1) {
+                sceCdSync(0);
+                if (sceCdGetError() == SCECdErNO) loaded = 1;
+            }
+        }
+    }
+    if (!loaded) {
+        FILE *f = fopen("host:SPLASH.RAW", "rb");
+        if (!f) f = fopen("mass:SPLASH.RAW", "rb");
+        if (f) {
+            if (fread(buf, 1, bytes, f) == bytes) loaded = 1;
+            fclose(f);
+        }
+    }
+    if (!loaded) {
+        free(buf);
+        return;
+    }
+
+    gs_upload_texture(splash_vram, W, H, GS_PSM_CT32, buf);
+    free(buf);
 
     splash_tex.vram = 0x3A0000u;
     text_clear(&splash_tex);
@@ -268,11 +303,8 @@ void ps2_boot_splash_run(void) {
         else if (btns & PAD_CIRCLE)   { cur_hold = GS_VIDEO_720P;  msg = "RESOLUTION SET TO 720P"; }
         else if (btns & PAD_TRIANGLE) { cur_hold = GS_VIDEO_1080I; msg = "RESOLUTION SET TO 1080I"; }
 
-        if (cur_hold >= 0) {
-            chosen_mode = cur_hold;
-        } else if (chosen_mode >= 0) {
-            break;
-        }
+        if (cur_hold >= 0) chosen_mode = cur_hold;
+        else if (chosen_mode >= 0) break;
 
         if (chosen_mode != last_drawn_mode) {
             text_clear(&splash_tex);
@@ -289,22 +321,20 @@ void ps2_boot_splash_run(void) {
         }
 
         gs_begin_frame();
-        gs_upload_texture(splash_vram, PS2_BOOT_SPLASH_W, PS2_BOOT_SPLASH_H, GS_PSM_CT32, ps2_boot_splash_data);
         {
             GsState st; GsVertex a, b;
             memset(&st, 0, sizeof(st));
             st.zbuf = gs_zbuf_value(0);
             st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
             st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
-            st.tex0 = GS_SETREG_TEX0(splash_vram / 256, PS2_BOOT_SPLASH_W / 64, GS_PSM_CT32, 10, 9, 0, 1, 0, 0, 0, 0, 0);
+            st.tex0 = GS_SETREG_TEX0(splash_vram / 256, W / 64, GS_PSM_CT32, 10, 9, 0, 1, 0, 0, 0, 0, 0);
             st.tex1 = GS_SETREG_TEX1(0, 0, 1, 1, 0, 0, 0);
             st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0);
             st.prim = 1 << 4; st.textured = 1;
             gs_apply_state(&st);
             memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = 0x80; a.q = 1.0f;
             b = a; b.x = (float)GS_WIDTH; b.y = (float)GS_HEIGHT;
-            b.s = (float)PS2_BOOT_SPLASH_W / 1024.0f;
-            b.t = (float)PS2_BOOT_SPLASH_H / 512.0f;
+            b.s = (float)W / 1024.0f; b.t = (float)H / 512.0f;
             gs_sprite(&a, &b);
         }
         if (chosen_mode >= 0) {
@@ -340,5 +370,4 @@ void ps2_boot_splash_run(void) {
         tex_initialized = 0;
         text_dirty = 1;
     }
-#endif
 }
