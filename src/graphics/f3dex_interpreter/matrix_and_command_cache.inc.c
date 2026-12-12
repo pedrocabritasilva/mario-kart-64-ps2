@@ -1,6 +1,6 @@
 // Cache matrices y ordenes
 
-static int near_mtx(Mat4 a, Mat4 b)
+static int near_mtx(const Mat4 a, const Mat4 b)
 {
     int i;
     float dx = a[3][0] - b[3][0], dy = a[3][1] - b[3][1], dz = a[3][2] - b[3][2];
