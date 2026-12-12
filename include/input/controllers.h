@@ -39,5 +39,8 @@ int input_action_held(int player, GameInputAction action);
 int input_action_pressed(int player, GameInputAction action);
 int input_action_released(int player, GameInputAction action);
 int input_any_pressed(int player);
+u16 input_get_binding(int player, GameInputAction action);
+void input_set_binding(int player, GameInputAction action, u16 pad_mask);
+void input_reset_default_bindings(int player);
 
 #endif

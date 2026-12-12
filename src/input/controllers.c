@@ -42,17 +42,46 @@ static s8 convert_axis(u8 raw_axis) {
     return (s8)((v > N64_STICK_MAX ? N64_STICK_MAX : v) * sign);
 }
 
-static u16 action_button_mask(GameInputAction action) {
-    switch (action) {
-        case ACTION_ACCELERATE: return PAD_CROSS;
-        case ACTION_BRAKE:      return PAD_SQUARE;
-        case ACTION_DRIFT:      return PAD_R1;
-        case ACTION_USE_ITEM:
-        case ACTION_HORN:       return ps2_misc_rear_view ? (PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE) : (PAD_TRIANGLE | PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE);
-        case ACTION_REARVIEW:   return ps2_misc_rear_view ? PAD_TRIANGLE : 0;
-        case ACTION_PAUSE:      return PAD_START;
-        default:                return 0;
+static u16 s_action_bindings[MAXCONTROLLERS][ACTION_COUNT];
+static int s_bindings_inited = 0;
+
+void input_reset_default_bindings(int player) {
+    if (player < 0 || player >= MAXCONTROLLERS) return;
+    memset(s_action_bindings[player], 0, sizeof(s_action_bindings[player]));
+    s_action_bindings[player][ACTION_ACCELERATE] = PAD_CROSS;
+    s_action_bindings[player][ACTION_BRAKE]      = PAD_SQUARE;
+    s_action_bindings[player][ACTION_DRIFT]      = PAD_R1;
+    s_action_bindings[player][ACTION_USE_ITEM]   = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
+    s_action_bindings[player][ACTION_HORN]       = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
+    s_action_bindings[player][ACTION_REARVIEW]   = PAD_TRIANGLE;
+    s_action_bindings[player][ACTION_PAUSE]      = PAD_START;
+}
+
+static void ensure_bindings_init(void) {
+    int p;
+    if (s_bindings_inited) return;
+    for (p = 0; p < MAXCONTROLLERS; p++) input_reset_default_bindings(p);
+    s_bindings_inited = 1;
+}
+
+u16 input_get_binding(int player, GameInputAction action) {
+    ensure_bindings_init();
+    if (player < 0 || player >= MAXCONTROLLERS || action < 0 || action >= ACTION_COUNT) return 0;
+    if (action == ACTION_REARVIEW) return ps2_misc_rear_view ? s_action_bindings[player][ACTION_REARVIEW] : 0;
+    if ((action == ACTION_USE_ITEM || action == ACTION_HORN) && !ps2_misc_rear_view) {
+        return s_action_bindings[player][action] | s_action_bindings[player][ACTION_REARVIEW];
     }
+    return s_action_bindings[player][action];
+}
+
+void input_set_binding(int player, GameInputAction action, u16 pad_mask) {
+    ensure_bindings_init();
+    if (player < 0 || player >= MAXCONTROLLERS || action < 0 || action >= ACTION_COUNT) return;
+    s_action_bindings[player][action] = pad_mask;
+}
+
+static u16 action_button_mask(int player, GameInputAction action) {
+    return input_get_binding(player, action);
 }
 
 const PS2InputDevice *ps2_get_input_device(int player) {
@@ -63,13 +92,13 @@ int input_action_held(int player, GameInputAction action) {
     if (player < 0 || player >= MAXCONTROLLERS || !s_devices[player].connected) return 0;
     if (action == ACTION_CAMERA_TOGGLE) return (s_devices[player].rstick_y < -40) || (s_devices[player].rstick_y > 40);
     if (action == ACTION_HUD_TOGGLE) return (s_devices[player].rstick_x < -40);
-    return (s_devices[player].raw_buttons & action_button_mask(action)) != 0;
+    return (s_devices[player].raw_buttons & action_button_mask(player, action)) != 0;
 }
 
 static int action_raw_active(const PS2InputDevice *d, u16 raw, s8 rx, s8 ry, GameInputAction action) {
     if (action == ACTION_CAMERA_TOGGLE) return (ry < -40) || (ry > 40);
     if (action == ACTION_HUD_TOGGLE) return (rx < -40);
-    return (raw & action_button_mask(action)) != 0;
+    return (raw & action_button_mask(d - s_devices, action)) != 0;
 }
 
 int input_action_pressed(int player, GameInputAction action) {
@@ -80,7 +109,7 @@ int input_action_pressed(int player, GameInputAction action) {
         return input_action_held(player, action) &&
                !action_raw_active(d, d->prev_raw_buttons, 0, 0, action);
     }
-    { u16 m = action_button_mask(action); return ((d->raw_buttons & ~d->prev_raw_buttons) & m) != 0; }
+    { u16 m = action_button_mask(player, action), hit = (u16)((d->raw_buttons & ~d->prev_raw_buttons) & m); if (hit) { s_devices[player].prev_raw_buttons |= hit; return 1; } return 0; }
 }
 
 int input_any_pressed(int player) {
@@ -91,7 +120,7 @@ int input_any_pressed(int player) {
 int input_action_released(int player, GameInputAction action) {
     u16 m;
     if (player < 0 || player >= MAXCONTROLLERS || !s_devices[player].connected) return 0;
-    m = action_button_mask(action);
+    m = action_button_mask(player, action);
     return ((~s_devices[player].raw_buttons & s_devices[player].prev_raw_buttons) & m) != 0;
 }
 
@@ -113,7 +142,7 @@ static void build_legacy_n64_pad(const PS2InputDevice *dev, OSContPad *out) {
     if (b & PAD_LEFT)  n |= L_JPAD;
     if (b & PAD_RIGHT) n |= R_JPAD;
     if (dev->is_analog) {
-        if (dev->rstick_x < -40) n |= L_TRIG;
+        if (dev->rstick_x < -40) n |= (L_TRIG | R_CBUTTONS);
         if (dev->rstick_x >  40) n |= R_CBUTTONS;
         if (estado_juego != 4 && (dev->rstick_y < -40 || dev->rstick_y > 40)) n |= U_CBUTTONS;
     }

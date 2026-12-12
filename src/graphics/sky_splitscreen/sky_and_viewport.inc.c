@@ -756,14 +756,15 @@ void renderizar_pantalla_jugador_uno_1j(void) {
     float rv_look_x = camara->mirar_a[0], rv_look_y = camara->mirar_a[1], rv_look_z = camara->mirar_a[2];
     s16 rv_orig_yaw = camara->rot[1];
     if (rv_active) {
-        s16 kyaw = jugador_uno->rotacion[1] + jugador_uno->desconocido_0C0;
+        float dx = rv_orig_x - jugador_uno->pos[0];
+        float dz = rv_orig_z - jugador_uno->pos[2];
         camara->mirar_a[0] = jugador_uno->pos[0];
         camara->mirar_a[1] = jugador_uno->pos[1] + 11.0f;
         camara->mirar_a[2] = jugador_uno->pos[2];
-        camara->pos[0] = camara->mirar_a[0] + (senos(kyaw) * 44.0f);
-        camara->pos[1] = camara->mirar_a[1] + 7.0f;
-        camara->pos[2] = camara->mirar_a[2] + (coss(kyaw) * 44.0f);
-        camara->rot[1] = (s16)(kyaw + 0x8000);
+        camara->pos[0] = jugador_uno->pos[0] - (dx * 0.75f);
+        camara->pos[1] = jugador_uno->pos[1] + 18.0f;
+        camara->pos[2] = jugador_uno->pos[2] - (dz * 0.75f);
+        camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
     }
     guLookAt(&gfx_pool->mtx_mirar_a[0], camara->pos[0], camara->pos[1], camara->pos[2], camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]);
     if (dato_800DC5C8 == 0) {

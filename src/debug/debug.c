@@ -362,19 +362,26 @@ static void show_crash_screen(const char *titulo)
         extern unsigned int size_poweroff_irx;
         extern void ps2_read_controllers(void);
         extern int input_action_held(int, int);
-        int tick;
+        int tick, hold_x = 0;
         for (tick = 15 * 20; tick > 0; tick--) {
             int sec = (tick + 19) / 20;
             ps2_read_controllers();
             if (input_action_held(0, 0)) {
-                scr_setXY(0, RENGLONES_PANTALLA - 1);
-                scr_printf("%-78s", " Shutting down PS2...");
-                SifExecModuleBuffer(poweroff_irx, size_poweroff_irx, 0, NULL, NULL);
-                poweroffInit();
-                poweroffShutdown();
-                for (;;) SleepThread();
+                hold_x++;
+                if (hold_x >= 40) {
+                    scr_setXY(0, RENGLONES_PANTALLA - 1);
+                    scr_printf("%-78s", " Shutting down PS2...");
+                    SifInitRpc(0);
+                    SifExecModuleBuffer(poweroff_irx, size_poweroff_irx, 0, NULL, NULL);
+                    poweroffInit();
+                    poweroffShutdown();
+                    for (;;) SleepThread();
+                }
+                snprintf(line, sizeof(line), " Holding X to shutdown PS2 (%d%%)... (Auto-restart in %ds)", (hold_x * 100) / 40, sec);
+            } else {
+                hold_x = 0;
+                snprintf(line, sizeof(line), " Auto-restarting in %ds...   [Hold X 2s] Give up (shutdown PS2)", sec);
             }
-            snprintf(line, sizeof(line), " Auto-restarting in %ds...   X - Give up (shutdown PS2)", sec);
             scr_setXY(0, RENGLONES_PANTALLA - 1);
             scr_printf("%-78s", line);
             DelayThread(50000);

@@ -413,9 +413,8 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
                 destruir_actor((struct Actor*) padre);
                 break;
             }
-            if ((mandos[padre->id_jugador].boton_pulsado & Z_TRIG) != 0) {
+            if (input_action_pressed(padre->id_jugador, ACTION_USE_ITEM)) {
                 padre->desconocido_08 += 1.0f;
-                mandos[padre->id_jugador].boton_pulsado &= ~Z_TRIG;
             }
             if (padre->desconocido_08 > 0.0f) {
                 if (padre->indices_caparazon[0] > 0.0f) {
