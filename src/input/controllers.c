@@ -101,8 +101,7 @@ static void build_legacy_n64_pad(const PS2InputDevice *dev, OSContPad *out) {
     if (b & PAD_CROSS) n |= A_BUTTON;
     if (b & PAD_SQUARE) n |= B_BUTTON;
     if (estado_juego == 4) {
-        if (b & action_button_mask(ACTION_USE_ITEM)) n |= Z_TRIG;
-        if (b & PAD_R1) n |= R_TRIG;
+        /* Gameplay actions use semantic GameInputAction queries; keep OSContPad free of Z_TRIG/R_TRIG duplicates */
     } else {
         if (b & (PAD_CIRCLE | PAD_L2 | PAD_R2)) n |= B_BUTTON;
         if (b & PAD_L1) n |= L_TRIG;
@@ -116,7 +115,7 @@ static void build_legacy_n64_pad(const PS2InputDevice *dev, OSContPad *out) {
     if (dev->is_analog) {
         if (dev->rstick_x < -40) n |= L_TRIG;
         if (dev->rstick_x >  40) n |= R_CBUTTONS;
-        if (dev->rstick_y < -40 || dev->rstick_y > 40) n |= U_CBUTTONS;
+        if (estado_juego != 4 && (dev->rstick_y < -40 || dev->rstick_y > 40)) n |= U_CBUTTONS;
     }
     if (sx == 0 && sy == 0) {
         if (b & PAD_LEFT)  sx = -N64_STICK_MAX;

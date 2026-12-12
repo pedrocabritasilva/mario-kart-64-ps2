@@ -169,7 +169,7 @@ CAMINOS := $(BUILD)/tabla_vehicle_paths.h
 CAMINOS_SRC := assets/courses/kalimari_desert/course_data.c assets/courses/dks_jungle_parkway/course_data.c
 
 CODE_OBJS := $(addprefix $(OBJDIR)/,$(JUEGO_SRC:.c=.o) $(LIBULTRA_SRC:.c=.o) $(PS2_SRC:.c=.o)) \
-             $(OBJDIR)/src/data/embedded_data.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
+             $(OBJDIR)/src/data/embedded_data.o $(OBJDIR)/ps2_boot_splash_data.o $(addprefix $(OBJDIR)/jp/,$(JP_SRC:.c=.o))
 
 # --- Datos de la ROM --------------------------------------------------------------
 
@@ -319,6 +319,16 @@ $(BUILD)/%.o: %.c $(FLAGS_STAMP) $(SWAP_STAMP)
 	@mkdir -p $(dir $@)
 	@echo "  CC      $<"
 	$(V)$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+$(BUILD)/ps2_boot_splash.h $(BUILD)/ps2_boot_splash_data.s: tools/build_boot_splash.py $(wildcard assets/ps2_splash/mk64ps2_boot.png)
+	@mkdir -p $(dir $@)
+	$(V)$(PYTHON) tools/build_boot_splash.py assets/ps2_splash/mk64ps2_boot.png $(BUILD)/ps2_boot_splash.bin $(BUILD)/ps2_boot_splash.h $(BUILD)/ps2_boot_splash_data.s
+
+$(OBJDIR)/ps2_boot_splash_data.o: $(BUILD)/ps2_boot_splash_data.s
+	@mkdir -p $(dir $@)
+	$(V)$(AS) $(ASFLAGS) -o $@ $<
+
+$(OBJDIR)/src/graphics/ps2_video_menu.o: $(BUILD)/ps2_boot_splash.h
 
 $(BUILD)/icono_partida.ico: tools/create_icon.py
 	@mkdir -p $(dir $@)

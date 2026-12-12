@@ -752,12 +752,18 @@ void renderizar_pantalla_jugador_uno_1j(void) {
 
     extern int ps2_is_rear_view_active(int);
     int rv_active = ps2_is_rear_view_active(0);
-    float rv_orig_x = camara->pos[0], rv_orig_z = camara->pos[2];
+    float rv_orig_x = camara->pos[0], rv_orig_y = camara->pos[1], rv_orig_z = camara->pos[2];
+    float rv_look_x = camara->mirar_a[0], rv_look_y = camara->mirar_a[1], rv_look_z = camara->mirar_a[2];
     s16 rv_orig_yaw = camara->rot[1];
     if (rv_active) {
-        camara->pos[0] = camara->mirar_a[0] + (camara->mirar_a[0] - rv_orig_x) * 0.35f;
-        camara->pos[2] = camara->mirar_a[2] + (camara->mirar_a[2] - rv_orig_z) * 0.35f;
-        camara->rot[1] = (s16)(rv_orig_yaw + 0x8000);
+        s16 kyaw = jugador_uno->rotacion[1] + jugador_uno->desconocido_0C0;
+        camara->mirar_a[0] = jugador_uno->pos[0];
+        camara->mirar_a[1] = jugador_uno->pos[1] + 11.0f;
+        camara->mirar_a[2] = jugador_uno->pos[2];
+        camara->pos[0] = camara->mirar_a[0] + (senos(kyaw) * 44.0f);
+        camara->pos[1] = camara->mirar_a[1] + 7.0f;
+        camara->pos[2] = camara->mirar_a[2] + (coss(kyaw) * 44.0f);
+        camara->rot[1] = (s16)(kyaw + 0x8000);
     }
     guLookAt(&gfx_pool->mtx_mirar_a[0], camara->pos[0], camara->pos[1], camara->pos[2], camara->mirar_a[0], camara->mirar_a[1], camara->mirar_a[2], camara->arriba[0], camara->arriba[1], camara->arriba[2]);
     if (dato_800DC5C8 == 0) {
@@ -788,7 +794,7 @@ void renderizar_pantalla_jugador_uno_1j(void) {
         funcion_80058C20(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
     }
     funcion_80093A5C(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
-    if (rv_active) { camara->pos[0] = rv_orig_x; camara->pos[2] = rv_orig_z; camara->rot[1] = rv_orig_yaw; }
+    if (rv_active) { camara->pos[0] = rv_orig_x; camara->pos[1] = rv_orig_y; camara->pos[2] = rv_orig_z; camara->mirar_a[0] = rv_look_x; camara->mirar_a[1] = rv_look_y; camara->mirar_a[2] = rv_look_z; camara->rot[1] = rv_orig_yaw; }
     if (dato_800DC5B8 != 0) {
         renderizar_hud(RENDER_PANTALLA_MODO_1J_JUGADOR_UNO);
     }

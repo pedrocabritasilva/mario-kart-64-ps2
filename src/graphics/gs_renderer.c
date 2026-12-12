@@ -572,6 +572,7 @@ static void present_start(Qword *start, u32 qwc, int buffer, int slot)
     *CSR = 2; /* clears an earlier FINISH */
     *(volatile u32 *) 0x1000A020 = qwc;
     *(volatile u32 *) 0x1000A010 = (u32) start & 0x0FFFFFFF;
+    { int w = 0; while ((*(volatile u32 *)0x1000A000 & 0x100) && ++w < 200000) {} }
     *(volatile u32 *) 0x1000A000 = 0x101;
     pending_flip = buffer;
     gs_slot = slot;
@@ -632,6 +633,7 @@ static void band_kick(int slot)
     __asm__ __volatile__("sync.l" ::: "memory"); /* the fixups were written uncached: let them land first */
     *(volatile u32 *) 0x1000A020 = (u32) (band_packet_end[slot] - packets[slot]);
     *(volatile u32 *) 0x1000A010 = (u32) packets[slot] & 0x0FFFFFFF;
+    { int w = 0; while ((*(volatile u32 *)0x1000A000 & 0x100) && ++w < 200000) {} }
     *(volatile u32 *) 0x1000A000 = 0x101;
 }
 
