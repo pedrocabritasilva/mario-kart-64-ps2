@@ -263,6 +263,7 @@ void ps2_boot_splash_run(void) {
     {
         sceCdlFILE fp;
         sceCdRMode mode = { 0, SCECdSpinNom, SCECdSecS2048, 0 };
+        sceCdDiskReady(0);
         if (sceCdSearchFile(&fp, "\\SPLASH.RAW;1") == 1 && fp.size >= bytes) {
             if (sceCdRead(fp.lsn, sectors, buf, &mode) == 1) {
                 sceCdSync(0);

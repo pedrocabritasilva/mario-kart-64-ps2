@@ -26,6 +26,7 @@ static u8 s_mode_retries[PS2_PAD_PORTS][PS2_MULTITAP_SLOTS];
 static u8 s_has_actuators[PS2_PAD_PORTS][PS2_MULTITAP_SLOTS];
 static u8 s_sent_actuators[PS2_PAD_PORTS][PS2_MULTITAP_SLOTS][2];
 static PS2InputDevice s_devices[MAXCONTROLLERS];
+static u8 s_btn_hold_ticks[MAXCONTROLLERS][16];
 static OSContPad s_pads[MAXCONTROLLERS];
 static int s_pads_initialized, s_padman_ok;
 u8 __osContLastCmd, __osMaxControllers = MAXCONTROLLERS;
@@ -218,7 +219,16 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
     id = padInfoMode(port, slot, PAD_MODECURID, 0);
     is_analog = (id == PAD_TYPE_DUALSHOCK || id == PAD_TYPE_ANALOG || ps2_is_pademu_active());
     dev->connected = 1; dev->is_analog = (u8)is_analog; dev->has_rumble = s_has_actuators[port][slot]; dev->pademu_active = (u8)ps2_is_pademu_active();
-    dev->prev_raw_buttons = dev->raw_buttons; dev->raw_buttons = (u16)(0xFFFFu ^ buttons.btns);
+    { int pid = (int)(dev - s_devices), bit;
+      u16 raw = (u16)(0xFFFFu ^ buttons.btns), stab = 0;
+      const u16 dir_mask = PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT;
+      for (bit = 0; bit < 16; bit++) {
+          u16 m = (u16)(1u << bit);
+          if (m & dir_mask) { if (raw & m) stab |= m; }
+          else if (raw & m) { s_btn_hold_ticks[pid][bit] = 2; stab |= m; }
+          else if (s_btn_hold_ticks[pid][bit] > 0) { s_btn_hold_ticks[pid][bit]--; stab |= m; }
+      }
+      dev->prev_raw_buttons = dev->raw_buttons; dev->raw_buttons = stab; }
     dev->stick_x = is_analog ? convert_axis(buttons.ljoy_h) : 0; dev->stick_y = is_analog ? (s8)-convert_axis(buttons.ljoy_v) : 0;
     dev->rstick_x = is_analog ? convert_axis(buttons.rjoy_h) : 0; dev->rstick_y = is_analog ? (s8)-convert_axis(buttons.rjoy_v) : 0;
     build_legacy_n64_pad(dev, out);
