@@ -839,7 +839,12 @@ void usar_item_trueno(Jugador* jugador) {
 }
 
 void item_usar_jugador(Jugador* jugador) {
+    static u32 s_last_use_frame[JUGADORES_NUM];
     s32 id_jugador = jugador - jugador_uno;
+    if (id_jugador >= 0 && id_jugador < JUGADORES_NUM) {
+        if (s_last_use_frame[id_jugador] == contador_vblank()) return;
+        s_last_use_frame[id_jugador] = contador_vblank();
+    }
 
     switch (jugador->copia_item_actual) {
         case ITEM_CAPARAZON_VERDE:

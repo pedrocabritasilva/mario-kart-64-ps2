@@ -283,7 +283,7 @@ void ps2_boot_splash_run(void) {
         return;
     }
 
-    gs_upload_texture(splash_vram, W, H, GS_PSM_CT32, buf);
+    gs_upload_texture(splash_vram / 256u, (u32)(W / 64), (const u32 *)buf, (u32)W, (u32)H);
     free(buf);
 
     splash_tex.vram = 0x3A0000u;
@@ -344,7 +344,7 @@ void ps2_boot_splash_run(void) {
             GsState st; GsVertex a, b;
             draw_mk64_frame(bx - 4.0f * sx, by - 4.0f * sy, bw + 8.0f * sx, bh + 8.0f * sy);
             if (splash_tex.upload_pending) {
-                gs_upload_texture(splash_tex.vram, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT, GS_PSM_CT32, splash_tex.pixels);
+                gs_upload_texture(splash_tex.vram / 256u, TEXT_TEX_WIDTH / 64u, splash_tex.pixels, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT);
                 splash_tex.upload_pending = 0;
             }
             memset(&st, 0, sizeof(st));

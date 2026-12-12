@@ -109,7 +109,7 @@ int input_action_pressed(int player, GameInputAction action) {
         return input_action_held(player, action) &&
                !action_raw_active(d, d->prev_raw_buttons, 0, 0, action);
     }
-    { u16 m = action_button_mask(player, action), hit = (u16)((d->raw_buttons & ~d->prev_raw_buttons) & m); if (hit) { s_devices[player].prev_raw_buttons |= hit; return 1; } return 0; }
+    { u16 m = action_button_mask(player, action); return ((d->raw_buttons & ~d->prev_raw_buttons) & m) != 0; }
 }
 
 int input_any_pressed(int player) {
@@ -142,9 +142,9 @@ static void build_legacy_n64_pad(const PS2InputDevice *dev, OSContPad *out) {
     if (b & PAD_LEFT)  n |= L_JPAD;
     if (b & PAD_RIGHT) n |= R_JPAD;
     if (dev->is_analog) {
-        if (dev->rstick_x < -40) n |= (L_TRIG | R_CBUTTONS);
+        if (dev->rstick_x < -40) n |= L_TRIG;
         if (dev->rstick_x >  40) n |= R_CBUTTONS;
-        if (estado_juego != 4 && (dev->rstick_y < -40 || dev->rstick_y > 40)) n |= U_CBUTTONS;
+        if (dev->rstick_y < -40 || dev->rstick_y > 40) n |= U_CBUTTONS;
     }
     if (sx == 0 && sy == 0) {
         if (b & PAD_LEFT)  sx = -N64_STICK_MAX;

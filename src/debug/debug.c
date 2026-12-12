@@ -371,7 +371,6 @@ static void show_crash_screen(const char *titulo)
                 if (hold_x >= 40) {
                     scr_setXY(0, RENGLONES_PANTALLA - 1);
                     scr_printf("%-78s", " Shutting down PS2...");
-                    SifInitRpc(0);
                     SifExecModuleBuffer(poweroff_irx, size_poweroff_irx, 0, NULL, NULL);
                     poweroffInit();
                     poweroffShutdown();
