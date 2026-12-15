@@ -23,8 +23,7 @@ void funcion_8009952C(TexturaMenu* direccion) {
                 continue;
             }
 #endif
-            copiar_segmento_mio0_dma(direccion_tex->textura_datos, 0x00008000U, buffer_comprimido_menu);
-            mio0decode((u8*) buffer_comprimido_menu, (u8*) &buffer_textura_menu[menu_textura_buffer_indice]);
+            cargar_textura_menu_directa(direccion_tex->textura_datos, 0x00008000U, &buffer_textura_menu[menu_textura_buffer_indice]);
             mapa_tex[entradas_textura_menu].textura_datos = direccion_tex->textura_datos;
             mapa_tex[entradas_textura_menu].offset = menu_textura_buffer_indice;
             menu_textura_buffer_indice += direccion_tex->height * direccion_tex->width;
@@ -75,7 +74,6 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
             switch (tipo_comp) {
                 case CARGA_MENU_IMG_MIO0_UNA_VEZ:
                 case CARGA_MENU_IMG_MIO0_FORZAR:
-                    copiar_segmento_mio0_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
                     break;
                 case CARGA_MENU_IMG_TKMK00_UNA_VEZ:
                 case CARGA_MENU_IMG_TKMK00_FORZAR:
@@ -86,7 +84,7 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
             switch (tipo_comp) {
                 case CARGA_MENU_IMG_MIO0_UNA_VEZ:
                 case CARGA_MENU_IMG_MIO0_FORZAR:
-                    mio0decode((u8*) buffer_comprimido_menu, (u8*) &buffer_textura_menu[menu_textura_buffer_indice]);
+                    cargar_textura_menu_directa(direccion_tex->textura_datos, size, &buffer_textura_menu[menu_textura_buffer_indice]);
                     break;
                 case CARGA_MENU_IMG_TKMK00_UNA_VEZ:
                 case CARGA_MENU_IMG_TKMK00_FORZAR:
@@ -125,9 +123,8 @@ void funcion_80099958(TexturaMenu* direccion, s32 parametro1, s32 parametro2) {
         if (size % 8) {
             size = ((size / 8) * 8) + 8;
         }
-        copiar_segmento_mio0_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
-        mio0decode((u8*) buffer_comprimido_menu,
-                   (u8*) dato_802BFB80.tamanio_arreglo_4[parametro2][parametro1 / 2][(parametro1 % 2) + 2].arreglo_indice_pixel);
+        cargar_textura_menu_directa(direccion_tex->textura_datos, size,
+                                    dato_802BFB80.tamanio_arreglo_4[parametro2][parametro1 / 2][(parametro1 % 2) + 2].arreglo_indice_pixel);
         direccion_tex++;
     }
 }
@@ -171,80 +168,21 @@ void funcion_80099AEC(void) {
     variable_s1 = &dato_8018E060[0];
     tex_ptr = variable_s1->texture;
 
-    if (tex_ptr == NULL) {
-        return;
-    }
-
-    if (tex_ptr->size) {
-        tamanio_cache = tex_ptr->size;
-    } else {
-        tamanio_cache = 0x1400;
-    }
-    if (tamanio_cache % 8) {
-        tamanio_cache = ((tamanio_cache / 8) * 8) + 8;
-    }
-
-    osInvalDCache(buffer_comprimido_menu, tamanio_cache);
-    osPiStartDma(&mb, 0, 0, (uintptr_t) _textures_0aSegmentRomStart + SEGMENT_OFFSET(tex_ptr->textura_datos),
-                 buffer_comprimido_menu, tamanio_cache, &cola_msj_dma);
-    osRecvMesg(&cola_msj_dma, &sp64, 1);
-
-    while (1) {
-        if ((variable_s1 + 1)->texture == NULL) {
-            fin_tex += 1;
-        } else {
-            tex_ptr = (variable_s1 + 1)->texture;
-            if (tex_ptr->size) {
-                tamanio_cache = tex_ptr->size;
-            } else {
-                tamanio_cache = 0x1400;
-            }
-            if (tamanio_cache % 8) {
-                tamanio_cache = ((tamanio_cache / 8) * 8) + 8;
-            }
-            osInvalDCache(&buffer_comprimido_menu[tamanio_buf], tamanio_cache);
-            osPiStartDma(&mb, 0, 0, (uintptr_t) _textures_0aSegmentRomStart + SEGMENT_OFFSET(tex_ptr->textura_datos),
-                         &buffer_comprimido_menu[tamanio_buf], tamanio_cache, &cola_msj_dma);
+    while (variable_s1->texture != NULL) {
+        tex_ptr = variable_s1->texture;
+        tamanio_cache = tex_ptr->size ? tex_ptr->size : 0x1400;
+        if (tamanio_cache % 8) {
+            tamanio_cache = ((tamanio_cache / 8) * 8) + 8;
         }
-
         algun_variable = (entry + variable_s1->tex_num)->offset;
-
-        mio0decode((u8*) buffer_comprimido_menu, (u8*) &buffer_textura_menu[algun_variable]);
-
+        cargar_textura_menu_directa(tex_ptr->textura_datos, tamanio_cache, &buffer_textura_menu[algun_variable]);
         variable_s1->texture = NULL;
         variable_s1++;
-        if (fin_tex) {
-            break;
-        }
-
-        osRecvMesg(&cola_msj_dma, &sp64, 1);
-
-        if ((variable_s1 + 1)->texture == NULL) {
-            fin_tex += 1;
-        } else {
-            tex_ptr = (variable_s1 + 1)->texture;
-            if (tex_ptr->size) {
-                tamanio_cache = tex_ptr->size;
-            } else {
-                tamanio_cache = 0x1400;
-            }
-            if (tamanio_cache % 8) {
-                tamanio_cache = ((tamanio_cache / 8) * 8) + 8;
-            }
-            osInvalDCache(buffer_comprimido_menu, tamanio_cache);
-            osPiStartDma(&mb, 0, 0, (uintptr_t) _textures_0aSegmentRomStart + SEGMENT_OFFSET(tex_ptr->textura_datos),
-                         buffer_comprimido_menu, tamanio_cache, &cola_msj_dma);
-        }
-
-        algun_variable = (entry + variable_s1->tex_num)->offset;
-        mio0decode((u8*) &buffer_comprimido_menu[tamanio_buf], (u8*) &buffer_textura_menu[algun_variable]);
-        variable_s1->texture = NULL;
-        variable_s1++;
-        if (fin_tex) {
-            break;
-        }
-        osRecvMesg(&cola_msj_dma, &sp64, 1);
     }
+    (void) mb;
+    (void) sp64;
+    (void) fin_tex;
+    (void) tamanio_buf;
 }
 
 void funcion_80099E54(void) {
@@ -264,85 +202,20 @@ void funcion_80099E60(TexturaMenu* parametro0, s32 parametro1, s32 parametro2) {
 }
 
 void funcion_80099EC4(void) {
-    s8 variable_s4;
-    s32 variable_s0;
-    SIN_USO s32 relleno[2];
-    OSIoMesg sp68;
-    OSMesg sp64;
-    s32 huh;
-    TexturaMenu* temporal_s2;
-    struct_8018E0E8_entrada* variable_s1;
+    s32 size;
+    TexturaMenu* tex;
+    struct_8018E0E8_entrada* entry = dato_8018E0E8;
 
-    variable_s4 = 0;
-    variable_s1 = dato_8018E0E8;
-    temporal_s2 = variable_s1->textura_mk64;
-
-    if (temporal_s2 == NULL)
-        return;
-
-    huh = temporal_s2->size;
-    if (huh != 0) {
-        variable_s0 = huh;
-    } else {
-        variable_s0 = 0x1400;
-    }
-    if (variable_s0 % 8) {
-        variable_s0 = ((variable_s0 / 8) * 8) + 8;
-    }
-    osInvalDCache((void*) buffer_comprimido_menu, variable_s0);
-    osPiStartDma(&sp68, 0, 0, (u32) _textures_0aSegmentRomStart + SEGMENT_OFFSET(temporal_s2->textura_datos),
-                 buffer_comprimido_menu, variable_s0, &cola_msj_dma);
-    if ((variable_s0 && variable_s0) && variable_s0) {}
-    osRecvMesg(&cola_msj_dma, &sp64, 1);
-    while (1) {
-        if ((variable_s1 + 1)->textura_mk64 == NULL) {
-            variable_s4 += 1;
-        } else {
-            temporal_s2 = (variable_s1 + 1)->textura_mk64;
-            huh = (variable_s1 + 1)->textura_mk64->size;
-            if (huh != 0) {
-                variable_s0 = huh;
-            } else {
-                variable_s0 = 0x1400;
-            }
-            if (variable_s0 % 8) {
-                variable_s0 = ((variable_s0 / 8) * 8) + 8;
-            }
-            osInvalDCache(buffer_comprimido_menu + 0x500, variable_s0);
-            osPiStartDma(&sp68, 0, 0, (u32) _textures_0aSegmentRomStart + SEGMENT_OFFSET(temporal_s2->textura_datos),
-                         buffer_comprimido_menu + 0x500, variable_s0, &cola_msj_dma);
+    while (entry->textura_mk64 != NULL) {
+        tex = entry->textura_mk64;
+        size = tex->size ? tex->size : 0x1400;
+        if (size % 8) {
+            size = ((size / 8) * 8) + 8;
         }
-        mio0decode((u8*) buffer_comprimido_menu,
-                   dato_802BFB80.tamanio_arreglo_4[variable_s1->desconocido6][variable_s1->desconocido4 / 2][(variable_s1->desconocido4 % 2) + 2].arreglo_indice_pixel);
-        variable_s1->textura_mk64 = NULL;
-        variable_s1++;
-        if (variable_s4 != 0)
-            break;
-        osRecvMesg(&cola_msj_dma, &sp64, 1);
-        if ((variable_s1 + 1)->textura_mk64 == NULL) {
-            variable_s4 += 1;
-        } else {
-            temporal_s2 = (variable_s1 + 1)->textura_mk64;
-            huh = (variable_s1 + 1)->textura_mk64->size;
-            if (huh != 0) {
-                variable_s0 = huh;
-            } else {
-                variable_s0 = 0x1400;
-            }
-            if (variable_s0 % 8) {
-                variable_s0 = ((variable_s0 / 8) * 8) + 8;
-            }
-            osInvalDCache(buffer_comprimido_menu, variable_s0);
-            osPiStartDma(&sp68, 0, 0, (u32) _textures_0aSegmentRomStart + SEGMENT_OFFSET(temporal_s2->textura_datos),
-                         buffer_comprimido_menu, variable_s0, &cola_msj_dma);
-        }
-        mio0decode((u8*) (buffer_comprimido_menu + 0x500),
-                   dato_802BFB80.tamanio_arreglo_4[variable_s1->desconocido6][variable_s1->desconocido4 / 2][(variable_s1->desconocido4 % 2) + 2].arreglo_indice_pixel);
-        variable_s1->textura_mk64 = NULL;
-        variable_s1++;
-        if (variable_s4 != 0)
-            break;
-        osRecvMesg(&cola_msj_dma, &sp64, 1);
+        cargar_textura_menu_directa(tex->textura_datos, size,
+                                    dato_802BFB80.tamanio_arreglo_4[entry->desconocido6][entry->desconocido4 / 2][(entry->desconocido4 % 2) + 2].arreglo_indice_pixel);
+        entry->textura_mk64 = NULL;
+        entry++;
     }
 }
 

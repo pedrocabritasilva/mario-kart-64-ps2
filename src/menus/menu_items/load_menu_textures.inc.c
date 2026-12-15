@@ -736,6 +736,27 @@ void copiar_segmento_mio0_dma(u64* datos, size_t nbytes, void* vaddr) {
     osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
 }
 
+void cargar_textura_menu_directa(u64* datos, size_t size_hint, void* dst) {
+    u8 hdr[16] __attribute__((aligned(16)));
+    OSIoMesg mb;
+    OSMesg mens;
+    uintptr_t rom_addr = (uintptr_t) &_textures_0aSegmentRomStart[SEGMENT_OFFSET(datos)];
+
+    osInvalDCache(hdr, sizeof(hdr));
+    osPiStartDma(&mb, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, hdr, sizeof(hdr), &cola_msj_dma);
+    osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
+
+    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+        osInvalDCache(dst, raw_len);
+        osPiStartDma(&mb, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
+        return;
+    }
+    copiar_segmento_mio0_dma(datos, size_hint, buffer_comprimido_menu);
+    mio0decode((u8*) buffer_comprimido_menu, (u8*) dst);
+}
+
 void tkmk00_textures_dma(u64* datos, size_t nbytes, void* vaddr) {
     OSIoMesg mb;
     OSMesg mens;
@@ -838,8 +859,7 @@ void cargar_img_menu(TexturaMenu* direccion) {
                 if (size % 8) {
                     size = ((size / 8) * 8) + 8;
                 }
-                copiar_segmento_mio0_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
-                mio0decode((u8*) buffer_comprimido_menu, (u8*) &buffer_textura_menu[menu_textura_buffer_indice]);
+                cargar_textura_menu_directa(direccion_tex->textura_datos, size, &buffer_textura_menu[menu_textura_buffer_indice]);
             } else {
                 copiar_segmento_mio0_dma(direccion_tex->textura_datos, (direccion_tex->height * direccion_tex->width) * 2,
                                       &buffer_textura_menu[menu_textura_buffer_indice]);

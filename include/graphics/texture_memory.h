@@ -1,12 +1,13 @@
-#ifndef GRAFICOS_MEMORIA_TEXTURAS_H
-#define GRAFICOS_MEMORIA_TEXTURAS_H
+#ifndef GRAPHICS_TEXTURE_MEMORY_H
+#define GRAPHICS_TEXTURE_MEMORY_H
 
 #include <tamtypes.h>
 
+/* N64 RDP tile descriptor state (set via G_SETTILE / G_SETTILESIZE). */
 typedef struct {
     u8 fmt, siz;
-    u16 line;      /* en palabras de 64 bits */
-    u16 tmem;      /* en palabras de 64 bits */
+    u16 line;      /* row stride in 64-bit words */
+    u16 tmem;      /* TMEM offset in 64-bit words */
     u8 palette;
     u8 cms, cmt;
     u8 masks, maskt;
@@ -16,36 +17,34 @@ typedef struct {
 
 extern TileRdp tiles_rdp[8];
 
-/* Resultado de preparar una textura para el GS */
+/* Resolved PS2 GS VRAM texture slot and UV atlas transform. */
 typedef struct {
-    u64 tex0;      /* TBP/TBW/PSM/TW/TH listos; TFX/TCC los pone quien llama */
-    u64 clamp;     /* modos y region ya en coordenadas de la textura del GS */
-    u32 width, height;  /* region decodificada, en texels */
-    float maceta_w, maceta_h;   /* tamano de la textura del GS (1.0 en s/t) */
+    u64 tex0;      /* TBP/TBW/PSM/TW/TH fields ready; caller supplies TFX/TCC */
+    u64 clamp;     /* GS wrap/clamp modes and atlas sub-region bounds */
+    u32 width, height;  /* decoded region dimensions in texels */
+    float maceta_w, maceta_h;   /* GS power-of-two texture dimensions */
     float maceta_w_inv, maceta_h_inv;
-    float origen_s, origen_t;   /* origen del hueco dentro de la textura del GS */
-    u8 envoltura_s, envoltura_t;    /* 1: el eje repite (REGION_REPEAT) */
+    float origen_s, origen_t;   /* sub-region origin inside the GS atlas */
+    u8 envoltura_s, envoltura_t;    /* 1 if axis wraps (G_TX_WRAP) */
 } TextureInfo;
 
 void tmem_inicializar(void);
 void tmem_begin_frame(void);
-void tmem_fijar_imagen(const void *direccion, u32 fmt, u32 siz, u32 ancho);
+void tmem_fijar_imagen(const void *addr, u32 fmt, u32 siz, u32 width);
 void tmem_fijar_tile(u32 w0, u32 w1);
 void tmem_fijar_tamanio_tile(u32 w0, u32 w1);
 void tmem_cargar_bloque(u32 w0, u32 w1);
 void tmem_cargar_tile(u32 w0, u32 w1);
 void tmem_cargar_tlut(u32 w0, u32 w1);
 
-#define BLANCO_RGB_TMEM 1 /* solo interesa el alfa del texel */
-#define TMEM_PARA_RECT  2 /* la pide un rectangulo (G_TEXRECT): ver preparar_impl_tmem */
-int preparar_textura(int tile, int tlut_modo, int banderas, TextureInfo *salida);
+#define BLANCO_RGB_TMEM 1 /* only texel alpha is sampled; use white RGB slot */
+#define TMEM_PARA_RECT  2 /* requested by G_TEXRECT */
+int preparar_textura(int tile, int tlut_mode, int flags, TextureInfo *out);
 
-/* Pasadas */
-#define NORMAL_PASADA_TMEM 0
-#define REGISTRO_PASADA_TMEM 1
+#define NORMAL_PASADA_TMEM     0
+#define REGISTRO_PASADA_TMEM   1
 #define REPETICION_PASADA_TMEM 2
 void pasada_empezar_tmem(int mode);
-/* Cambia con cada carga y con cada pasada */
 u32 cargar_serie_tmem(void);
 int tmem_pasada_fallido(void);
 
@@ -53,30 +52,28 @@ typedef struct {
     u32 decodificaciones;
     u32 golpes;
     u32 entradas_cache;
-    u32 bytes_carga;   /* bytes copiados a la TMEM (perfilado) */
-    u32 hash_bytes;   /* bytes de TMEM pasados por el hash (perfilado) */
+    u32 bytes_carga;
+    u32 hash_bytes;
     u32 golpes_memo;
-    u32 bytes_hash_paleta; /* de hash_bytes, los de paletas (perfilado) */
-    u32 firmas_paleta_usadas;   /* paletas resueltas con la firma de su carga */
-    u32 claves_calculadas;         /* claves calculadas (preparaciones sin memo) */
-    u32 firmas_carga_usadas;  /* claves resueltas con la firma de una carga diferida */
-    u32 bytes_firmas;     /* bytes de RAM pasados por el hash de firmas de carga */
-    u32 golpes_memo_sig;  /* firmas de carga sacadas de la memoria de firmas */
-    u32 malo_memo_sig;   /* SMK64_SIGMEMO_CHECK: firmas memorizadas que no coincidian */
+    u32 bytes_hash_paleta;
+    u32 firmas_paleta_usadas;
+    u32 claves_calculadas;
+    u32 firmas_carga_usadas;
+    u32 bytes_firmas;
+    u32 golpes_memo_sig;
+    u32 malo_memo_sig;
 } EstadisticasTmem;
 extern EstadisticasTmem estadisticas_tmem;
 extern u32 loads_malo_tmem;
 
-/* Texturas del circuito (segmento 5) */
-void ps2_tmem_estatico_rango(const void *empezar, u32 size);
+void ps2_tmem_estatico_rango(const void *start, u32 size);
 void escribir_ram_tmem_ps2(const void *dst, u32 size);
-/* Otro bloque de texturas descomprimidas con la misma regla */
-void ps2_tmem_estatico_bloque(const void *empezar, u32 size, int permanente);
-int estatico_origen_tmem(const void *orig_, u32 largo, u32 *generar);
-const void *tmem_timg(u32 *ancho_siz_fmt);
+void ps2_tmem_estatico_bloque(const void *start, u32 size, int permanent);
+int estatico_origen_tmem(const void *orig, u32 len, u32 *gen);
+const void *tmem_timg(u32 *width_siz_fmt);
 
 #ifdef SMK64_MEDIDOR
-void tmem_uso_cache(u32 *entradas, u32 *bytes, u32 *capacidad);
+void tmem_uso_cache(u32 *entries, u32 *bytes, u32 *capacity);
 #endif
 
 #endif

@@ -385,6 +385,7 @@ static void show_crash_screen(const char *titulo)
             scr_printf("%-78s", line);
             DelayThread(50000);
         }
+        *(volatile u32 *)0x00080000 = 0x534B4950u; /* bypass splash on recovery reboot */
         SifExitRpc();
         LoadExecPS2(smk64_boot_elf, 0, NULL);
     }

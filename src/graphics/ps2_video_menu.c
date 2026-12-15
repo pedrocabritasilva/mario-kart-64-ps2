@@ -1,3 +1,4 @@
+#include "input/controllers.h"
 static int screenshot_hide = 0;
 #include <stdio.h>
 #include <string.h>
@@ -62,16 +63,17 @@ static void save_video_cfg(void) {
     buf[9] = (u32)tint_mode; buf[10] = 0; buf[11] = 0;
     mcWrite(fd, buf, sizeof(buf)); mcSync(0, NULL, &r); mcClose(fd); mcSync(0, NULL, &r);
 }
+static int s_splash_finished = 0;
 static void load_video_cfg_once(void) {
     int fd, r; u32 buf[12];
-    if (cfg_loaded) return;
+    if (!s_splash_finished || cfg_loaded) return;
     cfg_loaded = 1;
     fd = mcOpen(0, 0, "MK64PS2/VIDEO.CFG", 0x0001); mcSync(0, NULL, &fd);
     if (fd < 0) return;
     mcRead(fd, buf, sizeof(buf)); mcSync(0, NULL, &r); mcClose(fd); mcSync(0, NULL, &r);
     if (r >= 32 && buf[0] == 0x4D4B3634u && (buf[1] == 1u || buf[1] == 2u)) {
         int m = (int)buf[2];
-        if (m >= 0 && m <= GS_VIDEO_FAKE_1080I_960 && m != gs_get_video_mode()) gs_request_video_mode(m);
+        if (!s_boot_mode_overridden && m >= 0 && m < GS_NUM_VIDEO_MODES && m != gs_get_video_mode()) gs_request_video_mode(m);
         scanline_idx = (int)(buf[3] % 5u);
         ps2_scanline_alpha = (m == GS_VIDEO_FAKE_480P_320 || m == GS_VIDEO_FAKE_480P_704 || m == GS_VIDEO_FAKE_720P_1280) ? scanline_alphas[scanline_idx] : 0;
         smk64_widescreen = (buf[4] != 0u); smk64_menu_ws_centered = (buf[4] == 1u);
@@ -214,6 +216,156 @@ static void draw_mk64_frame(float x, float y, float w, float h) {
     a.x = x - bd; a.y = y - bd; b.x = x + w + bd; b.y = y + h + bd; a.r=b.r=0x10; a.g=b.g=0x18; a.b=b.b=0x38; a.a=b.a=0x80; gs_sprite(&a, &b);
     a.x = x; a.y = y; b.x = x + w; b.y = y + h; a.r=b.r=0x08; a.g=b.g=0x10; a.b=b.b=0x28; a.a=b.a=0x72; gs_sprite(&a, &b);
 }
+/*
+ * Standalone Boot Splash & Pre-Game Resolution Selector (Module 1).
+ *
+ * Runs inside hilo5_bucle_juego right after inicializar_renderizado() +
+ * leer_mandos(), where the VBlank flip thread is active and gs_begin_frame() /
+ * gs_end_frame(0) work natively. Locked to 480i (640x448 256-color PSM_T8)
+ * for 5 seconds (300 frames); holding Cross/Square/Circle/Triangle sets the
+ * resolution for the game to load afterwards without changing splash mode.
+ */
+void ps2_boot_splash_run(void)
+{
+    extern void *ps2_rom_take_splash(u32 *out_size);
+    volatile u32 *skip_flag = (volatile u32 *) 0x00080000;
+    const u32 tex_vram = 0x2A0000u, clut_vram = 0x2E6000u;
+    u32 raw_size = 0;
+    u8 *raw = (u8 *) ps2_rom_take_splash(&raw_size);
+    u32 w, h, y0;
+    int frame, chosen_mode = -1, last_drawn_mode = -2, banner_hold = 0;
+    int saved_boot_mode = gs_get_video_mode();
+    const char *label = NULL;
+
+    if (*skip_flag == 0x534B4950u) {
+        *skip_flag = 0;
+        if (raw != NULL) free(raw);
+        s_splash_finished = 1;
+        return;
+    }
+
+    if (raw == NULL || raw_size < 1040u || memcmp(raw, "MK64SPL8", 8) != 0) {
+        if (raw != NULL) free(raw);
+        s_splash_finished = 1;
+        return;
+    }
+    w = *(const u32 *) (raw + 8);
+    h = *(const u32 *) (raw + 12);
+    if (w != 640u || h != 448u || raw_size < 1040u + w * h) {
+        free(raw);
+        s_splash_finished = 1;
+        return;
+    }
+
+    /* Always switch GS into 480i for the boot splash, regardless of GS_VIDEO_MODE or VIDEO.CFG. */
+    if (saved_boot_mode != GS_VIDEO_480I) {
+        gs_request_video_mode(GS_VIDEO_480I);
+        gs_apply_pending_video_mode();
+    }
+
+    /* Upload CLUT + 4x112-row strips via native gs_begin_frame / gs_end_frame(0). */
+    gs_begin_frame();
+    gs_upload_image(clut_vram / 256u, 1u, GS_PSM_CT32, 0u, 0u, raw + 16, 16u, 16u, 1024u);
+    gs_end_frame(0);
+
+    for (y0 = 0; y0 < h; y0 += 112u) {
+        u32 rows = (h - y0 > 112u) ? 112u : (h - y0);
+        gs_begin_frame();
+        gs_upload_image(tex_vram / 256u, w / 64u, GS_PSM_T8, 0u, y0,
+                        raw + 1040u + y0 * w, w, rows, w * rows);
+        gs_end_frame(0);
+    }
+    free(raw);
+
+    /* Display in 480i for 300 VBlank frames (~5.0 s at 60 Hz). */
+    for (frame = 0; frame < 300 || banner_hold > 0; frame++) {
+        extern void alimentar_perro_guardian(void);
+        const PS2InputDevice *dev;
+        alimentar_perro_guardian();
+        u32 btns;
+        GsState st;
+        GsVertex tl, br;
+
+        ps2_read_controllers();
+        dev = ps2_get_input_device(0);
+        btns = (dev != NULL) ? (u32) dev->raw_buttons : 0u;
+
+        if (btns & (PAD_CROSS | PAD_SQUARE | PAD_CIRCLE | PAD_TRIANGLE)) {
+            int next_mode = -1;
+            const char *next_label = NULL;
+            if (btns & PAD_CROSS)         { next_mode = GS_VIDEO_480I;  next_label = "NEXT MODE: 480I"; }
+            else if (btns & PAD_SQUARE)   { next_mode = GS_VIDEO_480P;  next_label = "NEXT MODE: 480P"; }
+            else if (btns & PAD_CIRCLE)   { next_mode = GS_VIDEO_720P;  next_label = "NEXT MODE: 720P"; }
+            else if (btns & PAD_TRIANGLE) { next_mode = GS_VIDEO_1080I; next_label = "NEXT MODE: 1080I"; }
+
+            if (next_mode >= 0 && next_mode != chosen_mode) {
+                chosen_mode = next_mode;
+                label = next_label;
+                s_boot_mode_overridden = 1;
+                gs_request_video_mode(chosen_mode);
+            }
+            if (banner_hold < 30) banner_hold = 30;
+        } else if (banner_hold > 0) {
+            banner_hold--;
+        }
+
+        gs_begin_frame();
+        memset(&st, 0, sizeof(st));
+        st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
+        st.zbuf = gs_zbuf_value(0);
+        st.tex0 = GS_SETREG_TEX0(tex_vram / 256u, w / 64u, GS_PSM_T8,
+                                 10u, 9u, 0u, 1u, clut_vram / 256u, GS_PSM_CT32, 0u, 0u, 1u);
+        st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
+        st.clamp = GS_SETREG_CLAMP(2, 2, 0, w - 1u, 0, h - 1u);
+        st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+        st.prim = 1 << 4;
+        st.textured = 1;
+        gs_apply_state(&st);
+
+        memset(&tl, 0, sizeof(tl));
+        memset(&br, 0, sizeof(br));
+        tl.x = 0.0f; tl.y = 0.0f; tl.s = 0.0f; tl.t = 0.0f; tl.q = 1.0f;
+        tl.r = tl.g = tl.b = tl.a = 0x80; tl.fog = 0xFF;
+        br.x = (float) GS_WIDTH; br.y = (float) GS_HEIGHT;
+        br.s = (float) w / 1024.0f; br.t = (float) h / 512.0f; br.q = 1.0f;
+        br.r = br.g = br.b = br.a = 0x80; br.fog = 0xFF;
+        gs_sprite(&tl, &br);
+
+        if (chosen_mode >= 0 && label != NULL) {
+            float bw = (float) TEXT_TEX_WIDTH, bh = 24.0f;
+            float bx = ((float) GS_WIDTH - bw) * 0.5f, by = ((float) GS_HEIGHT - bh) * 0.5f;
+            if (chosen_mode != last_drawn_mode) {
+                int pad = (TEXT_COLUMNS - (int) strlen(label)) / 2;
+                char centered[64];
+                if (pad < 0) pad = 0;
+                memset(centered, ' ', pad);
+                strncpy(centered + pad, label, sizeof(centered) - pad - 1);
+                centered[sizeof(centered) - 1] = '\0';
+                menu_tex.vram = gs_vram_video_menu();
+                text_clear(&menu_tex);
+                text_write_line(&menu_tex, 1, centered, TEXT_YELLOW);
+                last_drawn_mode = chosen_mode;
+            }
+            if (menu_tex.upload_pending) {
+                gs_upload_texture(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, menu_tex.pixels, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT);
+                menu_tex.upload_pending = 0;
+            }
+            gs_fill_rect((int) bx, (int) by, (int) (bx + bw), (int) (by + bh), 0, 0, 0);
+            texto_dibujar(&menu_tex, bx, by, 2);
+        }
+        gs_end_frame(0);
+    }
+
+    s_splash_finished = 1;
+    if (chosen_mode < 0 && saved_boot_mode != GS_VIDEO_480I) {
+        gs_request_video_mode(saved_boot_mode);
+        gs_apply_pending_video_mode();
+    }
+    tex_initialized = 0;
+    text_dirty = 1;
+}
+
 void ps2_video_menu_draw(void) {
     int lines = 14; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
     if ((!menu_open || screenshot_hide) && !(boot_stamp_frames > 0 || show_build_hash)) return;
@@ -238,137 +390,4 @@ void ps2_video_menu_draw(void) {
     memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.x = x + 4.0f*sx; a.y = y + 4.0f*sy; a.q = 1.0f; a.a = 0x80;
     b = a; b.x = a.x + (float)TEXT_TEX_WIDTH * sx; b.y = a.y + (float)(lines * TEXT_LINE_HEIGHT) * sy;
     b.s = 1.0f; b.t = (float)(lines * TEXT_LINE_HEIGHT) / (float)(1 << TEXT_GS_HEIGHT_LOG2); gs_sprite(&a, &b);
-}
-
-#include "input/controllers.h"
-#include <libcdvd.h>
-#include <delaythread.h>
-#include <stdlib.h>
-
-void ps2_boot_splash_run(void) {
-    const int W = 704, H = 448;
-    const size_t bytes = (size_t)W * (size_t)H * 4u;
-    const u32 sectors = (u32)((bytes + 2047u) / 2048u);
-    u8 *buf = (u8 *)memalign(64, (size_t)sectors * 2048u);
-    int loaded = 0;
-    static TextTexture splash_tex;
-    const u32 splash_vram = 0x2A0000u;
-    int frame = 0, chosen_mode = -1, last_drawn_mode = -2;
-    const char *msg = NULL;
-
-    if (!buf) return;
-    while (!ps2_rom_is_loaded()) {
-        DelayThread(1000);
-    }
-    {
-        sceCdlFILE fp;
-        sceCdRMode mode = { 0, SCECdSpinNom, SCECdSecS2048, 0 };
-        sceCdDiskReady(0);
-        if (sceCdSearchFile(&fp, "\\SPLASH.RAW;1") == 1 && fp.size >= bytes) {
-            if (sceCdRead(fp.lsn, sectors, buf, &mode) == 1) {
-                sceCdSync(0);
-                if (sceCdGetError() == SCECdErNO) loaded = 1;
-            }
-        }
-    }
-    if (!loaded) {
-        FILE *f = fopen("host:SPLASH.RAW", "rb");
-        if (!f) f = fopen("mass:SPLASH.RAW", "rb");
-        if (f) {
-            if (fread(buf, 1, bytes, f) == bytes) loaded = 1;
-            fclose(f);
-        }
-    }
-    if (!loaded) {
-        free(buf);
-        return;
-    }
-
-    gs_upload_texture(splash_vram / 256u, (u32)(W / 64), (const u32 *)buf, (u32)W, (u32)H);
-    free(buf);
-
-    splash_tex.vram = 0x3A0000u;
-    text_clear(&splash_tex);
-
-    while (frame < 75 || chosen_mode >= 0) {
-        const PS2InputDevice *dev;
-        u16 btns = 0;
-        int cur_hold = -1;
-
-        ps2_read_controllers();
-        dev = ps2_get_input_device(0);
-        if (dev && dev->connected) btns = dev->raw_buttons;
-
-        if (btns & PAD_CROSS)         { cur_hold = GS_VIDEO_480I;  msg = "RESOLUTION SET TO 480I"; }
-        else if (btns & PAD_SQUARE)   { cur_hold = GS_VIDEO_480P;  msg = "RESOLUTION SET TO 480P"; }
-        else if (btns & PAD_CIRCLE)   { cur_hold = GS_VIDEO_720P;  msg = "RESOLUTION SET TO 720P"; }
-        else if (btns & PAD_TRIANGLE) { cur_hold = GS_VIDEO_1080I; msg = "RESOLUTION SET TO 1080I"; }
-
-        if (cur_hold >= 0) chosen_mode = cur_hold;
-        else if (chosen_mode >= 0) break;
-
-        if (chosen_mode != last_drawn_mode) {
-            text_clear(&splash_tex);
-            if (chosen_mode >= 0 && msg != NULL) {
-                int pad = (TEXT_COLUMNS - (int)strlen(msg)) / 2;
-                char centered[64];
-                if (pad < 0) pad = 0;
-                memset(centered, ' ', pad);
-                strncpy(centered + pad, msg, sizeof(centered) - pad - 1);
-                centered[sizeof(centered) - 1] = '\0';
-                text_write_line(&splash_tex, 1, centered, TEXT_YELLOW);
-            }
-            last_drawn_mode = chosen_mode;
-        }
-
-        gs_begin_frame();
-        {
-            GsState st; GsVertex a, b;
-            memset(&st, 0, sizeof(st));
-            st.zbuf = gs_zbuf_value(0);
-            st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-            st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
-            st.tex0 = GS_SETREG_TEX0(splash_vram / 256, W / 64, GS_PSM_CT32, 10, 9, 0, 1, 0, 0, 0, 0, 0);
-            st.tex1 = GS_SETREG_TEX1(0, 0, 1, 1, 0, 0, 0);
-            st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0);
-            st.prim = 1 << 4; st.textured = 1;
-            gs_apply_state(&st);
-            memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = 0x80; a.q = 1.0f;
-            b = a; b.x = (float)GS_WIDTH; b.y = (float)GS_HEIGHT;
-            b.s = (float)W / 1024.0f; b.t = (float)H / 512.0f;
-            gs_sprite(&a, &b);
-        }
-        if (chosen_mode >= 0) {
-            float sx = (GS_WIDTH <= 320) ? 1.0f : 2.0f, sy = (GS_HEIGHT <= 240) ? 1.0f : 2.0f;
-            float bw = (float)TEXT_TEX_WIDTH * sx, bh = 24.0f * sy;
-            float bx = ((float)GS_WIDTH - bw) * 0.5f, by = ((float)GS_HEIGHT - bh) * 0.5f;
-            GsState st; GsVertex a, b;
-            draw_mk64_frame(bx - 4.0f * sx, by - 4.0f * sy, bw + 8.0f * sx, bh + 8.0f * sy);
-            if (splash_tex.upload_pending) {
-                gs_upload_texture(splash_tex.vram / 256u, TEXT_TEX_WIDTH / 64u, splash_tex.pixels, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT);
-                splash_tex.upload_pending = 0;
-            }
-            memset(&st, 0, sizeof(st));
-            st.zbuf = gs_zbuf_value(0);
-            st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-            st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1);
-            st.tex0 = GS_SETREG_TEX0(splash_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
-            st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0);
-            st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0);
-            st.prim = 1 << 4; st.textured = 1;
-            gs_apply_state(&st);
-            memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = 0x80; a.q = 1.0f; a.x = bx; a.y = by;
-            b = a; b.x = bx + bw; b.y = by + bh;
-            b.s = 1.0f; b.t = 24.0f / (float)(1 << TEXT_GS_HEIGHT_LOG2);
-            gs_sprite(&a, &b);
-        }
-        gs_end_frame(0);
-        frame++;
-    }
-    if (chosen_mode >= 0) {
-        s_boot_mode_overridden = 1;
-        gs_request_video_mode(chosen_mode);
-        tex_initialized = 0;
-        text_dirty = 1;
-    }
 }

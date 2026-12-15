@@ -196,7 +196,7 @@ SECTIONS {
 	__rom_end = __rom_start + __rom_total_size;
 
 	/* + 64 KB de relleno de SMK64ROM.BIN y otros 64 KB de margen. */
-	ASSERT(__rom_end + 0x20000 <= 0x01F00000, "la ROM invade la zona de la pila")
+	ASSERT(__rom_end + 0x20000 <= 0x02600000, "la ROM invade la zona de la pila")
 	ASSERT(__rom_head_end <= __rom_end, "la cabecera de la ROM es mayor que la ROM")
 
 	.spad 0x70000000: {

@@ -92,8 +92,11 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-pointer-sign \
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
+# Versioning contract: clean commits use short git hash; dirty trees auto-increment YYYYMMDD_RC<N>.
+SMK64_VERSION_TAG := $(shell sh tools/build_tag.sh)
+
 OPT      ?= -O2 -fno-math-errno -ffinite-math-only
-CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -ffunction-sections -fdata-sections -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
+CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(SMK64_VERSION_TAG)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -ffunction-sections -fdata-sections -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
 ASFLAGS  := -G0 -msingle-float -march=r5900 -I include/game -I . -I $(BUILD) --defsym VERSION_US=1
 
@@ -213,7 +216,7 @@ all: elf
 elf: $(ELF)
 
 # ISO: assets/disc (SYSTEM.CNF) + ELF + ROM, empaquetado con mkisofs
-ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(shell git rev-parse --short HEAD)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
+ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(SMK64_VERSION_TAG)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
 ISO_NAME     := releases/$(ISO_BASE)
 ISO_STAGE    := $(OBJDIR)/iso
 ISO_OPL      := releases/disc/OPL/CD
@@ -222,10 +225,11 @@ iso: $(ELF)
 	$(V)rm -rf $(ISO_STAGE) && cp -r assets/disc $(ISO_STAGE)
 	$(V)cp $(OBJDIR)/SLUS_999.99 $(ISO_STAGE)/SLUS_999.99
 	$(if $(filter 1,$(ROM_STREAM)),$(V)cp $(OBJDIR)/MK64ROM.BIN $(ISO_STAGE)/MK64ROM.BIN)
-	$(V)$(PYTHON) tools/build_boot_splash.py assets/ps2_splash/mk64ps2_boot.png $(ISO_STAGE)/SPLASH.RAW
+	$(V)$(PYTHON) tools/build_boot_splash.py assets/ps2_splash $(ISO_STAGE)/SPLASH.RAW
 	$(V)mkdir -p $(ISO_OPL)
 	$(V)mkisofs -quiet -o $(ISO_NAME) -iso-level 2 -V SMK64_PS2 $(ISO_STAGE)/
 	$(V)cp $(ISO_NAME) $(ISO_OPL)/$(ISO_BASE)
+	-@explorer.exe "$$(wslpath -w releases)" >/dev/null 2>&1 || true
 
 tools: $(MIO0TOOL) $(DLPACKER)
 
@@ -320,9 +324,9 @@ $(BUILD)/%.o: %.c $(FLAGS_STAMP) $(SWAP_STAMP)
 	@echo "  CC      $<"
 	$(V)$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
-$(BUILD)/SPLASH.RAW: tools/build_boot_splash.py $(wildcard assets/ps2_splash/mk64ps2_boot.png)
+$(BUILD)/SPLASH.RAW: tools/build_boot_splash.py $(wildcard assets/ps2_splash)
 	@mkdir -p $(dir $@)
-	$(V)$(PYTHON) tools/build_boot_splash.py assets/ps2_splash/mk64ps2_boot.png $@
+	$(V)$(PYTHON) tools/build_boot_splash.py assets/ps2_splash $@
 
 $(BUILD)/icono_partida.ico: tools/create_icon.py
 	@mkdir -p $(dir $@)
@@ -337,6 +341,22 @@ $(CAMINOS): tools/generate_vehicle_paths.py $(CAMINOS_SRC)
 	@echo "  GEN     $@"
 	$(V)$(PYTHON) tools/generate_vehicle_paths.py $@
 $(OBJDIR)/src/racing/ai/caminos_vehiculos.o: $(CAMINOS)
+
+TKMK00_HOST_TOOL := $(BUILD)/tools/tkmk00_tool
+$(TKMK00_HOST_TOOL): src/system/tkmk00.c src/system/utils.c
+	@mkdir -p $(dir $@)
+	$(V)$(HOST_CC) -O2 -DTKMK00_STANDALONE -Iinclude -o $@ $^
+
+UNPACK_STAMP := $(BUILD)/raw_assets/.stamp
+$(UNPACK_STAMP): tools/unpack_mio0_assets.py $(TKMK00_HOST_TOOL) $(ROM_ASM)
+	@mkdir -p $(dir $@)
+	$(V)$(PYTHON) tools/unpack_mio0_assets.py $@ $(BUILD) $(TKMK00_HOST_TOOL) $(ROM_ASM)
+
+$(addprefix $(BUILD)/gen_s/,$(ROM_ASM)): $(UNPACK_STAMP)
+$(addprefix $(BUILD)/,$(ROM_ASM:.s=.o)): $(BUILD)/%.o: $(BUILD)/gen_s/%.s $(UNPACK_STAMP)
+	@mkdir -p $(dir $@)
+	@echo "  AS(raw) $<"
+	$(V)$(AS) $(ASFLAGS) --MD $(@:.o=.d) -o $@ $<
 
 $(BUILD)/%.o: %.s
 	@mkdir -p $(dir $@)
@@ -477,4 +497,4 @@ $(ELF): $(CODE_OBJS) $(BUILD)/src/system/poweroff_irx.o $(ROM_BLOB) $(BUILD)/rom
 print-%:
 	@echo $($*)
 
-$(OBJDIR)/src/graphics/ps2_video_menu.o: DEFINES += -DSMK64_BUILD_ID=\"$(shell git rev-parse --short HEAD 2>/dev/null || echo dev)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"
+$(OBJDIR)/src/graphics/ps2_video_menu.o: DEFINES += -DSMK64_BUILD_ID=\"$(SMK64_VERSION_TAG)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"

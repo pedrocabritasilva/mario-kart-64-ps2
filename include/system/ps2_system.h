@@ -67,9 +67,15 @@ void detener_por_gif_trabado(const char *por_que) __attribute__((noreturn));
 extern u8 __rom_start[];
 extern u8 __rom_end[];
 
-int inicializar_rom_ps2(const char *camino_arranque);
-void esperar_rom_ps2(const void *direccion, u32 size);
-void progreso_rom_ps2(u32 *cargado_2, u32 *total);
+int ps2_rom_init(const char *boot_path);
+void ps2_rom_wait_range(const void *addr, u32 size);
+void ps2_rom_get_progress(u32 *loaded, u32 *total);
+int ps2_rom_is_loaded(void);
+void *ps2_rom_take_splash(u32 *out_size);
 extern volatile int esperando_rom_ps2;
+
+#define inicializar_rom_ps2 ps2_rom_init
+#define esperar_rom_ps2 ps2_rom_wait_range
+#define progreso_rom_ps2 ps2_rom_get_progress
 
 #endif

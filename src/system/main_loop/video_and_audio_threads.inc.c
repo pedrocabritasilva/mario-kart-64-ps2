@@ -261,6 +261,12 @@ void hilo5_bucle_juego(SIN_USO void* parametro) {
     desconocido_nmi_6 = &p_app_nmi_buffer[28];
     MARCAR_PUNTO_CONTROL("rendering_init");
     inicializar_renderizado();
+#ifdef TARGET_PS2
+    {
+        extern void ps2_boot_splash_run(void);
+        ps2_boot_splash_run();
+    }
+#endif
     leer_mandos();
     MARCAR_PUNTO_CONTROL("func_800C5CB8");
     funcion_800C5CB8();
