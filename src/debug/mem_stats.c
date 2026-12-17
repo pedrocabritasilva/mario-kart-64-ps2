@@ -7,7 +7,7 @@
 #include "audio/data.h"
 #include "audio/heap.h"
 #include "racing/race_setup.h"
-#include "graphics/texture_memory.h"
+#include "graphics/gs_textures.h"
 #include "debug/mem_stats.h"
 
 void consultar_memoria(EstadisticasMemoria *e)
@@ -24,5 +24,5 @@ void consultar_memoria(EstadisticasMemoria *e)
                     (u32) (pool_sesion_audio.act - pool_sesion_audio.start);
     e->audio_total = (u32) tamanio_monton_audio;
 
-    tmem_uso_cache(&e->texturas_entradas, &e->texturas_bytes, &e->texturas_capacidad);
+    gs_tex_cache_usage(&e->texturas_entradas, &e->texturas_bytes, &e->texturas_capacidad);
 }

@@ -260,14 +260,17 @@ void actualizar_grupo_banana_actor(struct PadreGrupoBanana* grupo_banana) {
                 grupo_banana->disponible_bananas += 1;
             }
             break;
-        case 5:
+        case 5: {
+            int bi;
             grupo_banana->state = 6;
-            ((struct BananaActor*) &lista_actor[grupo_banana->banana_indices[0]])->flags |= 0x5000;
-            ((struct BananaActor*) &lista_actor[grupo_banana->banana_indices[1]])->flags |= 0x5000;
-            ((struct BananaActor*) &lista_actor[grupo_banana->banana_indices[2]])->flags |= 0x5000;
-            ((struct BananaActor*) &lista_actor[grupo_banana->banana_indices[3]])->flags |= 0x5000;
-            ((struct BananaActor*) &lista_actor[grupo_banana->banana_indices[4]])->flags |= 0x5000;
+            for (bi = 0; bi < 5; bi++) {
+                s16 idx = grupo_banana->banana_indices[bi];
+                if (idx >= 0 && idx < TAMANIO_LISTA_ACTOR) {
+                    ((struct BananaActor*) &lista_actor[idx])->flags |= 0x5000;
+                }
+            }
             break;
+        }
         case 6:
             algun_cantidad = 0;
             if (funcion_802B09C0(grupo_banana->banana_indices[0]) == 1) {
@@ -939,7 +942,7 @@ void comprobar_item_usar_jugador(void) {
               if (pidx >= 0 && pidx < 4) {
                   if (post_roulette_buf[pidx] > 0) post_roulette_buf[pidx]--;
                   if (prev_slot_item[pidx] == NINGUNO_ITEM && jugador->copia_item_actual != NINGUNO_ITEM) {
-                      post_roulette_buf[pidx] = 4; /* 133ms post-roulette buffer */
+                      post_roulette_buf[pidx] = 0;
                   }
                   prev_slot_item[pidx] = jugador->copia_item_actual;
               }

@@ -2,8 +2,8 @@
 
 void funcion_8005AB60(void) {
     /* Widescreen 16:9 FULL vs 16:9 CENTERED / 4:3 HUD anchor targets (1P) */
-    extern int smk64_widescreen, smk64_menu_ws_centered;
-    int hud_full = (smk64_widescreen && !smk64_menu_ws_centered && cantidad_jugador == 1);
+    extern int mk64_widescreen, smk64_menu_ws_centered;
+    int hud_full = (mk64_widescreen && !smk64_menu_ws_centered && cantidad_jugador == 1);
     if (hud_full) {
         int k; for (k = 0; k < 8; k++) dato_8018D0C8[k] = 18.0f;
         h_ud_jugador[JUGADOR_UNO].puesto_x = 0x001C;

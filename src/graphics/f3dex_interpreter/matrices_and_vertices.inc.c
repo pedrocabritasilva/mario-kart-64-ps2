@@ -850,7 +850,7 @@ static struct {
 
 static int preparar_textura_2(int indice_tile, int tlut, int banderas)
 {
-    u32 serie = cargar_serie_tmem();
+    u32 serie = gs_tex_series();
     const TileRdp *t = &tiles_rdp[indice_tile];
 
     if (ultimo_prep.valido && ultimo_prep.serie == serie && ultimo_prep.decodificaciones == estadisticas_tmem.decodificaciones &&
@@ -859,8 +859,8 @@ static int preparar_textura_2(int indice_tile, int tlut, int banderas)
         St.tex = ultimo_prep.tex;
         return ultimo_prep.ok;
     }
-    ultimo_prep.ok = preparar_textura(indice_tile, tlut, banderas, &St.tex);
-    ultimo_prep.serie = cargar_serie_tmem();
+    ultimo_prep.ok = gs_tex_prepare(indice_tile, tlut, banderas, &St.tex);
+    ultimo_prep.serie = gs_tex_series();
     ultimo_prep.decodificaciones = estadisticas_tmem.decodificaciones;
     ultimo_prep.tile = *t;
     ultimo_prep.indice_tile = indice_tile;
@@ -1011,7 +1011,7 @@ static void build_state_impl(int tile, int es_rect)
             if (app) {
                 TextureInfo blanco;
 
-                preparar_textura(es_rect ? tile : St.tex_tile, tlut, BLANCO_RGB_TMEM | (es_rect ? TMEM_PARA_RECT : 0), &blanco);
+                gs_tex_prepare(es_rect ? tile : St.tex_tile, tlut, BLANCO_RGB_TMEM | (es_rect ? TMEM_PARA_RECT : 0), &blanco);
             }
             st->tex0 = St.tex.tex0 | ((u64) (alpha_desde_tex ? 1 : 0) << 34) | ((u64) 0 << 35) ;
             st->tex1 = GS_SETREG_TEX1(1, 0, filter, filter, 0, 0, 0);

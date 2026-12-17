@@ -373,7 +373,7 @@ void descomprimir_texturas(u32* parametro0) {
     temporal_t2 = ptr_fin_monton;
     fijar_direccion_base_segmento(0x5, (void*) temporal_t2);
 #ifdef TARGET_PS2
-    ps2_tmem_estatico_rango((void*) temporal_t2, phi_v0);
+    gs_tex_set_static_range((void*) temporal_t2, phi_v0);
 #endif
 }
 
@@ -392,7 +392,7 @@ void* descomprimir_segmentos(u8* empezar, u8* end) {
     mio0decode(fin_monton, (u8*) liberar_espacio);
     siguiente_libre_memoria_direccion += sp28;
 #ifdef TARGET_PS2
-    { extern void ps2_tmem_estatico_bloque(const void*, u32, int); ps2_tmem_estatico_bloque((void*) liberar_espacio, sp28, 0); }
+    { extern void gs_tex_register_static(const void*, u32, int); gs_tex_register_static((void*) liberar_espacio, sp28, 0); }
 #endif
     return (void*) liberar_espacio;
 }
@@ -429,7 +429,7 @@ u8* cargar_circuito(s32 id_circuito) {
     desconocido1 = tabla_circuito[id_circuito].unknown1;
 
 #ifdef TARGET_PS2
-    ps2_tmem_estatico_rango(NULL, 0);
+    gs_tex_set_static_range(NULL, 0);
 #endif
     if ((estado_juego == FINAL) || (estado_juego == SECUENCIA_CREDITOS)) {
         ptr_fin_monton = FINAL_SEG;

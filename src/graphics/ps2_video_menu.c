@@ -20,7 +20,7 @@ static int screenshot_hide = 0;
 #ifndef SMK64_BUILD_DATE
 #define SMK64_BUILD_DATE ""
 #endif
-int smk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
+int mk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
 int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1, ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0, ps2_misc_shell_behaviour = 1, ps2_misc_mirror_mode = 0, ps2_misc_200cc = 0, ps2_misc_all_cup = 0, ps2_misc_mk8_horn = 0;
 extern s32 estado_juego, seleccion_menu; extern s16 juego_en_pausa;
 extern char smk64_boot_elf[];
@@ -57,7 +57,7 @@ static void save_video_cfg(void) {
     fd = mcOpen(0, 0, "MK64PS2/VIDEO.CFG", 0x0602); mcSync(0, NULL, &fd);
     if (fd < 0) return;
     buf[0] = 0x4D4B3634u; buf[1] = 2u; buf[2] = (u32)gs_get_video_mode(); buf[3] = (u32)scanline_idx;
-    buf[4] = (u32)(!smk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2));
+    buf[4] = (u32)(!mk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2));
     buf[5] = (u32)ps2_meter_get_mode(); buf[6] = (u32)ps2_perf_bg_transp; buf[7] = (u32)fskip_mode;
     buf[8] = (u32)((ps2_misc_auto_hold_item<<0)|(ps2_misc_auto_accel<<1)|(ps2_misc_rear_view<<2)|(ps2_misc_rumble<<3)|(ps2_misc_speed_mph<<4)|(ps2_misc_no_rubberband<<5)|(ps2_misc_fast_roulette<<6)|(ps2_misc_disable_lod<<7));
     buf[9] = (u32)tint_mode; buf[10] = 0; buf[11] = 0;
@@ -76,7 +76,7 @@ static void load_video_cfg_once(void) {
         if (!s_boot_mode_overridden && m >= 0 && m < GS_NUM_VIDEO_MODES && m != gs_get_video_mode()) gs_request_video_mode(m);
         scanline_idx = (int)(buf[3] % 5u);
         ps2_scanline_alpha = (m == GS_VIDEO_FAKE_480P_320 || m == GS_VIDEO_FAKE_480P_704 || m == GS_VIDEO_FAKE_720P_1280) ? scanline_alphas[scanline_idx] : 0;
-        smk64_widescreen = (buf[4] != 0u); smk64_menu_ws_centered = (buf[4] == 1u);
+        mk64_widescreen = (buf[4] != 0u); smk64_menu_ws_centered = (buf[4] == 1u);
         ps2_meter_set_mode((int)(buf[5] & 3u)); ps2_perf_bg_transp = (buf[6] != 0u); fskip_mode = (int)(buf[7] % 5u);
         if (buf[1] >= 2u && r == 48) { u32 f = buf[8]; ps2_misc_auto_hold_item=(f>>0)&1; ps2_misc_auto_accel=(f>>1)&1; ps2_misc_rear_view=(f>>2)&1; ps2_misc_rumble=(f>>3)&1; ps2_misc_speed_mph=(f>>4)&1; ps2_misc_no_rubberband=(f>>5)&1; ps2_misc_fast_roulette=(f>>6)&1; ps2_misc_disable_lod=(f>>7)&1; tint_mode=(int)(buf[9]%4u); }
     }
@@ -108,12 +108,12 @@ void ps2_video_menu_input(u32 raw_buttons) {
         if (cursor == V_OUT) { if (newly_pressed & PAD_LEFT) { out_idx = (out_idx + 4) % 5; pre_idx = 0; text_dirty = 1; } if (newly_pressed & PAD_RIGHT) { out_idx = (out_idx + 1) % 5; pre_idx = 0; text_dirty = 1; } }
         else if (cursor == V_PRE) { static const int oc[5]={3,1,3,2,3}; int n=oc[out_idx]; if (n>1 && (newly_pressed & PAD_LEFT)) { pre_idx = (pre_idx + n - 1) % n; text_dirty = 1; } if (n>1 && (newly_pressed & PAD_RIGHT)) { pre_idx = (pre_idx + 1) % n; text_dirty = 1; } }
         else if (cursor == V_SCANLINES && (gs_get_video_mode() == GS_VIDEO_FAKE_480P_320 || gs_get_video_mode() == GS_VIDEO_FAKE_480P_704 || gs_get_video_mode() == GS_VIDEO_FAKE_720P_1280)) { if (newly_pressed & PAD_LEFT) { scanline_idx = (scanline_idx + 4) % 5; ps2_scanline_alpha = scanline_alphas[scanline_idx]; text_dirty = 1; } if (newly_pressed & PAD_RIGHT) { scanline_idx = (scanline_idx + 1) % 5; ps2_scanline_alpha = scanline_alphas[scanline_idx]; text_dirty = 1; } }
-        else if (cursor == V_RATIO) { int r = !smk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); if (newly_pressed & PAD_LEFT) { r = (r + 2) % 3; smk64_widescreen = (r != 0); smk64_menu_ws_centered = (r == 1); text_dirty = 1; } if (newly_pressed & PAD_RIGHT) { r = (r + 1) % 3; smk64_widescreen = (r != 0); smk64_menu_ws_centered = (r == 1); text_dirty = 1; } }
+        else if (cursor == V_RATIO) { int r = !mk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); if (newly_pressed & PAD_LEFT) { r = (r + 2) % 3; mk64_widescreen = (r != 0); smk64_menu_ws_centered = (r == 1); text_dirty = 1; } if (newly_pressed & PAD_RIGHT) { r = (r + 1) % 3; mk64_widescreen = (r != 0); smk64_menu_ws_centered = (r == 1); text_dirty = 1; } }
         else if (cursor == V_60FPS && (newly_pressed & (PAD_LEFT | PAD_RIGHT))) { alternar_interp_gfx_ps2(); text_dirty = 1; }
         if (newly_pressed & PAD_CROSS) {
             if (cursor == V_OUT || cursor == V_PRE) { static const int om[5][5]={{GS_VIDEO_240P,GS_VIDEO_FAKE_480P_320,GS_VIDEO_FAKE_480P_704},{GS_VIDEO_480I},{GS_VIDEO_480P,GS_VIDEO_480P_640,GS_VIDEO_480P_848},{GS_VIDEO_720P,GS_VIDEO_FAKE_720P_1280},{GS_VIDEO_1080I,GS_VIDEO_FAKE_1080I_1280,GS_VIDEO_FAKE_1080I_960}}; int mc = om[out_idx][pre_idx], cur = gs_get_video_mode(); if (mc != cur) { prev_video_mode = cur; confirm_timer = CONFIRM_FRAMES; last_shown_sec = 8; gs_request_video_mode(mc); if (mc == GS_VIDEO_FAKE_480P_320 || mc == GS_VIDEO_FAKE_480P_704 || mc == GS_VIDEO_FAKE_720P_1280) { scanline_idx = 1; ps2_scanline_alpha = 0x20; } else { ps2_scanline_alpha = 0; } text_dirty = 1; } }
-            else if (cursor == V_REBUILD) { extern void ps2_tmem_rebuild_atlas(void); ps2_tmem_rebuild_atlas(); rebuild_flash_frames = 90; text_dirty = 1; }
-            else if (cursor == V_RATIO) { int r = !smk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); r = (r + 1) % 3; smk64_widescreen = (r != 0); smk64_menu_ws_centered = (r == 1); text_dirty = 1; }
+            else if (cursor == V_REBUILD) { extern void gs_tex_rebuild_atlas(void); gs_tex_rebuild_atlas(); rebuild_flash_frames = 90; text_dirty = 1; }
+            else if (cursor == V_RATIO) { int r = !mk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); r = (r + 1) % 3; mk64_widescreen = (r != 0); smk64_menu_ws_centered = (r == 1); text_dirty = 1; }
             else if (cursor == V_60FPS) { alternar_interp_gfx_ps2(); text_dirty = 1; }
             else if (cursor == V_SAVE) { save_video_cfg(); save_flash_frames = 90; text_dirty = 1; }
         }
@@ -163,7 +163,7 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s PRESET:    %s", (cursor == V_PRE) ? ">" : " ", pnm[out_idx][pre_idx]); text_write_line(&menu_tex, 3, line, (cursor == V_PRE) ? TEXT_YELLOW : ((mc == active) ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), is_2x ? " %s SCANLINES: < %s >" : " %s SCANLINES:   %s", (cursor == V_SCANLINES) ? ">" : " ", is_2x ? sl[scanline_idx] : "N/A (ON LD MODES)"); text_write_line(&menu_tex, 4, line, !is_2x ? TEXT_WHITE : ((cursor == V_SCANLINES) ? TEXT_YELLOW : (scanline_idx ? TEXT_GREEN : TEXT_WHITE)));
         snprintf(line, sizeof(line), " %s REBUILD TEXTURE ATLAS%s", (cursor == V_REBUILD) ? ">" : " ", (rebuild_flash_frames > 0) ? " (DONE!)" : ""); text_write_line(&menu_tex, 5, line, (rebuild_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_REBUILD) ? TEXT_YELLOW : TEXT_WHITE));
-        { static const char *rn[3] = { "4:3", "16:9 CENTERED", "16:9 FULL" }; int r = !smk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); snprintf(line, sizeof(line), " %s RATIO: < %s >", (cursor == V_RATIO) ? ">" : " ", rn[r]); text_write_line(&menu_tex, 6, line, (cursor == V_RATIO) ? TEXT_YELLOW : (r ? TEXT_GREEN : TEXT_WHITE)); }
+        { static const char *rn[3] = { "4:3", "16:9 CENTERED", "16:9 FULL" }; int r = !mk64_widescreen ? 0 : (smk64_menu_ws_centered ? 1 : 2); snprintf(line, sizeof(line), " %s RATIO: < %s >", (cursor == V_RATIO) ? ">" : " ", rn[r]); text_write_line(&menu_tex, 6, line, (cursor == V_RATIO) ? TEXT_YELLOW : (r ? TEXT_GREEN : TEXT_WHITE)); }
         snprintf(line, sizeof(line), " %s 60 FPS:      %s", (cursor == V_60FPS) ? ">" : " ", interp ? "ON" : "OFF"); text_write_line(&menu_tex, 7, line, (cursor == V_60FPS) ? TEXT_YELLOW : (interp ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s SAVE SETTINGS (MC0)%s", (cursor == V_SAVE) ? ">" : " ", (save_flash_frames > 0) ? " (SAVED!)" : ""); text_write_line(&menu_tex, 8, line, (save_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_SAVE) ? TEXT_YELLOW : TEXT_WHITE));
     } else if (tab == TAB_MISC) {
@@ -372,7 +372,7 @@ void ps2_video_menu_draw(void) {
     if (text_dirty || !tex_initialized) refresh_menu_text();
     if (menu_tex.upload_pending) { gs_upload_texture(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, menu_tex.pixels, TEXT_TEX_WIDTH, TEXT_TEX_HEIGHT); menu_tex.upload_pending = 0; }
     if (!menu_open || screenshot_hide) {
-        sy = gs_scale_y; if (sy < 1.0f) sy = 1.0f; sx = sy * (gs_scale_x / gs_scale_y); if (smk64_widescreen) sx /= ((16.0f / 9.0f) / (4.0f / 3.0f));
+        sy = gs_scale_y; if (sy < 1.0f) sy = 1.0f; sx = sy * (gs_scale_x / gs_scale_y); if (mk64_widescreen) sx /= ((16.0f / 9.0f) / (4.0f / 3.0f));
         memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
         st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);

@@ -163,7 +163,7 @@ PS2_SRC := \
   src/system/vi.c src/system/physics_timing.c src/system/rom_loader.c \
   src/system/rsp_tasks.c src/debug/cpu_sampler.c src/system/ps2_save.c \
   src/system/segments.c src/system/double_precision.c src/system/phase_timer.c \
-  src/graphics/texture_memory.c src/graphics/giant_screens.c src/graphics/ps2_video_menu.c src/debug/screen_text.c \
+  src/graphics/gs_textures.c src/graphics/giant_screens.c src/graphics/ps2_video_menu.c src/debug/screen_text.c \
   src/racing/ai/vehicle_paths.c \
   src/system/tkmk00.c src/system/mio0.c $(EXTRA_SRC)
 
@@ -343,9 +343,9 @@ $(CAMINOS): tools/generate_vehicle_paths.py $(CAMINOS_SRC)
 $(OBJDIR)/src/racing/ai/caminos_vehiculos.o: $(CAMINOS)
 
 TKMK00_HOST_TOOL := $(BUILD)/tools/tkmk00_tool
-$(TKMK00_HOST_TOOL): src/system/tkmk00.c src/system/utils.c
+$(TKMK00_HOST_TOOL): tools/tkmk00_host.c src/system/tkmk00.c
 	@mkdir -p $(dir $@)
-	$(V)$(HOST_CC) -O2 -DTKMK00_STANDALONE -Iinclude -o $@ $^
+	$(V)gcc $(HOST_CFLAGS) -DTKMK00_STANDALONE $< -o $@
 
 UNPACK_STAMP := $(BUILD)/raw_assets/.stamp
 $(UNPACK_STAMP): tools/unpack_mio0_assets.py $(TKMK00_HOST_TOOL) $(ROM_ASM)

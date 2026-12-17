@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-#include "graphics/texture_memory.h"
+#include "graphics/gs_textures.h"
 #include "system/ps2_system.h"
 
 #define LONGITUD_CABECERA_MIO0 16
@@ -47,9 +47,9 @@ void mio0decode(u8 *orig_, u8 *dst)
 {
     u32 size = leer_be_u32(&orig_[4]);
 
-    escribir_ram_tmem_ps2(dst, size);
+    gs_tex_notify_ram_write(dst, size);
     mio0decode_impl(orig_, dst);
-    escribir_ram_tmem_ps2(dst, size);
+    gs_tex_notify_ram_write(dst, size);
 }
 
 void funcion_80040030(u8 *orig_, u8 *dst)
@@ -81,7 +81,7 @@ void tkmk00decode(u32 *orig_, u8 *tmp_buffer, u16 *salida_rgba_16, s32 alpha_col
     const u8 *h = (const u8 *) orig_;
     u32 size = (u32) ((h[8] << 8) | h[9]) * (u32) ((h[10] << 8) | h[11]) * 2;
 
-    escribir_ram_tmem_ps2(salida_rgba_16, size);
+    gs_tex_notify_ram_write(salida_rgba_16, size);
     decodificar_tkmk00((uint8_t *) orig_, tmp_buffer, (uint8_t *) salida_rgba_16, alpha_color_2);
-    escribir_ram_tmem_ps2(salida_rgba_16, size);
+    gs_tex_notify_ram_write(salida_rgba_16, size);
 }

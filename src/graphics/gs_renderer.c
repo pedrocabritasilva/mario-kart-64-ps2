@@ -1153,6 +1153,10 @@ void gs_present_packet(int packet)
     u32 qwc = pi->end - start;
     int intr;
 
+    if (packet == GS_PACKET_REAL) {
+        extern void ps2_end_sprite_frame(void);
+        ps2_end_sprite_frame();
+    }
     gs_stats.packet_bytes += qwc * 16;
     gs_stats.frames++;
     if (hires) {
@@ -1838,7 +1842,7 @@ void gs_upload_image(u32 tbp, u32 tbw, u32 psm, u32 x, u32 y, const void *pixels
     Qword *tag;
     u32 qwc = (bytes + 15) / 16;
 
-    if (hires && (sinking || (u32) (cur - s_pkt) + qwc + 24 >= PACKET_QWORDS)) {
+    if (sinking || (u32) (cur - s_pkt) + qwc + 24 >= PACKET_QWORDS) {
         /* The frame was cut short (the texture cache checks gs_upload_fits first, so only the
            debug text gets here): the texture never reaches VRAM */
         uploads_lost = 1;
@@ -1885,5 +1889,223 @@ int gs_apply_pending_video_mode(void) {
     if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
     if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory"); __asm__ __volatile__("sync.l" ::: "memory");
-    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); { extern void ps2_tmem_rebuild_atlas(void); ps2_tmem_rebuild_atlas(); } uploads_lost = 0; return 1;
+    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); { extern void gs_tex_rebuild_atlas(void); gs_tex_rebuild_atlas(); } uploads_lost = 0; return 1;
+}
+
+typedef struct { const void *src, *pal; u64 hash; u32 w, h, fmt, tbp, tbw, th, last_use; u16 ax, ay; } Ps2DirSpCache;
+typedef struct {
+    const void *tex_addr, *pal_addr;
+    u32 fmt, tex_w, tex_h;
+    s32 uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h;
+    u8 r, g, b, a;
+    int modulate, ws_center;
+} Ps2QueuedSp;
+
+#define PS2_SP_CACHE_SLOTS 128
+#define PS2_SP_QUEUE_MAX   512
+
+static Ps2DirSpCache s_sp_cache[PS2_SP_CACHE_SLOTS];
+static Ps2QueuedSp s_sp_q[PS2_SP_QUEUE_MAX];
+static int s_sp_q_count = 0;
+static u32 s_sp_tick = 1;
+static u32 s_sp_stage[512 * 32] __attribute__((aligned(64)));
+
+void ps2_reset_sprite_cache(void) {
+    memset(s_sp_cache, 0, sizeof(s_sp_cache));
+}
+
+void ps2_evict_sprite_rect(u32 x0, u32 x1, u32 y0, u32 y1) {
+    int i;
+    for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
+        if (s_sp_cache[i].tbp != 0 &&
+            s_sp_cache[i].ax < x1 && x0 < s_sp_cache[i].ax + s_sp_cache[i].w &&
+            s_sp_cache[i].ay < y1 && y0 < s_sp_cache[i].ay + s_sp_cache[i].h) {
+            s_sp_cache[i].tbp = 0;
+        }
+    }
+}
+
+static u64 ps2_sp_hash(const u8 *src, const u8 *pal, u32 sub_w, u32 sub_h, u32 stride_px, u32 fmt) {
+    u64 hval = 14695981039346656037ULL ^ ((u64) (uintptr_t) src) ^ ((u64) sub_w << 32) ^ ((u64) sub_h << 16) ^ fmt;
+    u32 bpp = (fmt == 1u) ? 1u : ((fmt == 3u) ? 4u : 2u);
+    u32 row_bytes = sub_w * bpp;
+    u32 step = (row_bytes > 32u) ? (row_bytes / 16u) : 4u;
+    u32 y, x;
+    for (y = 0; y < sub_h; y += (sub_h > 32u ? 2u : 1u)) {
+        const u8 *r = src + y * stride_px * bpp;
+        for (x = 0; x + 4u <= row_bytes; x += step) {
+            u32 v = (u32) r[x] | ((u32) r[x + 1] << 8) | ((u32) r[x + 2] << 16) | ((u32) r[x + 3] << 24);
+            hval = (hval ^ v) * 1099511628211ULL;
+        }
+    }
+    if (pal) {
+        hval ^= (u64) (uintptr_t) pal;
+        for (x = 0; x < 64u; x += 8u) {
+            u32 v = (u32) pal[x] | ((u32) pal[x + 1] << 8) | ((u32) pal[x + 2] << 16) | ((u32) pal[x + 3] << 24);
+            hval = (hval ^ v) * 1099511628211ULL;
+        }
+    }
+    return hval;
+}
+
+void ps2_end_sprite_frame(void) {
+    s_sp_q_count = 0;
+}
+
+int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
+                     u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                     s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                     u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center) {
+    int idx;
+    if (s_sp_q_count >= PS2_SP_QUEUE_MAX) return -1;
+    idx = s_sp_q_count++;
+    s_sp_q[idx] = (Ps2QueuedSp){
+        tex_addr, pal_addr, fmt, tex_w, tex_h,
+        uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
+        r, g, b, a, modulate, ws_center
+    };
+    return idx;
+}
+
+void ps2_flush_queued_sprite(int idx) {
+    flush_prims();
+    extern void *segmentado_a_duplicado_virtual(const void *addr);
+    extern int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned, u16 *out_x, u16 *out_y, u32 *out_tbp, u32 *out_tbw, u32 *out_th);
+    extern const void *gs_tex_current_tlut(void);
+    Ps2QueuedSp *q;
+    const u8 *src, *pal, *sub_src;
+    u64 chash;
+    u32 sub_w, sub_h, tbp = 0, tbw = 16, th = 8, src_bpp;
+    u16 ax = 0, ay = 0;
+    int i, slot = -1, oldest = -1;
+    float sx_s = (float) GS_WIDTH / 320.0f, sy_s = (float) GS_HEIGHT / 240.0f;
+    GsState st; GsVertex va, vb;
+
+    if (idx < 0 || idx >= s_sp_q_count) return;
+    q = &s_sp_q[idx];
+    if (q->lrs <= q->uls || q->lrt <= q->ult || q->dst_w <= 0 || q->dst_h <= 0) return;
+    sub_w = (u32) (q->lrs - q->uls);
+    sub_h = (u32) (q->lrt - q->ult);
+    if (!q->tex_addr || !q->tex_w || !q->tex_h || sub_w > 512 || sub_h > 256) return;
+
+    src = ((uintptr_t) q->tex_addr < 0x10000000u) ? segmentado_a_duplicado_virtual(q->tex_addr) : q->tex_addr;
+    pal = q->pal_addr ? q->pal_addr : ((q->fmt == 1u) ? gs_tex_current_tlut() : NULL);
+    if (pal && (uintptr_t) pal < 0x10000000u) pal = segmentado_a_duplicado_virtual(pal);
+    if ((uintptr_t) src < 0x00100000u || (q->fmt == 1u && (uintptr_t) pal < 0x00100000u)) return;
+
+    src_bpp = (q->fmt == 1u) ? 1u : ((q->fmt == 3u) ? 4u : 2u);
+    sub_src = src + ((u32) q->ult * q->tex_w + (u32) q->uls) * src_bpp;
+    chash = ps2_sp_hash(sub_src, pal, sub_w, sub_h, q->tex_w, q->fmt);
+
+    for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
+        if (s_sp_cache[i].tbp != 0 && s_sp_cache[i].hash == chash &&
+            s_sp_cache[i].w == sub_w && s_sp_cache[i].h == sub_h && s_sp_cache[i].fmt == q->fmt) {
+            slot = i;
+            ax = s_sp_cache[i].ax; ay = s_sp_cache[i].ay;
+            tbp = s_sp_cache[i].tbp; tbw = s_sp_cache[i].tbw; th = s_sp_cache[i].th;
+            s_sp_cache[i].last_use = s_sp_tick++;
+            break;
+        }
+        if (oldest < 0 || s_sp_cache[i].last_use < s_sp_cache[oldest].last_use) oldest = i;
+    }
+
+    if (slot < 0) {
+        u32 y0, pal32[256];
+        if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) return;
+        for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
+            if (s_sp_cache[i].tbp == tbp &&
+                s_sp_cache[i].ax < ax + sub_w && ax < s_sp_cache[i].ax + s_sp_cache[i].w &&
+                s_sp_cache[i].ay < ay + sub_h && ay < s_sp_cache[i].ay + s_sp_cache[i].h) {
+                s_sp_cache[i].tbp = 0;
+            }
+        }
+        if (q->fmt == 1u) {
+            u32 x;
+            for (x = 0; x < 256u; x++) {
+                u16 p = ((u16) pal[x * 2u] << 8) | (u16) pal[x * 2u + 1u];
+                u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
+                u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
+                u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
+                pal32[x] = r8 | (g8 << 8) | (b8 << 16) | ((p & 1u) ? 0x80000000u : 0u);
+            }
+        }
+        for (y0 = 0; y0 < sub_h; y0 += 32u) {
+            u32 rows = (sub_h - y0 > 32u) ? 32u : (sub_h - y0), dy, x;
+            for (dy = 0; dy < rows; dy++) {
+                const u8 *srow = sub_src + (y0 + dy) * q->tex_w * src_bpp;
+                u32 *dr = s_sp_stage + dy * sub_w;
+                if (q->fmt == 0u) {
+                    for (x = 0; x < sub_w; x++) {
+                        u16 p = ((u16) srow[x * 2u] << 8) | (u16) srow[x * 2u + 1u];
+                        u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
+                        u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
+                        u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
+                        dr[x] = r8 | (g8 << 8) | (b8 << 16) | ((p & 1u) ? 0x80000000u : 0u);
+                    }
+                } else if (q->fmt == 1u) {
+                    for (x = 0; x < sub_w; x++) dr[x] = pal32[srow[x]];
+                } else if (q->fmt == 2u) {
+                    for (x = 0; x < sub_w; x++) {
+                        u32 iv = srow[x * 2u], av = ((u32) srow[x * 2u + 1u] + 1u) >> 1;
+                        dr[x] = iv | (iv << 8) | (iv << 16) | ((av > 0x80u ? 0x80u : av) << 24);
+                    }
+                } else {
+                    for (x = 0; x < sub_w; x++) {
+                        u32 av = ((u32) srow[x * 4u + 3u] + 1u) >> 1;
+                        dr[x] = srow[x * 4u] | ((u32) srow[x * 4u + 1u] << 8) |
+                                ((u32) srow[x * 4u + 2u] << 16) | ((av > 0x80u ? 0x80u : av) << 24);
+                    }
+                }
+            }
+            FlushCache(0);
+            gs_upload_image(tbp, tbw, GS_PSM_CT32, ax, ay + y0, s_sp_stage, sub_w, rows, sub_w * rows * 4u);
+        }
+        if (oldest >= 0) {
+            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, s_sp_tick++, ax, ay };
+        }
+    }
+
+    memset(&st, 0, sizeof(st));
+    st.zbuf = gs_zbuf_value(0);
+    st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+    st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
+    st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
+    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, 10, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
+    st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
+    st.clamp = GS_SETREG_CLAMP(2, 2, ax, ax + sub_w - 1u, ay, ay + sub_h - 1u);
+    st.prim = 1 << 4;
+    st.textured = 1;
+    gs_apply_state(&st);
+
+    memset(&va, 0, sizeof(va));
+    {
+        extern int mk64_widescreen;
+        float ws_widen = mk64_widescreen ? (4.0f / 3.0f) : 1.0f;
+        float ws_scale_x = sx_s / ws_widen;
+        float x0f = (float) q->dst_x;
+        float x1f = (float) (q->dst_x + q->dst_w);
+        if (ws_widen != 1.0f) {
+            int is_full_bg = (!q->ws_center && q->dst_w >= 318 && q->dst_h >= 238);
+            if (is_full_bg) {
+                va.x = x0f * sx_s;
+                vb.x = x1f * sx_s;
+            } else {
+                va.x = (float) GS_WIDTH * 0.5f + (x0f - 160.0f) * ws_scale_x;
+                vb.x = (float) GS_WIDTH * 0.5f + (x1f - 160.0f) * ws_scale_x;
+            }
+        } else {
+            va.x = x0f * sx_s;
+            vb.x = x1f * sx_s;
+        }
+    }
+    va.y = (float) q->dst_y * sy_s;
+    va.q = 1.0f;
+    va.r = (q->r + 1) >> 1; va.g = (q->g + 1) >> 1; va.b = (q->b + 1) >> 1; va.a = (q->a + 1) >> 1;
+    va.fog = 255;
+    vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
+    vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
+    va.s = (float) ax / 1024.0f; va.t = (float) ay / (float) (1u << th);
+    vb.s = (float) (ax + sub_w) / 1024.0f; vb.t = (float) (ay + sub_h) / (float) (1u << th);
+    gs_sprite(&va, &vb);
+    gs_invalidate_state();
 }

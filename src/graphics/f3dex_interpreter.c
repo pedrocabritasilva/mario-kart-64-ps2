@@ -11,7 +11,7 @@
 #include "graphics/f3dex_interpreter.h"
 #include "graphics/gs_renderer.h"
 #include "system/ps2_system.h"
-#include "graphics/texture_memory.h"
+#include "graphics/gs_textures.h"
 #include "graphics/giant_screens.h"
 #include "graphics/ps2_video_menu.h"
 #include "system/profiling.h"

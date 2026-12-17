@@ -331,14 +331,10 @@ void funcion_8003CD98(Jugador* jugador, Camara* camara, s8 id_jugador, s8 id_pan
             cargar_paleta_kart(jugador, id_jugador, id_pantalla, 0);
             cargar_paleta_kart(jugador, id_jugador, id_pantalla, 1);
             cargar_textura_kart(jugador, id_jugador, id_pantalla, id_pantalla, 0);
-            mio0decode((u8*) &textura_kart_codificado[0][id_pantalla][id_jugador],
-                       (u8*) &dato_802BFB80.tamanio_arreglo_8[0][id_pantalla][id_jugador]);
         } else {
             cargar_paleta_kart(jugador, id_jugador, id_pantalla, 0);
             cargar_paleta_kart(jugador, id_jugador, id_pantalla, 1);
             cargar_textura_kart(jugador, (s8) (id_jugador + 4), id_pantalla, (s8) (id_pantalla - 2), 0);
-            mio0decode((u8*) &textura_kart_codificado[0][id_pantalla - 2][id_jugador + 4],
-                       (u8*) &dato_802BFB80.tamanio_arreglo_8[0][id_pantalla - 2][id_jugador + 4]);
         }
 
         ultimo_selector_frame_anim[id_pantalla][id_jugador] = jugador->anim_frame_selector[id_pantalla];

@@ -110,214 +110,45 @@ func_80095BD0_etiqueta_2:
     return funcion_800959F8(display_list_cabeza_2, variable_a1);
 }
 
-Gfx* funcion_80095E10(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2, s32 parametro3, s32 parametro4, s32 parametro5, s32 parametro6, s32 parametro7, s32 parametro8,
-                   s32 parametro9, u8* parametro_a, u32 parametro_b, u32 parametro_c) {
-    u32 variable_a1_2 = parametro4;
-    u32 variable_s3 = parametro5;
-    s32 sp7_c;
-    u32 variable_s2;
-    u32 variable_s4;
-    s32 variable_t0 = 1;
-    s32 temporal_lo;
-    s32 sp68 = 0;
-    s32 sp64 = 0;
-    s32 variable_v0_2;
+#ifdef TARGET_PS2
+#include "graphics/gs_renderer.h"
+extern int smk64_menu_ws_centered;
 
-    while ((u32) variable_t0 < parametro_b) {
-        variable_t0 *= 2;
+static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
+                                   s32 uls, s32 ult, s32 lrs, s32 lrt,
+                                   s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h) {
+    const void *pal = NULL;
+    int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
+                               uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
+                               0xFF, 0xFF, 0xFF, 0xFF, 0, smk64_menu_ws_centered);
+    if (idx >= 0) {
+        dl->words.w0 = (0xE0u << 24);
+        dl->words.w1 = (u32) idx;
+        dl++;
     }
+    return dl;
+}
+#endif
 
-    temporal_lo = 0x400 / variable_t0;
-
-    while ((u32) (temporal_lo / 2) > parametro_c) {
-        temporal_lo /= 2;
-    }
-
-    variable_v0_2 = variable_t0;
-    while (variable_v0_2 > 1) {
-        variable_v0_2 /= 2;
-        sp68 += 1;
-    }
-    variable_v0_2 = temporal_lo;
-
-    while (variable_v0_2 > 1) {
-        variable_v0_2 /= 2;
-        sp64 += 1;
-    }
-
-    if (parametro8 < 0) {
-        parametro4 -= parametro8;
-        parametro8 = 0;
-    } else if (((parametro6 - parametro4) + parametro8) > ANCHO_PANTALLA) {
-        parametro6 = (parametro4 - parametro8) + ANCHO_PANTALLA;
-    }
-
-    if (parametro9 < 0) {
-        parametro5 -= parametro9;
-        parametro9 = 0;
-    } else if (((parametro7 - parametro5) + parametro9) > ALTURA_PANTALLA) {
-        parametro7 = (parametro5 - parametro9) + ALTURA_PANTALLA;
-    }
-
-    if (parametro6 < parametro4) {
-        return display_list_cabeza_2;
-    }
-    if (parametro7 < parametro5) {
-        return display_list_cabeza_2;
-    }
-    if (parametro1 == 0 && parametro4 == 0 && parametro5 == 0 && parametro6 == (s32) parametro_b && parametro7 == (s32) parametro_c && parametro2 == 0x400 && parametro3 == 0x400 && parametro_b <= 256 && parametro_c <= 64 && (parametro_b & 7) == 0 && (parametro_b * parametro_c * 2) <= 4096) {
-        gDPLoadTextureBlock(display_list_cabeza_2++, parametro_a, G_IM_FMT_RGBA, G_IM_SIZ_16b, parametro_b, parametro_c, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, sp68, 6, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, parametro8 * 4, parametro9 * 4, (parametro8 + (s32) parametro_b) * 4, (parametro9 + (s32) parametro_c) * 4, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
-        return display_list_cabeza_2;
-    }
-    sp7_c = parametro8;
-    for (variable_s3 = parametro5; variable_s3 < (u32) parametro7; variable_s3 += temporal_lo) {
-
-        if ((u32) parametro7 < temporal_lo + variable_s3) {
-            variable_s4 = parametro7 - variable_s3;
-            if (!variable_s4) {
-                break;
-            }
-        } else {
-            variable_s4 = temporal_lo;
-        }
-
-        for (variable_a1_2 = parametro4; variable_a1_2 < (u32) parametro6; variable_a1_2 += variable_t0) {
-
-            if ((u32) parametro6 < variable_t0 + variable_a1_2) {
-                variable_s2 = parametro6 - variable_a1_2;
-                if (!variable_s2) {
-                    break;
-                }
-            } else {
-                variable_s2 = variable_t0;
-            }
-            gDPLoadTextureTile(display_list_cabeza_2++, parametro_a, parametro1, G_IM_SIZ_16b, parametro_b, 0, variable_a1_2, variable_s3,
-                               variable_a1_2 + variable_s2, variable_s3 + variable_s4, 0, G_TX_NOMIRROR | G_TX_WRAP,
-                               G_TX_NOMIRROR | G_TX_WRAP, sp68, sp64, G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle(display_list_cabeza_2++, parametro8 * 4, parametro9 * 4, (parametro8 + variable_s2) * 4, (parametro9 + variable_s4) * 4, 0,
-                                (variable_a1_2 * 32) & 0xFFFF, (variable_s3 * 32) & 0xFFFF, parametro2, parametro3);
-
-            parametro8 += variable_t0;
-        }
-
-        parametro8 = sp7_c;
-        parametro9 += temporal_lo;
-    }
-    return display_list_cabeza_2;
+Gfx* funcion_80095E10(Gfx* dl, s8 fmt, SIN_USO s32 dsdx, SIN_USO s32 dtdy,
+                      s32 uls, s32 ult, s32 lrs, s32 lrt,
+                      s32 x, s32 y, u8* tex_addr, u32 tex_w, u32 tex_h) {
+    if (lrs <= uls || lrt <= ult || tex_w == 0 || tex_h == 0) return dl;
+    return emit_ps2_sprite(dl, fmt, tex_addr, tex_w, tex_h, uls, ult, lrs, lrt,
+                           x, y, lrs - uls, lrt - ult);
 }
 
-Gfx* funcion_800963F0(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2, s32 parametro3, f32 parametro4, f32 parametro5, s32 parametro6, s32 parametro7, s32 parametro8,
-                   s32 parametro9, s32 parametro_a, s32 parametro_b, u8* parametro_c, u32 parametro_d, u32 parametro_e) {
-    u32 variable_a1_2 = parametro6;
-    u32 variable_s3 = parametro7;
-    s32 sp7_c;
-    u32 variable_s2;
-    u32 variable_s4;
-    u32 a;
-    u32 b;
-    s32 variable_t0 = 1;
-    s32 temporal_lo;
-    s32 sp68 = 0;
-    s32 sp64 = 0;
-    s32 variable_v0_2;
-
-    while ((u32) variable_t0 < parametro_d) {
-        variable_t0 *= 2;
-    }
-
-    temporal_lo = 0x400 / variable_t0;
-
-    while ((u32) (temporal_lo / 2) > parametro_e) {
-        temporal_lo /= 2;
-    }
-
-    variable_v0_2 = variable_t0;
-    while (variable_v0_2 > 1) {
-        variable_v0_2 /= 2;
-        sp68 += 1;
-    }
-    variable_v0_2 = temporal_lo;
-
-    while (variable_v0_2 > 1) {
-        variable_v0_2 /= 2;
-        sp64 += 1;
-    }
-
-    if (parametro_a < 0) {
-        parametro6 -= parametro_a;
-        parametro_a = 0;
-    } else if ((parametro_a + (parametro8 - parametro6) * parametro4) > ANCHO_PANTALLA) {
-        parametro8 -= parametro_a + (parametro8 - parametro6) * parametro4 - ANCHO_PANTALLA;
-    }
-
-    if (parametro_b < 0) {
-        parametro7 -= parametro_b;
-        parametro_b = 0;
-    } else if ((parametro_b + (parametro9 - parametro7) * parametro5) > ALTURA_PANTALLA) {
-        parametro9 -= parametro_b + (parametro9 - parametro7) * parametro5 - ALTURA_PANTALLA;
-    }
-
-    if (parametro8 < parametro6) {
-        return display_list_cabeza_2;
-    }
-    if (parametro9 < parametro7) {
-        return display_list_cabeza_2;
-    }
-    parametro2 /= parametro4;
-    parametro3 /= parametro5;
-    if (parametro1 == 0 && parametro6 == 0 && parametro7 == 0 && parametro8 == (s32) parametro_d && parametro9 == (s32) parametro_e && parametro_d <= 256 && parametro_e <= 64 && (parametro_d & 7) == 0 && (parametro_d * parametro_e * 2) <= 4096) {
-        gDPLoadTextureBlock(display_list_cabeza_2++, parametro_c, G_IM_FMT_RGBA, G_IM_SIZ_16b, parametro_d, parametro_e, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, sp68, 6, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, parametro_a * 4, parametro_b * 4, (parametro_a + (s32)(parametro_d * parametro4)) * 4, (parametro_b + (s32)(parametro_e * parametro5)) * 4, G_TX_RENDERTILE, 0, 0, parametro2, parametro3);
-        return display_list_cabeza_2;
-    }
-
-    sp7_c = parametro_a;
-    for (variable_s3 = parametro7; variable_s3 < (u32) parametro9; variable_s3 += temporal_lo) {
-
-        if ((u32) parametro9 < temporal_lo + variable_s3) {
-            variable_s4 = parametro9 - variable_s3;
-            if (!variable_s4) {
-                break;
-            }
-        } else {
-            variable_s4 = temporal_lo;
-        }
-        b = variable_s4 * parametro5;
-        for (variable_a1_2 = parametro6; variable_a1_2 < (u32) parametro8; variable_a1_2 += variable_t0) {
-
-            if ((u32) parametro8 < (variable_t0 + variable_a1_2)) {
-                variable_s2 = parametro8 - variable_a1_2;
-                if (!variable_s2) {
-                    break;
-                }
-            } else {
-                variable_s2 = variable_t0;
-            }
-            a = variable_s2 * parametro4;
-
-            gDPLoadTextureTile(display_list_cabeza_2++, parametro_c, parametro1, G_IM_SIZ_16b, parametro_d, parametro_e, variable_a1_2, variable_s3,
-                               variable_a1_2 + variable_s2, variable_s3 + variable_s4, 0, G_TX_NOMIRROR | G_TX_WRAP,
-                               G_TX_NOMIRROR | G_TX_WRAP, sp68, sp64, G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle(display_list_cabeza_2++, parametro_a * 4, parametro_b * 4, (parametro_a + a) * 4, (parametro_b + b) * 4, 0,
-                                (variable_a1_2 * 32) & 0xFFFF, (variable_s3 * 32) & 0xFFFF, parametro2, parametro3);
-
-            parametro_a += variable_t0 * parametro4;
-        }
-
-        parametro_a = sp7_c;
-        parametro_b += temporal_lo * parametro5;
-    }
-    return display_list_cabeza_2;
+Gfx* funcion_800963F0(Gfx* dl, s8 fmt, SIN_USO s32 dsdx, SIN_USO s32 dtdy,
+                      f32 scale_x, f32 scale_y, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                      s32 x, s32 y, u8* tex_addr, u32 tex_w, u32 tex_h) {
+    if (lrs <= uls || lrt <= ult || tex_w == 0 || tex_h == 0) return dl;
+    return emit_ps2_sprite(dl, fmt, tex_addr, tex_w, tex_h, uls, ult, lrs, lrt,
+                           x, y, (s32) ((lrs - uls) * scale_x), (s32) ((lrt - ult) * scale_y));
 }
 
 extern u8 dato_0B002A00[];
-#ifdef TARGET_PS2
-extern u8 _ftext[];
-#define TEXTURA_NOISE (_ftext + 0x2A00)
-#else
 #define TEXTURA_NOISE dato_0B002A00
-#endif
+
 Gfx* funcion_80096CD8(Gfx* display_list_cabeza_2, s32 x_pos, s32 y_pos, u32 ancho, u32 altura) {
     u32 x;
     u32 y;
@@ -509,144 +340,43 @@ Gfx* funcion_80097A14(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2,
     return display_list_cabeza_2;
 }
 
-Gfx* funcion_80097AE4(Gfx* display_list_cabeza_2, s8 fmt, s32 parametro2, s32 parametro3, u8* parametro4, s32 ancho) {
-    s32 i;
-    s32 temporal_;
-    s32 copia_parametro_2;
-    s32 dsdx;
-
-    if (ancho >= 32) {
-        return display_list_cabeza_2;
-    }
-
-    copia_parametro_2 = parametro2;
-
-    for (i = 0; i < 64; i += 32) {
-        temporal_ = 0;
-        dsdx = 0x8000 / (32 - ancho);
-        gDPLoadTextureTile(display_list_cabeza_2++, parametro4, fmt, G_IM_SIZ_16b, 64, 64, temporal_, i, temporal_ + 32, i + 32, 0,
-                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, (parametro2 + ancho) << 2, parametro3 << 2, (parametro2 + 32) << 2, (parametro3 + 32) << 2, 0, 0,
-                            0, dsdx, 1024);
-
-        parametro2 += 32;
-
-        gDPLoadTextureTile(display_list_cabeza_2++, parametro4, fmt, G_IM_SIZ_16b, 64, 64, temporal_ + 32, i, temporal_ + 64, i + 32, 0,
-                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, parametro2 << 2, parametro3 << 2, ((parametro2 - ancho) + 32) << 2, (parametro3 + 32) << 2, 0, 0,
-                            0, dsdx, 1024);
-
-        parametro2 = copia_parametro_2;
-        parametro3 += 32;
-    }
-    return display_list_cabeza_2;
+Gfx* funcion_80097AE4(Gfx* dl, s8 fmt, s32 x, s32 y, u8* tex_addr, s32 ancho) {
+    s32 draw_w = 64 - ancho * 2;
+    if (ancho >= 32 || draw_w <= 0) return dl;
+    return emit_ps2_sprite(dl, fmt, tex_addr, 64, 64, 0, 0, 64, 64, x + ancho, y, draw_w, 64);
 }
 
-Gfx* funcion_80097E58(Gfx* display_list_cabeza_2, s8 fmt, SIN_USO u32 parametro2, u32 parametro3, SIN_USO u32 parametro4, u32 parametro5, s32 parametro6,
-                   s32 parametro7, u8* algun_textura, u32 parametro9, SIN_USO u32 parametro_a, s32 ancho) {
-    u32 ult;
-    u32 temporal_;
-    s32 copia_parametro_6;
-    s32 temporal_v1;
-    s32 variable_s2;
-    s32 lrs;
-    s32 sp_dc;
-    s32 temporal2 = 32;
-
-    if (ancho >= 32) {
-        return display_list_cabeza_2;
-    }
-
-    copia_parametro_6 = parametro6;
-
-    lrs = parametro9 / 2;
-    sp_dc = parametro9 - lrs;
-    for (ult = parametro3; ult < parametro5; ult += 32) {
-        temporal_ = 0;
-        if ((ult + temporal2) > parametro5) {
-            variable_s2 = parametro5 - ult;
-            if (!variable_s2) {
-                break;
-            }
-        } else {
-            variable_s2 = temporal2;
-        }
-        temporal_v1 = ((32 * lrs) << 10) / (lrs * (32 - ancho));
-
-        gDPLoadTextureTile(display_list_cabeza_2++, algun_textura, fmt, G_IM_SIZ_16b, parametro9, parametro_a, temporal_, ult, temporal_ + lrs,
-                           ult + variable_s2, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD,
-                           G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, (parametro6 + lrs * ancho / 32) << 2, parametro7 << 2, (parametro6 + lrs) << 2,
-                            (parametro7 + variable_s2) << 2, 0, 0, (ult << 5) & 0xFFFF, temporal_v1, 1024);
-        parametro6 += lrs;
-        temporal_v1 = ((32 * sp_dc) << 10) / (sp_dc * (32 - ancho));
-        gDPLoadTextureTile(display_list_cabeza_2++, algun_textura, fmt, G_IM_SIZ_16b, parametro9, parametro_a, temporal_ + lrs, ult, temporal_ + parametro9,
-                           ult + variable_s2, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD,
-                           G_TX_NOLOD);
-        gSPTextureRectangle(display_list_cabeza_2++, parametro6 << 2, parametro7 << 2, (parametro6 + sp_dc * (32 - ancho) / 32) << 2,
-                            (parametro7 + variable_s2) << 2, 0, (lrs << 5) & 0xFFFF, (ult << 5) & 0xFFFF, temporal_v1, 1024);
-        parametro6 = copia_parametro_6;
-        parametro7 += temporal2;
-    }
-    return display_list_cabeza_2;
+Gfx* funcion_80097E58(Gfx* dl, s8 fmt, SIN_USO u32 p2, u32 ult, SIN_USO u32 p4, u32 lrt,
+                      s32 x, s32 y, u8* tex_addr, u32 tex_w, u32 tex_h, s32 ancho) {
+    s32 half = (s32) (tex_w / 2);
+    s32 draw_w = (s32) tex_w - (half * ancho / 16);
+    if (ancho >= 32 || draw_w <= 0 || lrt <= ult) return dl;
+    return emit_ps2_sprite(dl, fmt, tex_addr, tex_w, tex_h, 0, (s32) ult, (s32) tex_w, (s32) lrt,
+                           x + ((s32) tex_w - draw_w) / 2, y, draw_w, (s32) (lrt - ult));
 }
 
-Gfx* funcion_80098558(Gfx* display_list_cabeza_2, u32 parametro1, u32 parametro2, u32 parametro3, u32 parametro4, u32 parametro5, u32 parametro6, SIN_USO s32 parametro7,
-                   s32 parametro8) {
-    u32 variable_a3;
-    u32 variable_v0;
-    s32 copia_parametro_5;
-
-    copia_parametro_5 = parametro5;
-    for (variable_v0 = parametro2; variable_v0 < parametro4; variable_v0 += 0x20) {
-        for (variable_a3 = parametro1; variable_a3 < parametro3; variable_a3 += 0x20) {
-            gDPLoadTextureTile(display_list_cabeza_2++, buffer_textura_menu, G_IM_FMT_RGBA, G_IM_SIZ_16b, parametro8, 0, variable_a3,
-                               variable_v0, variable_a3 + 0x20, variable_v0 + 0x20, 0, G_TX_NOMIRROR | G_TX_WRAP,
-                               G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle(display_list_cabeza_2++, parametro5 << 2, parametro6 << 2, (parametro5 + 0x20) << 2, (parametro6 + 0x20) << 2, 0, 0,
-                                0, 1024, 1024);
-            parametro5 += 0x20;
-        }
-        parametro5 = copia_parametro_5;
-        parametro6 += 0x20;
-    }
-    return display_list_cabeza_2;
+Gfx* funcion_80098558(Gfx* dl, u32 uls, u32 ult, u32 lrs, u32 lrt,
+                      u32 x, u32 y, SIN_USO s32 unused_h, s32 tex_w) {
+    if (lrs <= uls || lrt <= ult || tex_w <= 0) return dl;
+    return emit_ps2_sprite(dl, 0, buffer_textura_menu, (u32) tex_w, lrt,
+                           (s32) uls, (s32) ult, (s32) lrs, (s32) lrt,
+                           (s32) x, (s32) y, (s32) (lrs - uls), (s32) (lrt - ult));
 }
 
-Gfx* funcion_800987D0(Gfx* display_list_cabeza_2, u32 parametro1, u32 parametro2, u32 ancho, u32 altura, s32 columna, s32 renglon,
-                   SIN_USO u8* parametro7, u32 textura_ancho, SIN_USO s32 textura_altura) {
-    s32 variable_a2;
-    s32 variable_v0_2;
-    s32 copia_columna;
-    s32 temporal_f4_2;
-    SIN_USO s32 margen_pila_0;
-    s32 temporal_f6;
-    f32 temporal_f0;
-    f32 temporal_f18;
-    f32 temporal_f24;
-
-    if (duracion_transicion[0] == 0) {
-        duracion_transicion[0] = 1;
-    }
-    temporal_f24 = senos(((tiempo_transicion_actual[0] * 0x4E20) / duracion_transicion[0]) % 20000U);
-    temporal_f0 = coss(((tiempo_transicion_actual[0] * 0x4E20) / duracion_transicion[0]) % 20000U);
-    temporal_f18 = (((f32) tiempo_transicion_actual[0] * 0.5) / duracion_transicion[0]) + 1.0;
-    copia_columna = columna;
-    for (variable_v0_2 = parametro2; (u32) variable_v0_2 < altura; variable_v0_2 += 0x20) {
-        for (variable_a2 = parametro1; (u32) variable_a2 < ancho; variable_a2 += 0x20) {
-            gDPLoadTextureTile(display_list_cabeza_2++, buffer_textura_menu, G_IM_FMT_RGBA, G_IM_SIZ_16b, textura_ancho, 0,
-                               variable_a2, variable_v0_2, variable_a2 + 0x20, variable_v0_2 + 0x20, 0, G_TX_NOMIRROR | G_TX_WRAP,
-                               G_TX_NOMIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-            temporal_f6 = (temporal_f18 * ((temporal_f0 * (columna - 0xA0)) + (temporal_f24 * (renglon - 0x78)))) + 160.0f;
-            temporal_f4_2 = (temporal_f18 * ((-temporal_f24 * (columna - 0xA0)) + (temporal_f0 * (renglon - 0x78)))) + 120.0f;
-            gSPTextureRectangle(display_list_cabeza_2++, temporal_f6 * 4, temporal_f4_2 * 4, ((temporal_f6 + 0x20) ^ 0) * 4,
-                                ((temporal_f4_2 + 0x20) ^ 0) * 4, 0, 0, 0, 1024, 1024);
-            columna += 0x20;
-        }
-        columna = copia_columna;
-        renglon += 0x20;
-    }
-    return display_list_cabeza_2;
+Gfx* funcion_800987D0(Gfx* dl, u32 uls, u32 ult, u32 ancho, u32 altura, s32 columna, s32 renglon,
+                      u8* p7, u32 tex_w, SIN_USO s32 tex_h) {
+    const void *tex_ptr = p7 ? (const void *) p7 : (const void *) buffer_textura_menu;
+    f32 scale, cx, cy, dw, dh;
+    if (duracion_transicion[0] == 0) duracion_transicion[0] = 1;
+    scale = (((f32) tiempo_transicion_actual[0] * 0.5f) / (f32) duracion_transicion[0]) + 1.0f;
+    dw = (f32) (ancho - uls) * scale;
+    dh = (f32) (altura - ult) * scale;
+    cx = (f32) columna + ((f32) (ancho - uls) - dw) * 0.5f;
+    cy = (f32) renglon + ((f32) (altura - ult) - dh) * 0.5f;
+    if (ancho <= uls || altura <= ult || tex_w == 0) return dl;
+    return emit_ps2_sprite(dl, 0, tex_ptr, tex_w, altura,
+                           (s32) uls, (s32) ult, (s32) ancho, (s32) altura,
+                           (s32) cx, (s32) cy, (s32) dw, (s32) dh);
 }
 
 Gfx* dibujar_relleno_caja(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 rojo, s32 verde, s32 azul, s32 alpha) {
@@ -796,7 +526,7 @@ static void fijar_buffer_textura_menu(u16* buffer, u32 size) {
     buffer_textura_menu = buffer;
     menu_textura_buffer_tamanio = size;
 #ifdef TARGET_PS2
-    { extern void ps2_tmem_estatico_bloque(const void*, u32, int); ps2_tmem_estatico_bloque((void*) buffer, size, 0); }
+    { extern void gs_tex_register_static(const void*, u32, int); gs_tex_register_static((void*) buffer, size, 0); }
 #endif
 }
 

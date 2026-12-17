@@ -1,8 +1,8 @@
 // Pools y segmentos
 
 #ifdef TARGET_PS2
-void ps2_tmem_estatico_rango(const void* empezar, u32 size);
-void ps2_tmem_estatico_bloque(const void* empezar, u32 size, int permanente);
+void gs_tex_set_static_range(const void* empezar, u32 size);
+void gs_tex_register_static(const void* empezar, u32 size, int permanente);
 #endif
 #include "system/main.h"
 #include "racing/race_setup.h"
@@ -371,39 +371,48 @@ SIN_USO u8* funcion_802A841C(u8* parametro0, s32 parametro1, s32 parametro2) {
 }
 
 u8* texturas_dma(u8 textura[], size_t parametro1, size_t parametro2) {
-    u8* temporal_v0;
-    void* temporal_a0;
-
-    temporal_v0 = (u8*) siguiente_libre_memoria_direccion;
-    temporal_a0 = temporal_v0 + parametro2;
+    u8* temporal_v0 = (u8*) siguiente_libre_memoria_direccion;
+    u8 hdr[16] __attribute__((aligned(16)));
+    uintptr_t rom_addr = (uintptr_t) &_other_texturesSegmentRomStart[SEGMENT_OFFSET(textura)];
     parametro1 = ALIGN16(parametro1);
     parametro2 = ALIGN16(parametro2);
-    osInvalDCache((void*) temporal_a0, parametro1);
-    osPiStartDma(&msj_io_dma, 0, 0, (uintptr_t) &_other_texturesSegmentRomStart[SEGMENT_OFFSET(textura)],
-                 (void*) temporal_a0, parametro1, &cola_msj_dma);
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, (int) 1);
-    mio0decode((u8*) temporal_a0, temporal_v0);
+    osPiStartDma(&msj_io_dma, 0, 0, rom_addr, hdr, 16u, &cola_msj_dma);
+    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+        osPiStartDma(&msj_io_dma, 0, 0, rom_addr + 16u, temporal_v0, raw_len, &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+    } else {
+        void* temporal_a0 = temporal_v0 + parametro2;
+        osPiStartDma(&msj_io_dma, 0, 0, rom_addr, temporal_a0, parametro1, &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+        mio0decode((u8*) temporal_a0, temporal_v0);
+    }
 #ifdef TARGET_PS2
-    ps2_tmem_estatico_bloque(temporal_v0, parametro2, 0);
+    gs_tex_register_static(temporal_v0, parametro2, 0);
 #endif
     siguiente_libre_memoria_direccion += parametro2;
     return temporal_v0;
 }
 
 uintptr_t MIO0_0F(u8* parametro0, uintptr_t parametro1, uintptr_t parametro2) {
-    uintptr_t viejo_monton_fin_ptr;
-    void* temporal_v0;
-
+    uintptr_t viejo_monton_fin_ptr = ptr_fin_monton;
+    u8 hdr[16] __attribute__((aligned(16)));
+    uintptr_t rom_addr = (uintptr_t) &_other_texturesSegmentRomStart[SEGMENT_OFFSET(parametro0)];
     parametro1 = ALIGN16(parametro1);
     parametro2 = ALIGN16(parametro2);
-    viejo_monton_fin_ptr = ptr_fin_monton;
-    temporal_v0 = (void*) siguiente_libre_memoria_direccion;
-
-    osInvalDCache(temporal_v0, parametro1);
-    osPiStartDma(&msj_io_dma, 0, 0, (uintptr_t) &_other_texturesSegmentRomStart[SEGMENT_OFFSET(parametro0)], temporal_v0, parametro1,
-                 &cola_msj_dma);
+    osPiStartDma(&msj_io_dma, 0, 0, rom_addr, hdr, 16u, &cola_msj_dma);
     osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
-    mio0decode((u8*) temporal_v0, (u8*) viejo_monton_fin_ptr);
+    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+        osPiStartDma(&msj_io_dma, 0, 0, rom_addr + 16u, (void*) viejo_monton_fin_ptr, raw_len, &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+    } else {
+        void* temporal_v0 = (void*) siguiente_libre_memoria_direccion;
+        osPiStartDma(&msj_io_dma, 0, 0, rom_addr, temporal_v0, parametro1, &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+        mio0decode((u8*) temporal_v0, (u8*) viejo_monton_fin_ptr);
+    }
     ptr_fin_monton += parametro2;
     return viejo_monton_fin_ptr;
 }

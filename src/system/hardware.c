@@ -5,7 +5,7 @@
 #include <ultra64.h>
 #include <PR/os.h>
 
-#include "graphics/texture_memory.h"
+#include "graphics/gs_textures.h"
 #include "system/ps2_system.h"
 
 u32 osTvType = OS_TV_NTSC;
@@ -125,12 +125,12 @@ s32 osPiStartDma(OSIoMesg *mb, s32 prioridad, s32 sentido, uintptr_t direccion_d
             rango_vigilancia_ps2(direccion_v, nbytes, __builtin_return_address(0));
         }
 #endif
+        extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
         comprobar_rango_rom(direccion_dev, nbytes, __builtin_return_address(0));
-        esperar_rom_ps2((const void *) direccion_dev, nbytes);
         if ((void *) direccion_dev != direccion_v) {
-            escribir_ram_tmem_ps2(direccion_v, nbytes); /* antes y despues: texture_memory.h */
-            memmove(direccion_v, (const void *) direccion_dev, nbytes);
-            escribir_ram_tmem_ps2(direccion_v, nbytes);
+            gs_tex_notify_ram_write(direccion_v, nbytes); /* antes y despues: texture_memory.h */
+            ps2_rom_read_to(direccion_dev, direccion_v, (u32) nbytes);
+            gs_tex_notify_ram_write(direccion_v, nbytes);
         }
     }
 

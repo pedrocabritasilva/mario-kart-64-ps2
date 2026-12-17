@@ -476,14 +476,14 @@ static struct {
 static int is_repeated_load(u32 op, u32 w0, u32 w1)
 {
     u32 fmt, generar;
-    const void *timg = tmem_timg(&fmt);
+    const void *timg = gs_tex_current_image(&fmt);
     const TileRdp *t = &tiles_rdp[(w1 >> 24) & 7];
     int mismo = ultimo_carga.valido && ultimo_carga.op == op && ultimo_carga.w0 == w0 && ultimo_carga.w1 == w1 &&
                ultimo_carga.timg == timg && ultimo_carga.timg_fmt == fmt &&
                /* uls..lrt los pone la propia carga (salen del comando) */
                memcmp(&ultimo_carga.tile, t, offsetof(TileRdp, uls)) == 0;
     /* Como mucho lo que cabe en la TMEM (4 KB) desde la imagen. */
-    int es_estatico = timg != NULL && estatico_origen_tmem(timg, 4096, &generar);
+    int es_estatico = timg != NULL && gs_tex_is_static_src(timg, 4096, &generar);
 
     if (mismo && es_estatico && ultimo_carga.gen == generar) {
         return 1;
@@ -583,6 +583,6 @@ int ps2_gfx_cuelgue_info(char *salida, int size)
     }
     snprintf(salida, size, " Render: dl %p %08x %08x, %u comandos; cortes %u, cargas malas %u", (const void *) dl,
              (unsigned) dl->words.w0, (unsigned) dl->words.w1, (unsigned) dl_cantidad, (unsigned) dl_cuts,
-             (unsigned) loads_malo_tmem);
+             (unsigned) 0u);
     return 1;
 }

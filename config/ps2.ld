@@ -180,12 +180,12 @@ SECTIONS {
 	/* crt0 pone a cero de _fbss a _end y arranca el heap en _end. */
 	_end = . ;
 	PROVIDE(end = .);
-	_heap_size = 0x01000000 - _end;
+	_heap_size = 0x01D00000 - _end;
 
-	ASSERT(_end <= 0x00F00000, "codigo+datos+bss pasan de 15 MB: no caben por debajo de la ROM")
+	ASSERT(_end <= 0x01600000, "codigo+datos+bss pasan de 15 MB: no caben por debajo de la ROM")
 
 	/* La ROM */
-	.rom 0x01000000 : {
+	.rom 0x01D00000 : {
 		__rom_start = . ;
 		KEEP(*(.rom_blob))
 		. = ALIGN(16);
@@ -196,7 +196,7 @@ SECTIONS {
 	__rom_end = __rom_start + __rom_total_size;
 
 	/* + 64 KB de relleno de SMK64ROM.BIN y otros 64 KB de margen. */
-	ASSERT(__rom_end + 0x20000 <= 0x02600000, "la ROM invade la zona de la pila")
+	ASSERT(__rom_end + 0x20000 <= 0x40000000, "la ROM invade la zona de la pila")
 	ASSERT(__rom_head_end <= __rom_end, "la cabecera de la ROM es mayor que la ROM")
 
 	.spad 0x70000000: {

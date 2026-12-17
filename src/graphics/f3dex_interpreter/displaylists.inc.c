@@ -247,7 +247,7 @@ static void ejecutar_dl(Gfx *dl)
                 break;
             case G_SETTIMG:
                 DIAG_CC_TIMG(w1);
-                tmem_fijar_imagen(seg_addr(w1), (w0 >> 21) & 7, (w0 >> 19) & 3, (w0 & 0xFFF) + 1);
+                gs_tex_set_image(seg_addr(w1), (w0 >> 21) & 7, (w0 >> 19) & 3, (w0 & 0xFFF) + 1);
                 break;
             case G_SETCOMBINE:
                 if ((w0 & 0x00FFFFFF) != St.combinacion0 || w1 != St.combinacion1) {
@@ -305,9 +305,9 @@ static void ejecutar_dl(Gfx *dl)
                 TileRdp antes = tiles_rdp[ti];
 
                 if (op == G_SETTILE) {
-                    tmem_fijar_tile(w0, w1);
+                    gs_tex_set_tile(w0, w1);
                 } else {
-                    tmem_fijar_tamanio_tile(w0, w1);
+                    gs_tex_set_tile_size(w0, w1);
                 }
                 if (ti == St.tex_tile && memcmp(&antes, &tiles_rdp[ti], sizeof(antes)) != 0) {
                     St.sucio_estado = 1;
@@ -322,11 +322,11 @@ static void ejecutar_dl(Gfx *dl)
                 }
                 EMPEZAR_PROF(CARGA_PROF);
                 if (op == G_LOADBLOCK) {
-                    tmem_cargar_bloque(w0, w1);
+                    gs_tex_load_block(w0, w1);
                 } else if (op == G_LOADTILE) {
-                    tmem_cargar_tile(w0, w1);
+                    gs_tex_load_tile(w0, w1);
                 } else {
-                    tmem_cargar_tlut(w0, w1);
+                    gs_tex_load_tlut(w0, w1);
                 }
                 FIN_PROF(CARGA_PROF);
                 St.sucio_estado = 1;
@@ -338,6 +338,10 @@ static void ejecutar_dl(Gfx *dl)
                 FIN_PROF(PROF_RECT);
                 break;
             }
+            case 0xE0:
+                ps2_flush_queued_sprite((int) w1);
+                St.sucio_estado = 1;
+                break;
             case G_TEXRECT:
             case G_TEXRECTFLIP: {
                 /* F3D: le siguen RDPHALF_2 (s, t) y RDPHALF_CONT (dsdx, dtdy). */
@@ -397,10 +401,10 @@ void inicializar_renderizador(void)
        shift window y up by under H, so y within -(2040 - H) .. 2040 is safe both ways */
     guardia_y = (GUARDIA_VENTANA_MAX - GS_HEIGHT) / (GS_HEIGHT / 2) + 1.0f;
     guardia_y = guardia_y > GUARDIA_MAX ? GUARDIA_MAX : guardia_y;
-    tmem_inicializar();
+    gs_tex_init();
 }
 
-static void update_ps2_screen_params(void) { ws_widen = smk64_widescreen ? ((16.0f / 9.0f) / (4.0f / 3.0f)) : 1.0f; ws_scale_x = gs_scale_x / ws_widen;  guardia_y = (GUARDIA_VENTANA_MAX - GS_HEIGHT) / (GS_HEIGHT / 2) + 1.0f; guardia_y = guardia_y > GUARDIA_MAX ? GUARDIA_MAX : guardia_y; }
+static void update_ps2_screen_params(void) { ws_widen = mk64_widescreen ? ((16.0f / 9.0f) / (4.0f / 3.0f)) : 1.0f; ws_scale_x = gs_scale_x / ws_widen;  guardia_y = (GUARDIA_VENTANA_MAX - GS_HEIGHT) / (GS_HEIGHT / 2) + 1.0f; guardia_y = guardia_y > GUARDIA_MAX ? GUARDIA_MAX : guardia_y; }
 
 static void reiniciar_estado_rsp(void)
 {

@@ -66,6 +66,7 @@ Gfx* funcion_8009C204(Gfx* parametro0, TexturaMenu* parametro1, s32 parametro2, 
                 break;
             case 1:
                 gSPDisplayList(parametro0++, dato_02007728);
+                variable_s2 = 1;
                 break;
             case 3:
                 gSPDisplayList(parametro0++, dato_02007768);
@@ -73,6 +74,7 @@ Gfx* funcion_8009C204(Gfx* parametro0, TexturaMenu* parametro1, s32 parametro2, 
                 break;
             default:
                 gSPDisplayList(parametro0++, dato_02007728);
+                variable_s2 = 1;
                 break;
         }
         temporal_t0 = (u8*) funcion_8009B8C4(variable_s1->textura_datos);

@@ -100,6 +100,12 @@ void gs_end_frame(int black);
 int gs_displayed_buffer(void);
 void gs_begin_packet(int packet, int buffer, int flags);
 void gs_finish_packet(int black);
+int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
+                     u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                     s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                     u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center);
+void ps2_flush_queued_sprite(int idx);
+
 void gs_retarget_packet(int packet, int buffer);
 void gs_present_packet(int packet);
 int gs_packet_failed(int packet);

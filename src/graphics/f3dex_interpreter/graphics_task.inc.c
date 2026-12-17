@@ -41,7 +41,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     desborde_descarte = 0;
     pasada = REAL_PASADA;
     dl_corte = 0;
-    pasada_empezar_tmem(interp_planned ? REGISTRO_PASADA_TMEM : NORMAL_PASADA_TMEM);
+    gs_tex_begin_pass(interp_planned ? REGISTRO_PASADA_TMEM : NORMAL_PASADA_TMEM);
     estado_anticipado = interp_planned;
     pasada_para_estado = interp_planned ? 1 : 0;
     rec_n_estado = 0;
@@ -50,7 +50,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     /* Con intermedio, N va al buffer que ahora esta en pantalla */
     gs_begin_packet(GS_PACKET_REAL, interp_planned ? s_disp : s_disp ^ 1, 0);
     gs_set_overflow_hook(interp_planned ? cancelar_gancho_interp : NULL);
-    tmem_begin_frame();
+    gs_tex_begin_frame();
     begin_giant_screens_frame();
     reiniciar_estado_rsp();
 #ifdef SMK64_GFX_TRACE
@@ -114,10 +114,10 @@ void ejecutar_tarea_graficos(Gfx *dl)
     t_real = read_cycle_counter() - t0 - (ps2_audio_tarea_ciclos - audio0);
     real_costo = ema(real_costo, t_real);
     ultimo_real = t_real;
-    if (interp_planned && (dl_corte || tmem_pasada_fallido() || gs_capture_failed() || !mtx_tab[act_mtx].valido)) {
+    if (interp_planned && (dl_corte || gs_tex_pass_failed() || gs_capture_failed() || !mtx_tab[act_mtx].valido)) {
         interp_planned = 0;
 #ifdef SMK64_PROF
-        por_que_interp[4 + (tmem_pasada_fallido() ? 0 : gs_capture_failed() ? 1 : 2)]++;
+        por_que_interp[4 + (gs_tex_pass_failed() ? 0 : gs_capture_failed() ? 1 : 2)]++;
 #endif
     }
 
@@ -131,7 +131,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         interp_abort = 0;
         pos_descarte = 0;
         reiniciar_conteos(&mtx_cnt_interp);
-        pasada_empezar_tmem(REPETICION_PASADA_TMEM);
+        gs_tex_begin_pass(REPETICION_PASADA_TMEM);
         gs_begin_packet(GS_PACKET_INTERP, s_disp ^ 1, GS_PACKET_NO_PARTIAL | GS_PACKET_KEEP_STATS);
         gs_emit_captured_uploads();
         reiniciar_estado_rsp();
@@ -144,14 +144,14 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #endif
         ps2_video_menu_draw();
     gs_finish_packet(negro);
-        if (tmem_pasada_fallido() || interp_abort || gs_packet_failed(GS_PACKET_INTERP) || pos_descarte != cantidad_descarte) {
+        if (gs_tex_pass_failed() || interp_abort || gs_packet_failed(GS_PACKET_INTERP) || pos_descarte != cantidad_descarte) {
             interp_planned = 0;
             interp_salteado++;
 #ifdef SMK64_PROF
-            por_que_interp[tmem_pasada_fallido() ? 0 : interp_abort ? 1 : gs_packet_failed(GS_PACKET_INTERP) ? 2 : 3]++;
+            por_que_interp[gs_tex_pass_failed() ? 0 : interp_abort ? 1 : gs_packet_failed(GS_PACKET_INTERP) ? 2 : 3]++;
 #endif
         }
-        pasada_empezar_tmem(NORMAL_PASADA_TMEM);
+        gs_tex_begin_pass(NORMAL_PASADA_TMEM);
         pasada = REAL_PASADA;
         {
             u32 t_interp = read_cycle_counter() - t1 - (ps2_audio_tarea_ciclos - audio1);

@@ -252,7 +252,7 @@ static void agregar_pasada_dibujo(const float agregar_color[][3], GsVertex *sali
     TextureInfo blanco;
     int i;
 
-    if (!preparar_textura(St.tex_tile, (St.om_h >> G_MDSFT_TEXTLUT) & 3, BLANCO_RGB_TMEM, &blanco)) {
+    if (!gs_tex_prepare(St.tex_tile, (St.om_h >> G_MDSFT_TEXTLUT) & 3, BLANCO_RGB_TMEM, &blanco)) {
         return;
     }
     agregar.tex0 = blanco.tex0 | ((u64) (alpha_desde_tex ? 1 : 0) << 34);
@@ -572,7 +572,7 @@ static void agregar_pasada_rect(int tile, const GsVertex *a, const GsVertex *b, 
     GsVertex a2 = *a, b2 = *b;
     float ds, dt;
 
-    if (!preparar_textura(tile, (St.om_h >> G_MDSFT_TEXTLUT) & 3, BLANCO_RGB_TMEM | TMEM_PARA_RECT, &blanco)) {
+    if (!gs_tex_prepare(tile, (St.om_h >> G_MDSFT_TEXTLUT) & 3, BLANCO_RGB_TMEM | TMEM_PARA_RECT, &blanco)) {
         return;
     }
     ds = (blanco.origen_s - St.tex.origen_s) * St.tex.maceta_w_inv;
@@ -741,8 +741,9 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         u32 c = St.color_relleno >> 16;
         u8 r = ((c >> 11) & 0x1F) << 3, g = ((c >> 6) & 0x1F) << 3, b = ((c >> 1) & 0x1F) << 3;
 
-        int fx0 = (ulx <= 1.0f) ? 0 : (int) ws_x(ulx);
-        int fx1 = (lrx >= 318.0f) ? GS_WIDTH : (int) ws_x(lrx);
+        int is_full_fr = (!smk64_menu_ws_centered && ulx <= 1.0f && lrx >= 318.0f);
+        int fx0 = (is_full_fr || ws_widen == 1.0f) ? ((ulx <= 1.0f) ? 0 : (int) ws_x(ulx)) : (int) (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x);
+        int fx1 = (is_full_fr || ws_widen == 1.0f) ? ((lrx >= 318.0f) ? GS_WIDTH : (int) ws_x(lrx)) : (int) (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x);
         int fy0 = (uly <= 1.0f) ? 0 : (int) (uly * GS_HEIGHT / 240.0f);
         int fy1 = (lry >= 238.0f) ? GS_HEIGHT : (int) (lry * GS_HEIGHT / 240.0f);
         /* Clip 3D geometry behind cinematic top/bottom black letterbox bars (e.g., OoT-style intros) */

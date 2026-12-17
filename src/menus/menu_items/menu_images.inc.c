@@ -77,7 +77,6 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                     break;
                 case CARGA_MENU_IMG_TKMK00_UNA_VEZ:
                 case CARGA_MENU_IMG_TKMK00_FORZAR:
-                    tkmk00_textures_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
                     break;
             }
 
@@ -87,16 +86,31 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                     cargar_textura_menu_directa(direccion_tex->textura_datos, size, &buffer_textura_menu[menu_textura_buffer_indice]);
                     break;
                 case CARGA_MENU_IMG_TKMK00_UNA_VEZ:
-                case CARGA_MENU_IMG_TKMK00_FORZAR:
-                    if (direccion_tex->type == 1) {
-                        borrar_bit = 0xBE;
+                case CARGA_MENU_IMG_TKMK00_FORZAR: {
+                    u8 hdr[16] __attribute__((aligned(16)));
+                    extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
+                    uintptr_t rom_tkmk = (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(direccion_tex->textura_datos)];
+                    borrar_bit = (direccion_tex->type == 1) ? 0xBE : 1;
+                    ps2_rom_read_to(rom_tkmk, hdr, 16u);
+                    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+                        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+                        u16 *dst_px = &buffer_textura_menu[menu_textura_buffer_indice];
+                        u32 k, count = raw_len / 2u;
+                        ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
+                        for (k = 0; k < count; k++) {
+                            u16 px = ((dst_px[k] >> 8) | (dst_px[k] << 8));
+                            if ((px & 0xFFFEu) == (u16) borrar_bit) {
+                                px &= 0xFFFEu;
+                                dst_px[k] = (u16) ((px >> 8) | (px << 8));
+                            }
+                        }
                     } else {
-                        borrar_bit = 1;
+                        tkmk00_textures_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
+                        tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer,
+                                     &buffer_textura_menu[menu_textura_buffer_indice], borrar_bit);
                     }
-                    if (1) {}
-                    tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer,
-                                 &buffer_textura_menu[menu_textura_buffer_indice], borrar_bit);
                     break;
+                }
             }
 
             mapa_tex[entradas_textura_menu].textura_datos = direccion_tex->textura_datos;
@@ -231,8 +245,28 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
     if (variable_a3 % 8) {
         variable_a3 = ((variable_a3 / 8) * 8) + 8;
     }
-    tkmk00_textures_dma(sp24, variable_a3, buffer_comprimido_menu);
-    tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer, &buffer_textura_menu[temporal_v1], 1);
+    {
+        u8 hdr[16] __attribute__((aligned(16)));
+        extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
+        uintptr_t rom_tkmk = (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(sp24)];
+        ps2_rom_read_to(rom_tkmk, hdr, 16u);
+        if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+            u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+            u16 *dst_px = &buffer_textura_menu[temporal_v1];
+            u32 k, count = raw_len / 2u;
+            ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
+            for (k = 0; k < count; k++) {
+                u16 px = ((dst_px[k] >> 8) | (dst_px[k] << 8));
+                if ((px & 0xFFFEu) == 1u) {
+                    px &= 0xFFFEu;
+                    dst_px[k] = (u16) ((px >> 8) | (px << 8));
+                }
+            }
+        } else {
+            tkmk00_textures_dma(sp24, variable_a3, buffer_comprimido_menu);
+            tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer, &buffer_textura_menu[temporal_v1], 1);
+        }
+    }
     mapa_textura_menu[parametro1].textura_datos = sp24;
 }
 
@@ -567,7 +601,7 @@ void convertir_img_a_escala_grises(s32 parametro0, u32 parametro1) {
 
 void ajustar_color_img(s32 parametro0, s32 parametro1, s32 parametro2, s32 parametro3, s32 parametro4) {
 #ifdef TARGET_PS2
-    { extern void escribir_ram_tmem_ps2(const void*, u32); escribir_ram_tmem_ps2(&buffer_textura_menu[mapa_textura_menu[parametro0].offset], (u32) parametro1 * 2u); }
+    { extern void gs_tex_notify_ram_write(const void*, u32); gs_tex_notify_ram_write(&buffer_textura_menu[mapa_textura_menu[parametro0].offset], (u32) parametro1 * 2u); }
 #endif
     s32 rojo;
     s32 verde;

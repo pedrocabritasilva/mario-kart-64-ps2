@@ -805,45 +805,24 @@ void funcion_8004C628(s32 parametro0, s32 parametro1, u32 parametro2, u32 parame
 }
 
 void renderizar_textura_tile_rgba32_bloque(s16 x, s16 y, u8* textura, u32 ancho, u32 altura) {
-    s32 menos_tamanio_tex;
-    s32 i;
-    s32 centro_y;
-    s32 centro_x;
-    s32 bloques_textura_num;
-    u32 tamanio_tex;
-    s32 div_altura;
-    s32 size;
-    u8* textura_copia;
-
-    centro_x = x - (ancho / 2);
-    centro_y = y - (altura / 2);
-    textura_copia = textura;
-    gSPDisplayList(display_list_cabeza++, dato_0D007EF8);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-    tamanio_tex = ancho * altura * 4;
-    bloques_textura_num = tamanio_tex / 4096;
-    if (tamanio_tex % 4096) {
-        bloques_textura_num++;
+    extern int smk64_menu_ws_centered;
+    extern int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
+                                u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                                s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                                u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center);
+    s32 centro_x = x - (s32) (ancho / 2);
+    s32 centro_y = y - (s32) (altura / 2);
+    int qidx;
+    if (!textura || ancho == 0 || altura == 0) return;
+    qidx = ps2_queue_sprite(textura, NULL, 3u, ancho, altura,
+                            0, 0, (s32) ancho, (s32) altura,
+                            centro_x, centro_y, (s32) ancho, (s32) altura,
+                            255, 255, 255, 255, 0, smk64_menu_ws_centered);
+    if (qidx >= 0) {
+        display_list_cabeza->words.w0 = (0xE0u << 24) | ((u32) qidx & 0xFFFFu);
+        display_list_cabeza->words.w1 = 0u;
+        display_list_cabeza++;
     }
-    div_altura = altura / bloques_textura_num;
-    size = bloques_textura_num;
-    for (i = 0; i < size; i++) {
-        cargar_textura_tile_rgba32_nomirror(textura_copia, ancho, div_altura);
-        renderizar_envoltura_rectangulo_textura(centro_x, centro_y, ancho, div_altura, 1);
-        textura_copia += (ancho * div_altura * 4);
-        menos_tamanio_tex = tamanio_tex - (ancho * div_altura * 4);
-        if (menos_tamanio_tex < 0) {
-            div_altura = tamanio_tex / ancho;
-        } else {
-            tamanio_tex -= (ancho * div_altura * 4);
-        }
-
-        centro_y += div_altura;
-    }
-
-    gSPDisplayList(display_list_cabeza++, dato_0D007EB8);
-    centro_x++;
-    centro_x--;
 }
 
 void renderizar_logo_juego(s16 x, s16 y) {

@@ -36,7 +36,7 @@ def unpack_tkmk00(rel_asset, tkmk_tool, tmp_raw):
         with open(rel_asset, "rb") as af:
             return af.read()
     os.makedirs(os.path.dirname(tmp_raw), exist_ok=True)
-    subprocess.run([tkmk_tool, "-d", rel_asset, tmp_raw], check=True)
+    subprocess.run([tkmk_tool, "-d", "-a", "0", rel_asset, tmp_raw], check=True)
     with open(tmp_raw, "rb") as tf:
         raw = tf.read()
     return b"RAW0" + struct.pack(">III", len(raw), 16, 16) + raw

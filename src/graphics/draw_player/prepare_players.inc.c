@@ -250,29 +250,8 @@ void renderizar_particula_kart_en_pantalla_uno_textura_kart_carga_y(void) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[i], jugadores_a_id_jugador_render[i],
                                        jugadores_a_id_pantalla_render[i], jugadores_a_id_pantalla_render[i],
                                        dato_801651D0[jugadores_a_id_pantalla_render[i]][jugadores_a_id_jugador_render[i]]);
-
-        mio0decode(
-            (u8*) textura_kart_codificado[dato_801651D0[jugadores_a_id_pantalla_render[i - 1]][jugadores_a_id_jugador_render[i - 1]]]
-                                     [jugadores_a_id_pantalla_render[i - 1]][jugadores_a_id_jugador_render[i - 1]]
-                                         .desconocido_00,
-            dato_802BFB80
-                .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[i - 1]][jugadores_a_id_jugador_render[i - 1]]]
-                           [jugadores_a_id_pantalla_render[i - 1]][jugadores_a_id_jugador_render[i - 1]]
-                .arreglo_indice_pixel);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
-
-    mio0decode((u8*) textura_kart_codificado[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                                   [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                                        [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                        [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]
-                                            .desconocido_00,
-               dato_802BFB80
-                   .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                         [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                              [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                              [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]
-                   .arreglo_indice_pixel);
 }
 
 void renderizar_particula_kart_en_pantalla_dos_textura_kart_carga_y(void) {
@@ -296,28 +275,8 @@ void renderizar_particula_kart_en_pantalla_dos_textura_kart_carga_y(void) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[variable_s0], jugadores_a_id_jugador_render[variable_s0],
                                        jugadores_a_id_pantalla_render[variable_s0], jugadores_a_id_pantalla_render[variable_s0],
                                        dato_801651D0[jugadores_a_id_pantalla_render[variable_s0]][jugadores_a_id_jugador_render[variable_s0]]);
-        mio0decode(
-            (u8*) textura_kart_codificado[dato_801651D0[jugadores_a_id_pantalla_render[variable_s0 - 1]]
-                                                [jugadores_a_id_jugador_render[variable_s0 - 1]]]
-                                     [jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]
-                                         .desconocido_00,
-            dato_802BFB80
-                .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]]
-                           [jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]
-                .arreglo_indice_pixel);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
-    mio0decode((u8*) textura_kart_codificado[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                                   [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                                        [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                        [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]
-                                            .desconocido_00,
-               dato_802BFB80
-                   .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                         [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                              [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                              [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]
-                   .arreglo_indice_pixel);
 }
 
 void renderizar_particula_kart_en_pantalla_tres_textura_kart_carga_y(void) {
@@ -335,28 +294,8 @@ void renderizar_particula_kart_en_pantalla_tres_textura_kart_carga_y(void) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[variable_s0], jugadores_a_id_jugador_render[variable_s0] + 4,
                                        jugadores_a_id_pantalla_render[variable_s0], jugadores_a_id_pantalla_render[variable_s0] - 2,
                                        dato_801651D0[jugadores_a_id_pantalla_render[variable_s0]][jugadores_a_id_jugador_render[variable_s0]]);
-        mio0decode(
-            (u8*) textura_kart_codificado
-                [dato_801651D0[jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]]
-                [jugadores_a_id_pantalla_render[variable_s0 - 1] - 2][jugadores_a_id_jugador_render[variable_s0 - 1] + 4]
-                    .desconocido_00,
-            dato_802BFB80
-                .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]]
-                           [jugadores_a_id_pantalla_render[variable_s0 - 1] - 2][jugadores_a_id_jugador_render[variable_s0 - 1] + 4]
-                .arreglo_indice_pixel);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
-    mio0decode((u8*) textura_kart_codificado[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                                   [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                                        [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1] - 2]
-                                        [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1] + 4]
-                                            .desconocido_00,
-               dato_802BFB80
-                   .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                         [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                              [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1] - 2]
-                              [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1] + 4]
-                   .arreglo_indice_pixel);
 }
 
 void renderizar_particula_kart_en_pantalla_cuatro_textura_kart_carga_y(void) {
@@ -374,28 +313,8 @@ void renderizar_particula_kart_en_pantalla_cuatro_textura_kart_carga_y(void) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[variable_s0], jugadores_a_id_jugador_render[variable_s0] + 4,
                                        jugadores_a_id_pantalla_render[variable_s0], jugadores_a_id_pantalla_render[variable_s0] - 2,
                                        dato_801651D0[jugadores_a_id_pantalla_render[variable_s0]][jugadores_a_id_jugador_render[variable_s0]]);
-        mio0decode(
-            (u8*) textura_kart_codificado
-                [dato_801651D0[jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]]
-                [jugadores_a_id_pantalla_render[variable_s0 - 1] - 2][jugadores_a_id_jugador_render[variable_s0 - 1] + 4]
-                    .desconocido_00,
-            dato_802BFB80
-                .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[variable_s0 - 1]][jugadores_a_id_jugador_render[variable_s0 - 1]]]
-                           [jugadores_a_id_pantalla_render[variable_s0 - 1] - 2][jugadores_a_id_jugador_render[variable_s0 - 1] + 4]
-                .arreglo_indice_pixel);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
-    mio0decode((u8*) textura_kart_codificado[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                                   [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                                        [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1] - 2]
-                                        [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1] + 4]
-                                            .desconocido_00,
-               dato_802BFB80
-                   .tamanio_arreglo_8[dato_801651D0[jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1]]
-                                         [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1]]]
-                              [jugadores_a_id_pantalla_render[jugadores_a_cantidad_render - 1] - 2]
-                              [jugadores_a_id_jugador_render[jugadores_a_cantidad_render - 1] + 4]
-                   .arreglo_indice_pixel);
 }
 
 void intentar_jugador_renderizado(Jugador* jugador, s8 id_jugador, s8 parametro2) {
