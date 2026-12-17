@@ -786,7 +786,6 @@ void renderizar_jugador(Jugador* jugador, s8 id_jugador, s8 id_pantalla) {
     } else {
         renderizar_fantasma(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
     }
-    osRecvMesg(&cola_msj_dma, (OSMesg*) &sp34, OS_MESG_BLOCK);
     if ((temporal_t1 == (jugador->desconocido_002 & temporal_t1)) && (jugador->tipo_superficie == HIELO) &&
         ((jugador->lakitu_props & LAKITU_RECUPERACION) != LAKITU_RECUPERACION) &&
         (jugador->colision.distancia_superficie[2] <= 30.0f)) {
