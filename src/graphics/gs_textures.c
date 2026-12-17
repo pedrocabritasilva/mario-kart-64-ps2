@@ -389,7 +389,7 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         if (s_cache[i].last_pass < s_cache[oldest].last_pass) oldest = i;
     }
 
-    if (s_pass_mode == REGISTRO_PASADA_TMEM) { s_pass_failed = 1; return 0; }
+    if (s_pass_mode == REGISTRO_PASADA_TMEM || !gs_upload_fits(w * h * 4u)) { s_pass_failed = 1; return 0; }
 
     {
         u16 ax = 0, ay = 0;
@@ -397,9 +397,10 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         int slot = (free_slot >= 0) ? free_slot : oldest;
 
         if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
+            if (gs_hires()) { s_pass_failed = 1; return 0; }
             gs_tex_rebuild_atlas();
             gs_tex_begin_frame();
-            if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) return 0;
+            if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
         }
         for (y = 0; y < h; y++) {
             u32 *dst_row = s_upload_buf + y * w;

@@ -83,17 +83,24 @@ void borrar_lista_objeto() {
 }
 
 u8* copiar_texturas_varios_base_dma(u8* direccion_dev, u8* direccion_base, u32 size, u32 desplazamiento) {
-    u8** direccion_temporal;
-    u8* direccion_2;
-    direccion_2 = direccion_base + desplazamiento;
+    u8 hdr[16] __attribute__((aligned(16)));
+    uintptr_t rom_addr = (uintptr_t) &_other_texturesSegmentRomStart[((u32) direccion_dev) & 0xFFFFFF];
+    (void) desplazamiento;
 
-    size = ALIGN16(size);
-    osInvalDCache(direccion_2, (size));
-    osPiStartDma(&msj_io_dma, 0, 0, (uintptr_t) &_other_texturesSegmentRomStart[((u32) direccion_dev) & 0xFFFFFF], direccion_2,
-                 size, &cola_msj_dma);
+    osPiStartDma(&msj_io_dma, 0, 0, rom_addr, hdr, 16u, &cola_msj_dma);
     osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
-    direccion_temporal = &direccion_2;
-    mio0decode(*direccion_temporal, (u8*) direccion_base);
+    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+        osPiStartDma(&msj_io_dma, 0, 0, rom_addr + 16u, (u8*) direccion_base, ALIGN16(raw_len), &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+    } else {
+        u8* direccion_2 = direccion_base + desplazamiento;
+        size = ALIGN16(size);
+        osInvalDCache(direccion_2, size);
+        osPiStartDma(&msj_io_dma, 0, 0, rom_addr, direccion_2, size, &cola_msj_dma);
+        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, 1);
+        mio0decode(direccion_2, (u8*) direccion_base);
+    }
     return direccion_base;
 }
 
