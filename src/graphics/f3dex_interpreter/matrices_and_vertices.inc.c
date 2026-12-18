@@ -850,16 +850,21 @@ static struct {
 
 static int preparar_textura_2(int indice_tile, int tlut, int banderas)
 {
+    extern const void *gs_tex_current_addr(int tile_idx);
     u32 serie = gs_tex_series();
     const TileRdp *t = &tiles_rdp[indice_tile];
+    const void *cur_src = gs_tex_current_addr(indice_tile);
+    static const void *s_ultimo_src = NULL;
 
-    if (ultimo_prep.valido && ultimo_prep.serie == serie && ultimo_prep.decodificaciones == estadisticas_tmem.decodificaciones &&
+    if (ultimo_prep.valido && s_ultimo_src == cur_src && ultimo_prep.serie == serie &&
+        ultimo_prep.decodificaciones == estadisticas_tmem.decodificaciones &&
         ultimo_prep.indice_tile == indice_tile && ultimo_prep.tlut == tlut &&
         ultimo_prep.flags == banderas && memcmp(&ultimo_prep.tile, t, sizeof(*t)) == 0) {
         St.tex = ultimo_prep.tex;
         return ultimo_prep.ok;
     }
     ultimo_prep.ok = gs_tex_prepare(indice_tile, tlut, banderas, &St.tex);
+    s_ultimo_src = cur_src;
     ultimo_prep.serie = gs_tex_series();
     ultimo_prep.decodificaciones = estadisticas_tmem.decodificaciones;
     ultimo_prep.tile = *t;

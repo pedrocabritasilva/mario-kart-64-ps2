@@ -199,6 +199,13 @@ void gs_tex_begin_frame(void)
     s_pass_serial++;
 }
 
+const void *gs_tex_current_addr(int tile_idx)
+{
+    int tidx = tile_idx & 7;
+    return s_tile_addr[tidx] ? (const void *) s_tile_addr[tidx]
+                             : (s_bound_tex_addr ? (const void *) s_bound_tex_addr : (const void *) s_img.addr);
+}
+
 void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
 {
     s_img.addr = (const u8 *) addr;
@@ -208,8 +215,6 @@ void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
     if (fmt == 0 && siz == 2 && width == 1 && addr != NULL) {
         s_tlut_addr = (const u8 *) addr;
     } else if (addr != NULL) {
-        memset(s_tile_addr, 0, sizeof(s_tile_addr));
-        memset(s_tile_stride, 0, sizeof(s_tile_stride));
         s_bound_tex_addr = (const u8 *) addr;
         s_bound_tex_stride = (width > 1u) ? width : 0u;
     }
