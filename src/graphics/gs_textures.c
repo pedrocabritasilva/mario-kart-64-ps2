@@ -76,12 +76,14 @@ static void evict_atlas_rect(u32 x0, u32 x1, u32 y0, u32 y1)
 
 static u32 shelf_age(u32 c0, u32 cols, u32 y0, u32 h)
 {
-    u32 x0 = c0 * ATLAS_COL_W, x1 = x0 + cols * ATLAS_COL_W, y1 = y0 + h, min_age = 0xFFFFFFFFu;
+    extern u32 ps2_sprite_rect_min_age(u32 x0, u32 x1, u32 y0, u32 y1, u32 cur_pass);
+    u32 x0 = c0 * ATLAS_COL_W, x1 = x0 + cols * ATLAS_COL_W, y1 = y0 + h;
+    u32 min_age = ps2_sprite_rect_min_age(x0, x1, y0, y1, s_pass_serial);
     int i;
     for (i = 0; i < CACHE_SLOTS; i++) {
         const GsTexEntry *e = &s_cache[i];
         if (e->valid && e->ax < x1 && x0 < (u32) e->ax + e->w && e->ay < y1 && y0 < (u32) e->ay + e->h) {
-            u32 age = s_pass_serial - e->last_pass;
+            u32 age = (s_pass_serial >= e->last_pass) ? (s_pass_serial - e->last_pass) : 0u;
             if (age < min_age) min_age = age;
         }
     }
@@ -96,11 +98,18 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
 
     if (s_atlas_rows == 0) gs_tex_begin_frame();
     if (w == 0 || h == 0 || w > ATLAS_W || h > s_atlas_rows) return 0;
-    while ((1u << cls) < h) cls++;
-    if (page_aligned) { if (cls < 5) cls = 5; align_x = 64; }
+    if (h <= 32u) {
+        while ((1u << cls) < h) cls++;
+        if (page_aligned) { if (cls < 5) cls = 5; align_x = 64; }
+        sh_h = 1u << cls;
+    } else {
+        cls = 5u + ((h - 1u) >> 5);
+        if (cls >= SHELF_CLASSES) cls = SHELF_CLASSES - 1;
+        if (page_aligned) align_x = 64;
+        sh_h = (h + 31u) & ~31u;
+    }
     if (align_x == 0) align_x = 1;
-    sh_h = 1u << cls;
-    if (cls >= SHELF_CLASSES || sh_h > s_atlas_rows) return 0;
+    if (sh_h > s_atlas_rows) return 0;
 
     cols = (w + ATLAS_COL_W - 1u) / ATLAS_COL_W;
     sh = page_aligned ? &s_shelf_page[cls] : &s_shelf[cls];
@@ -120,7 +129,7 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
             u32 p = (start + i) % total, c0 = p % pos_c, cy = (p / pos_c) * sh_h, age;
             if ((c0 * ATLAS_COL_W) & (align_x - 1u)) continue;
             age = shelf_age(c0, cols, cy, sh_h);
-            if (age == 0 && gs_hires()) continue;
+            if (age == 0) continue;
             if (!found || age > best_age) { found = 1; best_age = age; best = p; if (age >= 120u) break; }
         }
         if (!found) return 0;

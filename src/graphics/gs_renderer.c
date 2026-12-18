@@ -1880,16 +1880,46 @@ int gs_apply_pending_video_mode(void) {
     if (mode < 0 || mode >= GS_NUM_VIDEO_MODES) return 0;
     pending_video_mode = -1;
     if (mode == current_video_mode) return 0;
-    /* Drain any queued page flips before tearing down INTC_GS / hires bands */
+    /* Drain any queued page flips and stop hires interrupts cleanly before tearing down GS */
     gs_wait_flip();
-    /* Drain any queued page flips before tearing down INTC_GS / hires bands */
-    gs_wait_flip();
-    if (hires) { hires_paused = 1; DI(); GsPutIMR(GsGetIMR() | 0x0400); DisableIntc(INTC_GS); if (band_intc_id >= 0) { RemoveIntcHandler(INTC_GS, band_intc_id); band_intc_id = -1; } EI(); }
-    wait_gif(); while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
-    if (hires) { for (i = 0; i < PACKET_SLOTS; i++) { if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; } band_num_fixups[i] = 0; band_fixup_overflow[i] = 0; } hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0; }
+    if (hires) {
+        hires_paused = 1;
+        DI();
+        GsPutIMR(GsGetIMR() | 0x0400);
+        DisableIntc(INTC_GS);
+        if (band_intc_id >= 0) { RemoveIntcHandler(INTC_GS, band_intc_id); band_intc_id = -1; }
+        EI();
+    }
+    wait_gif();
+    while (queue_count > 0 || gs_slot >= 0) { wait_gif(); }
+    wait_gif();
+    if (hires) {
+        for (i = 0; i < PACKET_SLOTS; i++) {
+            if (band_fixups[i] != NULL) { free(band_fixups[i]); band_fixups[i] = NULL; }
+            band_num_fixups[i] = 0;
+            band_fixup_overflow[i] = 0;
+        }
+        hires_cur = -1; hires_next = -1; band_waiting = -1; slot_busy = 0; hires_paused = 0;
+    }
     if (flip_sema >= 0) { DeleteSema(flip_sema); flip_sema = -1; }
-    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; } *(volatile u64 *)0x12001000 = 0x200; __asm__ __volatile__("sync.l" ::: "memory"); __asm__ __volatile__("sync.l" ::: "memory");
-    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt; state_valid = 0; sinking = 0; current_video_mode = mode; video_mode = &video_modes[mode]; gs_init(); { extern void gs_tex_rebuild_atlas(void); gs_tex_rebuild_atlas(); } uploads_lost = 0; return 1;
+    if (s_gs != NULL) { gsKit_deinit_global(s_gs); s_gs = NULL; }
+    *(volatile u64 *)0x12001000 = 0x200;
+    __asm__ __volatile__("sync.l" ::: "memory");
+    __asm__ __volatile__("sync.p" ::: "memory");
+    queue_head = 0; queue_count = 0; gs_slot = -1; build_slot = 0; cur = s_pkt;
+    { extern void ps2_end_sprite_frame(void); ps2_end_sprite_frame(); }
+    state_valid = 0; sinking = 0;
+    current_video_mode = mode;
+    video_mode = &video_modes[mode];
+    gs_init();
+    {
+        extern void gs_tex_rebuild_atlas(void);
+        extern void gs_tex_begin_frame(void);
+        gs_tex_rebuild_atlas();
+        gs_tex_begin_frame();
+    }
+    uploads_lost = 0;
+    return 1;
 }
 
 typedef struct { const void *src, *pal; u64 hash; u32 w, h, fmt, tbp, tbw, th, last_use; u16 ax, ay; } Ps2DirSpCache;
@@ -1912,6 +1942,20 @@ static u32 s_sp_stage[512 * 32] __attribute__((aligned(64)));
 
 void ps2_reset_sprite_cache(void) {
     memset(s_sp_cache, 0, sizeof(s_sp_cache));
+}
+
+u32 ps2_sprite_rect_min_age(u32 x0, u32 x1, u32 y0, u32 y1, u32 cur_pass) {
+    u32 min_age = 0xFFFFFFFFu;
+    int i;
+    for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
+        if (s_sp_cache[i].tbp != 0 &&
+            s_sp_cache[i].ax < x1 && x0 < s_sp_cache[i].ax + s_sp_cache[i].w &&
+            s_sp_cache[i].ay < y1 && y0 < s_sp_cache[i].ay + s_sp_cache[i].h) {
+            u32 age = (cur_pass >= s_sp_cache[i].last_use) ? (cur_pass - s_sp_cache[i].last_use) : 0u;
+            if (age < min_age) min_age = age;
+        }
+    }
+    return min_age;
 }
 
 void ps2_evict_sprite_rect(u32 x0, u32 x1, u32 y0, u32 y1) {
@@ -2003,7 +2047,7 @@ void ps2_flush_queued_sprite(int idx) {
             slot = i;
             ax = s_sp_cache[i].ax; ay = s_sp_cache[i].ay;
             tbp = s_sp_cache[i].tbp; tbw = s_sp_cache[i].tbw; th = s_sp_cache[i].th;
-            s_sp_cache[i].last_use = s_sp_tick++;
+            s_sp_cache[i].last_use = gs_tex_series() & 0xFFFFu;
             break;
         }
         if (oldest < 0 || s_sp_cache[i].last_use < s_sp_cache[oldest].last_use) oldest = i;
@@ -2061,7 +2105,7 @@ void ps2_flush_queued_sprite(int idx) {
             gs_upload_image(tbp, tbw, GS_PSM_CT32, ax, ay + y0, s_sp_stage, sub_w, rows, sub_w * rows * 4u);
         }
         if (oldest >= 0) {
-            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, s_sp_tick++, ax, ay };
+            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, (gs_tex_series() & 0xFFFFu), ax, ay };
         }
     }
 
