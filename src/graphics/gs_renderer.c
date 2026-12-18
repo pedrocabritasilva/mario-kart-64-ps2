@@ -2011,13 +2011,7 @@ void ps2_flush_queued_sprite(int idx) {
 
     if (slot < 0) {
         u32 y0, pal32[256];
-        if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
-            extern void gs_tex_rebuild_atlas(void);
-            if (!gs_hires()) {
-                gs_tex_rebuild_atlas();
-            }
-            if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) return;
-        }
+        if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) return;
         for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
             if (s_sp_cache[i].tbp == tbp &&
                 s_sp_cache[i].ax < ax + sub_w && ax < s_sp_cache[i].ax + s_sp_cache[i].w &&

@@ -243,14 +243,12 @@ void renderizar_particula_kart_en_pantalla_uno_textura_kart_carga_y(void) {
         renderizar_particula_kart_en_pantalla_uno(jugador_siete, JUGADOR_SIETE, JUGADOR_UNO);
         renderizar_particula_kart_en_pantalla_uno(jugador_ocho, JUGADOR_OCHO, JUGADOR_UNO);
     }
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
 
     for (i = 1; i < jugadores_a_cantidad_render; i++) {
 
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[i], jugadores_a_id_jugador_render[i],
                                        jugadores_a_id_pantalla_render[i], jugadores_a_id_pantalla_render[i],
                                        dato_801651D0[jugadores_a_id_pantalla_render[i]][jugadores_a_id_jugador_render[i]]);
-        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
 }
 
@@ -270,12 +268,10 @@ void renderizar_particula_kart_en_pantalla_dos_textura_kart_carga_y(void) {
         renderizar_particula_kart_en_pantalla_dos(jugador_siete, JUGADOR_SIETE, JUGADOR_DOS);
         renderizar_particula_kart_en_pantalla_dos(jugador_ocho, JUGADOR_OCHO, JUGADOR_DOS);
     }
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     for (variable_s0 = 1; variable_s0 < jugadores_a_cantidad_render; variable_s0++) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[variable_s0], jugadores_a_id_jugador_render[variable_s0],
                                        jugadores_a_id_pantalla_render[variable_s0], jugadores_a_id_pantalla_render[variable_s0],
                                        dato_801651D0[jugadores_a_id_pantalla_render[variable_s0]][jugadores_a_id_jugador_render[variable_s0]]);
-        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
 }
 
@@ -289,12 +285,10 @@ void renderizar_particula_kart_en_pantalla_tres_textura_kart_carga_y(void) {
     renderizar_particula_kart_en_pantalla_tres(jugador_dos, JUGADOR_DOS, JUGADOR_TRES);
     renderizar_particula_kart_en_pantalla_tres(jugador_tres, JUGADOR_TRES, JUGADOR_TRES);
     renderizar_particula_kart_en_pantalla_tres(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_TRES);
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     for (variable_s0 = 1; variable_s0 < jugadores_a_cantidad_render; variable_s0++) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[variable_s0], jugadores_a_id_jugador_render[variable_s0] + 4,
                                        jugadores_a_id_pantalla_render[variable_s0], jugadores_a_id_pantalla_render[variable_s0] - 2,
                                        dato_801651D0[jugadores_a_id_pantalla_render[variable_s0]][jugadores_a_id_jugador_render[variable_s0]]);
-        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
 }
 
@@ -308,12 +302,10 @@ void renderizar_particula_kart_en_pantalla_cuatro_textura_kart_carga_y(void) {
     renderizar_particula_kart_en_pantalla_cuatro(jugador_dos, JUGADOR_DOS, JUGADOR_CUATRO);
     renderizar_particula_kart_en_pantalla_cuatro(jugador_tres, JUGADOR_TRES, JUGADOR_CUATRO);
     renderizar_particula_kart_en_pantalla_cuatro(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_CUATRO);
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     for (variable_s0 = 1; variable_s0 < jugadores_a_cantidad_render; variable_s0++) {
         cargar_kart_textura_no_bloqueante(jugadores_a_jugador_render[variable_s0], jugadores_a_id_jugador_render[variable_s0] + 4,
                                        jugadores_a_id_pantalla_render[variable_s0], jugadores_a_id_pantalla_render[variable_s0] - 2,
                                        dato_801651D0[jugadores_a_id_pantalla_render[variable_s0]][jugadores_a_id_jugador_render[variable_s0]]);
-        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     }
 }
 
