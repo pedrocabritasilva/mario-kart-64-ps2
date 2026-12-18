@@ -769,7 +769,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         memset(&a, 0, sizeof(a));
         /* Expand full-width N64 screen dimmers/fades across the full 16:9 viewport */
         int full_dim = (ws_widen != 1.0f && ulx <= 1.0f && lrx >= 318.0f);
-        a.x = full_dim ? 0.0f : ws_x(ulx);
+        a.x = full_dim ? 0.0f : ((ws_widen != 1.0f) ? (GS_WIDTH * 0.5f + (ulx - 160.0f) * ws_scale_x) : ws_x(ulx));
         a.y = (full_dim && uly <= 1.0f) ? 0.0f : (uly * gs_scale_y);
         a.q = 1.0f;
         a.r = clamp_u8(cv.r);
@@ -778,7 +778,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         a.a = clamp_u8(cv.a > 128.0f ? 128.0f : cv.a);
         a.fog = 255;
         bb = a;
-        bb.x = full_dim ? (float) GS_WIDTH : ws_x(lrx);
+        bb.x = full_dim ? (float) GS_WIDTH : ((ws_widen != 1.0f) ? (GS_WIDTH * 0.5f + (lrx - 160.0f) * ws_scale_x) : ws_x(lrx));
         bb.y = (full_dim && lry >= 238.0f) ? (float) GS_HEIGHT : (lry * gs_scale_y);
         gs_sprite(&a, &bb);
     }

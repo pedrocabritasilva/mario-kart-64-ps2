@@ -340,16 +340,42 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
 
 static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, u32 fmt, u32 siz, const u8 *pal, u32 white_rgb)
 {
-    u64 k = ((u64) (uintptr_t) src) ^ (((u64) (uintptr_t) pal) << 7);
+    u64 k = 14695981039346656037ULL ^ ((u64) (uintptr_t) src) ^ (((u64) (uintptr_t) pal) << 7);
+    u32 bpp_shift = (siz == 3u) ? 2u : ((siz == 2u) ? 1u : 0u);
+    u32 y, x, step_y = (w * h <= 4096u) ? 1u : ((h > 16u) ? (h >> 4) : 1u);
     k ^= ((u64) u0 << 48) ^ ((u64) v0 << 36) ^ ((u64) w << 24) ^ ((u64) h << 12);
     k ^= ((u64) stride << 6) ^ ((u64) fmt << 3) ^ ((u64) siz << 1) ^ (u64) white_rgb;
+    if (src) {
+        for (y = 0; y < h; y += step_y) {
+            const u8 *row = src + (((v0 + y) * stride + u0) << bpp_shift);
+            u32 rb = (w << bpp_shift);
+            u32 step_x = (w * h <= 4096u) ? 4u : ((rb > 32u) ? (rb >> 3) : 4u);
+            for (x = 0; x + 4u <= rb; x += step_x) {
+                u32 vw = (u32) row[x] | ((u32) row[x + 1] << 8) | ((u32) row[x + 2] << 16) | ((u32) row[x + 3] << 24);
+                k = (k ^ vw) * 1099511628211ULL;
+            }
+        }
+    }
+    if (pal) {
+        u32 p0 = (u32) pal[0] | ((u32) pal[1] << 8) | ((u32) pal[2] << 16) | ((u32) pal[3] << 24);
+        u32 p1 = (u32) pal[16] | ((u32) pal[17] << 8) | ((u32) pal[18] << 16) | ((u32) pal[19] << 24);
+        k = (k ^ p0 ^ ((u64) p1 << 32)) * 1099511628211ULL;
+    }
     return k * 11400714819323198485ULL;
 }
 
 static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 {
+    int rep_s = (e->wrap_s && (e->w & (e->w - 1u)) == 0u && (e->ax & (e->w - 1u)) == 0u);
+    int rep_t = (e->wrap_t && (e->h & (e->h - 1u)) == 0u && (e->ay & (e->h - 1u)) == 0u);
+    u32 wms = rep_s ? 3u : 2u;
+    u32 wmt = rep_t ? 3u : 2u;
+    u32 minu = rep_s ? (e->w - 1u) : (u32) e->ax;
+    u32 maxu = rep_s ? (u32) e->ax : ((u32) e->ax + e->w - 1u);
+    u32 minv = rep_t ? (e->h - 1u) : (u32) e->ay;
+    u32 maxv = rep_t ? (u32) e->ay : ((u32) e->ay + e->h - 1u);
     out->tex0 = GS_SETREG_TEX0(s_atlas_tbp, ATLAS_TBW, GS_PSM_32, 10, s_atlas_th, 1, 0, 0, 0, 0, 0, 0);
-    out->clamp = GS_SETREG_CLAMP(e->wrap_s ? 0 : 2, e->wrap_t ? 0 : 2, e->ax, e->ax + e->w - 1u, e->ay, e->ay + e->h - 1u);
+    out->clamp = GS_SETREG_CLAMP(wms, wmt, minu, maxu, minv, maxv);
     out->width = e->w;
     out->height = e->h;
     out->maceta_w = (float) ATLAS_W;
@@ -405,11 +431,12 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         u32 tbp = 0, tbw = 0, th = 0, y, x, pal_off = (t->siz == 0u) ? ((u32) t->palette * 16u) : 0u;
         int slot = (free_slot >= 0) ? free_slot : oldest;
 
-        if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
+        u32 req_align = ((w & (w - 1u)) == 0u && w > 64u) ? w : 64u;
+        if (!gs_vram_alloc_rect(w, h, req_align, 0, &ax, &ay, &tbp, &tbw, &th)) {
             if (gs_hires()) { s_pass_failed = 1; return 0; }
             gs_tex_rebuild_atlas();
             gs_tex_begin_frame();
-            if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
+            if (!gs_vram_alloc_rect(w, h, req_align, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
         }
         for (y = 0; y < h; y++) {
             u32 *dst_row = s_upload_buf + y * w;
