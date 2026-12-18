@@ -1618,7 +1618,8 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
         int v1 = (line1 < (int) (y + h) ? line1 : (int) (y + h)) - 1 - py * 64;
         u64 scissor = r0 < r1 ? GS_SETREG_SCISSOR(0, dw - 1, r0, r1 - 1) : GS_SETREG_SCISSOR(1, 0, 1, 0);
 
-        v1 = v1 < v0 ? v0 : v1;
+        if (v0 < 0) v0 = 0;
+        if (v1 < v0) v1 = v0;
         ad(GSR_CLAMP_1, GS_SETREG_CLAMP(2, 2, x0, x1, v0, v1));
         if (!sinking) {
             BandFixup *f = &band_fixups[build_slot][band_num_fixups[build_slot]++];

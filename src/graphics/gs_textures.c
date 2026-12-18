@@ -208,6 +208,8 @@ void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
     if (fmt == 0 && siz == 2 && width == 1 && addr != NULL) {
         s_tlut_addr = (const u8 *) addr;
     } else if (addr != NULL) {
+        memset(s_tile_addr, 0, sizeof(s_tile_addr));
+        memset(s_tile_stride, 0, sizeof(s_tile_stride));
         s_bound_tex_addr = (const u8 *) addr;
         s_bound_tex_stride = (width > 1u) ? width : 0u;
     }

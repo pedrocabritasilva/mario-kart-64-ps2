@@ -339,7 +339,7 @@ static void ejecutar_dl(Gfx *dl)
                 break;
             }
             case 0xE0:
-                ps2_flush_queued_sprite((int) w1);
+                ps2_flush_queued_sprite((int) (w0 & 0xFFFFu));
                 St.sucio_estado = 1;
                 break;
             case G_TEXRECT:
