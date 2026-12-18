@@ -390,9 +390,10 @@ static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 
 int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
 {
-    const TileRdp *t = &tiles_rdp[tile_idx & 7];
-    const u8 *raw_src = s_bound_tex_addr ? s_bound_tex_addr : s_img.addr;
-    u32 tile_st = s_bound_tex_stride;
+    int tidx = tile_idx & 7;
+    const TileRdp *t = &tiles_rdp[tidx];
+    const u8 *raw_src = s_tile_addr[tidx] ? s_tile_addr[tidx] : (s_bound_tex_addr ? s_bound_tex_addr : s_img.addr);
+    u32 tile_st = s_tile_addr[tidx] ? s_tile_stride[tidx] : s_bound_tex_stride;
     const u8 *src = resolve_ptr(raw_src);
     const u8 *pal = (tlut_mode != 0 || t->fmt == 2u) ? resolve_ptr(s_tlut_addr) : NULL;
     u32 u0 = t->uls >> 2, v0 = t->ult >> 2;

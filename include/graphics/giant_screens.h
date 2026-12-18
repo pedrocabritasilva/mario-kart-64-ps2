@@ -12,6 +12,6 @@ void begin_giant_screens_frame(void);
 void end_giant_screens_frame(void);
 int find_giant_screen(const void *orig_, TextureInfo *salida);
 
-#define BYTES_VRAM_PANTALLAS_GIGANTES (128 * 1024)
+#define BYTES_VRAM_JUMBOTRON (128 * 1024)
 
 #endif

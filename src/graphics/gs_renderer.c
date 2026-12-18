@@ -447,10 +447,10 @@ u32 gs_vram_texture_end(void)
 {
 #ifdef SMK64_DEV
     if (hires) {
-        return vram_capture_strip() - BYTES_VRAM_PANTALLAS_GIGANTES;
+        return vram_capture_strip() - BYTES_VRAM_JUMBOTRON;
     }
 #endif
-    return 4 * 1024 * 1024 - BYTES_VRAM_PANTALLAS_GIGANTES;
+    return 4 * 1024 * 1024 - BYTES_VRAM_JUMBOTRON;
 }
 
 u32 gs_vram_on_screen(void)
@@ -2101,6 +2101,7 @@ void ps2_flush_queued_sprite(int idx) {
                     }
                 }
             }
+            FlushCache(0);
             FlushCache(0);
             gs_upload_image(tbp, tbw, GS_PSM_CT32, ax, ay + y0, s_sp_stage, sub_w, rows, sub_w * rows * 4u);
         }
