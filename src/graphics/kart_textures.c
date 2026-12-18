@@ -358,21 +358,50 @@ u8* paletas_kart[] = {
     kart_dk_paleta,    kart_wario_paleta, kart_peach_paleta, kart_bowser_paleta,
 };
 
+#define PS2_KART_CACHE_MAX 512
+typedef struct {
+    uintptr_t rom_addr;
+    u32 raw_len;
+    u8 *data;
+} Ps2KartRamEntry;
+
+static Ps2KartRamEntry s_kart_ram_cache[PS2_KART_CACHE_MAX];
+static int s_kart_ram_count = 0;
+
 static void ps2_read_kart_asset(uintptr_t rom_addr, void *dst, u32 fallback_size) {
-    u8 hdr[16] __attribute__((aligned(16)));
     extern void gs_tex_notify_ram_write(const void *dst, u32 size);
-    osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, hdr, 16u, &cola_msj_dma);
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
-    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
-        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
-        osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
+    int i;
+    for (i = 0; i < s_kart_ram_count; i++) {
+        if (s_kart_ram_cache[i].rom_addr == rom_addr) {
+            memcpy(dst, s_kart_ram_cache[i].data, s_kart_ram_cache[i].raw_len);
+            gs_tex_notify_ram_write(dst, s_kart_ram_cache[i].raw_len);
+            return;
+        }
+    }
+    {
+        u8 hdr[16] __attribute__((aligned(16)));
+        u32 raw_len = fallback_size;
+        osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, hdr, 16u, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
+        if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
+            raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+            osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
+            osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
+        } else {
+            osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, fallback_size, &cola_msj_dma);
+            osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
+        }
+        if (s_kart_ram_count < PS2_KART_CACHE_MAX && raw_len <= 16384u) {
+            u8 *buf = (u8 *) memalign(64, ALIGN16(raw_len));
+            if (buf != NULL) {
+                memcpy(buf, dst, raw_len);
+                s_kart_ram_cache[s_kart_ram_count].rom_addr = rom_addr;
+                s_kart_ram_cache[s_kart_ram_count].raw_len = raw_len;
+                s_kart_ram_cache[s_kart_ram_count].data = buf;
+                s_kart_ram_count++;
+            }
+        }
         gs_tex_notify_ram_write(dst, raw_len);
-        gs_tex_notify_ram_write(&dato_802BFB80, sizeof(dato_802BFB80));
-    } else {
-        osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, fallback_size, &cola_msj_dma);
-        osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
-        gs_tex_notify_ram_write(dst, fallback_size);
     }
 }
 
