@@ -2076,7 +2076,7 @@ void ps2_flush_queued_sprite(int idx) {
         if (q->fmt == 1u) {
             u32 x;
             for (x = 0; x < 256u; x++) {
-                u16 p = ((u16) pal[x * 2u] << 8) | (u16) pal[x * 2u + 1u];
+                u16 p = (u16) pal[x * 2u] | ((u16) pal[x * 2u + 1u] << 8);
                 u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
                 u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
                 u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
@@ -2090,7 +2090,7 @@ void ps2_flush_queued_sprite(int idx) {
                 u32 *dr = s_sp_stage + dy * sub_w;
                 if (q->fmt == 0u) {
                     for (x = 0; x < sub_w; x++) {
-                        u16 p = ((u16) srow[x * 2u] << 8) | (u16) srow[x * 2u + 1u];
+                        u16 p = (u16) srow[x * 2u] | ((u16) srow[x * 2u + 1u] << 8);
                         u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
                         u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
                         u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
@@ -2100,7 +2100,7 @@ void ps2_flush_queued_sprite(int idx) {
                     for (x = 0; x < sub_w; x++) dr[x] = pal32[srow[x]];
                 } else if (q->fmt == 2u) {
                     for (x = 0; x < sub_w; x++) {
-                        u32 iv = srow[x * 2u], av = ((u32) srow[x * 2u + 1u] + 1u) >> 1;
+                        u32 iv = srow[x * 2u + 1u], av = ((u32) srow[x * 2u] + 1u) >> 1;
                         dr[x] = iv | (iv << 8) | (iv << 16) | ((av > 0x80u ? 0x80u : av) << 24);
                     }
                 } else {

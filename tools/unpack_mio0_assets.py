@@ -65,6 +65,12 @@ def main():
                 else:
                     with open(rel_asset, "rb") as af:
                         raw_blob = unpack_mio0(af.read())
+                if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")):
+                    hdr = raw_blob[:16]
+                    body = bytearray(raw_blob[16:])
+                    for bi in range(0, len(body) - 1, 2):
+                        body[bi], body[bi + 1] = body[bi + 1], body[bi]
+                    raw_blob = hdr + bytes(body)
                 with open(out_asset, "wb") as of:
                     of.write(raw_blob)
                 unpacked += 1
