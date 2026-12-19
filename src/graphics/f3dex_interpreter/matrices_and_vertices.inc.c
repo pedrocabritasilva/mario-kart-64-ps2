@@ -848,29 +848,34 @@ static struct {
     int valido;
 } ultimo_prep;
 
-static int preparar_textura_2(int indice_tile, int tlut, int banderas)
+static int preparar_textura_2(int tile_idx, int tlut, int flags)
 {
     extern const void *gs_tex_current_addr(int tile_idx);
-    u32 serie = gs_tex_series();
-    const TileRdp *t = &tiles_rdp[indice_tile];
-    const void *cur_src = gs_tex_current_addr(indice_tile);
-    static const void *s_ultimo_src = NULL;
+    extern const void *gs_tex_current_tlut(void);
+    u32 series = gs_tex_series();
+    const TileRdp *t = &tiles_rdp[tile_idx];
+    const void *cur_src = gs_tex_current_addr(tile_idx);
+    const void *cur_tlut = gs_tex_current_tlut();
+    static const void *s_last_src = NULL;
+    static const void *s_last_tlut = NULL;
 
-    if (ultimo_prep.valido && s_ultimo_src == cur_src && ultimo_prep.serie == serie &&
+    if (ultimo_prep.valido && s_last_src == cur_src && s_last_tlut == cur_tlut &&
+        ultimo_prep.serie == series &&
         ultimo_prep.decodificaciones == estadisticas_tmem.decodificaciones &&
-        ultimo_prep.indice_tile == indice_tile && ultimo_prep.tlut == tlut &&
-        ultimo_prep.flags == banderas && memcmp(&ultimo_prep.tile, t, sizeof(*t)) == 0) {
+        ultimo_prep.indice_tile == tile_idx && ultimo_prep.tlut == tlut &&
+        ultimo_prep.flags == flags && memcmp(&ultimo_prep.tile, t, sizeof(*t)) == 0) {
         St.tex = ultimo_prep.tex;
         return ultimo_prep.ok;
     }
-    ultimo_prep.ok = gs_tex_prepare(indice_tile, tlut, banderas, &St.tex);
-    s_ultimo_src = cur_src;
+    ultimo_prep.ok = gs_tex_prepare(tile_idx, tlut, flags, &St.tex);
+    s_last_src = cur_src;
+    s_last_tlut = cur_tlut;
     ultimo_prep.serie = gs_tex_series();
     ultimo_prep.decodificaciones = estadisticas_tmem.decodificaciones;
     ultimo_prep.tile = *t;
-    ultimo_prep.indice_tile = indice_tile;
+    ultimo_prep.indice_tile = tile_idx;
     ultimo_prep.tlut = tlut;
-    ultimo_prep.flags = banderas;
+    ultimo_prep.flags = flags;
     ultimo_prep.tex = St.tex;
     ultimo_prep.valido = 1;
     return ultimo_prep.ok;
