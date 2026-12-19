@@ -105,10 +105,10 @@ def convert_asset_to_ps2_le(rel_asset, raw_blob):
     hdr = raw_blob[:16]
     body = bytearray(raw_blob[16:])
     is_rgba16_actor = (
-        rel_asset.startswith("assets/textures/objects/") or
+        (rel_asset.startswith("assets/textures/objects/") and "/trees/" not in rel_asset) or
         rel_asset.startswith("assets/textures/courses/") or
         rel_asset.startswith("assets/textures/effects/onomatopoeia/") or
-        ("palette" in rel_asset and rel_asset.endswith(".mio0"))
+        (rel_asset.startswith("assets/textures/karts/") and "/palettes/" in rel_asset)
     )
     if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")) or "_face_" in rel_asset or is_rgba16_actor:
         swap_words_inplace(body, 0, len(body), 2)
@@ -143,6 +143,10 @@ def main():
                     raw_blob = unpack_tkmk00(rel_asset, tkmk_tool, out_asset + ".tmp")
                     if os.path.exists(out_asset + ".tmp"):
                         os.remove(out_asset + ".tmp")
+                elif rel_asset.endswith(".bin"):
+                    with open(rel_asset, "rb") as af:
+                        raw_data = af.read()
+                    raw_blob = b"RAW0" + struct.pack(">III", len(raw_data), 16, 16) + raw_data
                 else:
                     with open(rel_asset, "rb") as af:
                         raw_blob = unpack_mio0(af.read())

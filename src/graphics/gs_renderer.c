@@ -1959,6 +1959,17 @@ u32 ps2_sprite_rect_min_age(u32 x0, u32 x1, u32 y0, u32 y1, u32 cur_pass) {
     return min_age;
 }
 
+void ps2_invalidate_sprite_range(const void *dst, u32 size) {
+    const u8 *p0 = (const u8 *) dst;
+    const u8 *p1 = p0 + size;
+    int i;
+    for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
+        if (s_sp_cache[i].tbp != 0 && s_sp_cache[i].src >= p0 && s_sp_cache[i].src < p1) {
+            s_sp_cache[i].tbp = 0;
+        }
+    }
+}
+
 void ps2_evict_sprite_rect(u32 x0, u32 x1, u32 y0, u32 y1) {
     int i;
     for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {

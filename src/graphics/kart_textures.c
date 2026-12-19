@@ -522,7 +522,5 @@ void cargar_datos_jugador(SIN_USO Jugador* jugador, s32 parametro1, void* direcc
 void cargar_jugador_datos_no_bloqueante(SIN_USO Jugador* jugador, s32 parametro1, void* direccion_v, u16 size) {
     osInvalDCache(direccion_v, size);
 
-    osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ,
-                 (uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(parametro1)], direccion_v, size, &cola_msj_dma);
-    osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
+    ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(parametro1)], direccion_v, size);
 }

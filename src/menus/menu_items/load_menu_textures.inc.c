@@ -481,6 +481,12 @@ void cargar_textura_menu_directa(u64* datos, size_t size_hint, void* dst) {
         osInvalDCache(dst, raw_len);
         osPiStartDma(&mb, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
+        {
+            extern void gs_tex_notify_ram_write(const void *dst, u32 size);
+            extern void ps2_invalidate_sprite_range(const void *dst, u32 size);
+            gs_tex_notify_ram_write(dst, raw_len);
+            ps2_invalidate_sprite_range(dst, raw_len);
+        }
         return;
     }
     copiar_segmento_mio0_dma(datos, size_hint, buffer_comprimido_menu);

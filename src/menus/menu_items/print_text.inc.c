@@ -544,7 +544,7 @@ void renderizar_bandera_a_cuadros(struct GfxPool* parametro0, SIN_USO s32 parame
     gSPMatrix(display_list_cabeza++, &parametro0->objeto_mtx[4], G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
     gSPDisplayList(display_list_cabeza++, dato_02007FC8);
     gDPSetRenderMode(display_list_cabeza++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
-    gSPClearGeometryMode(display_list_cabeza++, G_ZBUFFER);
+    gSPClearGeometryMode(display_list_cabeza++, G_ZBUFFER | G_CULL_BOTH);
     funcion_800B0004();
     gSPDisplayList(display_list_cabeza++, dato_02007650);
 }

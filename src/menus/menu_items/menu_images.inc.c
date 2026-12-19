@@ -102,6 +102,12 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                                 dst_px[k] &= 0xFFFEu;
                             }
                         }
+                        {
+                            extern void gs_tex_notify_ram_write(const void *dst, u32 size);
+                            extern void ps2_invalidate_sprite_range(const void *dst, u32 size);
+                            gs_tex_notify_ram_write(dst_px, raw_len);
+                            ps2_invalidate_sprite_range(dst_px, raw_len);
+                        }
                     } else {
                         tkmk00_textures_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
                         tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer,
@@ -257,6 +263,12 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
                 if ((dst_px[k] & 0xFFFEu) == 1u) {
                     dst_px[k] &= 0xFFFEu;
                 }
+            }
+            {
+                extern void gs_tex_notify_ram_write(const void *dst, u32 size);
+                extern void ps2_invalidate_sprite_range(const void *dst, u32 size);
+                gs_tex_notify_ram_write(dst_px, raw_len);
+                ps2_invalidate_sprite_range(dst_px, raw_len);
             }
         } else {
             tkmk00_textures_dma(sp24, variable_a3, buffer_comprimido_menu);
