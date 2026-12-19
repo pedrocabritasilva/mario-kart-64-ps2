@@ -2040,9 +2040,10 @@ void ps2_flush_queued_sprite(int idx) {
     sub_h = (u32) (q->lrt - q->ult);
     if (!q->tex_addr || !q->tex_w || !q->tex_h || sub_w > 512 || sub_h > 256) return;
 
-    src = ((uintptr_t) q->tex_addr < 0x10000000u) ? segmentado_a_duplicado_virtual(q->tex_addr) : q->tex_addr;
+    src = ((uintptr_t) q->tex_addr >= 0x02000000u && (uintptr_t) q->tex_addr < 0x10000000u)
+              ? segmentado_a_duplicado_virtual(q->tex_addr) : q->tex_addr;
     pal = q->pal_addr ? q->pal_addr : ((q->fmt == 1u) ? gs_tex_current_tlut() : NULL);
-    if (pal && (uintptr_t) pal < 0x10000000u) pal = segmentado_a_duplicado_virtual(pal);
+    if (pal && (uintptr_t) pal >= 0x02000000u && (uintptr_t) pal < 0x10000000u) pal = segmentado_a_duplicado_virtual(pal);
     if ((uintptr_t) src < 0x00100000u || (q->fmt == 1u && (uintptr_t) pal < 0x00100000u)) return;
 
     src_bpp = (q->fmt == 1u) ? 1u : ((q->fmt == 3u) ? 4u : 2u);

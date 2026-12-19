@@ -321,7 +321,8 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
             u32 r = ((c >> 11) & 0x1Fu) * 255u / 31u;
             u32 g = ((c >> 6) & 0x1Fu) * 255u / 31u;
             u32 b = ((c >> 1) & 0x1Fu) * 255u / 31u;
-            return r | (g << 8) | (b << 16) | ((c & 1u) ? 0x80000000u : 0u);
+            u32 a = ((c & 1u) || (ci != 0u && c != 0u)) ? 0x80000000u : 0u;
+            return r | (g << 8) | (b << 16) | a;
         }
     } else if (fmt == 3u) {
         if (siz == 0u) {

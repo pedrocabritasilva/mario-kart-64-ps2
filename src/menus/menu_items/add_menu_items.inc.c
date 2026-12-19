@@ -159,7 +159,7 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
             rot_y_modelo_intro = -12.0f;
             rot_z_modelo_intro = -18.0f;
             pos_x_modelo_intro = -270.0f;
-            pos_y_modelo_intro = 750.0f;
+            pos_y_modelo_intro = 220.0f;
             pos_z_modelo_intro = 0.0f;
             escala_modelo_intro = 1.0f;
             menu_item->param1 = -1;
@@ -224,7 +224,7 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
             break;
         case MENU_ITEM_IU_LOGO_Y_COPYRIGHT:
             cargar_mario_kart_64_logo();
-            menu_textura_buffer_indice += 0x10000;
+            menu_textura_buffer_indice += 0x26000;
             cargar_img_menu(textura_copyright_1996_seg2);
             break;
         case MENU_ITEM_IU_EMPUJE_INICIO_BOTON:
