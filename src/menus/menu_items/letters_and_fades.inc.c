@@ -66,7 +66,7 @@ Gfx* funcion_8009C204(Gfx* parametro0, TexturaMenu* parametro1, s32 parametro2, 
                 break;
             case 1:
                 gSPDisplayList(parametro0++, dato_02007728);
-                variable_s2 = 2;
+                variable_s2 = 1;
                 break;
             case 3:
                 gSPDisplayList(parametro0++, dato_02007768);

@@ -1658,13 +1658,9 @@ int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw
         return copy_from_bands(x, y, w, h, dst_vram, dw, dh);
     }
 
+    (void) s0; (void) t0; (void) s1; (void) t1; (void) q;
     flush_prims();
-    s0.f = x / 1024.0f;
-    t0.f = y / (float) (1 << screen_tex_th);
-    s1.f = (x + w) / 1024.0f;
-    t1.f = (y + h) / (float) (1 << screen_tex_th);
-    q.f = 1.0f;
-    begin_ad(&tag, 16);
+    begin_ad(&tag, 15);
     ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, (dw > 64 ? dw / 64 : 1), GS_PSM_CT32, 0));
     ad(GSR_ZBUF_1, gs_zbuf_value(0));
     ad(GSR_TEST_1, GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1));
@@ -1673,11 +1669,11 @@ int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw
     ad(GSR_TEX0_1, GS_SETREG_TEX0(orig_, GS_WIDTH / 64, s_gs->PSM, 10, screen_tex_th, 0, 1, 0, 0, 0, 0, 0));
     ad(GSR_TEX1_1, GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0));
     ad(GSR_CLAMP_1, GS_SETREG_CLAMP(2, 2, (int) x, (int) (x + w) - 1, (int) y, (int) (y + h) - 1));
-    ad(GSR_PRIM, 6 | (1 << 4)); /* textured sprite (ST) */
-    ad(GSR_RGBAQ, 0x80808080ULL | ((u64) q.u << 32));
-    ad(GSR_ST, (u64) s0.u | ((u64) t0.u << 32));
+    ad(GSR_PRIM, 6 | (1 << 4) | (1 << 8)); /* textured sprite (UV) */
+    ad(GSR_RGBAQ, 0x80808080ULL);
+    ad(GSR_UV, (u64) ((int) (x * 16.0f)) | ((u64) ((int) (y * 16.0f)) << 16));
     ad(GSR_XYZ2, (u64) (XYOFFSET_X << 4) | ((u64) (XYOFFSET_Y << 4) << 16));
-    ad(GSR_ST, (u64) s1.u | ((u64) t1.u << 32));
+    ad(GSR_UV, (u64) ((int) ((x + w) * 16.0f)) | ((u64) ((int) ((y + h) * 16.0f)) << 16));
     ad(GSR_XYZ2, (u64) ((XYOFFSET_X + dw) << 4) | ((u64) ((XYOFFSET_Y + dh) << 4) << 16));
     /* Back to the frame's framebuffer */
     note_frame_fixup(cur);
@@ -2067,11 +2063,11 @@ void ps2_flush_queued_sprite(int idx) {
 
     if (slot < 0) {
         u32 y0, pal32[256];
-        if (sub_w == 256u && sub_h == 128u) {
-            /* Dedicated 256x128 slot inside the 256KB Jumbotron/UI scratch region so 1080i background never blocks the title logo */
+        if ((sub_w == 256u && sub_h == 128u) || (sub_w == 320u && sub_h == 240u)) {
+            /* Dedicated UI background/logo slot in scratch VRAM so 320x240 menu backgrounds fit even in 1080i */
             tbp = gs_vram_texture_end() / 256u;
-            tbw = 4u;
-            th = 7u;
+            tbw = (sub_w == 320u) ? 5u : 4u;
+            th = (sub_h == 240u) ? 8u : 7u;
             ax = 0u;
             ay = 0u;
         } else if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
@@ -2136,7 +2132,7 @@ void ps2_flush_queued_sprite(int idx) {
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
     st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
-    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, (tbw == 4u) ? 8u : 10u, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
+    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, (tbw == 5u) ? 9u : ((tbw == 4u) ? 8u : 10u), th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
     st.clamp = GS_SETREG_CLAMP(2, 2, ax, ax + sub_w - 1u, ay, ay + sub_h - 1u);
     st.prim = 1 << 4;

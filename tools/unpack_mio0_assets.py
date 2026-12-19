@@ -2,7 +2,7 @@
 """Decompress pre-extracted .mio0 and .tkmk00 blobs into RAW0 at build time."""
 import os, re, struct, subprocess, sys
 
-INCBIN_RE = re.compile(r'(\.incbin\s+")([^"]+\.(?:mio0|tkmk00))(")')
+INCBIN_RE = re.compile(r"(\.incbin\s+\")([^\"]+\.(?:mio0|tkmk00)|assets/textures/karts/[^\"]+/palettes/[^\"]+\.bin)(\")")
 
 def unpack_mio0(data):
     if data[:4] == b"RAW0":
@@ -101,16 +101,37 @@ def convert_f3dex_segment_textures_le(body, expected_seg):
     for off, (blen, width) in sorted(ranges.items()):
         swap_words_inplace(body, off, blen, width)
 
-def convert_asset_to_ps2_le(rel_asset, raw_blob):
+
+def build_16bit_symbol_set():
+    """Scan C display lists in src/ and assets/ for gDPLoadTextureBlock(..., G_IM_FMT_RGBA/IA, G_IM_SIZ_16b) & gDPLoadTLUT."""
+    syms_16 = set()
+    load_re = re.compile(r"gDPLoad(?:TextureBlock|TextureTile)\s*\(\s*[^,]+,\s*([A-Za-z0-9_]+)\s*,\s*(G_IM_FMT_RGBA|G_IM_FMT_IA)\s*,\s*G_IM_SIZ_16b")
+    tlut_re = re.compile(r"gDPLoadTLUT(?:_pal256|_pal16)?\s*\(\s*[^,]+,\s*(?:[^,]+,\s*)?([A-Za-z0-9_]+)")
+    for root_dir in ("src", "assets"):
+        if not os.path.isdir(root_dir):
+            continue
+        for dp, _, fns in os.walk(root_dir):
+            for fn in fns:
+                if fn.endswith((".c", ".h")):
+                    fpath = os.path.join(dp, fn)
+                    try:
+                        txt = open(fpath, "r", encoding="utf-8", errors="ignore").read()
+                    except OSError:
+                        continue
+                    for m in load_re.finditer(txt):
+                        syms_16.add(m.group(1))
+                    for m in tlut_re.finditer(txt):
+                        syms_16.add(m.group(1))
+    return syms_16
+
+SYM_16BIT_SET = build_16bit_symbol_set()
+
+def convert_asset_to_ps2_le(rel_asset, raw_blob, sym_name=""):
     hdr = raw_blob[:16]
     body = bytearray(raw_blob[16:])
-    is_rgba16_actor = (
-        (rel_asset.startswith("assets/textures/objects/") and "/trees/" not in rel_asset) or
-        rel_asset.startswith("assets/textures/courses/") or
-        rel_asset.startswith("assets/textures/effects/onomatopoeia/") or
-        (rel_asset.startswith("assets/textures/karts/") and "/palettes/" in rel_asset)
-    )
-    if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")) or "_face_" in rel_asset or is_rgba16_actor:
+    is_kart_pal = (rel_asset.startswith("assets/textures/karts/") and "/palettes/" in rel_asset)
+    is_f3dex_16 = (sym_name != "" and sym_name in SYM_16BIT_SET)
+    if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")) or "_face_" in rel_asset or is_kart_pal or is_f3dex_16:
         swap_words_inplace(body, 0, len(body), 2)
     elif ".rgba32." in rel_asset:
         swap_words_inplace(body, 0, len(body), 4)
@@ -131,32 +152,38 @@ def main():
 
     for s_path in s_files:
         with open(s_path, "r", encoding="utf-8", errors="replace") as f:
-            text = f.read()
+            s_lines = f.readlines()
 
-        def repl(m):
-            nonlocal unpacked
-            rel_asset = m.group(2)
-            out_asset = os.path.join(raw_root, rel_asset)
-            if not os.path.exists(out_asset) or os.path.getmtime(out_asset) < os.path.getmtime(rel_asset):
-                os.makedirs(os.path.dirname(out_asset), exist_ok=True)
-                if rel_asset.endswith(".tkmk00"):
-                    raw_blob = unpack_tkmk00(rel_asset, tkmk_tool, out_asset + ".tmp")
-                    if os.path.exists(out_asset + ".tmp"):
-                        os.remove(out_asset + ".tmp")
-                elif rel_asset.endswith(".bin"):
-                    with open(rel_asset, "rb") as af:
-                        raw_data = af.read()
-                    raw_blob = b"RAW0" + struct.pack(">III", len(raw_data), 16, 16) + raw_data
-                else:
-                    with open(rel_asset, "rb") as af:
-                        raw_blob = unpack_mio0(af.read())
-                raw_blob = convert_asset_to_ps2_le(rel_asset, raw_blob)
-                with open(out_asset, "wb") as of:
-                    of.write(raw_blob)
-                unpacked += 1
-            return m.group(1) + out_asset.replace("\\", "/") + m.group(3)
-
-        new_text = INCBIN_RE.sub(repl, text)
+        cur_sym = ""
+        out_lines = []
+        for s_line in s_lines:
+            stripped = s_line.strip()
+            if stripped.startswith("glabel "):
+                cur_sym = stripped.split()[1]
+            m = INCBIN_RE.search(s_line)
+            if m:
+                rel_asset = m.group(2)
+                out_asset = os.path.join(raw_root, rel_asset)
+                if not os.path.exists(out_asset) or os.path.getmtime(out_asset) < os.path.getmtime(rel_asset):
+                    os.makedirs(os.path.dirname(out_asset), exist_ok=True)
+                    if rel_asset.endswith(".tkmk00"):
+                        raw_blob = unpack_tkmk00(rel_asset, tkmk_tool, out_asset + ".tmp")
+                        if os.path.exists(out_asset + ".tmp"):
+                            os.remove(out_asset + ".tmp")
+                    elif rel_asset.endswith(".bin"):
+                        with open(rel_asset, "rb") as af:
+                            raw_data = af.read()
+                        raw_blob = b"RAW0" + struct.pack(">III", len(raw_data), 16, 16) + raw_data
+                    else:
+                        with open(rel_asset, "rb") as af:
+                            raw_blob = unpack_mio0(af.read())
+                    raw_blob = convert_asset_to_ps2_le(rel_asset, raw_blob, cur_sym)
+                    with open(out_asset, "wb") as of:
+                        of.write(raw_blob)
+                    unpacked += 1
+                s_line = s_line[:m.start(2)] + out_asset.replace("\\", "/") + s_line[m.end(2):]
+            out_lines.append(s_line)
+        new_text = "".join(out_lines)
         out_s = os.path.join(gen_root, s_path)
         os.makedirs(os.path.dirname(out_s), exist_ok=True)
         if not os.path.exists(out_s) or open(out_s, "r", encoding="utf-8").read() != new_text:
