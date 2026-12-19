@@ -2127,12 +2127,13 @@ void ps2_flush_queued_sprite(int idx) {
         }
     }
 
+    u32 tw = (tbw == 5u) ? 9u : ((tbw == 4u) ? 8u : 10u);
     memset(&st, 0, sizeof(st));
-    st.zbuf = gs_zbuf_value(0);
+    st.zbuf = gs_zbuf_value(1);
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
     st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
-    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, (tbw == 5u) ? 9u : ((tbw == 4u) ? 8u : 10u), th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
+    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, tw, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
     st.clamp = GS_SETREG_CLAMP(2, 2, ax, ax + sub_w - 1u, ay, ay + sub_h - 1u);
     st.prim = 1 << 4;
@@ -2166,8 +2167,8 @@ void ps2_flush_queued_sprite(int idx) {
     va.fog = 255;
     vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
     vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
-    va.s = (float) ax / 1024.0f; va.t = (float) ay / (float) (1u << th);
-    vb.s = (float) (ax + sub_w) / 1024.0f; vb.t = (float) (ay + sub_h) / (float) (1u << th);
+    va.s = (float) ax / (float) (1u << tw); va.t = (float) ay / (float) (1u << th);
+    vb.s = (float) (ax + sub_w) / (float) (1u << tw); vb.t = (float) (ay + sub_h) / (float) (1u << th);
     gs_sprite(&va, &vb);
     gs_invalidate_state();
 }
