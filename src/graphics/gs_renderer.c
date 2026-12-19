@@ -2105,9 +2105,9 @@ void ps2_flush_queued_sprite(int idx) {
                     }
                 } else {
                     for (x = 0; x < sub_w; x++) {
-                        u32 av = ((u32) srow[x * 4u + 3u] + 1u) >> 1;
-                        dr[x] = srow[x * 4u] | ((u32) srow[x * 4u + 1u] << 8) |
-                                ((u32) srow[x * 4u + 2u] << 16) | ((av > 0x80u ? 0x80u : av) << 24);
+                        u32 av = ((u32) srow[x * 4u] + 1u) >> 1;
+                        dr[x] = srow[x * 4u + 3u] | ((u32) srow[x * 4u + 2u] << 8) |
+                                ((u32) srow[x * 4u + 1u] << 16) | ((av > 0x80u ? 0x80u : av) << 24);
                     }
                 }
             }

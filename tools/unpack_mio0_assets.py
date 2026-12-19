@@ -41,6 +41,81 @@ def unpack_tkmk00(rel_asset, tkmk_tool, tmp_raw):
         raw = tf.read()
     return b"RAW0" + struct.pack(">III", len(raw), 16, 16) + raw
 
+
+def swap_words_inplace(buf, start, length, width):
+    end = min(len(buf), start + length)
+    if width == 2:
+        for i in range(start, end - 1, 2):
+            buf[i], buf[i + 1] = buf[i + 1], buf[i]
+    elif width == 4:
+        for i in range(start, end - 3, 4):
+            buf[i], buf[i + 1], buf[i + 2], buf[i + 3] = buf[i + 3], buf[i + 2], buf[i + 1], buf[i]
+
+def convert_f3dex_segment_textures_le(body, expected_seg):
+    """Scan big-endian F3DEX display lists in a compound .mio0 segment and byte-swap RGBA16/IA16/RGBA32/TLUT ranges to LE."""
+    ranges = {}  # offset -> (byte_len, width)
+    cur_fmt = -1
+    cur_siz = -1
+    cur_seg = -1
+    cur_off = -1
+    n = len(body)
+    for pos in range(0, n - 7, 8):
+        w0 = int.from_bytes(body[pos:pos+4], "big")
+        w1 = int.from_bytes(body[pos+4:pos+8], "big")
+        op = (w0 >> 24) & 0xFF
+        if op == 0xFD:  # G_SETTIMG
+            cur_fmt = (w0 >> 21) & 0x7
+            cur_siz = (w0 >> 19) & 0x3
+            cur_seg = (w1 >> 24) & 0xFF
+            cur_off = w1 & 0x00FFFFFF
+        elif op == 0xF0 and cur_seg == expected_seg and cur_off >= 0:  # G_LOADTLUT
+            count = (((w1 >> 14) & 0x3FF) + 1)
+            blen = count * 2
+            if cur_off + blen <= n:
+                prev = ranges.get(cur_off)
+                if prev is None or blen > prev[0]:
+                    ranges[cur_off] = (blen, 2)
+        elif op == 0xF3 and cur_seg == expected_seg and cur_off >= 0:  # G_LOADBLOCK
+            texels = ((w1 >> 12) & 0xFFF) + 1
+            if cur_siz in (2, 3) and cur_fmt in (0, 3):
+                width = 2 if cur_siz == 2 else 4
+                blen = texels * width
+                if cur_off + blen <= n:
+                    prev = ranges.get(cur_off)
+                    if prev is None or blen > prev[0]:
+                        ranges[cur_off] = (blen, width)
+        elif op == 0xF4 and cur_seg == expected_seg and cur_off >= 0:  # G_LOADTILE
+            uls = (w0 >> 12) & 0xFFF
+            ult = w0 & 0xFFF
+            lrs = (w1 >> 12) & 0xFFF
+            lrt = w1 & 0xFFF
+            w = ((lrs - uls) >> 2) + 1
+            h = ((lrt - ult) >> 2) + 1
+            if w > 0 and h > 0 and cur_siz in (2, 3) and cur_fmt in (0, 3):
+                width = 2 if cur_siz == 2 else 4
+                blen = w * h * width
+                if cur_off + blen <= n:
+                    prev = ranges.get(cur_off)
+                    if prev is None or blen > prev[0]:
+                        ranges[cur_off] = (blen, width)
+    for off, (blen, width) in sorted(ranges.items()):
+        swap_words_inplace(body, off, blen, width)
+
+def convert_asset_to_ps2_le(rel_asset, raw_blob):
+    hdr = raw_blob[:16]
+    body = bytearray(raw_blob[16:])
+    if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")) or "_face_" in rel_asset:
+        swap_words_inplace(body, 0, len(body), 2)
+    elif ".rgba32." in rel_asset:
+        swap_words_inplace(body, 0, len(body), 4)
+    elif rel_asset.endswith("course_data.mio0"):
+        convert_f3dex_segment_textures_le(body, 0x06)
+    elif rel_asset.endswith("startup_logo.mio0"):
+        convert_f3dex_segment_textures_le(body, 0x04)
+    elif rel_asset.endswith("ceremony_data.mio0"):
+        convert_f3dex_segment_textures_le(body, 0x0B)
+    return hdr + bytes(body)
+
 def main():
     stamp, build_dir, tkmk_tool = sys.argv[1], sys.argv[2], sys.argv[3]
     s_files = sys.argv[4:]
@@ -65,12 +140,7 @@ def main():
                 else:
                     with open(rel_asset, "rb") as af:
                         raw_blob = unpack_mio0(af.read())
-                if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")):
-                    hdr = raw_blob[:16]
-                    body = bytearray(raw_blob[16:])
-                    for bi in range(0, len(body) - 1, 2):
-                        body[bi], body[bi + 1] = body[bi + 1], body[bi]
-                    raw_blob = hdr + bytes(body)
+                raw_blob = convert_asset_to_ps2_le(rel_asset, raw_blob)
                 with open(out_asset, "wb") as of:
                     of.write(raw_blob)
                 unpacked += 1

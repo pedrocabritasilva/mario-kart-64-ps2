@@ -309,8 +309,8 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
             return r | (g << 8) | (b << 16) | ((c & 1u) ? 0x80000000u : 0u);
         } else {
             const u8 *p = src + idx * 4u;
-            u32 a = ((u32) p[3] + 1u) >> 1;
-            return p[0] | ((u32) p[1] << 8) | ((u32) p[2] << 16) | ((a > 0x80u ? 0x80u : a) << 24);
+            u32 a = ((u32) p[0] + 1u) >> 1;
+            return p[3] | ((u32) p[2] << 8) | ((u32) p[1] << 16) | ((a > 0x80u ? 0x80u : a) << 24);
         }
     } else if (fmt == 2u) {
         u8 ci = (siz == 0u) ? ((src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu) : src[idx];

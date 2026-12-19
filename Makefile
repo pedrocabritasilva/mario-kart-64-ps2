@@ -80,7 +80,7 @@ ifeq ($(DEV)$(MEDIDOR),10)
 endif
 
 # build/ps2/be primero: texturas u16 con los bytes invertidos
-INCLUDES := -I$(BUILD)/be -Iinclude -Iinclude/libultra -I$(BUILD) -I$(BUILD)/include -Isrc -I. \
+INCLUDES := -Iinclude -Iinclude/libultra -I$(BUILD) -I$(BUILD)/include -Isrc -I. \
             -I$(PS2SDK)/ee/include -I$(PS2SDK)/common/include -I$(PS2DEV)/gsKit/include
 ifneq ($(EXTRA_INCLUDES),)
   INCLUDES += $(EXTRA_INCLUDES)
