@@ -1665,7 +1665,7 @@ int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw
     t1.f = (y + h) / (float) (1 << screen_tex_th);
     q.f = 1.0f;
     begin_ad(&tag, 16);
-    ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, 1, GS_PSM_CT32, 0));
+    ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, (dw > 64 ? dw / 64 : 1), GS_PSM_CT32, 0));
     ad(GSR_ZBUF_1, gs_zbuf_value(0));
     ad(GSR_TEST_1, GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     ad(GSR_SCISSOR_1, GS_SETREG_SCISSOR(0, dw - 1, 0, dh - 1));
