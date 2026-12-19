@@ -296,28 +296,41 @@ void gs_tex_load_tlut(u32 w0, u32 w1)
     if (s_img.addr != NULL) s_tlut_addr = s_img.addr;
 }
 
+extern u8 _etext[], _end[];
+
+static inline int is_elf_le_asset(const void *ptr)
+{
+    uintptr_t a = (uintptr_t) ptr;
+    return (a >= (uintptr_t) _etext && a < (uintptr_t) _end);
+}
+
 static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt, u32 siz, const u8 *pal, u32 pal_off)
 {
     u32 idx = y * stride + x;
+    int src_le = is_elf_le_asset(src);
     if (fmt == 0u) {
         if (siz == 2u) {
             const u8 *p = src + idx * 2u;
-            u16 c = ((u16) p[0] << 8) | (u16) p[1];
+            u16 c = src_le ? ((u16) p[0] | ((u16) p[1] << 8)) : (((u16) p[0] << 8) | (u16) p[1]);
             u32 r = ((c >> 11) & 0x1Fu) * 255u / 31u;
             u32 g = ((c >> 6) & 0x1Fu) * 255u / 31u;
             u32 b = ((c >> 1) & 0x1Fu) * 255u / 31u;
             return r | (g << 8) | (b << 16) | ((c & 1u) ? 0x80000000u : 0u);
         } else {
             const u8 *p = src + idx * 4u;
-            u32 a = ((u32) p[3] + 1u) >> 1;
-            return p[0] | ((u32) p[1] << 8) | ((u32) p[2] << 16) | ((a > 0x80u ? 0x80u : a) << 24);
+            u32 r = src_le ? p[3] : p[0];
+            u32 g = src_le ? p[2] : p[1];
+            u32 b = src_le ? p[1] : p[2];
+            u32 a = ((u32) (src_le ? p[0] : p[3]) + 1u) >> 1;
+            return r | (g << 8) | (b << 16) | ((a > 0x80u ? 0x80u : a) << 24);
         }
     } else if (fmt == 2u) {
         u8 ci = (siz == 0u) ? ((src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu) : src[idx];
         if (!pal) return (u32) ci * 0x010101u | 0x80000000u;
         {
             const u8 *pe = pal + (pal_off + ci) * 2u;
-            u16 c = ((u16) pe[0] << 8) | (u16) pe[1];
+            int pal_le = is_elf_le_asset(pal);
+            u16 c = pal_le ? ((u16) pe[0] | ((u16) pe[1] << 8)) : (((u16) pe[0] << 8) | (u16) pe[1]);
             u32 r = ((c >> 11) & 0x1Fu) * 255u / 31u;
             u32 g = ((c >> 6) & 0x1Fu) * 255u / 31u;
             u32 b = ((c >> 1) & 0x1Fu) * 255u / 31u;
@@ -335,8 +348,9 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
             return i4 | (i4 << 8) | (i4 << 16) | (a << 24);
         } else {
             const u8 *p = src + idx * 2u;
-            u32 a = ((u32) p[1] + 1u) >> 1;
-            return p[0] | ((u32) p[0] << 8) | ((u32) p[0] << 16) | ((a > 0x80u ? 0x80u : a) << 24);
+            u32 inten = src_le ? p[1] : p[0];
+            u32 a = ((u32) (src_le ? p[0] : p[1]) + 1u) >> 1;
+            return inten | (inten << 8) | (inten << 16) | ((a > 0x80u ? 0x80u : a) << 24);
         }
     } else {
         u32 v = (siz == 0u) ? (((src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu) * 17u) : src[idx];

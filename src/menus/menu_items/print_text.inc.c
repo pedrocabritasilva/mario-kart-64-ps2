@@ -526,6 +526,7 @@ void funcion_80094660(struct GfxPool* parametro0, SIN_USO s32 parametro1) {
 void renderizar_bandera_a_cuadros(struct GfxPool* parametro0, SIN_USO s32 parametro1) {
     u16 norma_persp;
     mover_tabla_segmento_a_dmem();
+    gSPViewport(display_list_cabeza++, VIRTUAL_A_FISICO(&dato_802B8880));
     guPerspective(&parametro0->mtx_persp[0], &norma_persp, 45.0f, 1.3333334f, 100.0f, 12800.0f, 1.0f);
     gSPPerspNormalize(display_list_cabeza++, norma_persp);
     guLookAt(&parametro0->mtx_mirar_a[1], 0.0f, 0.0f, (f32) ojo_modelo_z_intro, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);

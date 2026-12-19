@@ -75,12 +75,19 @@ static void capture_jumbotron_surface(void)
     }
 
     s_jumbotron.dirty = 0;
-    if (gs_copy_from_screen((float) s_jumbotron.base_x * gs_scale_x,
-                            (float) s_jumbotron.base_y * gs_scale_y,
-                            (float) JUMBOTRON_N64_W * gs_scale_x,
-                            (float) JUMBOTRON_N64_H * gs_scale_y,
-                            dst_vram, dw, dh)) {
-        s_jumbotron.valid = 1;
+    {
+        
+        float widen = (gs_scale_y > 0.01f) ? ((gs_scale_x * 240.0f) / (gs_scale_y * 320.0f)) : 1.0f;
+        float full_w = (float) JUMBOTRON_N64_W * gs_scale_x;
+        float cap_w = full_w / widen;
+        float cap_x = (float) s_jumbotron.base_x * gs_scale_x + (full_w - cap_w) * 0.5f;
+        if (gs_copy_from_screen(cap_x,
+                                (float) s_jumbotron.base_y * gs_scale_y,
+                                cap_w,
+                                (float) JUMBOTRON_N64_H * gs_scale_y,
+                                dst_vram, dw, dh)) {
+            s_jumbotron.valid = 1;
+        }
     }
 }
 
