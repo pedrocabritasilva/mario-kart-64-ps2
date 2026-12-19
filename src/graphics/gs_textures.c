@@ -326,8 +326,8 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
     } else if (fmt == 3u) {
         if (siz == 0u) {
             u8 v = (src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu;
-            u32 i4 = v * 17u;
-            return i4 | (i4 << 8) | (i4 << 16) | ((v & 1u) ? 0x80000000u : 0u);
+            u32 i3 = ((v >> 1) * 255u) / 7u;
+            return i3 | (i3 << 8) | (i3 << 16) | ((v & 1u) ? 0x80000000u : 0u);
         } else if (siz == 1u) {
             u8 v = src[idx];
             u32 i4 = (v >> 4) * 17u;
@@ -340,33 +340,23 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
         }
     } else {
         u32 v = (siz == 0u) ? (((src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu) * 17u) : src[idx];
-        u32 a = v ? 0x80u : 0u;
-        return v | (v << 8) | (v << 16) | (a << 24);
+        u32 a = (v + 1u) >> 1;
+        return v | (v << 8) | (v << 16) | ((a > 0x80u ? 0x80u : a) << 24);
     }
 }
 
 static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, u32 fmt, u32 siz, const u8 *pal, u32 white_rgb)
 {
     u64 k = 14695981039346656037ULL ^ ((u64) (uintptr_t) src) ^ (((u64) (uintptr_t) pal) << 7);
-    u32 bpp_shift = (siz == 3u) ? 2u : ((siz == 2u) ? 1u : 0u);
-    u32 y, x, step_y = (w * h <= 4096u) ? 1u : ((h > 16u) ? (h >> 4) : 1u);
     k ^= ((u64) u0 << 48) ^ ((u64) v0 << 36) ^ ((u64) w << 24) ^ ((u64) h << 12);
     k ^= ((u64) stride << 6) ^ ((u64) fmt << 3) ^ ((u64) siz << 1) ^ (u64) white_rgb;
-    if (src) {
-        for (y = 0; y < h; y += step_y) {
-            const u8 *row = src + (((v0 + y) * stride + u0) << bpp_shift);
-            u32 rb = (w << bpp_shift);
-            u32 step_x = (w * h <= 4096u) ? 4u : ((rb > 32u) ? (rb >> 3) : 4u);
-            for (x = 0; x + 4u <= rb; x += step_x) {
-                u32 vw = (u32) row[x] | ((u32) row[x + 1] << 8) | ((u32) row[x + 2] << 16) | ((u32) row[x + 3] << 24);
-                k = (k ^ vw) * 1099511628211ULL;
-            }
-        }
+    if (src && (((uintptr_t) src & 3u) == 0u)) {
+        const u32 *wsrc = (const u32 *) src;
+        k ^= ((u64) wsrc[0] ^ ((u64) wsrc[8] << 32));
     }
-    if (pal) {
-        u32 p0 = (u32) pal[0] | ((u32) pal[1] << 8) | ((u32) pal[2] << 16) | ((u32) pal[3] << 24);
-        u32 p1 = (u32) pal[16] | ((u32) pal[17] << 8) | ((u32) pal[18] << 16) | ((u32) pal[19] << 24);
-        k = (k ^ p0 ^ ((u64) p1 << 32)) * 1099511628211ULL;
+    if (pal && (((uintptr_t) pal & 3u) == 0u)) {
+        const u32 *wpal = (const u32 *) pal;
+        k ^= ((u64) wpal[0] ^ ((u64) wpal[4] << 32));
     }
     return k * 11400714819323198485ULL;
 }

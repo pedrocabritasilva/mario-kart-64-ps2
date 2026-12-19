@@ -2056,7 +2056,16 @@ void ps2_flush_queued_sprite(int idx) {
 
     if (slot < 0) {
         u32 y0, pal32[256];
-        if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) return;
+        if (sub_w == 256u && sub_h == 128u) {
+            /* Dedicated 256x128 slot inside the 256KB Jumbotron/UI scratch region so 1080i background never blocks the title logo */
+            tbp = gs_vram_texture_end() / 256u;
+            tbw = 4u;
+            th = 7u;
+            ax = 0u;
+            ay = 0u;
+        } else if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
+            return;
+        }
         for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
             if (s_sp_cache[i].tbp == tbp &&
                 s_sp_cache[i].ax < ax + sub_w && ax < s_sp_cache[i].ax + s_sp_cache[i].w &&
@@ -2116,7 +2125,7 @@ void ps2_flush_queued_sprite(int idx) {
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
     st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
-    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, 10, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
+    st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, (tbw == 4u) ? 8u : 10u, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
     st.clamp = GS_SETREG_CLAMP(2, 2, ax, ax + sub_w - 1u, ay, ay + sub_h - 1u);
     st.prim = 1 << 4;
