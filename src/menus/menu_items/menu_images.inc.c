@@ -98,10 +98,8 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                         u32 k, count = raw_len / 2u;
                         ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
                         for (k = 0; k < count; k++) {
-                            u16 px = ((dst_px[k] >> 8) | (dst_px[k] << 8));
-                            if ((px & 0xFFFEu) == (u16) borrar_bit) {
-                                px &= 0xFFFEu;
-                                dst_px[k] = (u16) ((px >> 8) | (px << 8));
+                            if ((dst_px[k] & 0xFFFEu) == (u16) borrar_bit) {
+                                dst_px[k] &= 0xFFFEu;
                             }
                         }
                     } else {
@@ -256,10 +254,8 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
             u32 k, count = raw_len / 2u;
             ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
             for (k = 0; k < count; k++) {
-                u16 px = ((dst_px[k] >> 8) | (dst_px[k] << 8));
-                if ((px & 0xFFFEu) == 1u) {
-                    px &= 0xFFFEu;
-                    dst_px[k] = (u16) ((px >> 8) | (px << 8));
+                if ((dst_px[k] & 0xFFFEu) == 1u) {
+                    dst_px[k] &= 0xFFFEu;
                 }
             }
         } else {

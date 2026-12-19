@@ -104,7 +104,13 @@ def convert_f3dex_segment_textures_le(body, expected_seg):
 def convert_asset_to_ps2_le(rel_asset, raw_blob):
     hdr = raw_blob[:16]
     body = bytearray(raw_blob[16:])
-    if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")) or "_face_" in rel_asset:
+    is_rgba16_actor = (
+        rel_asset.startswith("assets/textures/objects/") or
+        rel_asset.startswith("assets/textures/courses/") or
+        rel_asset.startswith("assets/textures/effects/onomatopoeia/") or
+        ("palette" in rel_asset and rel_asset.endswith(".mio0"))
+    )
+    if any(k in rel_asset for k in (".rgba16.", ".ia16.", ".tlut.")) or "_face_" in rel_asset or is_rgba16_actor:
         swap_words_inplace(body, 0, len(body), 2)
     elif ".rgba32." in rel_asset:
         swap_words_inplace(body, 0, len(body), 4)
