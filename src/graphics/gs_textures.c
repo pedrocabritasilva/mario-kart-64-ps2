@@ -350,14 +350,6 @@ static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, 
     u64 k = 14695981039346656037ULL ^ ((u64) (uintptr_t) src) ^ (((u64) (uintptr_t) pal) << 7);
     k ^= ((u64) u0 << 48) ^ ((u64) v0 << 36) ^ ((u64) w << 24) ^ ((u64) h << 12);
     k ^= ((u64) stride << 6) ^ ((u64) fmt << 3) ^ ((u64) siz << 1) ^ (u64) white_rgb;
-    if (src && (((uintptr_t) src & 3u) == 0u)) {
-        const u32 *wsrc = (const u32 *) src;
-        k ^= ((u64) wsrc[0] ^ ((u64) wsrc[8] << 32));
-    }
-    if (pal && (((uintptr_t) pal & 3u) == 0u)) {
-        const u32 *wpal = (const u32 *) pal;
-        k ^= ((u64) wpal[0] ^ ((u64) wpal[4] << 32));
-    }
     return k * 11400714819323198485ULL;
 }
 
