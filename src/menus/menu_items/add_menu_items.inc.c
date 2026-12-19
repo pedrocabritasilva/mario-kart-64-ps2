@@ -224,7 +224,7 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
             break;
         case MENU_ITEM_IU_LOGO_Y_COPYRIGHT:
             cargar_mario_kart_64_logo();
-            menu_textura_buffer_indice += 0x26000;
+            menu_textura_buffer_indice += 0x10000;
             cargar_img_menu(textura_copyright_1996_seg2);
             break;
         case MENU_ITEM_IU_EMPUJE_INICIO_BOTON:

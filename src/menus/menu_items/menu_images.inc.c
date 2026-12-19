@@ -96,6 +96,7 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                         u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
                         u16 *dst_px = &buffer_textura_menu[menu_textura_buffer_indice];
                         u32 k, count = raw_len / 2u;
+                        osInvalDCache(dst_px, raw_len);
                         ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
                         for (k = 0; k < count; k++) {
                             if ((dst_px[k] & 0xFFFEu) == (u16) borrar_bit) {
@@ -258,7 +259,8 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
             u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
             u16 *dst_px = &buffer_textura_menu[temporal_v1];
             u32 k, count = raw_len / 2u;
-            ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
+            osInvalDCache(dst_px, raw_len);
+                        ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
             for (k = 0; k < count; k++) {
                 if ((dst_px[k] & 0xFFFEu) == 1u) {
                     dst_px[k] &= 0xFFFEu;
