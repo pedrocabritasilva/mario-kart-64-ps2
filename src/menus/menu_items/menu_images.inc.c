@@ -611,7 +611,14 @@ void convertir_img_a_escala_grises(s32 parametro0, u32 parametro1) {
 
 void ajustar_color_img(s32 parametro0, s32 parametro1, s32 parametro2, s32 parametro3, s32 parametro4) {
 #ifdef TARGET_PS2
-    { extern void gs_tex_notify_ram_write(const void*, u32); gs_tex_notify_ram_write(&buffer_textura_menu[mapa_textura_menu[parametro0].offset], (u32) parametro1 * 2u); }
+    {
+        extern void gs_tex_notify_ram_write(const void*, u32);
+        extern void ps2_invalidate_sprite_range(const void*, u32);
+        void *p = &buffer_textura_menu[mapa_textura_menu[parametro0].offset];
+        u32 sz = (u32) parametro1 * 2u;
+        gs_tex_notify_ram_write(p, sz);
+        ps2_invalidate_sprite_range(p, sz);
+    }
 #endif
     s32 rojo;
     s32 verde;

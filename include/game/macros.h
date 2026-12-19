@@ -117,11 +117,8 @@ void ps2_tiempos_esperado_frame(const void* dl);
 #endif
 
 /* Un texel de 16 bits (RGBA5551) leido o escrito por la CPU */
-#ifdef TARGET_PS2
-#define TEXEL16(x) ((u16) __builtin_bswap16((u16) (x)))
-#else
+/* All 16-bit textures in buffer_textura_menu are native PS2 little-endian */
 #define TEXEL16(x) (x)
-#endif
 
 #define ALIGN16(val) (((val) + 0xF) & ~0xF)
 
