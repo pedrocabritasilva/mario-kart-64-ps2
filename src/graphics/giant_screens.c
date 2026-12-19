@@ -6,7 +6,6 @@
 #include "graphics/gs_renderer.h"
 #include "graphics/giant_screens.h"
 
-/* Unified Jumbotron (128x96 N64 logical capture = 2x3 grid of 64x32 tiles) */
 #define JUMBOTRON_N64_W 128
 #define JUMBOTRON_N64_H 96
 #define JUMBOTRON_TILE_BYTES 0x1000u
@@ -37,7 +36,6 @@ void copy_giant_screen(int x, int y, int w, int h, const void *objetivo)
         return;
     }
 
-    /* Infer tile position in the 2x3 (128x96) Jumbotron grid from (x, y) */
     if (s_jumbotron.base_target == NULL) {
         s_jumbotron.base_x = x;
         s_jumbotron.base_y = y;
@@ -47,7 +45,6 @@ void copy_giant_screen(int x, int y, int w, int h, const void *objetivo)
     tile_col = (x - s_jumbotron.base_x) / 64;
     tile_row = (y - s_jumbotron.base_y) / 32;
     if (tile_col < 0 || tile_col > 1 || tile_row < 0 || tile_row > 2) {
-        /* Reset anchor if a new course or split-screen layout shifted (x, y) */
         s_jumbotron.base_x = x;
         s_jumbotron.base_y = y;
         s_jumbotron.base_target = dst;
@@ -72,7 +69,6 @@ static void capture_jumbotron_surface(void)
         return;
     }
 
-    /* Throttle hires 1080i/720p Jumbotron capture to 15 FPS (every 2nd frame) */
     s_jumbotron.frame_counter++;
     if (hires_mode && s_jumbotron.valid && (s_jumbotron.frame_counter & 1u) != 0u) {
         return;
@@ -107,9 +103,9 @@ int find_giant_screen(const void *orig_, TextureInfo *salida)
     const u8 *p = (const u8 *) orig_;
     u32 offset, tile_idx, tile_col, tile_row;
     int hires_mode = gs_hires();
-    u32 tw = hires_mode ? 7u : 8u;   /* 128 vs 256 */
-    u32 th = hires_mode ? 7u : 8u;   /* 128 vs 256 */
-    u32 tbw = hires_mode ? 2u : 4u;  /* 128/64 vs 256/64 */
+    u32 tw = hires_mode ? 7u : 8u;
+    u32 th = hires_mode ? 7u : 8u;
+    u32 tbw = hires_mode ? 2u : 4u;
     float scale = hires_mode ? 1.0f : 2.0f;
     float tile_w = 64.0f * scale;
     float tile_h = 32.0f * scale;

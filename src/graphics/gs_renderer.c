@@ -1064,7 +1064,7 @@ void gs_finish_packet(int black)
 
     if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) && ps2_scanline_alpha > 0) {
         GsState st = state; GsVertex a, b; int y;
-        st.textured = 0; st.dither = 0; st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+        st.textured = 0; st.dither = 0; st.zbuf = gs_zbuf_value(1); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
         gs_apply_state(&st);
         memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
@@ -1604,7 +1604,7 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
     band_room(HIRES_BANDS + 3);
     begin_ad(&tag, 8 + 8 * HIRES_BANDS + 4);
     ad(GSR_TEXFLUSH, 0); /* the source was just drawn */
-    ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, 1, GS_PSM_CT32, 0));
+    ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, (dw > 64 ? dw / 64 : 1), GS_PSM_CT32, 0));
     ad(GSR_ZBUF_1, gs_zbuf_value(0));
     ad(GSR_TEST_1, GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     ad(GSR_XYOFFSET_1, GS_SETREG_XYOFFSET(XYOFFSET_X << 4, XYOFFSET_Y << 4)); /* not per band */
