@@ -105,7 +105,7 @@ def convert_f3dex_segment_textures_le(body, expected_seg):
 def build_16bit_symbol_set():
     """Scan C display lists in src/ and assets/ for gDPLoadTextureBlock(..., G_IM_FMT_RGBA/IA, G_IM_SIZ_16b) & gDPLoadTLUT."""
     syms_16 = set()
-    load_re = re.compile(r"gDPLoad(?:TextureBlock|TextureTile)\s*\(\s*[^,]+,\s*([A-Za-z0-9_]+)\s*,\s*(G_IM_FMT_RGBA|G_IM_FMT_IA)\s*,\s*G_IM_SIZ_16b")
+    load_re = re.compile(r"g(?:s)?DP(?:Load(?:TextureBlock|TextureTile)|SetTextureImage)\s*\(\s*(?:[^,]+,\s*)?([A-Za-z0-9_]+)\s*,\s*(G_IM_FMT_RGBA|G_IM_FMT_IA)\s*,\s*G_IM_SIZ_16b")
     tlut_re = re.compile(r"gDPLoadTLUT(?:_pal256|_pal16)?\s*\(\s*[^,]+,\s*(?:[^,]+,\s*)?([A-Za-z0-9_]+)")
     for root_dir in ("src", "assets"):
         if not os.path.isdir(root_dir):

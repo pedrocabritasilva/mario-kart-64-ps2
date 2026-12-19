@@ -2024,6 +2024,7 @@ void ps2_flush_queued_sprite(int idx) {
     extern void *segmentado_a_duplicado_virtual(const void *addr);
     extern int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned, u16 *out_x, u16 *out_y, u32 *out_tbp, u32 *out_tbw, u32 *out_th);
     extern const void *gs_tex_current_tlut(void);
+    extern u32 gs_tex_pass_serial(void);
     Ps2QueuedSp *q;
     const u8 *src, *pal, *sub_src;
     u64 chash;
@@ -2056,7 +2057,7 @@ void ps2_flush_queued_sprite(int idx) {
             slot = i;
             ax = s_sp_cache[i].ax; ay = s_sp_cache[i].ay;
             tbp = s_sp_cache[i].tbp; tbw = s_sp_cache[i].tbw; th = s_sp_cache[i].th;
-            s_sp_cache[i].last_use = gs_tex_series() & 0xFFFFu;
+            s_sp_cache[i].last_use = gs_tex_pass_serial();
             break;
         }
         if (oldest < 0 || s_sp_cache[i].last_use < s_sp_cache[oldest].last_use) oldest = i;
@@ -2124,7 +2125,7 @@ void ps2_flush_queued_sprite(int idx) {
             gs_upload_image(tbp, tbw, GS_PSM_CT32, ax, ay + y0, s_sp_stage, sub_w, rows, sub_w * rows * 4u);
         }
         if (oldest >= 0) {
-            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, (gs_tex_series() & 0xFFFFu), ax, ay };
+            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, gs_tex_pass_serial(), ax, ay };
         }
     }
 
