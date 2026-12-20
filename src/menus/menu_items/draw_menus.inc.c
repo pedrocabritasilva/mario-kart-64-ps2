@@ -57,7 +57,6 @@ void renderizar_menus(MenuItem* parametro0) {
                 funcion_800A0EB8(parametro0, parametro0->type - 0xD8);
                 break;
             case MENU_ITEM_IU_INICIO_FONDO:
-            break;
                 display_list_cabeza = renderizar_texturas_menu(display_list_cabeza, fondo_texturas_menu[ps2_get_start_screen_mode()], parametro0->column, parametro0->row);
                 break;
             case MENU_ITEM_IU_LOGO_Y_COPYRIGHT:

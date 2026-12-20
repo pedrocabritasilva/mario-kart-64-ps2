@@ -118,13 +118,34 @@ static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 te
                                    s32 uls, s32 ult, s32 lrs, s32 lrt,
                                    s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h) {
     const void *pal = NULL;
-    int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
-                               uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
-                               0xFF, 0xFF, 0xFF, 0xFF, 0, smk64_menu_ws_centered);
-    if (idx >= 0) {
-        dl->words.w0 = (0xE0u << 24);
-        dl->words.w1 = (u32) idx;
-        dl++;
+    s32 src_h = lrt - ult;
+    if (src_h > 64) {
+        s32 step = 60;
+        s32 y0;
+        for (y0 = ult; y0 < lrt; y0 += step) {
+            s32 y1 = (y0 + step < lrt) ? (y0 + step) : lrt;
+            s32 dy0 = dst_y + (s32) (((s64) (y0 - ult) * dst_h) / src_h);
+            s32 dy1 = dst_y + (s32) (((s64) (y1 - ult) * dst_h) / src_h);
+            int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
+                                       uls, y0, lrs, y1, dst_x, dy0, dst_w, dy1 - dy0,
+                                       0xFF, 0xFF, 0xFF, 0xFF, 0, smk64_menu_ws_centered);
+            if (idx >= 0) {
+                dl->words.w0 = (0xE0u << 24);
+                dl->words.w1 = (u32) idx;
+                dl++;
+            }
+        }
+        return dl;
+    }
+    {
+        int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
+                                   uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
+                                   0xFF, 0xFF, 0xFF, 0xFF, 0, smk64_menu_ws_centered);
+        if (idx >= 0) {
+            dl->words.w0 = (0xE0u << 24);
+            dl->words.w1 = (u32) idx;
+            dl++;
+        }
     }
     return dl;
 }
