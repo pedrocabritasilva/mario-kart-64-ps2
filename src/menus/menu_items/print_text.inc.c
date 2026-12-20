@@ -644,7 +644,7 @@ void preparar_menus(void) {
             case MENU_INICIO:
                 agregar_item_menu(MENU_ITEM_IU_LOGO_Y_COPYRIGHT, 0, 0, PRIORIDAD_ITEM_MENU_4);
                 agregar_item_menu(MENU_ITEM_IU_INICIO_FONDO, 0, 0, PRIORIDAD_ITEM_MENU_0);
-                agregar_item_menu(MENU_INICIO_BANDERA, 0, 0, PRIORIDAD_ITEM_MENU_0);
+                agregar_item_menu(MENU_INICIO_BANDERA, 0, 0, PRIORIDAD_ITEM_MENU_2);
                 if (bits_mando & 1) {
                     agregar_item_menu(MENU_ITEM_IU_EMPUJE_INICIO_BOTON, 0, 0, PRIORIDAD_ITEM_MENU_2);
                 } else {
