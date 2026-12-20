@@ -2053,7 +2053,7 @@ void ps2_flush_queued_sprite(int idx) {
     if (pal && (uintptr_t) pal >= 0x02000000u && (uintptr_t) pal < 0x10000000u) pal = segmentado_a_duplicado_virtual(pal);
     if ((uintptr_t) src < 0x00100000u || (q->fmt == 1u && (uintptr_t) pal < 0x00100000u)) return;
 
-    src_bpp = (q->fmt == 1u) ? 1u : ((q->fmt == 3u) ? 4u : 2u);
+    src_bpp = (q->fmt == 1u || q->fmt == 4u) ? 1u : ((q->fmt == 3u) ? 4u : 2u);
     sub_src = src + ((u32) q->ult * q->tex_w + (u32) q->uls) * src_bpp;
     chash = ps2_sp_hash(sub_src, pal, sub_w, sub_h, q->tex_w, q->fmt);
 
@@ -2118,6 +2118,13 @@ void ps2_flush_queued_sprite(int idx) {
                     }
                 } else if (q->fmt == 1u) {
                     for (x = 0; x < sub_w; x++) dr[x] = pal32[srow[x]];
+                } else if (q->fmt == 4u) {
+                    for (x = 0; x < sub_w; x++) {
+                        u8 b = srow[x];
+                        u32 iv = ((u32) (b >> 4)) * 17u;
+                        u32 av = (((u32) (b & 0x0Fu)) * 0x80u + 7u) / 15u;
+                        dr[x] = iv | (iv << 8) | (iv << 16) | ((av > 0x80u ? 0x80u : av) << 24);
+                    }
                 } else if (q->fmt == 2u) {
                     for (x = 0; x < sub_w; x++) {
                         u32 iv = srow[x * 2u + 1u], av = ((u32) srow[x * 2u] + 1u) >> 1;

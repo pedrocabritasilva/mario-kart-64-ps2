@@ -95,7 +95,17 @@ static s32 ps2_kart_dma(OSIoMesg* mb, s32 prio, s32 dir, uintptr_t rom, void* de
                 kart_pal_version[p] = ++kart_version;
             }
         }
-        return osPiStartDma(mb, prio, dir, rom, dest, size, mq);
+        {
+            s32 ret = osPiStartDma(mb, prio, dir, rom, dest, size, mq);
+            u16 *pal_px = (u16 *) dest;
+            u32 pi, pcnt = (u32) size >> 1;
+            for (pi = 0; pi < pcnt; pi++) {
+                if (pal_px[pi] != 0u) {
+                    pal_px[pi] |= 1u;
+                }
+            }
+            return ret;
+        }
     }
 
     if (i >= 0 && memo_kart_ps2_en()) {
