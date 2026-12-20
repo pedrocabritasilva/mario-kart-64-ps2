@@ -318,15 +318,10 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
         {
             const u8 *pe = pal + (pal_off + ci) * 2u;
             u16 c = (u16) pe[0] | ((u16) pe[1] << 8);
-            u32 r5 = (c >> 11) & 0x1Fu;
-            u32 g5 = (c >> 6) & 0x1Fu;
-            u32 b5 = (c >> 1) & 0x1Fu;
-            u32 r = r5 * 255u / 31u;
-            u32 g = g5 * 255u / 31u;
-            u32 b = b5 * 255u / 31u;
-            u32 is_chroma_key = ((c & 1u) == 0u) && (c == 0u || (r5 > 0u && g5 == 0u && b5 > 0u));
-            u32 a = (!is_chroma_key && (ci != 0u || (c & 1u) != 0u)) ? 0x80000000u : 0u;
-            return r | (g << 8) | (b << 16) | a;
+            u32 r = ((c >> 11) & 0x1Fu) * 255u / 31u;
+            u32 g = ((c >> 6) & 0x1Fu) * 255u / 31u;
+            u32 b = ((c >> 1) & 0x1Fu) * 255u / 31u;
+            return r | (g << 8) | (b << 16) | ((c & 1u) ? 0x80000000u : 0u);
         }
     } else if (fmt == 3u) {
         if (siz == 0u) {

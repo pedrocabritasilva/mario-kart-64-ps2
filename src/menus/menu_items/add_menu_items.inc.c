@@ -162,7 +162,8 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
             pos_y_modelo_intro = 220.0f;
             pos_z_modelo_intro = 0.0f;
             escala_modelo_intro = 1.0f;
-            menu_item->param1 = -1;
+            menu_item->visible = true;
+            menu_item->param1 = 0;
             menu_item->param2 = 1;
             break;
         case TIPO_ITEM_MENU_0D2:

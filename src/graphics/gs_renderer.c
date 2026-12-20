@@ -2133,7 +2133,7 @@ void ps2_flush_queued_sprite(int idx) {
     memset(&st, 0, sizeof(st));
     st.zbuf = gs_zbuf_value(1);
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
-    st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
+    st.test = GS_SETREG_TEST(1, 4, 0x01, 0, 0, 0, 1, 1);
     st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
     st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, tw, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
