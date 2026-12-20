@@ -1311,7 +1311,13 @@ void gs_apply_state(const GsState *st)
         band_room(2);
     }
     begin_ad(&tag, 9);
-    ad(GSR_TEST_1, st->test);
+    {
+        u64 eff_test = st->test;
+        if (st->textured && !(st->tex0 & (1ULL << 34))) {
+            eff_test &= ~1ULL; /* TEX0.TCC=0 (opaque surface): disable GS alpha test */
+        }
+        ad(GSR_TEST_1, eff_test);
+    }
     ad(GSR_ALPHA_1, st->alpha);
     n = 2;
     if (zs) {
@@ -2100,10 +2106,15 @@ void ps2_flush_queued_sprite(int idx) {
                 if (q->fmt == 0u) {
                     for (x = 0; x < sub_w; x++) {
                         u16 p = (u16) srow[x * 2u] | ((u16) srow[x * 2u + 1u] << 8);
-                        u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
-                        u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
-                        u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
-                        dr[x] = r8 | (g8 << 8) | (b8 << 16) | ((p & 1u) ? 0x80000000u : 0u);
+                        u32 r5 = (p >> 11) & 0x1Fu;
+                        u32 g5 = (p >> 6) & 0x1Fu;
+                        u32 b5 = (p >> 1) & 0x1Fu;
+                        u32 r8 = r5 * 255u / 31u;
+                        u32 g8 = g5 * 255u / 31u;
+                        u32 b8 = b5 * 255u / 31u;
+                        u32 is_magenta_key = ((p & 1u) == 0u) && (r5 > 0u && g5 == 0u && b5 > 0u);
+                        u32 a8 = (p != 0u && !is_magenta_key) ? 0x80000000u : 0u;
+                        dr[x] = r8 | (g8 << 8) | (b8 << 16) | a8;
                     }
                 } else if (q->fmt == 1u) {
                     for (x = 0; x < sub_w; x++) dr[x] = pal32[srow[x]];

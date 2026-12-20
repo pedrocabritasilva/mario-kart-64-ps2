@@ -366,6 +366,58 @@ void ps2_boot_splash_run(void)
     text_dirty = 1;
 }
 
+static void ps2_draw_overlay_checkered_flag(float bx, float by, float bw, float bh) {
+    static u32 phase = 0;
+    const int cols = 8, rows = 5;
+    float cw = (bw * 0.88f) / (float) cols;
+    float ch = (bh * 0.78f) / (float) rows;
+    float ox = bx + (bw - cw * cols) * 0.5f;
+    float oy = by + (bh - ch * rows) * 0.5f;
+    GsState st;
+    int r, c;
+    phase += 3;
+    memset(&st, 0, sizeof(st));
+    st.zbuf = gs_zbuf_value(1);
+    st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+    st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+    st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
+    st.prim = 3 | (1 << 3) | (1 << 6); /* triangle, gouraud, alpha blend */
+    st.textured = 0;
+    gs_apply_state(&st);
+    for (r = 0; r < rows; r++) {
+        for (c = 0; c < cols; c++) {
+            float x0 = ox + c * cw, x1 = x0 + cw;
+            float y0 = oy + r * ch, y1 = y0 + ch;
+            float w00 = sinf((float)(c * 24 + r * 14 + phase) * 0.04f) * (ch * 0.22f);
+            float w10 = sinf((float)((c + 1) * 24 + r * 14 + phase) * 0.04f) * (ch * 0.22f);
+            float w01 = sinf((float)(c * 24 + (r + 1) * 14 + phase) * 0.04f) * (ch * 0.22f);
+            float w11 = sinf((float)((c + 1) * 24 + (r + 1) * 14 + phase) * 0.04f) * (ch * 0.22f);
+            int white = ((r + c) & 1) == 0;
+            u8 base = white ? 225 : 32;
+            GsVertex v00, v10, v01, v11;
+            memset(&v00, 0, sizeof(v00));
+            v00.fog = 0xFF; v00.q = 1.0f; v00.a = 0x44;
+            v10 = v01 = v11 = v00;
+            v00.x = x0 + w00 * 0.4f; v00.y = y0 + w00;
+            v10.x = x1 + w10 * 0.4f; v10.y = y0 + w10;
+            v01.x = x0 + w01 * 0.4f; v01.y = y1 + w01;
+            v11.x = x1 + w11 * 0.4f; v11.y = y1 + w11;
+            {
+                int s00 = (int)base + (int)(w00 * 3.5f);
+                int s10 = (int)base + (int)(w10 * 3.5f);
+                int s01 = (int)base + (int)(w01 * 3.5f);
+                int s11 = (int)base + (int)(w11 * 3.5f);
+                v00.r = v00.g = v00.b = (u8)(s00 < 12 ? 12 : (s00 > 255 ? 255 : s00));
+                v10.r = v10.g = v10.b = (u8)(s10 < 12 ? 12 : (s10 > 255 ? 255 : s10));
+                v01.r = v01.g = v01.b = (u8)(s01 < 12 ? 12 : (s01 > 255 ? 255 : s01));
+                v11.r = v11.g = v11.b = (u8)(s11 < 12 ? 12 : (s11 > 255 ? 255 : s11));
+            }
+            gs_triangle(&v00, &v10, &v01);
+            gs_triangle(&v10, &v11, &v01);
+        }
+    }
+}
+
 void ps2_video_menu_draw(void) {
     int lines = 14; float sx, sy, bw, bh, x, y; GsState st; GsVertex a, b;
     if ((!menu_open || screenshot_hide) && !(boot_stamp_frames > 0 || show_build_hash)) return;
@@ -384,6 +436,7 @@ void ps2_video_menu_draw(void) {
     bw = 264.0f * sx; bh = (float)(lines * TEXT_LINE_HEIGHT) * sy + 8.0f * sy;
     x = ((float)GS_WIDTH - bw) * 0.5f; y = ((float)GS_HEIGHT - bh) * 0.5f;
     draw_mk64_frame(x, y, bw, bh);
+    ps2_draw_overlay_checkered_flag(x, y, bw, bh);
     memset(&st, 0, sizeof(st)); st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.test = GS_SETREG_TEST(1, 5, 0x40, 0, 0, 0, 1, 1); st.tex0 = GS_SETREG_TEX0(menu_tex.vram / 256, TEXT_TEX_WIDTH / 64, GS_PSM_CT32, 8, TEXT_GS_HEIGHT_LOG2, 1, 1, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0); st.clamp = GS_SETREG_CLAMP(1, 1, 0, 0, 0, 0); st.prim = 1 << 4; st.textured = 1; gs_apply_state(&st);

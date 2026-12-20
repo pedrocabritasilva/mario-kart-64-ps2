@@ -98,11 +98,7 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                         u32 k, count = raw_len / 2u;
                         osInvalDCache(dst_px, raw_len);
                         ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
-                        for (k = 0; k < count; k++) {
-                            if ((dst_px[k] & 0xFFFEu) == (u16) borrar_bit) {
-                                dst_px[k] &= 0xFFFEu;
-                            }
-                        }
+                        (void) k; (void) count;
                         {
                             extern void gs_tex_notify_ram_write(const void *dst, u32 size);
                             extern void ps2_invalidate_sprite_range(const void *dst, u32 size);
