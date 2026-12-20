@@ -526,7 +526,6 @@ void funcion_80094660(struct GfxPool* parametro0, SIN_USO s32 parametro1) {
 void renderizar_bandera_a_cuadros(struct GfxPool* parametro0, SIN_USO s32 parametro1) {
     u16 norma_persp;
     mover_tabla_segmento_a_dmem();
-    gSPViewport(display_list_cabeza++, VIRTUAL_A_FISICO(&dato_802B8880));
     guPerspective(&parametro0->mtx_persp[0], &norma_persp, 45.0f, 1.3333334f, 100.0f, 12800.0f, 1.0f);
     gSPPerspNormalize(display_list_cabeza++, norma_persp);
     guLookAt(&parametro0->mtx_mirar_a[1], 0.0f, 0.0f, (f32) ojo_modelo_z_intro, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
@@ -543,8 +542,6 @@ void renderizar_bandera_a_cuadros(struct GfxPool* parametro0, SIN_USO s32 parame
     gSPMatrix(display_list_cabeza++, &parametro0->objeto_mtx[3], G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
     gSPMatrix(display_list_cabeza++, &parametro0->objeto_mtx[4], G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
     gSPDisplayList(display_list_cabeza++, dato_02007FC8);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
-    gSPClearGeometryMode(display_list_cabeza++, G_ZBUFFER | G_CULL_BOTH);
     funcion_800B0004();
     gSPDisplayList(display_list_cabeza++, dato_02007650);
     gSPMatrix(display_list_cabeza++, &parametro0->pantalla_mtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
@@ -647,7 +644,7 @@ void preparar_menus(void) {
             case MENU_INICIO:
                 agregar_item_menu(MENU_ITEM_IU_LOGO_Y_COPYRIGHT, 0, 0, PRIORIDAD_ITEM_MENU_4);
                 agregar_item_menu(MENU_ITEM_IU_INICIO_FONDO, 0, 0, PRIORIDAD_ITEM_MENU_0);
-                agregar_item_menu(MENU_INICIO_BANDERA, 0, 0, PRIORIDAD_ITEM_MENU_2);
+                agregar_item_menu(MENU_INICIO_BANDERA, 0, 0, PRIORIDAD_ITEM_MENU_0);
                 if (bits_mando & 1) {
                     agregar_item_menu(MENU_ITEM_IU_EMPUJE_INICIO_BOTON, 0, 0, PRIORIDAD_ITEM_MENU_2);
                 } else {
