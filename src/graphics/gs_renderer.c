@@ -2066,7 +2066,7 @@ void ps2_flush_queued_sprite(int idx) {
     }
 
     memset(&st, 0, sizeof(st));
-    st.zbuf = gs_zbuf_value(0);
+    st.zbuf = gs_zbuf_value(1);
     st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
     st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
@@ -2085,7 +2085,7 @@ void ps2_flush_queued_sprite(int idx) {
         float x0f = (float) q->dst_x;
         float x1f = (float) (q->dst_x + q->dst_w);
         if (ws_widen != 1.0f) {
-            int is_full_bg = (!q->ws_center && q->dst_w >= 318 && q->dst_h >= 238);
+            int is_full_bg = (!q->ws_center && q->dst_w >= 318);
             if (is_full_bg) {
                 va.x = x0f * sx_s;
                 vb.x = x1f * sx_s;
