@@ -1064,7 +1064,7 @@ void gs_finish_packet(int black)
 
     if (!sinking && (current_video_mode == GS_VIDEO_FAKE_480P_320 || current_video_mode == GS_VIDEO_FAKE_480P_704 || current_video_mode == GS_VIDEO_FAKE_720P_1280) && ps2_scanline_alpha > 0) {
         GsState st = state; GsVertex a, b; int y;
-        st.textured = 0; st.dither = 0; st.zbuf = gs_zbuf_value(1); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+        st.textured = 0; st.dither = 0; st.zbuf = gs_zbuf_value(0); st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1); st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0); st.prim = 1 << 6; state.alpha = 1ULL;
         gs_apply_state(&st);
         memset(&a, 0, sizeof(a)); a.fog = 0xFF; a.a = (u8) ps2_scanline_alpha; b = a; b.x = (float) GS_WIDTH;
@@ -2011,17 +2011,7 @@ void ps2_flush_queued_sprite(int idx) {
 
     if (slot < 0) {
         u32 y0, pal32[256];
-        if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
-            if (sub_w == 256u && sub_h == 128u) {
-                tbp = gs_vram_texture_end() / 256u;
-                tbw = 4u;
-                th = 7u;
-                ax = 0u;
-                ay = 0u;
-            } else {
-                return;
-            }
-        }
+        if (!gs_vram_alloc_rect(sub_w, sub_h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) return;
         for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
             if (s_sp_cache[i].tbp == tbp &&
                 s_sp_cache[i].ax < ax + sub_w && ax < s_sp_cache[i].ax + s_sp_cache[i].w &&
@@ -2114,8 +2104,8 @@ void ps2_flush_queued_sprite(int idx) {
     va.fog = 255;
     vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
     vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
-    va.s = (float) ax / (float) (tbw * 64u); va.t = (float) ay / (float) (1u << th);
-    vb.s = (float) (ax + sub_w) / (float) (tbw * 64u); vb.t = (float) (ay + sub_h) / (float) (1u << th);
+    va.s = (float) ax / 1024.0f; va.t = (float) ay / (float) (1u << th);
+    vb.s = (float) (ax + sub_w) / 1024.0f; vb.t = (float) (ay + sub_h) / (float) (1u << th);
     gs_sprite(&va, &vb);
     gs_invalidate_state();
 }
