@@ -812,19 +812,16 @@ void renderizar_textura_tile_rgba32_bloque(s16 x, s16 y, u8* textura, u32 ancho,
                                 u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center);
     s32 centro_x = x - (s32) (ancho / 2);
     s32 centro_y = y - (s32) (altura / 2);
-    u32 y0, step = 64u;
+    int qidx;
     if (!textura || ancho == 0 || altura == 0) return;
-    for (y0 = 0; y0 < altura; y0 += step) {
-        u32 y1 = (y0 + step < altura) ? (y0 + step) : altura;
-        int qidx = ps2_queue_sprite(textura, NULL, 3u, ancho, altura,
-                                    0, (s32) y0, (s32) ancho, (s32) y1,
-                                    centro_x, centro_y + (s32) y0, (s32) ancho, (s32) (y1 - y0),
-                                    255, 255, 255, 255, 0, smk64_menu_ws_centered);
-        if (qidx >= 0) {
-            display_list_cabeza->words.w0 = (0xE0u << 24) | ((u32) qidx & 0xFFFFu);
-            display_list_cabeza->words.w1 = 0u;
-            display_list_cabeza++;
-        }
+    qidx = ps2_queue_sprite(textura, NULL, 3u, ancho, altura,
+                            0, 0, (s32) ancho, (s32) altura,
+                            centro_x, centro_y, (s32) ancho, (s32) altura,
+                            255, 255, 255, 255, 0, smk64_menu_ws_centered);
+    if (qidx >= 0) {
+        display_list_cabeza->words.w0 = (0xE0u << 24) | ((u32) qidx & 0xFFFFu);
+        display_list_cabeza->words.w1 = 0u;
+        display_list_cabeza++;
     }
 }
 
