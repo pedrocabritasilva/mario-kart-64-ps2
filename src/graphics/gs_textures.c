@@ -76,12 +76,14 @@ static void evict_atlas_rect(u32 x0, u32 x1, u32 y0, u32 y1)
 
 static u32 shelf_age(u32 c0, u32 cols, u32 y0, u32 h)
 {
-    u32 x0 = c0 * ATLAS_COL_W, x1 = x0 + cols * ATLAS_COL_W, y1 = y0 + h, min_age = 0xFFFFFFFFu;
+    extern u32 ps2_sprite_rect_min_age(u32 x0, u32 x1, u32 y0, u32 y1, u32 cur_pass);
+    u32 x0 = c0 * ATLAS_COL_W, x1 = x0 + cols * ATLAS_COL_W, y1 = y0 + h;
+    u32 min_age = ps2_sprite_rect_min_age(x0, x1, y0, y1, s_pass_serial);
     int i;
     for (i = 0; i < CACHE_SLOTS; i++) {
         const GsTexEntry *e = &s_cache[i];
         if (e->valid && e->ax < x1 && x0 < (u32) e->ax + e->w && e->ay < y1 && y0 < (u32) e->ay + e->h) {
-            u32 age = s_pass_serial - e->last_pass;
+            u32 age = (s_pass_serial >= e->last_pass) ? (s_pass_serial - e->last_pass) : 0u;
             if (age < min_age) min_age = age;
         }
     }
@@ -120,7 +122,7 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
             u32 p = (start + i) % total, c0 = p % pos_c, cy = (p / pos_c) * sh_h, age;
             if ((c0 * ATLAS_COL_W) & (align_x - 1u)) continue;
             age = shelf_age(c0, cols, cy, sh_h);
-            if (age == 0 && gs_hires()) continue;
+            if (age == 0) continue;
             if (!found || age > best_age) { found = 1; best_age = age; best = p; if (age >= 120u) break; }
         }
         if (!found) return 0;
@@ -420,6 +422,7 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
 }
 
 void gs_tex_begin_pass(int mode) { s_pass_mode = mode; s_pass_failed = 0; }
+u32 gs_tex_pass_serial(void) { return s_pass_serial; }
 u32 gs_tex_series(void) { return s_pass_serial ^ (s_ram_gen << 16); }
 int gs_tex_pass_failed(void) { return s_pass_failed; }
 void gs_tex_notify_ram_write(const void *dst, u32 size)

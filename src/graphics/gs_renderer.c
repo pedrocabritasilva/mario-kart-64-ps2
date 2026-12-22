@@ -1914,6 +1914,22 @@ void ps2_reset_sprite_cache(void) {
     memset(s_sp_cache, 0, sizeof(s_sp_cache));
 }
 
+/* Unified VRAM hazard query: prevents gs_vram_alloc_rect from overwriting any
+ * 2D sprite shelf already referenced during the current frame pass. */
+u32 ps2_sprite_rect_min_age(u32 x0, u32 x1, u32 y0, u32 y1, u32 cur_pass) {
+    u32 min_age = 0xFFFFFFFFu;
+    int i;
+    for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
+        if (s_sp_cache[i].tbp != 0 &&
+            s_sp_cache[i].ax < x1 && x0 < s_sp_cache[i].ax + s_sp_cache[i].w &&
+            s_sp_cache[i].ay < y1 && y0 < s_sp_cache[i].ay + s_sp_cache[i].h) {
+            u32 age = (cur_pass >= s_sp_cache[i].last_use) ? (cur_pass - s_sp_cache[i].last_use) : 0u;
+            if (age < min_age) min_age = age;
+        }
+    }
+    return min_age;
+}
+
 void ps2_evict_sprite_rect(u32 x0, u32 x1, u32 y0, u32 y1) {
     int i;
     for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
@@ -1972,6 +1988,7 @@ void ps2_flush_queued_sprite(int idx) {
     extern void *segmentado_a_duplicado_virtual(const void *addr);
     extern int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned, u16 *out_x, u16 *out_y, u32 *out_tbp, u32 *out_tbw, u32 *out_th);
     extern const void *gs_tex_current_tlut(void);
+    extern u32 gs_tex_pass_serial(void);
     Ps2QueuedSp *q;
     const u8 *src, *pal, *sub_src;
     u64 chash;
@@ -2003,7 +2020,7 @@ void ps2_flush_queued_sprite(int idx) {
             slot = i;
             ax = s_sp_cache[i].ax; ay = s_sp_cache[i].ay;
             tbp = s_sp_cache[i].tbp; tbw = s_sp_cache[i].tbw; th = s_sp_cache[i].th;
-            s_sp_cache[i].last_use = s_sp_tick++;
+            s_sp_cache[i].last_use = gs_tex_pass_serial();
             break;
         }
         if (oldest < 0 || s_sp_cache[i].last_use < s_sp_cache[oldest].last_use) oldest = i;
@@ -2061,7 +2078,7 @@ void ps2_flush_queued_sprite(int idx) {
             gs_upload_image(tbp, tbw, GS_PSM_CT32, ax, ay + y0, s_sp_stage, sub_w, rows, sub_w * rows * 4u);
         }
         if (oldest >= 0) {
-            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, s_sp_tick++, ax, ay };
+            s_sp_cache[oldest] = (Ps2DirSpCache){ sub_src, pal, chash, sub_w, sub_h, q->fmt, tbp, tbw, th, gs_tex_pass_serial(), ax, ay };
         }
     }
 
