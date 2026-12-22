@@ -352,13 +352,15 @@ Gfx* funcion_80097274(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2,
 
 Gfx* funcion_80097A14(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2, s32 parametro3, s32 parametro4, s32 parametro5, s32 parametro6, s32 parametro7, u8* parametro8,
                    u32 parametro9, u32 parametro_a) {
-    gDPPipeSync(display_list_cabeza_2++);
-    gDPSetCycleType(display_list_cabeza_2++, G_CYC_COPY);
-    display_list_cabeza_2 = funcion_80095E10(display_list_cabeza_2, parametro1, 0x00001000, 0x00000400, parametro2, parametro3, parametro4, parametro5, parametro6, parametro7,
-                                    parametro8, parametro9, parametro_a);
-    gDPPipeSync(display_list_cabeza_2++);
-    gDPSetCycleType(display_list_cabeza_2++, G_CYC_1CYCLE);
-    return display_list_cabeza_2;
+    /* Route full-screen menu backgrounds through emit_ps2_sprite instead of 32x32
+     * N64 TMEM tiles (funcion_80095E10) so select-screen backgrounds never thrash
+     * the GS VRAM atlas or flicker. */
+    if (parametro4 <= parametro2 || parametro5 <= parametro3) {
+        return display_list_cabeza_2;
+    }
+    return emit_ps2_sprite(display_list_cabeza_2, parametro1, parametro8, parametro9, parametro_a,
+                           parametro2, parametro3, parametro4, parametro5,
+                           parametro6, parametro7, parametro4 - parametro2, parametro5 - parametro3);
 }
 
 Gfx* funcion_80097AE4(Gfx* dl, s8 fmt, s32 x, s32 y, u8* tex_addr, s32 ancho) {
