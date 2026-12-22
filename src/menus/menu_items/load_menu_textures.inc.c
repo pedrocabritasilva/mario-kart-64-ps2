@@ -476,10 +476,17 @@ Gfx* dibujar_caja(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx, s32 lry
     if (lry >= 0xF1) {
         lry = 0xF0;
     }
-    gSPDisplayList(display_list_cabeza_2++, dato_02008008);
-    gDPSetPrimColor(display_list_cabeza_2++, 0, 0, rojo, verde, azul, alpha);
-    gDPFillRectangle(display_list_cabeza_2++, ulx, uly, lrx, lry);
-    gDPPipeSync(display_list_cabeza_2++);
+    if (lrx > ulx && lry > uly && alpha > 0) {
+        int ws_center = (ulx <= 0 && lrx >= 320) ? 0 : smk64_menu_ws_centered;
+        int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
+                                   ulx, uly, lrx - ulx, lry - uly,
+                                   (u8) rojo, (u8) verde, (u8) azul, (u8) alpha, 0, ws_center);
+        if (idx >= 0) {
+            display_list_cabeza_2->words.w0 = (0xE0u << 24);
+            display_list_cabeza_2->words.w1 = (u32) idx;
+            display_list_cabeza_2++;
+        }
+    }
     return display_list_cabeza_2;
 }
 

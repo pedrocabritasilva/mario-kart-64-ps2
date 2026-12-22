@@ -2001,9 +2001,46 @@ void ps2_flush_queued_sprite(int idx) {
     if (idx < 0 || idx >= s_sp_q_count) return;
     q = &s_sp_q[idx];
     if (q->lrs <= q->uls || q->lrt <= q->ult || q->dst_w <= 0 || q->dst_h <= 0) return;
+    if (!q->tex_addr) {
+        /* Native PS2 GS untextured alpha-blended sprite (bypasses F3DEX/TMEM for UI boxes & fades) */
+        memset(&st, 0, sizeof(st));
+        st.zbuf = gs_zbuf_value(1);
+        st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+        st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
+        st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
+        st.prim = (1 << 6); /* GS_PRIM_ABE */
+        st.textured = 0;
+        gs_apply_state(&st);
+
+        memset(&va, 0, sizeof(va));
+        memset(&vb, 0, sizeof(vb));
+        {
+            extern int mk64_widescreen;
+            float ws_widen = mk64_widescreen ? (4.0f / 3.0f) : 1.0f;
+            float ws_scale_x = sx_s / ws_widen;
+            float x0f = (float) q->dst_x;
+            float x1f = (float) (q->dst_x + q->dst_w);
+            if (ws_widen != 1.0f && q->ws_center) {
+                va.x = (float) GS_WIDTH * 0.5f + (x0f - 160.0f) * ws_scale_x;
+                vb.x = (float) GS_WIDTH * 0.5f + (x1f - 160.0f) * ws_scale_x;
+            } else {
+                va.x = x0f * sx_s;
+                vb.x = x1f * sx_s;
+            }
+        }
+        va.y = (float) q->dst_y * sy_s;
+        va.q = 1.0f;
+        va.r = (q->r + 1) >> 1; va.g = (q->g + 1) >> 1; va.b = (q->b + 1) >> 1; va.a = (q->a + 1) >> 1;
+        va.fog = 255;
+        vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
+        vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
+        gs_sprite(&va, &vb);
+        return;
+    }
+
     sub_w = (u32) (q->lrs - q->uls);
     sub_h = (u32) (q->lrt - q->ult);
-    if (!q->tex_addr || !q->tex_w || !q->tex_h || sub_w > 512 || sub_h > 256) return;
+    if (!q->tex_w || !q->tex_h || sub_w > 512 || sub_h > 256) return;
 
     src = ((uintptr_t) q->tex_addr < 0x10000000u) ? segmentado_a_duplicado_virtual(q->tex_addr) : q->tex_addr;
     pal = q->pal_addr ? q->pal_addr : ((q->fmt == 1u) ? gs_tex_current_tlut() : NULL);
@@ -2090,7 +2127,7 @@ void ps2_flush_queued_sprite(int idx) {
     st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, 10, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
     st.clamp = GS_SETREG_CLAMP(2, 2, ax, ax + sub_w - 1u, ay, ay + sub_h - 1u);
-    st.prim = 1 << 4;
+    st.prim = (1 << 4) | (1 << 6); /* GS_PRIM_TME | GS_PRIM_ABE */
     st.textured = 1;
     gs_apply_state(&st);
 
