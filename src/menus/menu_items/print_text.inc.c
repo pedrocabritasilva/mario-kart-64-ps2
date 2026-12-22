@@ -524,13 +524,9 @@ void funcion_80094660(struct GfxPool* parametro0, SIN_USO s32 parametro1) {
 }
 
 void renderizar_bandera_a_cuadros(struct GfxPool* parametro0, SIN_USO s32 parametro1) {
-    extern int mk64_widescreen;
     u16 norma_persp;
-    /* Match projection aspect ratio to output mode (16:9 vs 4:3) so the 3D flag
-     * never stretches horizontally on widescreen presets. */
-    f32 flag_aspect = mk64_widescreen ? (16.0f / 9.0f) : (4.0f / 3.0f);
     mover_tabla_segmento_a_dmem();
-    guPerspective(&parametro0->mtx_persp[0], &norma_persp, 45.0f, flag_aspect, 100.0f, 12800.0f, 1.0f);
+    guPerspective(&parametro0->mtx_persp[0], &norma_persp, 45.0f, 1.3333334f, 100.0f, 12800.0f, 1.0f);
     gSPPerspNormalize(display_list_cabeza++, norma_persp);
     guLookAt(&parametro0->mtx_mirar_a[1], 0.0f, 0.0f, (f32) ojo_modelo_z_intro, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
     guRotate(&parametro0->objeto_mtx[0], rot_x_modelo_intro, 1.0f, 0, 0);
