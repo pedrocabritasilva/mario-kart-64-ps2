@@ -1018,3 +1018,18 @@ static u32 vtx_anticipacion(const Gfx *dl, Gfx **pila, int sp)
     }
     return 0;
 }
+
+/* Read-only F3DEX combiner color accessors for PS2 native sprite modulation */
+void ps2_f3dex_get_prim_color(u8 *r, u8 *g, u8 *b, u8 *a) {
+    *r = St.prim[0];
+    *g = St.prim[1];
+    *b = St.prim[2];
+    *a = St.prim[3];
+}
+
+void ps2_f3dex_get_env_color(u8 *r, u8 *g, u8 *b, u8 *a) {
+    *r = St.amb[0];
+    *g = St.amb[1];
+    *b = St.amb[2];
+    *a = St.amb[3];
+}

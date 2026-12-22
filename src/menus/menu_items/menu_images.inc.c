@@ -720,9 +720,27 @@ Gfx* renderizar_texturas_menu(Gfx* parametro0, TexturaMenu* parametro1, s32 colu
         temporal_v0_3 = (u8*) funcion_8009B8C4(temporal_v0->textura_datos);
         if (temporal_v0_3 != 0) {
             if (tipo_transicion[4] != 4) {
-                parametro0 =
-                    funcion_80095E10(parametro0, variable_s4, 0x00000400, 0x00000400, 0, 0, temporal_v0->width, temporal_v0->height,
-                                  temporal_v0->d_x + columna, temporal_v0->d_y + renglon, temporal_v0_3, temporal_v0->width, temporal_v0->height);
+                if (temporal_v0->type == 2 || temporal_v0->type == 3 || temporal_v0->type == 4) {
+                    extern void ps2_f3dex_get_prim_color(u8 *r, u8 *g, u8 *b, u8 *a);
+                    extern void ps2_f3dex_get_env_color(u8 *r, u8 *g, u8 *b, u8 *a);
+                    u8 mr = 0xFF, mg = 0xFF, mb = 0xFF, ma = 0xFF;
+                    if (temporal_v0->type == 4) {
+                        ps2_f3dex_get_env_color(&mr, &mg, &mb, &ma);
+                        ma = 0xFF;
+                    } else {
+                        ps2_f3dex_get_prim_color(&mr, &mg, &mb, &ma);
+                    }
+                    parametro0 = emit_ps2_sprite_modulated(parametro0, variable_s4, temporal_v0_3,
+                                                           temporal_v0->width, temporal_v0->height,
+                                                           0, 0, temporal_v0->width, temporal_v0->height,
+                                                           temporal_v0->d_x + columna, temporal_v0->d_y + renglon,
+                                                           temporal_v0->width, temporal_v0->height,
+                                                           mr, mg, mb, ma, 1);
+                } else {
+                    parametro0 =
+                        funcion_80095E10(parametro0, variable_s4, 0x00000400, 0x00000400, 0, 0, temporal_v0->width, temporal_v0->height,
+                                      temporal_v0->d_x + columna, temporal_v0->d_y + renglon, temporal_v0_3, temporal_v0->width, temporal_v0->height);
+                }
             } else {
                 parametro0 = funcion_800987D0(parametro0, 0U, 0U, temporal_v0->width, temporal_v0->height, temporal_v0->d_x + columna,
                                      temporal_v0->d_y + renglon, temporal_v0_3, temporal_v0->width, temporal_v0->height);

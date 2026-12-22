@@ -114,9 +114,10 @@ func_80095BD0_etiqueta_2:
 #include "graphics/gs_renderer.h"
 extern int smk64_menu_ws_centered;
 
-static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
-                                   s32 uls, s32 ult, s32 lrs, s32 lrt,
-                                   s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h) {
+static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
+                                             s32 uls, s32 ult, s32 lrs, s32 lrt,
+                                             s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                                             u8 r, u8 g, u8 b, u8 a, int modulate) {
     const void *pal = NULL;
     s32 src_h = lrt - ult;
     if (src_h > 64) {
@@ -128,7 +129,7 @@ static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 te
             s32 dy1 = dst_y + (s32) (((s64) (y1 - ult) * dst_h) / src_h);
             int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
                                        uls, y0, lrs, y1, dst_x, dy0, dst_w, dy1 - dy0,
-                                       0xFF, 0xFF, 0xFF, 0xFF, 0, smk64_menu_ws_centered);
+                                       r, g, b, a, modulate, smk64_menu_ws_centered);
             if (idx >= 0) {
                 dl->words.w0 = (0xE0u << 24);
                 dl->words.w1 = (u32) idx;
@@ -140,7 +141,7 @@ static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 te
     {
         int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
                                    uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
-                                   0xFF, 0xFF, 0xFF, 0xFF, 0, smk64_menu_ws_centered);
+                                   r, g, b, a, modulate, smk64_menu_ws_centered);
         if (idx >= 0) {
             dl->words.w0 = (0xE0u << 24);
             dl->words.w1 = (u32) idx;
@@ -148,6 +149,13 @@ static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 te
         }
     }
     return dl;
+}
+
+static inline Gfx* emit_ps2_sprite(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
+                                   s32 uls, s32 ult, s32 lrs, s32 lrt,
+                                   s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h) {
+    return emit_ps2_sprite_modulated(dl, fmt, tex_addr, tex_w, tex_h, uls, ult, lrs, lrt,
+                                     dst_x, dst_y, dst_w, dst_h, 0xFF, 0xFF, 0xFF, 0xFF, 0);
 }
 #endif
 
