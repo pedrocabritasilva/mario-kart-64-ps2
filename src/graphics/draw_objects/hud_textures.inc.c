@@ -805,23 +805,37 @@ void funcion_8004C628(s32 parametro0, s32 parametro1, u32 parametro2, u32 parame
 }
 
 void renderizar_textura_tile_rgba32_bloque(s16 x, s16 y, u8* textura, u32 ancho, u32 altura) {
-    extern int smk64_menu_ws_centered;
     extern int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
                                 u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
                                 s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
                                 u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center);
-    s32 centro_x = x - (s32) (ancho / 2);
-    s32 centro_y = y - (s32) (altura / 2);
-    int qidx;
+    /*
+     * Keep RGBA32 foreground blocks (such as the 256x128 MARIO KART 64 title logo)
+     * locked to 4:3 N64 pixel proportions (ws_center = 1) in all aspect modes
+     * (4:3, 16:9 Centered, and 16:9 Full) at N64 reference scale (224x112), and
+     * split textures > 64px tall into 64px strips so they fit in 1080i GS VRAM
+     * atlas shelves without evicting the 320x240 background.
+     */
+    s32 dst_ancho = (ancho == 256u && altura == 128u) ? 224 : (s32) ancho;
+    s32 dst_altura = (ancho == 256u && altura == 128u) ? 112 : (s32) altura;
+    s32 centro_x = x - (dst_ancho / 2);
+    s32 centro_y = (y - ((ancho == 256u && altura == 128u) ? 4 : 0)) - (dst_altura / 2);
+    u32 y0, step = 64u;
     if (!textura || ancho == 0 || altura == 0) return;
-    qidx = ps2_queue_sprite(textura, NULL, 3u, ancho, altura,
-                            0, 0, (s32) ancho, (s32) altura,
-                            centro_x, centro_y, (s32) ancho, (s32) altura,
-                            255, 255, 255, 255, 0, smk64_menu_ws_centered);
-    if (qidx >= 0) {
-        display_list_cabeza->words.w0 = (0xE0u << 24) | ((u32) qidx & 0xFFFFu);
-        display_list_cabeza->words.w1 = 0u;
-        display_list_cabeza++;
+    for (y0 = 0; y0 < altura; y0 += step) {
+        u32 y1 = (y0 + step < altura) ? (y0 + step) : altura;
+        s32 dy0 = centro_y + (s32) ((y0 * (u32) dst_altura) / altura);
+        s32 dy1 = centro_y + (s32) ((y1 * (u32) dst_altura) / altura);
+        int qidx = ps2_queue_sprite(textura, NULL, 3u, ancho, altura,
+                                    0, (s32) y0, (s32) ancho, (s32) y1,
+                                    centro_x, dy0, dst_ancho, dy1 - dy0,
+                                    255, 255, 255, 255, 0, 1);
+        if (qidx >= 0) {
+            /* displaylists.inc.c case 0xE0 reads the queue index from w1 */
+            display_list_cabeza->words.w0 = (0xE0u << 24);
+            display_list_cabeza->words.w1 = (u32) qidx;
+            display_list_cabeza++;
+        }
     }
 }
 

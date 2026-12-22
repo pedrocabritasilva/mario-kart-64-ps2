@@ -154,14 +154,15 @@ void agregar_item_menu(s32 type, s32 columna, s32 renglon, s8 prioridad) {
             menu_item->param2 = 1;
             break;
         case MENU_INICIO_BANDERA:
+            /* Calibrated to N64 4:3 start screen reference (tucked behind MARIO KART 64 logo) */
             ojo_modelo_z_intro = 1800;
             rot_x_modelo_intro = -51.0f;
             rot_y_modelo_intro = -12.0f;
             rot_z_modelo_intro = -18.0f;
-            pos_x_modelo_intro = -190.0f;
-            pos_y_modelo_intro = 165.0f;
+            pos_x_modelo_intro = -195.0f;
+            pos_y_modelo_intro = 205.0f;
             pos_z_modelo_intro = 0.0f;
-            escala_modelo_intro = 0.62f;
+            escala_modelo_intro = 0.58f;
             menu_item->visible = true;
             menu_item->param1 = 0;
             menu_item->param2 = 1;
