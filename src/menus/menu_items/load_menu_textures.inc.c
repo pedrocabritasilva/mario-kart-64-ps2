@@ -410,11 +410,9 @@ Gfx* funcion_800987D0(Gfx* dl, u32 uls, u32 ult, u32 ancho, u32 altura, s32 colu
                            (s32) cx, (s32) cy, (s32) dw, (s32) dh);
 }
 
-Gfx* dibujar_relleno_caja(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 rojo, s32 verde, s32 azul, s32 alpha) {
-    rojo &= 0xFF;
-    verde &= 0xFF;
-    azul &= 0xFF;
-    alpha &= 0xFF;
+/* Native PS2 GS solid RGB5551 box (SpaghettiKart: draw_filled_box, zero F3DEX/TMEM) */
+Gfx* draw_filled_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 red, s32 green, s32 blue, s32 alpha) {
+    u8 r8, g8, b8, a8;
     if (lrx < ulx) {
         intercambiar_valores(&ulx, &lrx);
     }
@@ -422,35 +420,44 @@ Gfx* dibujar_relleno_caja(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx,
         intercambiar_valores(&uly, &lry);
     }
     if ((ulx >= 0x140) || (uly >= 0xF0)) {
-        return display_list_cabeza_2;
+        return dl;
     }
-    if (ulx < 0) {
-        ulx = 0;
-    }
-    if (uly < 0) {
-        uly = 0;
-    }
+    if (ulx < 0) ulx = 0;
+    if (uly < 0) uly = 0;
     if ((lrx < 0) || (lry < 0)) {
-        return display_list_cabeza_2;
+        return dl;
     }
-    if (lrx >= 0x140) {
-        lrx = 0x13F;
+    if (lrx >= 0x140) lrx = 0x13F;
+    if (lry >= 0xF0) lry = 0xEF;
+
+    r8 = (u8) (((u32) (red & 0x1F) * 255u) / 31u);
+    g8 = (u8) (((u32) (green & 0x1F) * 255u) / 31u);
+    b8 = (u8) (((u32) (blue & 0x1F) * 255u) / 31u);
+    a8 = alpha ? 0xFF : 0x00;
+
+    if (a8 > 0) {
+        int ws_center = (ulx <= 0 && lrx >= 319) ? 0 : smk64_menu_ws_centered;
+        int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
+                                   ulx, uly, (lrx - ulx) + 1, (lry - uly) + 1,
+                                   r8, g8, b8, a8, 0, ws_center);
+        if (idx >= 0) {
+            dl->words.w0 = (0xE0u << 24);
+            dl->words.w1 = (u32) idx;
+            dl++;
+        }
     }
-    if (lry >= 0xF0) {
-        lry = 0xEF;
-    }
-    gSPDisplayList(display_list_cabeza_2++, dato_02008030);
-    gDPSetFillColor(display_list_cabeza_2++, (GPACK_RGBA5551(rojo, verde, (u32) azul, alpha) << 0x10 |
-                                        GPACK_RGBA5551(rojo, verde, (u32) azul, alpha)));
-    gDPFillRectangle(display_list_cabeza_2++, ulx, uly, lrx, lry);
-    gSPDisplayList(display_list_cabeza_2++, dato_02008058);
-    return display_list_cabeza_2;
+    return dl;
 }
 
-Gfx* dibujar_caja(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx, s32 lry, u32 rojo, u32 verde, u32 azul, u32 alpha) {
-    rojo &= 0xFF;
-    verde &= 0xFF;
-    azul &= 0xFF;
+Gfx* dibujar_relleno_caja(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 rojo, s32 verde, s32 azul, s32 alpha) {
+    return draw_filled_box(dl, ulx, uly, lrx, lry, rojo, verde, azul, alpha);
+}
+
+/* Native PS2 GS alpha-blended RGBA8888 box (SpaghettiKart: draw_translucent_box, zero F3DEX/TMEM) */
+Gfx* draw_translucent_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, u32 red, u32 green, u32 blue, u32 alpha) {
+    red &= 0xFF;
+    green &= 0xFF;
+    blue &= 0xFF;
     alpha &= 0xFF;
     if (lrx < ulx) {
         intercambiar_valores(&ulx, &lrx);
@@ -459,39 +466,41 @@ Gfx* dibujar_caja(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx, s32 lry
         intercambiar_valores(&uly, &lry);
     }
     if ((ulx >= 0x140) || (uly >= 0xF0)) {
-        return display_list_cabeza_2;
+        return dl;
     }
-    if (ulx < 0) {
-        ulx = 0;
-    }
-    if (uly < 0) {
-        uly = 0;
-    }
+    if (ulx < 0) ulx = 0;
+    if (uly < 0) uly = 0;
     if ((lrx < 0) || (lry < 0)) {
-        return display_list_cabeza_2;
+        return dl;
     }
-    if (lrx >= 0x141) {
-        lrx = 0x140;
-    }
-    if (lry >= 0xF1) {
-        lry = 0xF0;
-    }
+    if (lrx >= 0x141) lrx = 0x140;
+    if (lry >= 0xF1) lry = 0xF0;
+
     if (lrx > ulx && lry > uly && alpha > 0) {
         int ws_center = (ulx <= 0 && lrx >= 320) ? 0 : smk64_menu_ws_centered;
         int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
                                    ulx, uly, lrx - ulx, lry - uly,
-                                   (u8) rojo, (u8) verde, (u8) azul, (u8) alpha, 0, ws_center);
+                                   (u8) red, (u8) green, (u8) blue, (u8) alpha, 0, ws_center);
         if (idx >= 0) {
-            display_list_cabeza_2->words.w0 = (0xE0u << 24);
-            display_list_cabeza_2->words.w1 = (u32) idx;
-            display_list_cabeza_2++;
+            dl->words.w0 = (0xE0u << 24);
+            dl->words.w1 = (u32) idx;
+            dl++;
         }
     }
-    return display_list_cabeza_2;
+    return dl;
 }
 
-Gfx* funcion_80098FC8(Gfx* display_list_cabeza_2, s32 ulx, s32 uly, s32 lrx, s32 lry) {
-    return dibujar_relleno_caja(display_list_cabeza_2, ulx, uly, lrx, lry, 0, 0, 0, 0xFF);
+Gfx* dibujar_caja(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, u32 rojo, u32 verde, u32 azul, u32 alpha) {
+    return draw_translucent_box(dl, ulx, uly, lrx, lry, rojo, verde, azul, alpha);
+}
+
+/* Native PS2 GS solid black box helper (Spaghet: draw_black_box) */
+Gfx* draw_black_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry) {
+    return draw_filled_box(dl, ulx, uly, lrx, lry, 0, 0, 0, 1);
+}
+
+Gfx* funcion_80098FC8(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry) {
+    return draw_black_box(dl, ulx, uly, lrx, lry);
 }
 
 void copiar_segmento_mio0_dma(u64* datos, size_t nbytes, void* vaddr) {

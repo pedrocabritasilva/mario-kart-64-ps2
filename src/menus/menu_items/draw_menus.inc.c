@@ -229,6 +229,8 @@ void renderizar_menus(MenuItem* parametro0) {
                 funcion_800A10CC(parametro0);
                 break;
             case PERSONAJE_SELECCION_MENU_JUGADOR_SELECCION_CARTEL:
+                display_list_cabeza = draw_black_box(display_list_cabeza, parametro0->column, parametro0->row,
+                                                     parametro0->column + 0xDB, parametro0->row + 0x1F);
                 display_list_cabeza = renderizar_texturas_menu(display_list_cabeza, dato_02004B4C, parametro0->column, parametro0->row);
                 break;
             case PERSONAJE_SELECCION_MENU_1J_CURSOR:
@@ -264,6 +266,8 @@ void renderizar_menus(MenuItem* parametro0) {
             case MENU_SELECCION_PERSONAJE_DK:
             case MENU_SELECCION_PERSONAJE_WARIO:
             case MENU_SELECCION_PERSONAJE_BOWSER:
+                display_list_cabeza = draw_black_box(display_list_cabeza, parametro0->column, parametro0->row,
+                                                     parametro0->column + 0x3F, parametro0->row + 0x3F);
                 funcion_800A12BC(parametro0, segmentado_a_duplicado_virtual(dato_800E7D54[parametro0->type - 0x2B]));
             case TIPO_ITEM_MENU_0A0:
             case TIPO_ITEM_MENU_0A1:
