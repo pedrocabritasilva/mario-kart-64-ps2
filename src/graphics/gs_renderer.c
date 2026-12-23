@@ -1898,6 +1898,7 @@ typedef struct {
     u32 fmt, tex_w, tex_h;
     s32 uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h;
     u8 r, g, b, a;
+    u8 r2, g2, b2;
     int modulate, ws_center;
 } Ps2QueuedSp;
 
@@ -1968,19 +1969,29 @@ void ps2_end_sprite_frame(void) {
     s_sp_q_count = 0;
 }
 
-int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
-                     u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
-                     s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
-                     u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center) {
+int ps2_queue_sprite_gradient(const void *tex_addr, const void *pal_addr, u32 fmt,
+                              u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                              s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                              u8 r, u8 g, u8 b, u8 a, u8 r2, u8 g2, u8 b2,
+                              int modulate, int ws_center) {
     int idx;
     if (s_sp_q_count >= PS2_SP_QUEUE_MAX) return -1;
     idx = s_sp_q_count++;
     s_sp_q[idx] = (Ps2QueuedSp){
         tex_addr, pal_addr, fmt, tex_w, tex_h,
         uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
-        r, g, b, a, modulate, ws_center
+        r, g, b, a, r2, g2, b2, modulate, ws_center
     };
     return idx;
+}
+
+int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
+                     u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                     s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                     u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center) {
+    return ps2_queue_sprite_gradient(tex_addr, pal_addr, fmt, tex_w, tex_h,
+                                     uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
+                                     r, g, b, a, r, g, b, modulate, ws_center);
 }
 
 void ps2_flush_queued_sprite(int idx) {
@@ -2033,7 +2044,7 @@ void ps2_flush_queued_sprite(int idx) {
         va.r = (q->r + 1) >> 1; va.g = (q->g + 1) >> 1; va.b = (q->b + 1) >> 1; va.a = (q->a + 1) >> 1;
         va.fog = 255;
         vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
-        vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
+        vb.q = 1.0f; vb.r = (q->r2 + 1) >> 1; vb.g = (q->g2 + 1) >> 1; vb.b = (q->b2 + 1) >> 1; vb.a = va.a; vb.fog = 255;
         gs_sprite(&va, &vb);
         return;
     }
@@ -2138,7 +2149,7 @@ void ps2_flush_queued_sprite(int idx) {
     st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, 10, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);
     st.tex1 = GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0);
     st.clamp = GS_SETREG_CLAMP(2, 2, ax, ax + sub_w - 1u, ay, ay + sub_h - 1u);
-    st.prim = (1 << 4) | (1 << 6); /* GS_PRIM_TME | GS_PRIM_ABE */
+    st.prim = ((q->r != q->r2 || q->g != q->g2 || q->b != q->b2) ? (1 << 3) : 0) | (1 << 4) | (1 << 6); /* IIP | TME | ABE */
     st.textured = 1;
     gs_apply_state(&st);
 

@@ -71,41 +71,42 @@ void funcion_80095AE0(TIPO_MTX* parametro0, f32 parametro1, f32 parametro2, f32 
 
 #undef TIPO_MTX
 
-/* Native PS2 GS 4-bit bitmap font glyph renderer (SpaghettiKart: render_font_glyph, zero F3DEX/TMEM/Vtx) */
-static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
-                                             s32 uls, s32 ult, s32 lrs, s32 lrt,
-                                             s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
-                                             u8 r, u8 g, u8 b, u8 a, int modulate);
-
+/* Native PS2 GS 4-bit bitmap font glyph renderer (SpaghettiKart: render_font_glyph, Gouraud top->bottom gradient) */
 Gfx* render_font_glyph(Gfx* dl, u8* glyph_tex, f32 x, f32 y, u32 width, u32 height, f32 scale_x, f32 scale_y) {
     extern s8 g_color_texto;
-    static const u8 kTextColors[4][3] = {
-        { 0x70, 0x88, 0xFF }, /* 0: Blue (AZUL_TEXTO) */
-        { 0x70, 0xFF, 0x78 }, /* 1: Green (VERDE_TEXTO) */
-        { 0xFF, 0x68, 0x68 }, /* 2: Red (TEXTO_ROJO) */
-        { 0xFF, 0xE8, 0x50 }, /* 3: Gold/Yellow (AMARILLO_TEXTO) */
+    static const u8 kBottomColors[4][3] = {
+        { 0x10, 0x38, 0xFF }, /* 0: White -> Deep Blue (AZUL_TEXTO) */
+        { 0x10, 0xE8, 0x20 }, /* 1: White -> Vivid Green (VERDE_TEXTO) */
+        { 0xFF, 0x18, 0x18 }, /* 2: White -> Vivid Red (TEXTO_ROJO) */
+        { 0xFF, 0xC8, 0x00 }, /* 3: White -> Rich Gold (AMARILLO_TEXTO) */
     };
     s32 color_idx;
     s32 dst_w = (s32) ((f32) width * scale_x + 0.5f);
     s32 dst_h = (s32) ((f32) height * scale_y + 0.5f);
     s32 dst_x = (s32) (x + 0.5f);
     s32 dst_y = (s32) (y + 0.5f) - dst_h;
-    u8 r, g, b;
+    int idx;
 
     if (!glyph_tex || dst_w <= 0 || dst_h <= 0) return dl;
     if ((s32) g_color_texto < 4) {
         color_idx = (g_color_texto >= 0) ? (s32) g_color_texto : 3;
     } else {
-        color_idx = ((g_color_texto * 2) + ((s32) temporizador_global % 2)) & 3;
+        /* Match N64's 8-frame cycling cadence instead of per-frame strobe */
+        color_idx = (((s32) temporizador_global >> 3) + ((g_color_texto == 5) ? 2 : 0)) & 3;
     }
-    r = kTextColors[color_idx][0];
-    g = kTextColors[color_idx][1];
-    b = kTextColors[color_idx][2];
 
-    return emit_ps2_sprite_modulated(dl, (s8) PS2_UI_FMT_I4, glyph_tex, width, height,
-                                     0, 0, (s32) width, (s32) height,
-                                     dst_x, dst_y, dst_w, dst_h,
-                                     r, g, b, 0xFF, 1);
+    idx = ps2_ui_sprite_gradient(glyph_tex, NULL, PS2_UI_FMT_I4, width, height,
+                                 0, 0, (s32) width, (s32) height,
+                                 dst_x, dst_y, dst_w, dst_h,
+                                 0xFF, 0xFF, 0xFF, 0xFF,
+                                 kBottomColors[color_idx][0], kBottomColors[color_idx][1], kBottomColors[color_idx][2],
+                                 1, PS2_UI_SPACE_CANVAS_4_3);
+    if (idx >= 0) {
+        dl->words.w0 = (0xE0u << 24);
+        dl->words.w1 = (u32) idx;
+        dl++;
+    }
+    return dl;
 }
 
 Gfx* funcion_80095BD0(Gfx* display_list_cabeza_2, u8* parametro1, f32 parametro2, f32 parametro3, u32 parametro4, u32 parametro5, f32 parametro6, f32 parametro7) {
