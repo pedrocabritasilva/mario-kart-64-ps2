@@ -1,3 +1,4 @@
+#include "graphics/ps2_ui.h"
 // Cargar texturas menu
 
 #ifdef AVOID_UB
@@ -118,39 +119,23 @@ static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_ad
                                              s32 uls, s32 ult, s32 lrs, s32 lrt,
                                              s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
                                              u8 r, u8 g, u8 b, u8 a, int modulate) {
-    extern int mk64_widescreen;
-    const void *pal = NULL;
     s32 src_h = lrt - ult;
-    /* In 16:9 FULL, only full-screen 320x240 backgrounds stretch edge-to-edge; UI elements stay 4:3-centered */
     int is_fullscreen_bg = (dst_x <= 0 && dst_w >= 320 && dst_h >= 200);
-    int ws_center = mk64_widescreen ? ((is_fullscreen_bg && !smk64_menu_ws_centered) ? 0 : 1) : 0;
+    Ps2UiSpace space = (is_fullscreen_bg && !smk64_menu_ws_centered) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
     if (src_h > 64) {
-        s32 step = 60;
-        s32 y0;
+        s32 step = 60, y0;
         for (y0 = ult; y0 < lrt; y0 += step) {
             s32 y1 = (y0 + step < lrt) ? (y0 + step) : lrt;
             s32 dy0 = dst_y + (s32) (((s64) (y0 - ult) * dst_h) / src_h);
             s32 dy1 = dst_y + (s32) (((s64) (y1 - ult) * dst_h) / src_h);
-            int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
-                                       uls, y0, lrs, y1, dst_x, dy0, dst_w, dy1 - dy0,
-                                       r, g, b, a, modulate, ws_center);
-            if (idx >= 0) {
-                dl->words.w0 = (0xE0u << 24);
-                dl->words.w1 = (u32) idx;
-                dl++;
-            }
+            int idx = ps2_ui_sprite(tex_addr, NULL, (Ps2UiFormat) (u8) fmt, tex_w, tex_h, uls, y0, lrs, y1, dst_x, dy0, dst_w, dy1 - dy0, r, g, b, a, modulate, space);
+            if (idx >= 0) { dl->words.w0 = (0xE0u << 24); dl->words.w1 = (u32) idx; dl++; }
         }
         return dl;
     }
     {
-        int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
-                                   uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
-                                   r, g, b, a, modulate, ws_center);
-        if (idx >= 0) {
-            dl->words.w0 = (0xE0u << 24);
-            dl->words.w1 = (u32) idx;
-            dl++;
-        }
+        int idx = ps2_ui_sprite(tex_addr, NULL, (Ps2UiFormat) (u8) fmt, tex_w, tex_h, uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h, r, g, b, a, modulate, space);
+        if (idx >= 0) { dl->words.w0 = (0xE0u << 24); dl->words.w1 = (u32) idx; dl++; }
     }
     return dl;
 }
@@ -398,23 +383,24 @@ Gfx* funcion_80098558(Gfx* dl, u32 uls, u32 ult, u32 lrs, u32 lrt,
                            (s32) x, (s32) y, (s32) (lrs - uls), (s32) (lrt - ult));
 }
 
-Gfx* funcion_800987D0(Gfx* dl, u32 uls, u32 ult, u32 ancho, u32 altura, s32 columna, s32 renglon,
-                      u8* p7, u32 tex_w, SIN_USO s32 tex_h) {
-    const void *tex_ptr = p7 ? (const void *) p7 : (const void *) buffer_textura_menu;
-    f32 scale, cx, cy, dw, dh;
-    if (duracion_transicion[0] == 0) duracion_transicion[0] = 1;
-    scale = (((f32) tiempo_transicion_actual[0] * 0.5f) / (f32) duracion_transicion[0]) + 1.0f;
-    dw = (f32) (ancho - uls) * scale;
-    dh = (f32) (altura - ult) * scale;
-    cx = (f32) columna + ((f32) (ancho - uls) - dw) * 0.5f;
-    cy = (f32) renglon + ((f32) (altura - ult) - dh) * 0.5f;
-    if (ancho <= uls || altura <= ult || tex_w == 0) return dl;
-    return emit_ps2_sprite(dl, 0, tex_ptr, tex_w, altura,
-                           (s32) uls, (s32) ult, (s32) ancho, (s32) altura,
-                           (s32) cx, (s32) cy, (s32) dw, (s32) dh);
+/* Native PS2 GS sub-rect sprite renderer (SpaghettiKart: render_menu_texture_cropped, zero F3DEX/TMEM) */
+Gfx* render_menu_texture_cropped(Gfx* dl, u32 uls, u32 ult, u32 lrs, u32 lrt,
+                                 s32 dst_x, s32 dst_y, u8* texture, u32 tex_w, s32 tex_h) {
+    s32 src_w = (s32) (lrs - uls);
+    s32 src_h = (s32) (lrt - ult);
+    if (!texture || src_w <= 0 || src_h <= 0 || tex_h <= 0) return dl;
+    /* Menu sub-rect textures (e.g. Map Select course previews) use opaque RGBA16 (G_RM_OPA_SURF -> fmt 4) */
+    return emit_ps2_sprite(dl, (s8) PS2_UI_FMT_RGBA16_OPAQUE, texture, tex_w, (u32) tex_h,
+                           (s32) uls, (s32) ult, (s32) lrs, (s32) lrt,
+                           dst_x, dst_y, src_w, src_h);
 }
 
-/* Native PS2 GS solid RGB5551 box (SpaghettiKart: draw_filled_box, zero F3DEX/TMEM) */
+Gfx* funcion_800987D0(Gfx* display_list_cabeza_2, u32 uls, u32 ult, u32 lrs, u32 lrt,
+                      s32 pos_x, s32 pos_y, u8* textura, u32 ancho, s32 alto) {
+    return render_menu_texture_cropped(display_list_cabeza_2, uls, ult, lrs, lrt,
+                                       pos_x, pos_y, textura, ancho, alto);
+}
+
 Gfx* draw_filled_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 red, s32 green, s32 blue, s32 alpha) {
     u8 r8, g8, b8, a8;
     if (lrx < ulx) {
@@ -441,10 +427,8 @@ Gfx* draw_filled_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 red, s32 g
     a8 = alpha ? 0xFF : 0x00;
 
     if (a8 > 0) {
-        extern int mk64_widescreen; int ws_center = (ulx <= 0 && lrx >= 319) ? 0 : (mk64_widescreen ? 1 : 0);
-        int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
-                                   ulx, uly, (lrx - ulx) + 1, (lry - uly) + 1,
-                                   r8, g8, b8, a8, 0, ws_center);
+        Ps2UiSpace space = (ulx <= 0 && lrx >= 319) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
+        int idx = ps2_ui_rect(ulx, uly, (lrx - ulx) + 1, (lry - uly) + 1, r8, g8, b8, a8, space);
         if (idx >= 0) {
             dl->words.w0 = (0xE0u << 24);
             dl->words.w1 = (u32) idx;
@@ -482,10 +466,8 @@ Gfx* draw_translucent_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, u32 red, 
     if (lry >= 0xF1) lry = 0xF0;
 
     if (lrx > ulx && lry > uly && alpha > 0) {
-        extern int mk64_widescreen; int ws_center = (ulx <= 0 && lrx >= 320) ? 0 : (mk64_widescreen ? 1 : 0);
-        int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
-                                   ulx, uly, lrx - ulx, lry - uly,
-                                   (u8) red, (u8) green, (u8) blue, (u8) alpha, 0, ws_center);
+        Ps2UiSpace space = (ulx <= 0 && lrx >= 320) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
+        int idx = ps2_ui_rect(ulx, uly, lrx - ulx, lry - uly, (u8) red, (u8) green, (u8) blue, (u8) alpha, space);
         if (idx >= 0) {
             dl->words.w0 = (0xE0u << 24);
             dl->words.w1 = (u32) idx;

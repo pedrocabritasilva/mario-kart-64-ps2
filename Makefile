@@ -158,7 +158,8 @@ PS2_SRC := \
   src/audio/audio_output.c src/audio/audio_microcode.c src/debug/audio_debug.c \
   src/debug/audio_monitor.c src/debug/test_scripts.c src/graphics/color_combiner.c \
   src/debug/debug.c src/system/decompress.c src/graphics/f3dex_interpreter.c \
-  src/graphics/gs_renderer.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/ps2_boot.c \
+  src/graphics/gs_renderer.c \
+	src/graphics/ps2_ui.c src/input/controllers.c src/input/multitap.c src/input/rumble.c src/system/ps2_boot.c \
   src/system/memory_card.c src/system/hardware.c src/system/threads.c \
   src/system/vi.c src/system/physics_timing.c src/system/rom_loader.c \
   src/system/rsp_tasks.c src/debug/cpu_sampler.c src/system/ps2_save.c \
