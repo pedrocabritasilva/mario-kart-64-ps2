@@ -34,7 +34,7 @@ void funcion_8009952C(TexturaMenu* direccion) {
     }
 }
 
-void cargar_menu_img_mio0_forzado(TexturaMenu* direccion) {
+void load_menu_raw_texture(TexturaMenu* direccion) {
     cargar_menu_img_comp_tipo(direccion, CARGA_MENU_IMG_MIO0_FORZAR);
 }
 
@@ -89,14 +89,20 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                 case CARGA_MENU_IMG_TKMK00_FORZAR: {
                     u8 hdr[16] __attribute__((aligned(16)));
                     extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
-                    uintptr_t rom_tkmk = (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(direccion_tex->textura_datos)];
+                    uintptr_t rom_raw = (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(direccion_tex->textura_datos)];
+                    u8 *dst_bytes = (u8 *) &buffer_textura_menu[menu_textura_buffer_indice];
+                    u32 expected_len = (u32) (direccion_tex->height * direccion_tex->width) * 2u;
                     borrar_bit = (direccion_tex->type == 1) ? 0xBE : 1;
-                    ps2_rom_read_to(rom_tkmk, hdr, 16u);
-                    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
-                        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
-                        u16 *dst_px = &buffer_textura_menu[menu_textura_buffer_indice];
+                    ps2_rom_read_to(rom_raw, dst_bytes, expected_len + 16u);
+                    if (dst_bytes[0] == 'R' && dst_bytes[1] == 'A' && dst_bytes[2] == 'W' && dst_bytes[3] == '0') {
+                        u32 raw_len = ((u32) dst_bytes[4] << 24) | ((u32) dst_bytes[5] << 16) | ((u32) dst_bytes[6] << 8) | dst_bytes[7];
+                        u16 *dst_px = (u16 *) dst_bytes;
                         u32 k, count = raw_len / 2u;
-                        ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
+                        if (raw_len > expected_len) {
+                            ps2_rom_read_to(rom_raw + 16u, dst_bytes, raw_len);
+                        } else {
+                            __builtin_memmove(dst_bytes, dst_bytes + 16u, raw_len);
+                        }
                         for (k = 0; k < count; k++) {
                             u16 px = ((dst_px[k] >> 8) | (dst_px[k] << 8));
                             if ((px & 0xFFFEu) == (u16) borrar_bit) {
@@ -244,13 +250,19 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
     {
         u8 hdr[16] __attribute__((aligned(16)));
         extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
-        uintptr_t rom_tkmk = (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(sp24)];
-        ps2_rom_read_to(rom_tkmk, hdr, 16u);
-        if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
-            u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
-            u16 *dst_px = &buffer_textura_menu[temporal_v1];
+        uintptr_t rom_raw = (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(sp24)];
+        u8 *dst_bytes = (u8 *) &buffer_textura_menu[temporal_v1];
+        u32 expected_len = (u32) variable_a3;
+        ps2_rom_read_to(rom_raw, dst_bytes, expected_len + 16u);
+        if (dst_bytes[0] == 'R' && dst_bytes[1] == 'A' && dst_bytes[2] == 'W' && dst_bytes[3] == '0') {
+            u32 raw_len = ((u32) dst_bytes[4] << 24) | ((u32) dst_bytes[5] << 16) | ((u32) dst_bytes[6] << 8) | dst_bytes[7];
+            u16 *dst_px = (u16 *) dst_bytes;
             u32 k, count = raw_len / 2u;
-            ps2_rom_read_to(rom_tkmk + 16u, dst_px, raw_len);
+            if (raw_len > expected_len) {
+                ps2_rom_read_to(rom_raw + 16u, dst_bytes, raw_len);
+            } else {
+                __builtin_memmove(dst_bytes, dst_bytes + 16u, raw_len);
+            }
             for (k = 0; k < count; k++) {
                 u16 px = ((dst_px[k] >> 8) | (dst_px[k] << 8));
                 if ((px & 0xFFFEu) == 1u) {
@@ -311,12 +323,12 @@ s32 seleccionar_menu_personaje_animar(AnimacionMk* anim) {
     entry->indice_textura_menu = entradas_textura_menu;
 
     if (anim[0].textura_mk64) {
-        cargar_menu_img_mio0_forzado(anim[0].textura_mk64);
+        load_menu_raw_texture(anim[0].textura_mk64);
     }
     if (anim[1].textura_mk64) {
-        cargar_menu_img_mio0_forzado(anim[1].textura_mk64);
+        load_menu_raw_texture(anim[1].textura_mk64);
     } else {
-        cargar_menu_img_mio0_forzado(anim[0].textura_mk64);
+        load_menu_raw_texture(anim[0].textura_mk64);
     }
 
     entry->unk14 = 0;

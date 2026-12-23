@@ -492,7 +492,7 @@ Gfx* funcion_80098FC8(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry) {
     return draw_black_box(dl, ulx, uly, lrx, lry);
 }
 
-void copiar_segmento_mio0_dma(u64* datos, size_t nbytes, void* vaddr) {
+void load_menu_raw_segment(u64* datos, size_t nbytes, void* vaddr) {
     OSIoMesg mb;
     OSMesg mens;
 
@@ -615,7 +615,7 @@ void cargar_img_menu(TexturaMenu* direccion) {
                 }
                 cargar_textura_menu_directa(direccion_tex->textura_datos, size, &buffer_textura_menu[menu_textura_buffer_indice]);
             } else {
-                copiar_segmento_mio0_dma(direccion_tex->textura_datos, (direccion_tex->height * direccion_tex->width) * 2,
+                load_menu_raw_segment(direccion_tex->textura_datos, (direccion_tex->height * direccion_tex->width) * 2,
                                       &buffer_textura_menu[menu_textura_buffer_indice]);
             }
             mapa_tex[entradas_textura_menu].textura_datos = direccion_tex->textura_datos;
@@ -652,7 +652,7 @@ void funcion_80099394(TexturaMenu* direccion) {
             }
 #endif
             if (direccion_tex->type == 5) {
-                copiar_segmento_mio0_dma(direccion_tex->textura_datos, (u32) (((s32) (direccion_tex->height * direccion_tex->width)) / 2),
+                load_menu_raw_segment(direccion_tex->textura_datos, (u32) (((s32) (direccion_tex->height * direccion_tex->width)) / 2),
                                       &buffer_textura_menu[menu_textura_buffer_indice]);
             }
             mapa_tex[entradas_textura_menu].textura_datos = direccion_tex->textura_datos;

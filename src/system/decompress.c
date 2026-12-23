@@ -9,7 +9,6 @@
 #define LONGITUD_CABECERA_MIO0 16
 
 int codificar_mio0(const unsigned char *in, unsigned int longitud, unsigned char *salida);
-void decodificar_tkmk00(uint8_t *tkmk, uint8_t *tmp_buf, uint8_t *rgba16, int32_t alpha_color);
 
 static u32 leer_be_u32(const u8 *p)
 {
@@ -74,14 +73,4 @@ s32 mio0encode(s32 entrada, s32 size, s32 dest)
         return 0;
     }
     return codificar_mio0(orig_codificacion, (unsigned int) size, (unsigned char *) (uintptr_t) dest);
-}
-
-void tkmk00decode(u32 *orig_, u8 *tmp_buffer, u16 *salida_rgba_16, s32 alpha_color_2)
-{
-    const u8 *h = (const u8 *) orig_;
-    u32 size = (u32) ((h[8] << 8) | h[9]) * (u32) ((h[10] << 8) | h[11]) * 2;
-
-    gs_tex_notify_ram_write(salida_rgba_16, size);
-    decodificar_tkmk00((uint8_t *) orig_, tmp_buffer, (uint8_t *) salida_rgba_16, alpha_color_2);
-    gs_tex_notify_ram_write(salida_rgba_16, size);
 }
