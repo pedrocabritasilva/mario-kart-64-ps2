@@ -110,14 +110,16 @@ Gfx* funcion_8009C434(Gfx* parametro0, struct_8018DEE0_entrada* parametro1, s32 
                 gSPDisplayList(parametro0++, temporal_);
                 break;
             case 0:
+                /* Animated TexturaMenu type 0 uses N64 G_RM_OPA_SURF (opaque surface -> fmt 4 RGBA16_OPAQUE) */
                 gSPDisplayList(parametro0++, dato_02007708);
+                variable_t1 = PS2_UI_FMT_RGBA16_OPAQUE;
                 break;
             case 1:
                 gSPDisplayList(parametro0++, temporal_);
                 break;
             case 3:
                 gSPDisplayList(parametro0++, dato_02007768);
-                variable_t1 = 3;
+                variable_t1 = PS2_UI_FMT_IA16;
                 break;
         }
         if (parametro1->unk14 != 0) {

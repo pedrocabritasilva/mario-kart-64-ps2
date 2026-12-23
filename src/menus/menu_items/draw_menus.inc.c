@@ -268,6 +268,9 @@ void renderizar_menus(MenuItem* parametro0) {
             case TIPO_ITEM_MENU_0A0:
             case TIPO_ITEM_MENU_0A1:
                 funcion_8009A76C(parametro0->d_8018DEE0_indice, parametro0->column, parametro0->row, parametro0->param1);
+                if (parametro0->type >= MENU_SELECCION_PERSONAJE_MARIO && parametro0->type <= MENU_SELECCION_PERSONAJE_BOWSER) {
+                    funcion_800A1350(parametro0);
+                }
                 break;
             case TIPO_ITEM_MENU_058:
             case CIRCUITO_SELECCION_CIRCUITO_NOMBRES:
