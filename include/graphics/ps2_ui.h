@@ -13,7 +13,8 @@ typedef enum {
     PS2_UI_FMT_CI8           = 1,
     PS2_UI_FMT_IA16          = 2,
     PS2_UI_FMT_RGBA32        = 3,
-    PS2_UI_FMT_RGBA16_OPAQUE = 4
+    PS2_UI_FMT_RGBA16_OPAQUE = 4,
+    PS2_UI_FMT_I4            = 5  /* 4-bit grayscale intensity alpha (MK64 bitmap font) */
 } Ps2UiFormat;
 
 int ps2_ui_rect(s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,

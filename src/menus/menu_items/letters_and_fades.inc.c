@@ -33,17 +33,10 @@ Gfx* imprimir_letra(Gfx* parametro0, TexturaMenu* textura_glifo, f32 parametro2,
         } else {
             temporal_v0_2 = (u8*) funcion_8009B8C4(variable_s0->textura_datos);
             if (temporal_v0_2 != 0) {
-                switch (mode) { /* irregular */
-                    case 1:
-                        gSPDisplayList(parametro0++, dato_020077F8);
-                        parametro0 = funcion_80095BD0(parametro0, temporal_v0_2, variable_s0->d_x + parametro2, variable_s0->d_y + parametro3, variable_s0->width,
-                                             variable_s0->height, escalar_x, escalar_y);
-                        break;
-                    case 2:
-                        gSPDisplayList(parametro0++, dato_02007818);
-                        parametro0 = funcion_80095BD0(parametro0, temporal_v0_2, variable_s0->d_x + parametro2, variable_s0->d_y + parametro3, variable_s0->width,
-                                             variable_s0->height, escalar_x, escalar_y);
-                        break;
+                if (mode == 1 || mode == 2) {
+                    parametro0 = render_font_glyph(parametro0, temporal_v0_2, variable_s0->d_x + parametro2,
+                                                   variable_s0->d_y + parametro3, variable_s0->width,
+                                                   variable_s0->height, escalar_x, escalar_y);
                 }
             }
             variable_s0++;

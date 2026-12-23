@@ -71,44 +71,45 @@ void funcion_80095AE0(TIPO_MTX* parametro0, f32 parametro1, f32 parametro2, f32 
 
 #undef TIPO_MTX
 
+/* Native PS2 GS 4-bit bitmap font glyph renderer (SpaghettiKart: render_font_glyph, zero F3DEX/TMEM/Vtx) */
+static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
+                                             s32 uls, s32 ult, s32 lrs, s32 lrt,
+                                             s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
+                                             u8 r, u8 g, u8 b, u8 a, int modulate);
+
+Gfx* render_font_glyph(Gfx* dl, u8* glyph_tex, f32 x, f32 y, u32 width, u32 height, f32 scale_x, f32 scale_y) {
+    extern s8 g_color_texto;
+    static const u8 kTextColors[4][3] = {
+        { 0x70, 0x88, 0xFF }, /* 0: Blue (AZUL_TEXTO) */
+        { 0x70, 0xFF, 0x78 }, /* 1: Green (VERDE_TEXTO) */
+        { 0xFF, 0x68, 0x68 }, /* 2: Red (TEXTO_ROJO) */
+        { 0xFF, 0xE8, 0x50 }, /* 3: Gold/Yellow (AMARILLO_TEXTO) */
+    };
+    s32 color_idx;
+    s32 dst_w = (s32) ((f32) width * scale_x + 0.5f);
+    s32 dst_h = (s32) ((f32) height * scale_y + 0.5f);
+    s32 dst_x = (s32) (x + 0.5f);
+    s32 dst_y = (s32) (y + 0.5f) - dst_h;
+    u8 r, g, b;
+
+    if (!glyph_tex || dst_w <= 0 || dst_h <= 0) return dl;
+    if ((s32) g_color_texto < 4) {
+        color_idx = (g_color_texto >= 0) ? (s32) g_color_texto : 3;
+    } else {
+        color_idx = ((g_color_texto * 2) + ((s32) temporizador_global % 2)) & 3;
+    }
+    r = kTextColors[color_idx][0];
+    g = kTextColors[color_idx][1];
+    b = kTextColors[color_idx][2];
+
+    return emit_ps2_sprite_modulated(dl, (s8) PS2_UI_FMT_I4, glyph_tex, width, height,
+                                     0, 0, (s32) width, (s32) height,
+                                     dst_x, dst_y, dst_w, dst_h,
+                                     r, g, b, 0xFF, 1);
+}
+
 Gfx* funcion_80095BD0(Gfx* display_list_cabeza_2, u8* parametro1, f32 parametro2, f32 parametro3, u32 parametro4, u32 parametro5, f32 parametro6, f32 parametro7) {
-    Vtx* variable_a1;
-    Mtx* sp28;
-
-    if (cantidad_efecto_matriz >= 0x2F7) {
-        goto func_80095BD0_etiqueta_1;
-    }
-    sp28 = &gfx_pool->efecto_mtx[cantidad_efecto_matriz];
-    if (cantidad_efecto_matriz < 0) {
-        rmon_printf("effectcount < 0 !!!!!!(kawano)\n");
-    }
-    goto func_80095BD0_etiqueta_2;
-func_80095BD0_etiqueta_1:
-    rmon_printf("MAX effectcount(760) over!!!!(kawano)\n");
-    return display_list_cabeza_2;
-func_80095BD0_etiqueta_2:
-    funcion_80095AE0((void*) sp28, parametro2, parametro3, parametro6, parametro7);
-    gSPMatrix(display_list_cabeza_2++, VIRTUAL_A_FISICO(&gfx_pool->efecto_mtx[cantidad_efecto_matriz]),
-              G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    cantidad_efecto_matriz += 1;
-    gDPLoadTextureTile_4b(display_list_cabeza_2++, parametro1, G_IM_FMT_I, parametro4, 0, 0, 0, parametro4, parametro5, 0, G_TX_NOMIRROR | G_TX_WRAP,
-                          G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    switch (parametro4) {
-        default:
-            variable_a1 = dato_02007CD8;
-            break;
-        case 16:
-            variable_a1 = dato_02007CD8;
-            break;
-        case 26:
-            variable_a1 = dato_02007BB8;
-            break;
-        case 30:
-            variable_a1 = dato_02007DF8;
-            break;
-    }
-
-    return funcion_800959F8(display_list_cabeza_2, variable_a1);
+    return render_font_glyph(display_list_cabeza_2, parametro1, parametro2, parametro3, parametro4, parametro5, parametro6, parametro7);
 }
 
 #ifdef TARGET_PS2

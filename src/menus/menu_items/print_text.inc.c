@@ -132,7 +132,6 @@ void imprimir_texto0(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
     s32 ancho_cadena = 0;
     s32 indice_glifo;
 
-    gSPDisplayList(display_list_cabeza++, dato_020077A8);
     if (*text != 0) {
         do {
             indice_glifo = car_a_indice_glifo(text);
@@ -146,7 +145,6 @@ void imprimir_texto0(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
             } else if ((indice_glifo != -2) && (indice_glifo == -1)) {
                 ancho_cadena += tracking + 7;
             } else {
-                gSPDisplayList(display_list_cabeza++, dato_020077D8);
                 return;
             }
             if (indice_glifo >= 0x30) {
@@ -156,7 +154,6 @@ void imprimir_texto0(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
             }
         } while (*text != 0);
     }
-    gSPDisplayList(display_list_cabeza++, dato_020077D8);
 }
 
 void imprimir_modo_texto_1(s32 columna, s32 renglon, char* text, s32 tracking, f32 escalar_x, f32 escalar_y) {
@@ -210,7 +207,6 @@ void imprimir_texto1(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
         sp60 = 2;
     }
 
-    gSPDisplayList(display_list_cabeza++, dato_020077A8);
     while (*text != 0) {
         indice_glifo = car_a_indice_glifo(text);
 #if defined(TARGET_PS2) && defined(SMK64_DEV)
@@ -228,8 +224,7 @@ void imprimir_texto1(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
         } else if ((indice_glifo != -2) && (indice_glifo == -1)) {
             columna = columna + (s32) ((tracking + 7) * escalar_x);
         } else {
-            gSPDisplayList(display_list_cabeza++, dato_020077D8);
-            return;
+                    return;
         }
         if (indice_glifo >= 0x30) {
             text += 2;
@@ -237,7 +232,6 @@ void imprimir_texto1(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
             text += 1;
         }
     }
-    gSPDisplayList(display_list_cabeza++, dato_020077D8);
 }
 
 void imprimir_izquierda_texto1(s32 columna, s32 renglon, char* text, s32 tracking, f32 escalar_x, f32 escalar_y) {
@@ -261,7 +255,6 @@ void imprimir_texto2(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
     s32 ancho_personaje;
     s32 indice_glifo;
 
-    gSPDisplayList(display_list_cabeza++, dato_020077A8);
     if (*text != 0) {
         do {
             indice_glifo = car_a_indice_glifo(text);
@@ -280,7 +273,6 @@ void imprimir_texto2(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
             } else if ((indice_glifo != -2) && (indice_glifo == -1)) {
                 columna = columna + (s32) ((tracking + 7) * escalar_x);
             } else {
-                gSPDisplayList(display_list_cabeza++, dato_020077D8);
                 return;
             }
             if (indice_glifo >= 0x30) {
@@ -291,7 +283,6 @@ void imprimir_texto2(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
         } while (*text != 0);
     }
 
-    gSPDisplayList(display_list_cabeza++, dato_020077D8);
 }
 
 void funcion_800939C8(s32 columna, s32 renglon, char* text, s32 tracking, f32 escalar_x, f32 escalar_y) {
