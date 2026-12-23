@@ -1510,6 +1510,23 @@ void gs_sprite(const GsVertex *tl, const GsVertex *br)
     gs_stats.sprites++;
 }
 
+/* Hardware Gouraud vertical-gradient quad (PRIM_TRISTRIP + IIP=1; PS2 GS ignores IIP on PRIM_SPRITE) */
+static void gs_sprite_gradient(const GsVertex *tl, const GsVertex *br)
+{
+    GsVertex tr = *tl, bl = *br;
+    tr.x = br->x;
+    tr.s = br->s;
+    bl.x = tl->x;
+    bl.s = tl->s;
+    reserve(20);
+    open_prims(PRIM_TRIANGLE);
+    emit_vertex(tl);
+    emit_vertex(&tr);
+    emit_vertex(&bl);
+    emit_vertex(br);
+    gs_stats.packet_bytes += 2;
+}
+
 void gs_fill_rect(int x0, int y0, int x1, int y1, u8 r, u8 g, u8 b)
 {
     GsState st = state;
@@ -2182,6 +2199,10 @@ void ps2_flush_queued_sprite(int idx) {
     vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
     va.s = (float) ax / 1024.0f; va.t = (float) ay / (float) (1u << th);
     vb.s = (float) (ax + sub_w) / 1024.0f; vb.t = (float) (ay + sub_h) / (float) (1u << th);
-    gs_sprite(&va, &vb);
+    if (q->r != q->r2 || q->g != q->g2 || q->b != q->b2) {
+        gs_sprite_gradient(&va, &vb);
+    } else {
+        gs_sprite(&va, &vb);
+    }
     gs_invalidate_state();
 }
