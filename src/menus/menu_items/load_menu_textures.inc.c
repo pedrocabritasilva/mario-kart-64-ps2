@@ -91,8 +91,9 @@ Gfx* render_font_glyph(Gfx* dl, u8* glyph_tex, f32 x, f32 y, u32 width, u32 heig
     if ((s32) g_color_texto < 4) {
         color_idx = (g_color_texto >= 0) ? (s32) g_color_texto : 3;
     } else {
-        /* Match N64's 8-frame cycling cadence instead of per-frame strobe */
-        color_idx = (((s32) temporizador_global >> 3) + ((g_color_texto == 5) ? 2 : 0)) & 3;
+        /* Match N64's exact 30Hz two-color shimmer: CICLO_1 = Blue<->Green (0/1), CICLO_2 = Red<->Gold (2/3) */
+        s32 base_pair = (g_color_texto == 5) ? 2 : 0;
+        color_idx = base_pair + ((s32) temporizador_global & 1);
     }
 
     idx = ps2_ui_sprite_gradient(glyph_tex, NULL, PS2_UI_FMT_I4, width, height,
