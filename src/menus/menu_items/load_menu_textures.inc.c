@@ -502,35 +502,18 @@ void copiar_segmento_mio0_dma(u64* datos, size_t nbytes, void* vaddr) {
     osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
 }
 
+/* Load pre-baked RAW0 menu texture directly from ROM into RAM (MIO0/TKMK00 purged at build time) */
 void cargar_textura_menu_directa(u64* datos, size_t size_hint, void* dst) {
     u8 hdr[16] __attribute__((aligned(16)));
-    OSIoMesg mb;
-    OSMesg mens;
+    extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
     uintptr_t rom_addr = (uintptr_t) &_textures_0aSegmentRomStart[SEGMENT_OFFSET(datos)];
+    u32 raw_len = (u32) size_hint;
 
-    osInvalDCache(hdr, sizeof(hdr));
-    osPiStartDma(&mb, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, hdr, sizeof(hdr), &cola_msj_dma);
-    osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
-
+    ps2_rom_read_to(rom_addr, hdr, 16u);
     if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
-        u32 raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
-        osInvalDCache(dst, raw_len);
-        osPiStartDma(&mb, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
-        osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
-        return;
+        raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
     }
-    copiar_segmento_mio0_dma(datos, size_hint, buffer_comprimido_menu);
-    mio0decode((u8*) buffer_comprimido_menu, (u8*) dst);
-}
-
-void tkmk00_textures_dma(u64* datos, size_t nbytes, void* vaddr) {
-    OSIoMesg mb;
-    OSMesg mens;
-
-    osInvalDCache(vaddr, nbytes);
-    osPiStartDma(&mb, OS_MESG_PRI_NORMAL, OS_READ, (uintptr_t) &_textures_0bSegmentRomStart[SEGMENT_OFFSET(datos)],
-                 vaddr, nbytes, &cola_msj_dma);
-    osRecvMesg(&cola_msj_dma, &mens, OS_MESG_BLOCK);
+    ps2_rom_read_to(rom_addr + 16u, dst, raw_len);
 }
 
 void borrar_texturas_menu(void) {

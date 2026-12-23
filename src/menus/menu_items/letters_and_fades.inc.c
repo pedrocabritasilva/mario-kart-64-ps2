@@ -752,18 +752,31 @@ void funcion_8009DB8C(void) {
             }
         }
     }
-    gDPPipeSync(display_list_cabeza++);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-    gDPSetPrimColor(display_list_cabeza++, 0, 0, 0x00, 0x00, 0x00, 0xFF);
-    gDPSetCombineMode(display_list_cabeza++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
-    for (variable_s0 = 0; variable_s0 < 0x4B0; variable_s0++) {
-        if (tkmk_00_bajo_res_buffer[variable_s0] != 0) {
-            temporal_t4 = (variable_s0 % 40) * 8;
-            temporal_t5 = (variable_s0 / 40) * 8;
-            gDPFillRectangle(display_list_cabeza++, temporal_t4, temporal_t5, temporal_t4 + 8, temporal_t5 + 8);
+    /* Native PS2 GS run-length merged checkerboard wipe (replaces up to 1,200 F3DEX G_FILLRECT calls with <=30 rects) */
+    {
+        s32 row, col;
+        for (row = 0; row < 30; row++) {
+            s32 base = row * 40;
+            col = 0;
+            while (col < 40) {
+                if (tkmk_00_bajo_res_buffer[base + col] != 0) {
+                    s32 run_start = col;
+                    while (col < 40 && tkmk_00_bajo_res_buffer[base + col] != 0) {
+                        col++;
+                    }
+                    int idx = ps2_ui_rect(run_start * 8, row * 8, (col - run_start) * 8, 8,
+                                          0x00, 0x00, 0x00, 0xFF, PS2_UI_SPACE_CANVAS_4_3);
+                    if (idx >= 0) {
+                        display_list_cabeza->words.w0 = (0xE0u << 24);
+                        display_list_cabeza->words.w1 = (u32) idx;
+                        display_list_cabeza++;
+                    }
+                } else {
+                    col++;
+                }
+            }
         }
     }
-    gDPPipeSync(display_list_cabeza++);
     variable_v1 = (tiempo_transicion_actual[4] * 255) / duracion_transicion[4];
     if (variable_v1 >= 0x100) {
         variable_v1 = 0x000000FF;

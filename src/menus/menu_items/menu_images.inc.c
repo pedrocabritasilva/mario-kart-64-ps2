@@ -104,10 +104,6 @@ void cargar_menu_img_comp_tipo(TexturaMenu* direccion, s32 tipo_comp) {
                                 dst_px[k] = (u16) ((px >> 8) | (px << 8));
                             }
                         }
-                    } else {
-                        tkmk00_textures_dma(direccion_tex->textura_datos, size, buffer_comprimido_menu);
-                        tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer,
-                                     &buffer_textura_menu[menu_textura_buffer_indice], borrar_bit);
                     }
                     break;
                 }
@@ -262,9 +258,6 @@ void funcion_8009A238(TexturaMenu* parametro0, s32 parametro1) {
                     dst_px[k] = (u16) ((px >> 8) | (px << 8));
                 }
             }
-        } else {
-            tkmk00_textures_dma(sp24, variable_a3, buffer_comprimido_menu);
-            tkmk00decode(buffer_comprimido_menu, tkmk_00_bajo_res_buffer, &buffer_textura_menu[temporal_v1], 1);
         }
     }
     mapa_textura_menu[parametro1].textura_datos = sp24;

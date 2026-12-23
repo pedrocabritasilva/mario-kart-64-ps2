@@ -2150,7 +2150,7 @@ void ps2_flush_queued_sprite(int idx) {
                     }
                 }
             }
-            FlushCache(0);
+            SyncDCache((void *) s_sp_stage, (void *) ((u8 *) s_sp_stage + sub_w * rows * 4u));
             gs_upload_image(tbp, tbw, GS_PSM_CT32, ax, ay + y0, s_sp_stage, sub_w, rows, sub_w * rows * 4u);
         }
         if (oldest >= 0) {
