@@ -699,11 +699,9 @@ Gfx* renderizar_texturas_menu(Gfx* parametro0, TexturaMenu* parametro1, s32 colu
         switch (temporal_v0->type) {
             case 0:
                 /* TexturaMenu type 0 uses N64 G_RM_OPA_SURF (opaque surface -> fmt 4 RGBA16_OPAQUE) */
-                gSPDisplayList(parametro0++, dato_02007708);
                 variable_s4 = 4;
                 break;
             case 1:
-                gSPDisplayList(parametro0++, dato_02007728);
                 break;
             case 2:
                 gSPDisplayList(parametro0++, dato_02007748);
@@ -714,10 +712,8 @@ Gfx* renderizar_texturas_menu(Gfx* parametro0, TexturaMenu* parametro1, s32 colu
                 variable_s4 = 2;
                 break;
             case 4:
-                gSPDisplayList(parametro0++, dato_02007788);
                 break;
             default:
-                gSPDisplayList(parametro0++, dato_02007728);
                 break;
         }
         temporal_v0_3 = (u8*) funcion_8009B8C4(temporal_v0->textura_datos);
@@ -762,10 +758,8 @@ Gfx* funcion_8009BC9C(Gfx* parametro0, TexturaMenu* parametro1, s32 parametro2, 
     while (variable_s0->textura_datos != NULL) {
         switch (variable_s0->type) { /* irregular */
             case 0:
-                gSPDisplayList(parametro0++, dato_02007708);
                 break;
             case 1:
-                gSPDisplayList(parametro0++, dato_02007728);
                 break;
         }
         temporal_v0_3 = (u8*) funcion_8009B8C4(variable_s0->textura_datos);

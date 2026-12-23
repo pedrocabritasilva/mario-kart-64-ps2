@@ -2105,6 +2105,15 @@ void ps2_flush_queued_sprite(int idx) {
                         u32 iv = srow[x * 2u], av = ((u32) srow[x * 2u + 1u] + 1u) >> 1;
                         dr[x] = iv | (iv << 8) | (iv << 16) | ((av > 0x80u ? 0x80u : av) << 24);
                     }
+                } else if (q->fmt == 5u) {
+                    const u8 *srow4 = src + ((q->ult + y0 + dy) * q->tex_w) / 2u;
+                    for (x = 0; x < sub_w; x++) {
+                        u32 sx = (u32) q->uls + x;
+                        u8 byte = srow4[sx >> 1];
+                        u32 nib = (sx & 1u) ? (byte & 0x0Fu) : ((byte >> 4) & 0x0Fu);
+                        u32 av = (nib * 0x80u + 7u) / 15u;
+                        dr[x] = 0x00FFFFFFu | (av << 24);
+                    }
                 } else {
                     for (x = 0; x < sub_w; x++) {
                         u32 av = ((u32) srow[x * 4u + 3u] + 1u) >> 1;

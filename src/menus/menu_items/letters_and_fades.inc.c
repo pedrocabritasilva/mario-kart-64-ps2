@@ -88,62 +88,49 @@ Gfx* funcion_8009C204(Gfx* parametro0, TexturaMenu* parametro1, s32 parametro2, 
     return parametro0;
 }
 
-Gfx* funcion_8009C434(Gfx* parametro0, struct_8018DEE0_entrada* parametro1, s32 parametro2, s32 parametro3, s32 parametro4) {
-    s32 variable_t0;
-    s32 variable_t1;
-    Gfx* temporal_;
-    TexturaMenu* variable_s0;
+/* Native PS2 GS animated menu sprite renderer (SpaghettiKart: render_menu_animation_frame, zero F3DEX) */
+Gfx* render_menu_animation_frame(Gfx* dl, struct_8018DEE0_entrada* anim, s32 pos_x, s32 pos_y, s32 mode) {
+    s32 tex_offset;
+    Ps2UiFormat fmt;
+    TexturaMenu* frame;
 
-    variable_s0 = segmentado_a_duplicado_virtual(parametro1->textura_secuencia[parametro1->indice_secuencia].textura_mk64);
-    temporal_ = dato_02007728;
-    while (variable_s0->textura_datos != NULL) {
-        variable_t1 = 0;
-        switch (variable_s0->type) { /* irregular */
-            default:
-                gSPDisplayList(parametro0++, temporal_);
-                break;
+    frame = segmentado_a_duplicado_virtual(anim->textura_secuencia[anim->indice_secuencia].textura_mk64);
+    while (frame->textura_datos != NULL) {
+        switch (frame->type) {
             case 0:
-                /* Animated TexturaMenu type 0 uses N64 G_RM_OPA_SURF (opaque surface -> fmt 4 RGBA16_OPAQUE) */
-                gSPDisplayList(parametro0++, dato_02007708);
-                variable_t1 = PS2_UI_FMT_RGBA16_OPAQUE;
-                break;
-            case 1:
-                gSPDisplayList(parametro0++, temporal_);
+                fmt = PS2_UI_FMT_RGBA16_OPAQUE;
                 break;
             case 3:
-                gSPDisplayList(parametro0++, dato_02007768);
-                variable_t1 = PS2_UI_FMT_IA16;
+                fmt = PS2_UI_FMT_IA16;
+                break;
+            case 1:
+            default:
+                fmt = PS2_UI_FMT_RGBA16;
                 break;
         }
-        if (parametro1->unk14 != 0) {
-            variable_t0 = mapa_textura_menu[parametro1->indice_textura_menu + 1].offset;
-        } else {
-            variable_t0 = mapa_textura_menu[parametro1->indice_textura_menu].offset;
-            if (1) {}
-            if (1) {}
-            if (1) {}
+        tex_offset = (anim->unk14 != 0)
+                         ? mapa_textura_menu[anim->indice_textura_menu + 1].offset
+                         : mapa_textura_menu[anim->indice_textura_menu].offset;
+        if (mode >= 0) {
+            dl = funcion_80097E58(dl, (s8) fmt, 0, 0U, frame->width, frame->height,
+                                  frame->d_x + pos_x, frame->d_y + pos_y,
+                                  (u8*) &buffer_textura_menu[tex_offset], frame->width, frame->height, (u32) mode);
+        } else if (mode == -1) {
+            dl = funcion_80095E10(dl, (s8) fmt, 0x00000400, 0x00000400, 0, 0, frame->width, frame->height,
+                                  frame->d_x + pos_x, frame->d_y + pos_y,
+                                  (u8*) &buffer_textura_menu[tex_offset], frame->width, frame->height);
+        } else if (mode == -2) {
+            dl = funcion_800963F0(dl, (s8) fmt, 0x00000400, 0x00000400, 0.5f, 0.5f, 0, 0, frame->width,
+                                  frame->height, frame->d_x + pos_x, frame->d_y + pos_y,
+                                  (u8*) &buffer_textura_menu[tex_offset], frame->width, frame->height);
         }
-        if (parametro4 >= 0) {
-            parametro0 =
-                funcion_80097E58(parametro0, variable_t1, 0, 0U, variable_s0->width, variable_s0->height, variable_s0->d_x + parametro2, variable_s0->d_y + parametro3,
-                              (u8*) &buffer_textura_menu[variable_t0], variable_s0->width, variable_s0->height, (u32) parametro4);
-        } else {
-            switch (parametro4) {
-                case -1:
-                    parametro0 = funcion_80095E10(parametro0, variable_t1, 0x00000400, 0x00000400, 0, 0, variable_s0->width, variable_s0->height,
-                                         variable_s0->d_x + parametro2, variable_s0->d_y + parametro3, (u8*) &buffer_textura_menu[variable_t0],
-                                         variable_s0->width, variable_s0->height);
-                    break;
-                case -2:
-                    parametro0 = funcion_800963F0(parametro0, variable_t1, 0x00000400, 0x00000400, 0.5f, 0.5f, 0, 0, variable_s0->width,
-                                         variable_s0->height, variable_s0->d_x + parametro2, variable_s0->d_y + parametro3,
-                                         (u8*) &buffer_textura_menu[variable_t0], variable_s0->width, variable_s0->height);
-                    break;
-            }
-        }
-        variable_s0++;
+        frame++;
     }
-    return parametro0;
+    return dl;
+}
+
+Gfx* funcion_8009C434(Gfx* parametro0, struct_8018DEE0_entrada* parametro1, s32 parametro2, s32 parametro3, s32 parametro4) {
+    return render_menu_animation_frame(parametro0, parametro1, parametro2, parametro3, parametro4);
 }
 
 Gfx* funcion_8009C708(Gfx* parametro0, struct_8018DEE0_entrada* parametro1, s32 parametro2, s32 parametro3, s32 parametro4, s32 parametro5) {
