@@ -118,8 +118,12 @@ static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_ad
                                              s32 uls, s32 ult, s32 lrs, s32 lrt,
                                              s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
                                              u8 r, u8 g, u8 b, u8 a, int modulate) {
+    extern int mk64_widescreen;
     const void *pal = NULL;
     s32 src_h = lrt - ult;
+    /* In 16:9 FULL, only full-screen 320x240 backgrounds stretch edge-to-edge; UI elements stay 4:3-centered */
+    int is_fullscreen_bg = (dst_x <= 0 && dst_w >= 320 && dst_h >= 200);
+    int ws_center = mk64_widescreen ? ((is_fullscreen_bg && !smk64_menu_ws_centered) ? 0 : 1) : 0;
     if (src_h > 64) {
         s32 step = 60;
         s32 y0;
@@ -129,7 +133,7 @@ static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_ad
             s32 dy1 = dst_y + (s32) (((s64) (y1 - ult) * dst_h) / src_h);
             int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
                                        uls, y0, lrs, y1, dst_x, dy0, dst_w, dy1 - dy0,
-                                       r, g, b, a, modulate, smk64_menu_ws_centered);
+                                       r, g, b, a, modulate, ws_center);
             if (idx >= 0) {
                 dl->words.w0 = (0xE0u << 24);
                 dl->words.w1 = (u32) idx;
@@ -141,7 +145,7 @@ static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_ad
     {
         int idx = ps2_queue_sprite(tex_addr, pal, (u32) (u8) fmt, tex_w, tex_h,
                                    uls, ult, lrs, lrt, dst_x, dst_y, dst_w, dst_h,
-                                   r, g, b, a, modulate, smk64_menu_ws_centered);
+                                   r, g, b, a, modulate, ws_center);
         if (idx >= 0) {
             dl->words.w0 = (0xE0u << 24);
             dl->words.w1 = (u32) idx;
@@ -430,13 +434,14 @@ Gfx* draw_filled_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 red, s32 g
     if (lrx >= 0x140) lrx = 0x13F;
     if (lry >= 0xF0) lry = 0xEF;
 
-    r8 = (u8) (((u32) (red & 0x1F) * 255u) / 31u);
-    g8 = (u8) (((u32) (green & 0x1F) * 255u) / 31u);
-    b8 = (u8) (((u32) (blue & 0x1F) * 255u) / 31u);
+    /* Match N64 GPACK_RGBA5551(r, g, b, a): 8-bit channels shift right by 3 into 5-bit components */
+    r8 = (u8) (((u32) ((red >> 3) & 0x1F) * 255u) / 31u);
+    g8 = (u8) (((u32) ((green >> 3) & 0x1F) * 255u) / 31u);
+    b8 = (u8) (((u32) ((blue >> 3) & 0x1F) * 255u) / 31u);
     a8 = alpha ? 0xFF : 0x00;
 
     if (a8 > 0) {
-        int ws_center = (ulx <= 0 && lrx >= 319) ? 0 : smk64_menu_ws_centered;
+        extern int mk64_widescreen; int ws_center = (ulx <= 0 && lrx >= 319) ? 0 : (mk64_widescreen ? 1 : 0);
         int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
                                    ulx, uly, (lrx - ulx) + 1, (lry - uly) + 1,
                                    r8, g8, b8, a8, 0, ws_center);
@@ -477,7 +482,7 @@ Gfx* draw_translucent_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, u32 red, 
     if (lry >= 0xF1) lry = 0xF0;
 
     if (lrx > ulx && lry > uly && alpha > 0) {
-        int ws_center = (ulx <= 0 && lrx >= 320) ? 0 : smk64_menu_ws_centered;
+        extern int mk64_widescreen; int ws_center = (ulx <= 0 && lrx >= 320) ? 0 : (mk64_widescreen ? 1 : 0);
         int idx = ps2_queue_sprite(NULL, NULL, 0, 1, 1, 0, 0, 1, 1,
                                    ulx, uly, lrx - ulx, lry - uly,
                                    (u8) red, (u8) green, (u8) blue, (u8) alpha, 0, ws_center);

@@ -2088,13 +2088,15 @@ void ps2_flush_queued_sprite(int idx) {
             for (dy = 0; dy < rows; dy++) {
                 const u8 *srow = sub_src + (y0 + dy) * q->tex_w * src_bpp;
                 u32 *dr = s_sp_stage + dy * sub_w;
-                if (q->fmt == 0u) {
+                if (q->fmt == 0u || q->fmt == 4u) {
+                    int force_opaque = (q->fmt == 4u);
                     for (x = 0; x < sub_w; x++) {
                         u16 p = ((u16) srow[x * 2u] << 8) | (u16) srow[x * 2u + 1u];
                         u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
                         u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
                         u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
-                        dr[x] = r8 | (g8 << 8) | (b8 << 16) | ((p & 1u) ? 0x80000000u : 0u);
+                        u32 a8 = (force_opaque || (p & 1u)) ? 0x80000000u : 0u;
+                        dr[x] = r8 | (g8 << 8) | (b8 << 16) | a8;
                     }
                 } else if (q->fmt == 1u) {
                     for (x = 0; x < sub_w; x++) dr[x] = pal32[srow[x]];
