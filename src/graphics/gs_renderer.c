@@ -1335,6 +1335,7 @@ void gs_apply_state(const GsState *st)
 }
 
 #define PRIM_TRIANGLE 3
+#define PRIM_TRISTRIP 4
 #define PRIM_SPRITE   6
 
 static inline void open_prims(u32 type)
@@ -1519,7 +1520,7 @@ static void gs_sprite_gradient(const GsVertex *tl, const GsVertex *br)
     bl.x = tl->x;
     bl.s = tl->s;
     reserve(20);
-    open_prims(PRIM_TRIANGLE);
+    open_prims(PRIM_TRISTRIP);
     emit_vertex(tl);
     emit_vertex(&tr);
     emit_vertex(&bl);
@@ -2134,10 +2135,12 @@ void ps2_flush_queued_sprite(int idx) {
                         dr[x] = iv | (iv << 8) | (iv << 16) | ((av > 0x80u ? 0x80u : av) << 24);
                     }
                 } else if (q->fmt == 5u) {
-                    const u8 *srow4 = src + ((q->ult + y0 + dy) * q->tex_w) / 2u;
+                    u32 row_y = (u32) q->ult + y0 + dy;
+                    const u8 *srow4 = src + (row_y * q->tex_w) / 2u;
+                    u32 tmem_odd_swap = (row_y & 1u) << 2;
                     for (x = 0; x < sub_w; x++) {
                         u32 sx = (u32) q->uls + x;
-                        u8 byte = srow4[sx >> 1];
+                        u8 byte = srow4[(sx >> 1) ^ tmem_odd_swap];
                         u32 nib = (sx & 1u) ? (byte & 0x0Fu) : ((byte >> 4) & 0x0Fu);
                         u32 av = (nib * 0x80u + 7u) / 15u;
                         dr[x] = 0x00FFFFFFu | (av << 24);

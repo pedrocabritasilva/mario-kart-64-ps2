@@ -503,17 +503,22 @@ void copiar_segmento_mio0_dma(u64* datos, size_t nbytes, void* vaddr) {
 }
 
 /* Load pre-baked RAW0 menu texture directly from ROM into RAM (MIO0/TKMK00 purged at build time) */
+/* Single-pass ROM read for pre-baked RAW0 menu textures (eliminates double microSD seek/read) */
 void cargar_textura_menu_directa(u64* datos, size_t size_hint, void* dst) {
-    u8 hdr[16] __attribute__((aligned(16)));
     extern int ps2_rom_read_to(uintptr_t dev_addr, void *dst, u32 size);
     uintptr_t rom_addr = (uintptr_t) &_textures_0aSegmentRomStart[SEGMENT_OFFSET(datos)];
-    u32 raw_len = (u32) size_hint;
+    u8 *out = (u8 *) dst;
+    u32 read_len = (u32) size_hint + 16u;
 
-    ps2_rom_read_to(rom_addr, hdr, 16u);
-    if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
-        raw_len = ((u32) hdr[4] << 24) | ((u32) hdr[5] << 16) | ((u32) hdr[6] << 8) | hdr[7];
+    ps2_rom_read_to(rom_addr, out, read_len);
+    if (out[0] == 'R' && out[1] == 'A' && out[2] == 'W' && out[3] == '0') {
+        u32 raw_len = ((u32) out[4] << 24) | ((u32) out[5] << 16) | ((u32) out[6] << 8) | out[7];
+        if (raw_len > (u32) size_hint) {
+            ps2_rom_read_to(rom_addr + 16u, out, raw_len);
+        } else {
+            __builtin_memmove(out, out + 16u, raw_len);
+        }
     }
-    ps2_rom_read_to(rom_addr + 16u, dst, raw_len);
 }
 
 void borrar_texturas_menu(void) {
