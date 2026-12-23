@@ -704,11 +704,9 @@ Gfx* renderizar_texturas_menu(Gfx* parametro0, TexturaMenu* parametro1, s32 colu
             case 1:
                 break;
             case 2:
-                gSPDisplayList(parametro0++, dato_02007748);
                 break;
             case 3:
                 /* TexturaMenu type 3 uses IA16 (2 bytes/pixel, gs_renderer fmt = 2) */
-                gSPDisplayList(parametro0++, dato_02007768);
                 variable_s4 = 2;
                 break;
             case 4:

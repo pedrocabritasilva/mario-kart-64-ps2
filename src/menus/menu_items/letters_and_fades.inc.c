@@ -55,18 +55,14 @@ Gfx* funcion_8009C204(Gfx* parametro0, TexturaMenu* parametro1, s32 parametro2, 
         variable_s2 = 0;
         switch (variable_s1->type) {
             case 0:
-                gSPDisplayList(parametro0++, dato_02007708);
                 break;
             case 1:
-                gSPDisplayList(parametro0++, dato_02007728);
                 variable_s2 = 1;
                 break;
             case 3:
-                gSPDisplayList(parametro0++, dato_02007768);
                 variable_s2 = 3;
                 break;
             default:
-                gSPDisplayList(parametro0++, dato_02007728);
                 variable_s2 = 1;
                 break;
         }
@@ -145,20 +141,15 @@ Gfx* funcion_8009C708(Gfx* parametro0, struct_8018DEE0_entrada* parametro1, s32 
         variable_t0 = 0;
         switch (variable_s1->type) { /* irregular */
             case 0:
-                gSPDisplayList(parametro0++, dato_02007708);
                 break;
             case 1:
-                gSPDisplayList(parametro0++, temporal_);
                 break;
             case 2:
-                gSPDisplayList(parametro0++, dato_02007748);
                 break;
             case 3:
-                gSPDisplayList(parametro0++, dato_02007768);
                 variable_t0 = 3;
                 break;
             default:
-                gSPDisplayList(parametro0++, temporal_);
                 break;
         }
         if (parametro5 >= 0) {

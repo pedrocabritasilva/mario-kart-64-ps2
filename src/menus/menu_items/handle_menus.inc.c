@@ -435,9 +435,6 @@ void funcion_800A8270(s32 parametro0, MenuItem* parametro1) {
         variable_s0 = parametro1->row;
         variable_s3 = temporal_t1 + temporal_t6;
         variable_s4 = (temporal_t1 - temporal_t6) + 0x3F;
-        gDPPipeSync(display_list_cabeza++);
-        gDPSetRenderMode(display_list_cabeza++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_DECALRGBA);
         if ((parametro0 + 1) == cantidad_jugador) {
             if ((menu_principal_seleccion == MENU_PRINCIPAL_OPCION) || (menu_principal_seleccion == MENU_PRINCIPAL_DATOS) ||
                 (menu_principal_seleccion == MENU_PRINCIPAL_SELECCION_JUGADOR)) {
@@ -551,9 +548,6 @@ void funcion_800A890C(s32 parametro0, MenuItem* parametro1) {
         temporal_t7 = (parametro1->param1 * 65) / 64;
         temporal_t1 = parametro1->column;
         temporal_a2 = parametro1->row;
-        gDPPipeSync(display_list_cabeza++);
-        gDPSetRenderMode(display_list_cabeza++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_DECALRGBA);
         if (parametro0 == seleccion_copa) {
             if (seleccion_menu_sub == SUB_MENU_MAPA_SELECCION_COPA) {
                 display_list_cabeza = seleccionar_lento_case_destello_dibujo(display_list_cabeza, temporal_t1 + temporal_t7, temporal_a2,
@@ -576,9 +570,6 @@ void funcion_800A8A98(MenuItem* parametro0) {
 
     temporal_s2 = parametro0->column;
     temporal_s3 = parametro0->row;
-    gDPPipeSync(display_list_cabeza++);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-    gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_DECALRGBA);
     for (algun_indice = 0; algun_indice < CIRCUITOS_NUM_POR_COPA; algun_indice++) {
         if ((algun_indice == indice_circuito_en_copa) && (seleccion_menu_sub > SUB_MENU_MAPA_SELECCION_COPA) &&
             (seleccion_modo != GRAN_PREMIO)) {
@@ -610,9 +601,6 @@ void funcion_800A8CA4(MenuItem* parametro0) {
     temporal_v0 = buscar_duplicado_items_menu(TIPO_ITEM_MENU_064);
     temporal_s2 = parametro0->column;
     temporal_s3 = parametro0->row;
-    gDPPipeSync(display_list_cabeza++);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-    gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_DECALRGBA);
     if (seleccion_modo == GRAN_PREMIO) {
         if (seleccion_menu_sub != SUB_MENU_MAPA_SELECCION_OK) {
             for (variable_s0 = 0; variable_s0 < 4; variable_s0++) {
@@ -685,9 +673,6 @@ void funcion_800A90D4(SIN_USO s32 parametro0, MenuItem* parametro1) {
         temporal_t7 = (parametro1->param1 * 0x41) / 0x40;
         temporal_t1 = parametro1->column;
         temporal_a2 = parametro1->row;
-        gDPPipeSync(display_list_cabeza++);
-        gDPSetRenderMode(display_list_cabeza++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        gDPSetCombineMode(display_list_cabeza++, G_CC_DECALRGBA, G_CC_DECALRGBA);
         display_list_cabeza = dibujar_relleno_caja(display_list_cabeza, temporal_t1 + temporal_t7, temporal_a2, (temporal_t1 - temporal_t7) + 0x40,
                                          temporal_a2 + 0x27, 1, 1, 1, 0xFF);
     }
