@@ -1517,8 +1517,10 @@ static void gs_sprite_gradient(const GsVertex *tl, const GsVertex *br)
     GsVertex tr = *tl, bl = *br;
     tr.x = br->x;
     tr.s = br->s;
+    tr.t = tl->t;
     bl.x = tl->x;
     bl.s = tl->s;
+    bl.t = br->t;
     reserve(20);
     open_prims(PRIM_TRISTRIP);
     emit_vertex(tl);
@@ -2137,10 +2139,9 @@ void ps2_flush_queued_sprite(int idx) {
                 } else if (q->fmt == 5u) {
                     u32 row_y = (u32) q->ult + y0 + dy;
                     const u8 *srow4 = src + (row_y * q->tex_w) / 2u;
-                    u32 tmem_odd_swap = (row_y & 1u) << 2;
                     for (x = 0; x < sub_w; x++) {
                         u32 sx = (u32) q->uls + x;
-                        u8 byte = srow4[(sx >> 1) ^ tmem_odd_swap];
+                        u8 byte = srow4[sx >> 1];
                         u32 nib = (sx & 1u) ? (byte & 0x0Fu) : ((byte >> 4) & 0x0Fu);
                         u32 av = (nib * 0x80u + 7u) / 15u;
                         dr[x] = 0x00FFFFFFu | (av << 24);
@@ -2199,7 +2200,7 @@ void ps2_flush_queued_sprite(int idx) {
     va.r = (q->r + 1) >> 1; va.g = (q->g + 1) >> 1; va.b = (q->b + 1) >> 1; va.a = (q->a + 1) >> 1;
     va.fog = 255;
     vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
-    vb.q = 1.0f; vb.r = va.r; vb.g = va.g; vb.b = va.b; vb.a = va.a; vb.fog = 255;
+    vb.q = 1.0f; vb.r = (q->r2 + 1) >> 1; vb.g = (q->g2 + 1) >> 1; vb.b = (q->b2 + 1) >> 1; vb.a = va.a; vb.fog = 255;
     va.s = (float) ax / 1024.0f; va.t = (float) ay / (float) (1u << th);
     vb.s = (float) (ax + sub_w) / 1024.0f; vb.t = (float) (ay + sub_h) / (float) (1u << th);
     if (q->r != q->r2 || q->g != q->g2 || q->b != q->b2) {
