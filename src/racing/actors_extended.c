@@ -12,6 +12,26 @@
 #include "racing/collision.h"
 #include "racing/actors.h"
 #include "racing/actors_extended.h"
+#undef destruir_banana_en_grupo_banana
+#undef soltar_banana_en_grupo_banana
+#undef actualizar_grupo_banana_actor
+#undef actualizar_caparazon_triple_actor
+#undef usar_item_grupo_banana
+#undef usar_triple_item_caparazon
+#undef inicializar_triple_caparazon
+#undef usar_caparazon_verde_item
+#undef usar_caparazon_rojo_item
+#undef usar_caparazon_azul_item
+#undef usar_item_caja_item_falso
+#undef usar_item_banana
+#undef usar_item_trueno
+#undef item_usar_jugador
+#undef comprobar_item_usar_jugador
+
+static inline struct Actor* item_actor_slot(s16 idx) {
+    return (idx >= 0 && idx < TAMANIO_LISTA_ACTOR) ? &lista_actor[idx] : NULL;
+}
+
 #include "audio/external.h"
 #include "racing/update_objects.h"
 #include "racing/effects.h"
@@ -93,7 +113,7 @@ void funcion_802B04E8(SIN_USO struct BananaActor* parametro0, s16 indice_banana)
     }
 }
 
-void destruir_banana_en_grupo_banana(struct BananaActor* banana) {
+void destroy_banana_in_bunch(struct BananaActor* banana) {
     struct PadreGrupoBanana* temporal_v0_2;
 
     funcion_802B0464(banana->indice_menor);
@@ -105,15 +125,14 @@ void destruir_banana_en_grupo_banana(struct BananaActor* banana) {
     banana->desconocido_04 = 0x003C;
     banana->state = BANANA_DESTRUIDO;
     banana->velocidad[1] = 3.0f;
-    temporal_v0_2 = (struct PadreGrupoBanana*) &lista_actor[banana->indice_padre];
-    temporal_v0_2->banana_indices[0] = -1;
-    temporal_v0_2->banana_indices[1] = -1;
-    temporal_v0_2->banana_indices[2] = -1;
-    temporal_v0_2->banana_indices[3] = -1;
-    temporal_v0_2->banana_indices[4] = -1;
+    temporal_v0_2 = (struct PadreGrupoBanana*) item_actor_slot(banana->indice_padre);
+    if (temporal_v0_2 != NULL && temporal_v0_2->type == GRUPO_BANANA_ACTOR) {
+        s32 bi;
+        for (bi = 0; bi < 5; bi++) temporal_v0_2->banana_indices[bi] = -1;
+    }
 }
 
-void soltar_banana_en_grupo_banana(struct PadreGrupoBanana* grupo_banana) {
+void drop_banana_from_bunch(struct PadreGrupoBanana* grupo_banana) {
     s16 indice_mayor;
     struct BananaActor* banana;
 
@@ -196,11 +215,10 @@ void funcion_802B0788(s16 palanca_y_crudo, struct PadreGrupoBanana* grupo_banana
 }
 
 s32 funcion_802B09C0(s16 banana_id) {
-    struct BananaActor* banana;
-    if (banana_id == -1) {
+    struct BananaActor* banana = (struct BananaActor*) item_actor_slot(banana_id);
+    if (banana == NULL) {
         return 0;
     }
-    banana = (struct BananaActor*) &lista_actor[banana_id];
     if (banana->state == PRIMER_BANANA_GRUPO_BANANA) {
         return 1;
     }
@@ -210,7 +228,7 @@ s32 funcion_802B09C0(s16 banana_id) {
     return 0;
 }
 
-void actualizar_grupo_banana_actor(struct PadreGrupoBanana* grupo_banana) {
+void update_banana_bunch_actor(struct PadreGrupoBanana* grupo_banana) {
     SIN_USO s32 relleno[2];
     Jugador* duenio;
     struct Mando* mando;
@@ -299,7 +317,7 @@ void actualizar_grupo_banana_actor(struct PadreGrupoBanana* grupo_banana) {
                         ((mando->palanca_x_crudo < 0x28) && (mando->palanca_x_crudo >= -0x27))) {
                         funcion_802B0788(mando->palanca_y_crudo, grupo_banana, duenio);
                     } else {
-                        soltar_banana_en_grupo_banana(grupo_banana);
+                        drop_banana_from_bunch(grupo_banana);
                     }
                 }
             }
@@ -327,7 +345,7 @@ bool es_existe_caparazon(s16 parametro0) {
     return false;
 }
 
-void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_caparazon) {
+void update_triple_shell_actor(TriplePadreCaparazon* padre, s16 tipo_caparazon) {
     SIN_USO s32 relleno[2];
     s16 id_jugador;
     SIN_USO s32 relleno2;
@@ -344,7 +362,7 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
     algun_angulo_rot = padre->angulo_rot;
     switch (padre->state) {
         case CAPARAZON_PRIMER_APARICION:
-            if (inicializar_triple_caparazon(padre, &jugadores[id_jugador], tipo_caparazon, 0U) != -1) {
+            if (init_triple_shell(padre, &jugadores[id_jugador], tipo_caparazon, 0U) != -1) {
                 funcion_800C9060(id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
                 padre->disponible_caparazones += 1;
             }
@@ -353,7 +371,7 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
         case CAPARAZON_SEGUNDO_APARICION:
             if (padre->velocidad_rot > 0) {
                 if (algun_angulo_rot > GRADOS(300)) {
-                    if (inicializar_triple_caparazon(padre, &jugadores[id_jugador], tipo_caparazon, 1U) != -1) {
+                    if (init_triple_shell(padre, &jugadores[id_jugador], tipo_caparazon, 1U) != -1) {
                         funcion_800C9060(id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
                         padre->disponible_caparazones += 1;
                     }
@@ -361,7 +379,7 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
                 }
             } else {
                 if (algun_angulo_rot < GRADOS(60)) {
-                    if (inicializar_triple_caparazon(padre, &jugadores[id_jugador], tipo_caparazon, 1U) != -1) {
+                    if (init_triple_shell(padre, &jugadores[id_jugador], tipo_caparazon, 1U) != -1) {
                         funcion_800C9060(id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
                         padre->disponible_caparazones += 1;
                     }
@@ -372,14 +390,14 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
         case CAPARAZON_TERCER_APARICION:
             if (padre->velocidad_rot > 0) {
                 if ((algun_angulo_rot > GRADOS(60)) && (algun_angulo_rot < GRADOS(70))) {
-                    if (inicializar_triple_caparazon(padre, &jugadores[id_jugador], tipo_caparazon, 2U) != -1) {
+                    if (init_triple_shell(padre, &jugadores[id_jugador], tipo_caparazon, 2U) != -1) {
                         funcion_800C9060(id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
                         padre->disponible_caparazones += 1;
                     }
                     padre->state = 3;
                 }
             } else if ((algun_angulo_rot < GRADOS(300)) && (algun_angulo_rot > GRADOS(290))) {
-                if (inicializar_triple_caparazon(padre, &jugadores[id_jugador], tipo_caparazon, 2U) != -1) {
+                if (init_triple_shell(padre, &jugadores[id_jugador], tipo_caparazon, 2U) != -1) {
                     funcion_800C9060(id_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
                     padre->disponible_caparazones += 1;
                 }
@@ -503,25 +521,28 @@ void actualizar_caparazon_triple_actor(TriplePadreCaparazon* padre, s16 tipo_cap
     }
 }
 
-s32 usar_item_grupo_banana(Jugador* jugador) {
-    Vec3f velocidad_inicial = { 0.0f, 0.0f, 0.0f };
-    Vec3s rot_inicial = { 0, 0, 0 };
-    Vec3f pos_inicial = { 0.0f, 0.0f, 0.0f };
-    s16 indice_actor;
-    struct PadreGrupoBanana* banana_grupo;
+s32 use_banana_bunch_item(Jugador* player) {
+    Vec3f init_vel = { 0.0f, 0.0f, 0.0f };
+    Vec3s init_rot = { 0, 0, 0 };
+    Vec3f init_pos = { 0.0f, 0.0f, 0.0f };
+    s16 actor_idx, player_id = (s16) (player - jugador_uno);
+    s32 i;
+    struct PadreGrupoBanana* bunch;
 
-    indice_actor = agregar_actor_a_ranura_vacio(pos_inicial, rot_inicial, velocidad_inicial, BANANA_GRUPO_BANANA);
-    if (indice_actor < 0) {
-        return indice_actor;
-    }
-    banana_grupo = (struct PadreGrupoBanana*) &lista_actor[indice_actor];
-    banana_grupo->state = 0;
-    banana_grupo->id_jugador = jugador - jugador_uno;
-    jugador->disparadores |= EFECTO_ITEM_ARRASTRE;
-    return indice_actor;
+    if (player_id < 0 || player_id >= JUGADORES_NUM) return -1;
+    actor_idx = agregar_actor_a_ranura_vacio(init_pos, init_rot, init_vel, GRUPO_BANANA_ACTOR);
+    if (actor_idx < 0) return actor_idx;
+
+    bunch = (struct PadreGrupoBanana*) &lista_actor[actor_idx];
+    bunch->state = 0;
+    bunch->id_jugador = player_id;
+    bunch->disponible_bananas = 0;
+    for (i = 0; i < 5; i++) bunch->banana_indices[i] = -1;
+    player->disparadores |= EFECTO_ITEM_ARRASTRE;
+    return actor_idx;
 }
 
-s32 usar_triple_item_caparazon(Jugador* jugador, s16 triple_tipo_caparazon) {
+s32 use_triple_shell_item(Jugador* jugador, s16 triple_tipo_caparazon) {
     Vec3f velocidad_inicial = { 0.0f, 0.0f, 0.0f };
     Vec3s rot_inicial = { 0, 0, 0 };
     Vec3f pos_inicial = { 0.0f, 0.0f, 0.0f };
@@ -542,7 +563,7 @@ s32 usar_triple_item_caparazon(Jugador* jugador, s16 triple_tipo_caparazon) {
     return indice_actor;
 }
 
-s32 inicializar_triple_caparazon(TriplePadreCaparazon* padre, Jugador* jugador, s16 tipo_caparazon, u16 id_caparazon) {
+s32 init_triple_shell(TriplePadreCaparazon* padre, Jugador* jugador, s16 tipo_caparazon, u16 id_caparazon) {
     Vec3f velocidad_inicial = { 0.0f, 0.0f, 0.0f };
     Vec3s rot_inicial = { 0, 0, 0 };
     Vec3f pos_inicial;
@@ -588,7 +609,7 @@ s32 inicializar_triple_caparazon(TriplePadreCaparazon* padre, Jugador* jugador, 
     return 1;
 }
 
-s32 usar_caparazon_verde_item(Jugador* jugador) {
+s32 use_green_shell_item(Jugador* jugador) {
     Vec3f velocidad_inicial = { 0.0f, 0.0f, 0.0f };
     Vec3s rot_inicial = { 0, 0, 0 };
     Vec3f pos_inicial;
@@ -624,7 +645,7 @@ s32 usar_caparazon_verde_item(Jugador* jugador) {
     return indice_actor;
 }
 
-s32 usar_caparazon_rojo_item(Jugador* jugador) {
+s32 use_red_shell_item(Jugador* jugador) {
     Vec3f velocidad_inicial = { 0.0f, 0.0f, 0.0f };
     Vec3s rot_inicial = { 0, 0, 0 };
     Vec3f pos_inicial;
@@ -660,8 +681,12 @@ s32 usar_caparazon_rojo_item(Jugador* jugador) {
     return indice_actor;
 }
 
-void usar_caparazon_azul_item(Jugador* jugador) {
-    lista_actor[usar_caparazon_rojo_item(jugador)].type = AZUL_ACTOR_CAPARAZON_ESPINOSO;
+s32 use_blue_shell_item(Jugador* player) {
+    s16 actor_idx = use_red_shell_item(player);
+    if (actor_idx >= 0 && actor_idx < TAMANIO_LISTA_ACTOR) {
+        lista_actor[actor_idx].type = AZUL_ACTOR_CAPARAZON_ESPINOSO;
+    }
+    return actor_idx;
 }
 
 #include "racing/actors/banana/actualizar.inc.c"
@@ -704,40 +729,18 @@ void funcion_802B2914(struct PadreGrupoBanana* grupo_banana, Jugador* jugador, s
         banana_nuevo->indice_menor = -1;
         banana_nuevo->desconocido_04 = 0x0014;
         banana_nuevo->banana_id = banana_id;
-        switch (banana_id) {
-            case 0:
-                banana_nuevo->state = 2;
-                grupo_banana->banana_indices[0] = indice_actor;
+        if (banana_id >= 0 && banana_id < 5) {
+            grupo_banana->banana_indices[banana_id] = indice_actor;
+            if (banana_id == 0) {
+                banana_nuevo->state = PRIMER_BANANA_GRUPO_BANANA;
                 banana_nuevo->indice_mayor = -1;
-                break;
-            case 1:
-                banana_nuevo->state = 3;
-                grupo_banana->banana_indices[1] = indice_actor;
-                banana_nuevo->indice_mayor = grupo_banana->banana_indices[0];
-                banana_temporal = (struct BananaActor*) &lista_actor[grupo_banana->banana_indices[0]];
-                banana_temporal->indice_menor = indice_actor;
-                break;
-            case 2:
-                banana_nuevo->state = 3;
-                grupo_banana->banana_indices[2] = indice_actor;
-                banana_nuevo->indice_mayor = grupo_banana->banana_indices[1];
-                banana_temporal = (struct BananaActor*) &lista_actor[grupo_banana->banana_indices[1]];
-                banana_temporal->indice_menor = indice_actor;
-                break;
-            case 3:
-                banana_nuevo->state = 3;
-                grupo_banana->banana_indices[3] = indice_actor;
-                banana_nuevo->indice_mayor = grupo_banana->banana_indices[2];
-                banana_temporal = (struct BananaActor*) &lista_actor[grupo_banana->banana_indices[2]];
-                banana_temporal->indice_menor = indice_actor;
-                break;
-            case 4:
-                banana_nuevo->state = 3;
-                grupo_banana->banana_indices[4] = indice_actor;
-                banana_nuevo->indice_mayor = grupo_banana->banana_indices[3];
-                banana_temporal = (struct BananaActor*) &lista_actor[grupo_banana->banana_indices[3]];
-                banana_temporal->indice_menor = indice_actor;
-                break;
+            } else {
+                s16 prev_idx = grupo_banana->banana_indices[banana_id - 1];
+                banana_nuevo->state = BANANA_GRUPO_BANANA;
+                banana_nuevo->indice_mayor = prev_idx;
+                banana_temporal = (struct BananaActor*) item_actor_slot(prev_idx);
+                if (banana_temporal != NULL) banana_temporal->indice_menor = indice_actor;
+            }
         }
         if ((jugador->type & HUMANO_JUGADOR) != 0) {
             funcion_800C9060(jugador - jugador_uno, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x80, 0x12));
@@ -745,7 +748,7 @@ void funcion_802B2914(struct PadreGrupoBanana* grupo_banana, Jugador* jugador, s
     }
 }
 
-s32 usar_item_caja_item_falso(Jugador* jugador) {
+s32 use_fake_item_box(Jugador* jugador) {
     struct CajaItemFalsa* caja_item;
     SIN_USO s32 relleno[5];
     s16 indice_actor;
@@ -782,7 +785,7 @@ s32 usar_item_caja_item_falso(Jugador* jugador) {
     return indice_actor;
 }
 
-s32 usar_item_banana(Jugador* jugador) {
+s32 use_banana_item(Jugador* jugador) {
     SIN_USO s32 relleno[6];
     u16 id_jugador;
     s16 indice_actor;
@@ -795,7 +798,7 @@ s32 usar_item_banana(Jugador* jugador) {
     if (id_jugador >= 8) {
         return -1;
     }
-    pos_inicial[0, 0] = 0.0f;
+    pos_inicial[0] = 0.0f;
     pos_inicial[1] = -jugador->tamanio_caja_envolvente;
     pos_inicial[2] = -(jugador->tamanio_caja_envolvente + 4.0f);
 
@@ -824,79 +827,75 @@ s32 usar_item_banana(Jugador* jugador) {
     return indice_actor;
 }
 
-void usar_item_trueno(Jugador* jugador) {
+s32 use_lightning_item(Jugador* player) {
     s32 index;
-    Jugador* otro_jugador;
+    Jugador* other_player;
 
     funcion_8009E5BC();
-    if ((jugador->type & HUMANO_JUGADOR) != 0) {
-        funcion_800CAB4C(jugador - jugador_uno);
+    if ((player->type & HUMANO_JUGADOR) != 0) {
+        funcion_800CAB4C(player - jugador_uno);
     }
-
     for (index = 0; index < JUGADORES_NUM; index++) {
-        otro_jugador = &jugadores[index];
-        if (jugador != otro_jugador) {
-            otro_jugador->disparadores |= DISPARADOR_GOLPE_RAYO;
+        other_player = &jugadores[index];
+        if (player != other_player) {
+            other_player->disparadores |= DISPARADOR_GOLPE_RAYO;
         }
     }
+    return 0;
 }
 
-void item_usar_jugador(Jugador* jugador) {
-    static u32 s_last_use_frame[JUGADORES_NUM];
-    s32 id_jugador = jugador - jugador_uno;
-    if (id_jugador >= 0 && id_jugador < JUGADORES_NUM) {
-        if (s_last_use_frame[id_jugador] == contador_vblank()) return;
-        s_last_use_frame[id_jugador] = contador_vblank();
-    }
+static s32 use_triple_green_shell_item(Jugador* player) {
+    return use_triple_shell_item(player, TRIPLE_ACTOR_CAPARAZON_VERDE);
+}
 
-    switch (jugador->copia_item_actual) {
-        case ITEM_CAPARAZON_VERDE:
-            usar_caparazon_verde_item(jugador);
+static s32 use_triple_red_shell_item(Jugador* player) {
+    return use_triple_shell_item(player, TRIPLE_ACTOR_CAPARAZON_ROJO);
+}
+
+typedef struct {
+    s16 item_id;
+    s32 (*use_fn)(Jugador* player);
+    u32 trigger_flag;
+} ItemUseEntry;
+
+static const ItemUseEntry s_item_use_table[] = {
+    { ITEM_CAPARAZON_VERDE,         use_green_shell_item,        0 },
+    { ITEM_CAPARAZON_ROJO,          use_red_shell_item,          0 },
+    { AZUL_ITEM_CAPARAZON_ESPINOSO, use_blue_shell_item,         0 },
+    { ITEM_BANANA,                  use_banana_item,             0 },
+    { GRUPO_BANANA_ITEM,            use_banana_bunch_item,       0 },
+    { HONGO_ITEM,                   NULL,                        DISPARADOR_HONGO },
+    { HONGO_DOBLE_ITEM,             NULL,                        DISPARADOR_HONGO },
+    { ITEM_TRIPLE_HONGO,            NULL,                        DISPARADOR_HONGO },
+    { ITEM_SUPER_HONGO,             NULL,                        DISPARADOR_HONGO },
+    { ITEM_BOO,                     NULL,                        BOO_DISPARADOR },
+    { ESTRELLA_ITEM,                NULL,                        DISPARADOR_ESTRELLA },
+    { RAYO_ITEM,                    use_lightning_item,          0 },
+    { ITEM_CAJA_ITEM_FALSA,         use_fake_item_box,           0 },
+    { TRIPLE_ITEM_CAPARAZON_VERDE,  use_triple_green_shell_item, 0 },
+    { TRIPLE_ITEM_CAPARAZON_ROJO,   use_triple_red_shell_item,   0 },
+};
+
+void player_use_item(Jugador* player) {
+    static u32 s_last_use_frame[JUGADORES_NUM];
+    s32 player_id = player - jugador_uno;
+    u32 i;
+
+    if (player_id < 0 || player_id >= JUGADORES_NUM) return;
+    if (s_last_use_frame[player_id] == contador_vblank()) return;
+    s_last_use_frame[player_id] = contador_vblank();
+
+    for (i = 0; i < (sizeof(s_item_use_table) / sizeof(s_item_use_table[0])); i++) {
+        if (s_item_use_table[i].item_id == player->copia_item_actual) {
+            if (s_item_use_table[i].use_fn != NULL) {
+                s_item_use_table[i].use_fn(player);
+            } else {
+                player->disparadores |= s_item_use_table[i].trigger_flag;
+            }
             break;
-        case ITEM_CAPARAZON_ROJO:
-            usar_caparazon_rojo_item(jugador);
-            break;
-        case AZUL_ITEM_CAPARAZON_ESPINOSO:
-            usar_caparazon_azul_item(jugador);
-            break;
-        case ITEM_BANANA:
-            usar_item_banana(jugador);
-            break;
-        case GRUPO_BANANA_ITEM:
-            usar_item_grupo_banana(jugador);
-            break;
-        case HONGO_ITEM:
-            jugador->disparadores |= DISPARADOR_HONGO;
-            break;
-        case HONGO_DOBLE_ITEM:
-            jugador->disparadores |= DISPARADOR_HONGO;
-            break;
-        case ITEM_TRIPLE_HONGO:
-            jugador->disparadores |= DISPARADOR_HONGO;
-            break;
-        case ITEM_SUPER_HONGO:
-            jugador->disparadores |= DISPARADOR_HONGO;
-            break;
-        case ITEM_BOO:
-            jugador->disparadores |= BOO_DISPARADOR;
-            break;
-        case ESTRELLA_ITEM:
-            jugador->disparadores |= DISPARADOR_ESTRELLA;
-            break;
-        case RAYO_ITEM:
-            usar_item_trueno(jugador);
-            break;
-        case ITEM_CAJA_ITEM_FALSA:
-            usar_item_caja_item_falso(jugador);
-            break;
-        case TRIPLE_ITEM_CAPARAZON_VERDE:
-            usar_triple_item_caparazon(jugador, TRIPLE_ACTOR_CAPARAZON_VERDE);
-            break;
-        case TRIPLE_ITEM_CAPARAZON_ROJO:
-            usar_triple_item_caparazon(jugador, TRIPLE_ACTOR_CAPARAZON_ROJO);
-            break;
+        }
     }
-    consumir_item(id_jugador);
+    consumir_item(player_id);
 }
 
 static int ps2_has_held_item(Jugador* j) {
@@ -905,14 +904,14 @@ static int ps2_has_held_item(Jugador* j) {
     for (k = 0; k < TAMANIO_LISTA_ACTOR; k++) {
         struct Actor* a = &lista_actor[k];
         if (!a->flags) continue;
-        if ((a->type == TRIPLE_ACTOR_CAPARAZON_VERDE || a->type == TRIPLE_ACTOR_CAPARAZON_ROJO || a->type == BANANA_GRUPO_BANANA) && ((struct ActorCaparazon*)a)->id_jugador == pid) return 1;
+        if ((a->type == TRIPLE_ACTOR_CAPARAZON_VERDE || a->type == TRIPLE_ACTOR_CAPARAZON_ROJO || a->type == GRUPO_BANANA_ACTOR) && ((struct ActorCaparazon*)a)->id_jugador == pid) return 1;
         if ((a->type == ACTOR_CAPARAZON_VERDE || a->type == ACTOR_CAPARAZON_ROJO) && ((struct ActorCaparazon*)a)->id_jugador == pid && ((struct ActorCaparazon*)a)->state < CAPARAZON_MOVIENDO) return 1;
         if ((a->type == ACTOR_BANANA) && (a->rot[0] == pid) && (((struct BananaActor*)a)->state == BANANA_MANTENIDO)) return 1;
     }
     return 0;
 }
 
-void comprobar_item_usar_jugador(void) {
+void check_player_use_item(void) {
     Jugador* jugador;
     struct Mando* objetivo;
     struct Mando* mando;
@@ -958,9 +957,9 @@ void comprobar_item_usar_jugador(void) {
                 s32 it = jugador->copia_item_actual;
                 int is_holdable = (it == ITEM_BANANA || it == GRUPO_BANANA_ITEM || it == ITEM_CAPARAZON_VERDE || it == ITEM_CAPARAZON_ROJO || it == TRIPLE_ITEM_CAPARAZON_VERDE || it == TRIPLE_ITEM_CAPARAZON_ROJO || it == ITEM_CAJA_ITEM_FALSA);
                 if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && !defer_preexisting_item && is_holdable) {
-                    item_usar_jugador(jugador);
+                    player_use_item(jugador);
                 } else if ((pidx < 0 || pidx >= 4 || post_roulette_buf[pidx] == 0) && input_consume_item_action(pidx)) {
-                    item_usar_jugador(jugador);
+                    player_use_item(jugador);
                 }
               } else if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual == NINGUNO_ITEM) &&
                          ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !holding_now &&
