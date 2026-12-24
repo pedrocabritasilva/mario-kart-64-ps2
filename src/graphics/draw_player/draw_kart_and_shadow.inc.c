@@ -390,21 +390,12 @@ void renderizar_sombra_jugador(Jugador* jugador, s8 id_jugador, s8 id_pantalla) 
 
     gSPDisplayList(display_list_cabeza++, dato_0D008D58);
     gDPSetTextureLUT(display_list_cabeza++, G_TT_NONE);
-    gDPLoadTextureBlock(display_list_cabeza++, cargado_textura_kart_sombra, G_IM_FMT_I, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, cargado_textura_kart_sombra, G_IM_FMT_I, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     funcion_8004B414(0, 0, 0, 0xFF);
     gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_CLD_SURF, G_RM_ZB_CLD_SURF2);
     gSPVertex(display_list_cabeza++, &dato_800E51D0[0], 4, 0);
-
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gDPLoadTextureBlock(display_list_cabeza++, (cargado_textura_kart_sombra + ALGUN_MATEMATICA_PUNTERO_TEXTURA), G_IM_FMT_I,
-                        G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK,
-                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    funcion_8004B414(0, 0, 0, 0xFF);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_CLD_SURF, G_RM_ZB_CLD_SURF2);
-    gSPVertex(display_list_cabeza++, &dato_800E5210[0], 4, 0);
-
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
 }
@@ -445,26 +436,20 @@ void renderizar_creditos_sombra_jugador(Jugador* jugador, s8 id_jugador, s8 para
 
     gSPDisplayList(display_list_cabeza++, dato_0D008D58);
     gDPSetTextureLUT(display_list_cabeza++, G_TT_NONE);
-    gDPLoadTextureBlock(display_list_cabeza++, cargado_textura_kart_sombra, G_IM_FMT_I, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, cargado_textura_kart_sombra, G_IM_FMT_I, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     funcion_8004B414(0, 0, 0, 0x000000D0);
     gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_CLD_SURF, G_RM_ZB_CLD_SURF2);
     gSPVertex(display_list_cabeza++, &dato_800E51D0[0], 4, 0);
-
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gDPLoadTextureBlock(display_list_cabeza++, (cargado_textura_kart_sombra + ALGUN_MATEMATICA_PUNTERO_TEXTURA), G_IM_FMT_I,
-                        G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK,
-                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    funcion_8004B414(0, 0, 0, 0x000000D0);
-    gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_CLD_SURF, G_RM_ZB_CLD_SURF2);
-    gSPVertex(display_list_cabeza++, &dato_800E5210[0], 4, 0);
-
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
 }
 
-void renderizar_kart(Jugador* jugador, s8 id_jugador, s8 parametro2, s8 voltear_desplazamiento) {
+static struct_d_802F1F80* player_palette;
+static u8* kart_sprite_tex;
+
+void render_kart(Jugador* player, s8 player_id, s8 screen_id, s8 flip_offset) {
     SIN_USO s32 relleno;
     Mat4 sp1_a4;
     SIN_USO s32 relleno2[17];
@@ -476,118 +461,115 @@ void renderizar_kart(Jugador* jugador, s8 id_jugador, s8 parametro2, s8 voltear_
     s16 temporal_v1;
     s16 cosa;
 
-    if (jugador->kart_props & sin_uso_0_x_2000) {
+    if (player->kart_props & sin_uso_0_x_2000) {
         sp14_c[0] = 0;
-        sp14_c[1] = jugador->desconocido_048[parametro2];
+        sp14_c[1] = player->desconocido_048[screen_id];
         sp14_c[2] = 0;
-        funcion_80062B18(&sp148, &sp144, &sp140, 0.0f, 1.5f, 0.0f, -jugador->desconocido_048[parametro2], jugador->desconocido_050[parametro2]);
-        sp154[1] = (jugador->pos[1] - jugador->tamanio_caja_envolvente) + (sp144 - 2.0);
-        sp154[0] = jugador->pos[0] + sp148;
-        sp154[2] = jugador->pos[2] + sp140;
+        funcion_80062B18(&sp148, &sp144, &sp140, 0.0f, 1.5f, 0.0f, -player->desconocido_048[screen_id], player->desconocido_050[screen_id]);
+        sp154[1] = (player->pos[1] - player->tamanio_caja_envolvente) + (sp144 - 2.0);
+        sp154[0] = player->pos[0] + sp148;
+        sp154[2] = player->pos[2] + sp140;
     } else {
-        cosa = (u16) (jugador->desconocido_048[parametro2] + jugador->rotacion[1] + jugador->desconocido_0C0);
-        temporal_v1 = jugador->desconocido_0CC[parametro2] * senos(cosa);
-        if ((jugador->efectos & EFECTO_EN_EL_AIRE) == EFECTO_EN_EL_AIRE) {
-            sp14_c[0] = camaras[parametro2].rot[0] - GRADOS(90);
+        cosa = (u16) (player->desconocido_048[screen_id] + player->rotacion[1] + player->desconocido_0C0);
+        temporal_v1 = player->desconocido_0CC[screen_id] * senos(cosa);
+        if ((player->efectos & EFECTO_EN_EL_AIRE) == EFECTO_EN_EL_AIRE) {
+            sp14_c[0] = camaras[screen_id].rot[0] - GRADOS(90);
         } else {
             sp14_c[0] = -temporal_v1 * 0.8;
         }
-        sp14_c[1] = jugador->desconocido_048[parametro2];
-        sp14_c[2] = jugador->desconocido_050[parametro2];
-        if (((s32) jugador->efectos & EFECTO_APLASTAMIENTO) == EFECTO_APLASTAMIENTO) {
-            funcion_80062B18(&sp148, &sp144, &sp140, 0.0f, 8.0f, 0.0f, -jugador->desconocido_048[parametro2], jugador->desconocido_050[parametro2]);
-            sp154[1] = (jugador->pos[1] - jugador->tamanio_caja_envolvente) + jugador->desconocido_108;
-            sp154[0] = jugador->pos[0] + sp148;
-            sp154[2] = jugador->pos[2] + sp140;
+        sp14_c[1] = player->desconocido_048[screen_id];
+        sp14_c[2] = player->desconocido_050[screen_id];
+        if (((s32) player->efectos & EFECTO_APLASTAMIENTO) == EFECTO_APLASTAMIENTO) {
+            funcion_80062B18(&sp148, &sp144, &sp140, 0.0f, 8.0f, 0.0f, -player->desconocido_048[screen_id], player->desconocido_050[screen_id]);
+            sp154[1] = (player->pos[1] - player->tamanio_caja_envolvente) + player->desconocido_108;
+            sp154[0] = player->pos[0] + sp148;
+            sp154[2] = player->pos[2] + sp140;
         } else {
-            funcion_80062B18(&sp148, &sp144, &sp140, 0.0f, 1.5f, 0.0f, -jugador->desconocido_048[parametro2], jugador->desconocido_050[parametro2]);
-            sp154[1] = (jugador->pos[1] - jugador->tamanio_caja_envolvente) + jugador->desconocido_108 + (sp144 - 2.0);
-            sp154[0] = jugador->pos[0] + sp148;
-            sp154[2] = jugador->pos[2] + sp140;
+            funcion_80062B18(&sp148, &sp144, &sp140, 0.0f, 1.5f, 0.0f, -player->desconocido_048[screen_id], player->desconocido_050[screen_id]);
+            sp154[1] = (player->pos[1] - player->tamanio_caja_envolvente) + player->desconocido_108 + (sp144 - 2.0);
+            sp154[0] = player->pos[0] + sp148;
+            sp154[2] = player->pos[2] + sp140;
         }
     }
 #ifdef AVOID_UB
-    paleta_jugador = &lista_paletas_jugador[dato_801651D0[parametro2][id_jugador]][parametro2][id_jugador];
+    player_palette = &lista_paletas_jugador[dato_801651D0[screen_id][player_id]][screen_id][player_id];
 #else
-    paleta_jugador = (struct_d_802F1F80*) &lista_paletas_jugador[dato_801651D0[parametro2][id_jugador]][parametro2][id_jugador * 0x100];
+    player_palette = (struct_d_802F1F80*) &lista_paletas_jugador[dato_801651D0[screen_id][player_id]][screen_id][player_id * 0x100];
 #endif
-    if ((parametro2 == 0) || (parametro2 == 1)) {
-        textura_superior_kart = &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[parametro2][id_jugador]][parametro2][id_jugador].arreglo_indice_pixel[0];
-        textura_inferior_kart = &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[parametro2][id_jugador]][parametro2][id_jugador].arreglo_indice_pixel[0x7C0];
+    if ((screen_id == 0) || (screen_id == 1)) {
+        kart_sprite_tex = &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[screen_id][player_id]][screen_id][player_id].arreglo_indice_pixel[0];
     } else {
-        textura_superior_kart =
-            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[parametro2][id_jugador]][parametro2 - 1][id_jugador - 4].arreglo_indice_pixel[0];
-        textura_inferior_kart =
-            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[parametro2][id_jugador]][parametro2 - 1][id_jugador - 4].arreglo_indice_pixel[0x7C0];
+        kart_sprite_tex =
+            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[screen_id][player_id]][screen_id - 1][player_id - 4].arreglo_indice_pixel[0];
     }
     trasladar_rotacion_mtxf(sp1_a4, sp154, sp14_c);
-    escala2_mtxf(sp1_a4, tamanio_personaje[jugador->id_personaje] * jugador->size);
-    convertir_a_matriz_punto_fijo(&gfx_pool->mtx_kart[id_jugador + (parametro2 * 8)], sp1_a4);
+    escala2_mtxf(sp1_a4, tamanio_personaje[player->id_personaje] * player->size);
+    convertir_a_matriz_punto_fijo(&gfx_pool->mtx_kart[player_id + (screen_id * 8)], sp1_a4);
 
-    if ((jugador->efectos & BOO_EFECTO) == BOO_EFECTO) {
-        if (parametro2 == id_jugador) {
-            gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[id_jugador + (parametro2 * 8)]),
+    if ((player->efectos & BOO_EFECTO) == BOO_EFECTO) {
+        if (screen_id == player_id) {
+            gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[player_id + (screen_id * 8)]),
                       G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
             gSPDisplayList(display_list_cabeza++, renderizar_personaje_ajuste_comun);
-            gDPLoadTLUT_pal256(display_list_cabeza++, paleta_jugador);
+            gDPLoadTLUT_pal256(display_list_cabeza++, player_palette);
             gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-            funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                          efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
-                          (s32) jugador->alpha);
+            funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                          efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id],
+                          (s32) player->alpha);
             gDPSetRenderMode(display_list_cabeza++,
                              AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                                  GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
                              AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                                  GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
         } else {
-            gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[id_jugador + (parametro2 * 8)]),
+            gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[player_id + (screen_id * 8)]),
                       G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
             gSPDisplayList(display_list_cabeza++, renderizar_personaje_ajuste_comun);
-            gDPLoadTLUT_pal256(display_list_cabeza++, paleta_jugador);
+            gDPLoadTLUT_pal256(display_list_cabeza++, player_palette);
             gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-            funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                          efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
-                          jugador_otro_pantallas_alpha[id_jugador]);
+            funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                          efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id],
+                          jugador_otro_pantallas_alpha[player_id]);
             gDPSetRenderMode(display_list_cabeza++,
                              AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                                  GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
                              AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                                  GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
         }
-    } else if (((jugador->lakitu_props & LAKITU_APAGAR) == LAKITU_APAGAR) || (jugador->disparadores & EFECTO_BOMBA_VOLVERSE) ||
-               (jugador->disparadores & EFECTO_BATALLA_PERDER)) {
-        gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[id_jugador + (parametro2 * 8)]),
+    } else if (((player->lakitu_props & LAKITU_APAGAR) == LAKITU_APAGAR) || (player->disparadores & EFECTO_BOMBA_VOLVERSE) ||
+               (player->disparadores & EFECTO_BATALLA_PERDER)) {
+        gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[player_id + (screen_id * 8)]),
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         gSPDisplayList(display_list_cabeza++, renderizar_personaje_ajuste_comun);
-        gDPLoadTLUT_pal256(display_list_cabeza++, paleta_jugador);
+        gDPLoadTLUT_pal256(display_list_cabeza++, player_palette);
         gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-        funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                      efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
-                      (s32) jugador->alpha);
+        funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                      efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id],
+                      (s32) player->alpha);
         gDPSetAlphaCompare(display_list_cabeza++, G_AC_DITHER);
         gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
     } else {
-        gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[id_jugador + (parametro2 * 8)]),
+        gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[player_id + (screen_id * 8)]),
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         gSPDisplayList(display_list_cabeza++, renderizar_personaje_ajuste_comun);
-        gDPLoadTLUT_pal256(display_list_cabeza++, paleta_jugador);
+        gDPLoadTLUT_pal256(display_list_cabeza++, player_palette);
         gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-        funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                      efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
-                      (s32) jugador->alpha);
+        funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                      efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id],
+                      (s32) player->alpha);
         gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
     }
 
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, kart_sprite_tex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
+    gSPVertex(display_list_cabeza++, &vtx_jugador[player_id][flip_offset], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     gDPSetAlphaCompare(display_list_cabeza++, G_AC_NONE);
 }
 
-void renderizar_fantasma(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 voltear_desplazamiento) {
+void render_ghost(Jugador* player, s8 player_id, s8 screen_id, s8 flip_offset) {
     SIN_USO s32 relleno;
     Mat4 sp12_c;
     SIN_USO s32 relleno2[17];
@@ -600,86 +582,82 @@ void renderizar_fantasma(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 vol
     s16 sp_c2;
     s16 cosa;
 
-    if (id_pantalla) {}
+    if (screen_id) {}
     if (dato_8015F890 == 1) {
         sp_c2 = 0x00FF;
     } else {
         sp_c2 = 0x0070;
     }
-    cosa = (u16) (jugador->desconocido_048[id_pantalla] - jugador->rotacion[1]);
+    cosa = (u16) (player->desconocido_048[screen_id] - player->rotacion[1]);
     sp_d4[0] = (-(s16) (senos(cosa) * (0.0f * 0.0f)) * 0.8);
-    sp_d4[1] = jugador->desconocido_048[id_pantalla];
-    sp_d4[2] = jugador->desconocido_050[id_pantalla];
-    funcion_80062B18(&sp_d0, &sp_cc, &sp_c8, 0, 1.5f, 0, -jugador->desconocido_048[id_pantalla], jugador->desconocido_050[id_pantalla]);
-    sp_dc[1] = (jugador->pos[1] - jugador->tamanio_caja_envolvente) + (sp_cc - 2.0);
-    sp_dc[0] = jugador->pos[0] + sp_d0;
-    sp_dc[2] = jugador->pos[2] + sp_c8;
+    sp_d4[1] = player->desconocido_048[screen_id];
+    sp_d4[2] = player->desconocido_050[screen_id];
+    funcion_80062B18(&sp_d0, &sp_cc, &sp_c8, 0, 1.5f, 0, -player->desconocido_048[screen_id], player->desconocido_050[screen_id]);
+    sp_dc[1] = (player->pos[1] - player->tamanio_caja_envolvente) + (sp_cc - 2.0);
+    sp_dc[0] = player->pos[0] + sp_d0;
+    sp_dc[2] = player->pos[2] + sp_c8;
 #ifdef AVOID_UB
-    paleta_jugador = &lista_paletas_jugador[dato_801651D0[id_pantalla][id_jugador]][id_pantalla][id_jugador];
+    player_palette = &lista_paletas_jugador[dato_801651D0[screen_id][player_id]][screen_id][player_id];
 #else
-    paleta_jugador =
-        (struct_d_802F1F80*) &lista_paletas_jugador[dato_801651D0[id_pantalla][id_jugador]][id_pantalla][id_jugador * 0x100];
+    player_palette =
+        (struct_d_802F1F80*) &lista_paletas_jugador[dato_801651D0[screen_id][player_id]][screen_id][player_id * 0x100];
 #endif
-    if ((id_pantalla == 0) || (id_pantalla == 1)) {
-        textura_superior_kart =
-            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[id_pantalla][id_jugador]][id_pantalla][id_jugador].arreglo_indice_pixel[0];
-        textura_inferior_kart =
-            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[id_pantalla][id_jugador]][id_pantalla][id_jugador].arreglo_indice_pixel[0x7C0];
+    if ((screen_id == 0) || (screen_id == 1)) {
+        kart_sprite_tex =
+            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[screen_id][player_id]][screen_id][player_id].arreglo_indice_pixel[0];
     } else {
-        textura_superior_kart =
-            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[id_pantalla][id_jugador]][id_pantalla - 1][id_jugador - 4].arreglo_indice_pixel[0];
-        textura_inferior_kart =
-            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[id_pantalla][id_jugador]][id_pantalla - 1][id_jugador - 4].arreglo_indice_pixel[0x7C0];
+        kart_sprite_tex =
+            &dato_802BFB80.tamanio_arreglo_8[dato_801651D0[screen_id][player_id]][screen_id - 1][player_id - 4].arreglo_indice_pixel[0];
     }
 
     trasladar_rotacion_mtxf(sp12_c, sp_dc, sp_d4);
-    escala2_mtxf(sp12_c, tamanio_personaje[jugador->id_personaje] * jugador->size);
-    convertir_a_matriz_punto_fijo(&gfx_pool->mtx_kart[id_jugador + (id_pantalla * 8)], sp12_c);
+    escala2_mtxf(sp12_c, tamanio_personaje[player->id_personaje] * player->size);
+    convertir_a_matriz_punto_fijo(&gfx_pool->mtx_kart[player_id + (screen_id * 8)], sp12_c);
 
-    gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[id_jugador + (id_pantalla * 8)]),
+    gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_kart[player_id + (screen_id * 8)]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPDisplayList(display_list_cabeza++, renderizar_personaje_ajuste_comun);
-    gDPLoadTLUT_pal256(display_list_cabeza++, paleta_jugador);
+    gDPLoadTLUT_pal256(display_list_cabeza++, player_palette);
     gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-    funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                  efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador], sp_c2);
+    funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                  efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id], sp_c2);
     gDPSetRenderMode(display_list_cabeza++,
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                          GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                          GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
 
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, kart_sprite_tex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
+    gSPVertex(display_list_cabeza++, &vtx_jugador[player_id][flip_offset], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     gDPSetAlphaCompare(display_list_cabeza++, G_AC_NONE);
 }
 
-void funcion_80025DE8(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 voltear_desplazamiento) {
+void render_kart_motion_blur(Jugador* player, s8 player_id, s8 screen_id, s8 flip_offset) {
     Mat4 sp_a8;
     Vec3f sp9_c;
     Vec3s sp94;
 
-    sp9_c[0] = jugador->pos[0] + (senos(-jugador->rotacion[1]) * -1.5);
-    sp9_c[1] = ((jugador->pos[1] - jugador->tamanio_caja_envolvente) + jugador->desconocido_108) + 0.1;
-    sp9_c[2] = jugador->pos[2] + (coss(-jugador->rotacion[1]) * -1.5);
+    sp9_c[0] = player->pos[0] + (senos(-player->rotacion[1]) * -1.5);
+    sp9_c[1] = ((player->pos[1] - player->tamanio_caja_envolvente) + player->desconocido_108) + 0.1;
+    sp9_c[2] = player->pos[2] + (coss(-player->rotacion[1]) * -1.5);
     sp94[0] = -GRADOS(1);
-    sp94[1] = jugador->desconocido_048[id_pantalla];
-    sp94[2] = jugador->desconocido_050[id_pantalla];
+    sp94[1] = player->desconocido_048[screen_id];
+    sp94[2] = player->desconocido_050[screen_id];
 
     trasladar_rotacion_mtxf(sp_a8, sp9_c, sp94);
-    escala2_mtxf(sp_a8, tamanio_personaje[jugador->id_personaje] * jugador->size);
+    escala2_mtxf(sp_a8, tamanio_personaje[player->id_personaje] * player->size);
     convertir_a_matriz_punto_fijo(&gfx_pool->efecto_mtx[cantidad_efecto_matriz], sp_a8);
 
     gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->efecto_mtx[cantidad_efecto_matriz]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPDisplayList(display_list_cabeza++, dato_0D008D10);
     gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-    funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                  efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
+    funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                  efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id],
                   0x00000040);
     gDPSetRenderMode(display_list_cabeza++,
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
@@ -687,48 +665,48 @@ void funcion_80025DE8(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 voltea
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                          GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
 
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, kart_sprite_tex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
+    gSPVertex(display_list_cabeza++, &vtx_jugador[player_id][flip_offset], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     cantidad_efecto_matriz += 1;
 }
 
-void renderizar_reflejo_hielo_jugador(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 voltear_desplazamiento) {
+void render_player_ice_reflection(Jugador* player, s8 player_id, s8 screen_id, s8 flip_offset) {
     Mat4 sp_a8;
     Vec3f sp9_c;
     Vec3s sp94;
 
     sp94[0] = 0;
-    sp94[1] = jugador->desconocido_048[id_pantalla];
-    sp94[2] = jugador->desconocido_050[id_pantalla] + 0x8000; // invert Y
-    sp9_c[0] = jugador->pos[0];
-    sp9_c[1] = jugador->desconocido_074 + (4.0f * jugador->size);
-    sp9_c[2] = jugador->pos[2];
-    if (!(jugador->desconocido_002 & (desconocido_002_desconocido_0_x4 << (id_pantalla * 4)))) {
-        voltear_desplazamiento = 8;
+    sp94[1] = player->desconocido_048[screen_id];
+    sp94[2] = player->desconocido_050[screen_id] + 0x8000; // invert Y
+    sp9_c[0] = player->pos[0];
+    sp9_c[1] = player->desconocido_074 + (4.0f * player->size);
+    sp9_c[2] = player->pos[2];
+    if (!(player->desconocido_002 & (desconocido_002_desconocido_0_x4 << (screen_id * 4)))) {
+        flip_offset = 8;
     } else {
-        voltear_desplazamiento = 0;
+        flip_offset = 0;
     }
 
     trasladar_rotacion_mtxf(sp_a8, sp9_c, sp94);
-    escala2_mtxf(sp_a8, tamanio_personaje[jugador->id_personaje] * jugador->size);
+    escala2_mtxf(sp_a8, tamanio_personaje[player->id_personaje] * player->size);
     convertir_a_matriz_punto_fijo(&gfx_pool->efecto_mtx[cantidad_efecto_matriz], sp_a8);
 
     gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->efecto_mtx[cantidad_efecto_matriz]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPDisplayList(display_list_cabeza++, renderizar_personaje_ajuste_comun);
     gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-    funcion_8004B614(efecto_rojo_jugador[id_jugador], efecto_verde_jugador[id_jugador], efecto_azul_jugador[id_jugador],
-                  efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
-                  (s16) jugador->alpha / 2);
+    funcion_8004B614(efecto_rojo_jugador[player_id], efecto_verde_jugador[player_id], efecto_azul_jugador[player_id],
+                  efecto_cian_jugador[player_id], efecto_magenta_jugador[player_id], efecto_amarillo_jugador[player_id],
+                  (s16) player->alpha / 2);
     gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, kart_sprite_tex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
+    gSPVertex(display_list_cabeza++, &vtx_jugador[player_id][flip_offset], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     cantidad_efecto_matriz += 1;
@@ -759,17 +737,17 @@ void renderizar_jugador(Jugador* jugador, s8 id_jugador, s8 id_pantalla) {
         }
     }
     if ((jugador->type & INVISIBLE_JUGADOR_O_BOMBA) != INVISIBLE_JUGADOR_O_BOMBA) {
-        renderizar_kart(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
+        render_kart(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
     } else {
-        renderizar_fantasma(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
+        render_ghost(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
     }
     if ((temporal_t1 == (jugador->desconocido_002 & temporal_t1)) && (jugador->tipo_superficie == HIELO) &&
         ((jugador->lakitu_props & LAKITU_RECUPERACION) != LAKITU_RECUPERACION) &&
         (jugador->colision.distancia_superficie[2] <= 30.0f)) {
-        renderizar_reflejo_hielo_jugador(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
+        render_player_ice_reflection(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
     }
     if (jugador->potencia_impulso >= 2.0f) {
-        funcion_80025DE8(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
+        render_kart_motion_blur(jugador, id_jugador, id_pantalla, voltear_desplazamiento);
     }
 }
 

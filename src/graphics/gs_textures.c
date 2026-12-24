@@ -122,7 +122,7 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
             u32 p = (start + i) % total, c0 = p % pos_c, cy = (p / pos_c) * sh_h, age;
             if ((c0 * ATLAS_COL_W) & (align_x - 1u)) continue;
             age = shelf_age(c0, cols, cy, sh_h);
-            if (age == 0 && gs_hires()) continue;
+            /* Ring-evict oldest shelf even in 1080i so trees/track textures never fail mid-frame */
             if (!found || age > best_age) { found = 1; best_age = age; best = p; if (age >= 120u) break; }
         }
         if (!found) return 0;

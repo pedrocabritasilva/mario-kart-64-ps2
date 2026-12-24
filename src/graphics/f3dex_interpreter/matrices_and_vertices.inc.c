@@ -962,9 +962,9 @@ static void build_state_impl(int tile, int es_rect)
         aref = 0x40;
         if (!(l & FORCE_BL)) { mezcla_alpha = 0; }
     } else if (l & CVG_X_ALPHA) {
-        /* Cobertura por alfa (el kart con el Boo, humo) */
+        /* Alpha coverage (Boo kart, exhaust smoke, turbo flames) */
         ate = 1;
-        aref = 0x10;
+        aref = mezcla_alpha ? 0x04 : 0x10;
     } else if (ciclo == (G_CYC_COPY >> G_MDSFT_CYCLETYPE)) {
         ate = 1; /* en modo copia el alfa 0 no se dibuja */
         aref = 1;
