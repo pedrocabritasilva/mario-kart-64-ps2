@@ -41,7 +41,7 @@ extern int ps2_rom_is_loaded(void);
 extern void leer_mandos_ps2(void);
 
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
-enum { V_OUT = 0, V_PRE, V_REBUILD, V_SCANLINES, V_RATIO, V_60FPS, V_THEME, V_SAVE, V_COUNT };
+enum { V_OUT = 0, V_PRE, V_REBUILD, V_SCANLINES, V_RATIO, V_60FPS, V_THEME, V_JUMBO, V_SAVE, V_COUNT };
 enum { M_RUMBLE = 0, M_HOLD, M_ACCEL, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_HORN, M_START_SCR, M_MIRROR, M_COUNT };
 enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_SCREENSHOT, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
 
@@ -341,6 +341,10 @@ void ps2_video_menu_input(u32 raw_buttons) {
         } else if (cursor == V_THEME && (newly_pressed & (PAD_LEFT | PAD_RIGHT))) {
             menu_theme = (menu_theme + 1) % 2;
             text_dirty = 1;
+        } else if (cursor == V_JUMBO && (newly_pressed & (PAD_LEFT | PAD_RIGHT))) {
+            extern int ps2_jumbo_tint;
+            ps2_jumbo_tint = !ps2_jumbo_tint;
+            text_dirty = 1;
         }
 
         if (newly_pressed & PAD_CROSS) {
@@ -518,8 +522,13 @@ static void refresh_menu_text(void) {
         text_write_line(&menu_tex, 7, line, (cursor == V_60FPS) ? TEXT_YELLOW : (interp ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s MENU THEME: < %s >", (cursor == V_THEME) ? ">" : " ", tn[menu_theme % 2]);
         text_write_line(&menu_tex, 8, line, (cursor == V_THEME) ? TEXT_YELLOW : (menu_theme ? TEXT_GREEN : TEXT_WHITE));
+        {
+            extern int ps2_jumbo_tint;
+            snprintf(line, sizeof(line), " %s JUMBO TINT: < %s >", (cursor == V_JUMBO) ? ">" : " ", ps2_jumbo_tint ? "ON" : "OFF");
+            text_write_line(&menu_tex, 9, line, (cursor == V_JUMBO) ? TEXT_YELLOW : (ps2_jumbo_tint ? TEXT_GREEN : TEXT_WHITE));
+        }
         snprintf(line, sizeof(line), " %s SAVE CURRENT VIDEO SETTINGS%s", (cursor == V_SAVE) ? ">" : " ", (save_flash_frames > 0) ? " (SAVED!)" : "");
-        text_write_line(&menu_tex, 9, line, (save_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_SAVE) ? TEXT_YELLOW : TEXT_WHITE));
+        text_write_line(&menu_tex, 10, line, (save_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_SAVE) ? TEXT_YELLOW : TEXT_WHITE));
     } else if (tab == TAB_MISC) {
         snprintf(line, sizeof(line), " %s RUMBLE:          < %s >", (cursor == M_RUMBLE) ? ">" : " ", ps2_misc_rumble ? "ON" : "OFF");
         text_write_line(&menu_tex, 2, line, (cursor == M_RUMBLE) ? TEXT_YELLOW : (ps2_misc_rumble ? TEXT_GREEN : TEXT_WHITE));

@@ -374,7 +374,7 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     int i, free_slot = -1, oldest = 0;
 
     if (s_atlas_rows == 0) gs_tex_begin_frame();
-    if (find_giant_screen(raw_src, out)) return 1;
+    if (find_giant_screen(src, out)) return 1;
     if (!src || w == 0 || h == 0 || w > 512u || h > 256u) return 0;
     if (stride == 0) stride = w;
 

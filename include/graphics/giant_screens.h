@@ -12,6 +12,8 @@ void begin_giant_screens_frame(void);
 void end_giant_screens_frame(void);
 int find_giant_screen(const void *orig_, TextureInfo *salida);
 
+extern int ps2_jumbo_tint;
+void update_jumbotron_screen(int x, int y, int w, int h, const void *base_target);
 #define BYTES_VRAM_PANTALLAS_GIGANTES (128 * 1024)
 
 #endif

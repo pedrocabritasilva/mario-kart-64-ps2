@@ -1630,7 +1630,7 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
     ad(GSR_XYOFFSET_1, GS_SETREG_XYOFFSET(XYOFFSET_X << 4, XYOFFSET_Y << 4)); /* not per band */
     ad(GSR_ALPHA_1, GS_SETREG_ALPHA(0, 1, 0, 1, 0));
     ad(GSR_TEX0_1, GS_SETREG_TEX0(tbp, GS_WIDTH / 64, s_gs->PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0));
-    ad(GSR_TEX1_1, GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0));
+    ad(GSR_TEX1_1, GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0));
     for (band = 0; band < HIRES_BANDS; band++) {
         int line0 = band * band_h, line1 = line0 + band_h;
         int r0 = copy_row_at(line0, y, h, dh), r1 = copy_row_at(line1, y, h, dh);
@@ -1638,7 +1638,8 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
         int v1 = (line1 < (int) (y + h) ? line1 : (int) (y + h)) - 1 - py * 64;
         u64 scissor = r0 < r1 ? GS_SETREG_SCISSOR(0, dw - 1, r0, r1 - 1) : GS_SETREG_SCISSOR(1, 0, 1, 0);
 
-        v1 = v1 < v0 ? v0 : v1;
+        if (v0 < 0) v0 = 0;
+        if (v1 < v0) v1 = v0;
         ad(GSR_CLAMP_1, GS_SETREG_CLAMP(2, 2, x0, x1, v0, v1));
         if (!sinking) {
             BandFixup *f = &band_fixups[build_slot][band_num_fixups[build_slot]++];
@@ -1649,7 +1650,7 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
         }
         ad(GSR_SCISSOR_1, scissor);
         ad(GSR_PRIM, 6 | (1 << 4) | (1 << 8)); /* sprite, textured, UV coordinates */
-        ad(GSR_RGBAQ, 0x80808080ULL);
+        { extern int ps2_jumbo_tint; ad(GSR_RGBAQ, ps2_jumbo_tint ? 0x80807A58ULL : 0x80808080ULL); }
         ad(GSR_UV, (u64) (lx * 16.0f) | ((u64) (ly * 16.0f) << 16));
         ad(GSR_XYZ2, (u64) (XYOFFSET_X << 4) | ((u64) (XYOFFSET_Y << 4) << 16));
         ad(GSR_UV, (u64) ((lx + w) * 16.0f) | ((u64) ((ly + h) * 16.0f) << 16));
@@ -1665,40 +1666,30 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
 
 int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw, int dh)
 {
+    extern int ps2_jumbo_tint;
     Qword *tag;
-    /* The previous frame */
-    u32 orig_ = s_gs->ScreenBuffer[gs_displayed_buffer()] / 256;
-    union {
-        float f;
-        u32 u;
-    } s0, t0, s1, t1, q;
+    u32 orig_ = s_gs->ScreenBuffer[1 - draw_buffer] / 256;
 
     if (hires) {
         return copy_from_bands(x, y, w, h, dst_vram, dw, dh);
     }
 
     flush_prims();
-    s0.f = x / 1024.0f;
-    t0.f = y / (float) (1 << screen_tex_th);
-    s1.f = (x + w) / 1024.0f;
-    t1.f = (y + h) / (float) (1 << screen_tex_th);
-    q.f = 1.0f;
-    begin_ad(&tag, 16);
-    ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, 1, GS_PSM_CT32, 0));
+    begin_ad(&tag, 15);
+    ad(GSR_FRAME_1, GS_SETREG_FRAME(dst_vram / 8192, (u32) (dw > 64 ? dw / 64 : 1), GS_PSM_CT32, 0));
     ad(GSR_ZBUF_1, gs_zbuf_value(0));
     ad(GSR_TEST_1, GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     ad(GSR_SCISSOR_1, GS_SETREG_SCISSOR(0, dw - 1, 0, dh - 1));
     ad(GSR_ALPHA_1, GS_SETREG_ALPHA(0, 1, 0, 1, 0));
     ad(GSR_TEX0_1, GS_SETREG_TEX0(orig_, GS_WIDTH / 64, s_gs->PSM, 10, screen_tex_th, 0, 1, 0, 0, 0, 0, 0));
-    ad(GSR_TEX1_1, GS_SETREG_TEX1(1, 0, 1, 1, 0, 0, 0));
+    ad(GSR_TEX1_1, GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0));
     ad(GSR_CLAMP_1, GS_SETREG_CLAMP(2, 2, (int) x, (int) (x + w) - 1, (int) y, (int) (y + h) - 1));
-    ad(GSR_PRIM, 6 | (1 << 4)); /* textured sprite (ST) */
-    ad(GSR_RGBAQ, 0x80808080ULL | ((u64) q.u << 32));
-    ad(GSR_ST, (u64) s0.u | ((u64) t0.u << 32));
+    ad(GSR_PRIM, 6 | (1 << 4) | (1 << 8));
+    ad(GSR_RGBAQ, ps2_jumbo_tint ? 0x80807A58ULL : 0x80808080ULL);
+    ad(GSR_UV, (u64) ((int) (x * 16.0f)) | ((u64) ((int) (y * 16.0f)) << 16));
     ad(GSR_XYZ2, (u64) (XYOFFSET_X << 4) | ((u64) (XYOFFSET_Y << 4) << 16));
-    ad(GSR_ST, (u64) s1.u | ((u64) t1.u << 32));
+    ad(GSR_UV, (u64) ((int) ((x + w) * 16.0f)) | ((u64) ((int) ((y + h) * 16.0f)) << 16));
     ad(GSR_XYZ2, (u64) ((XYOFFSET_X + dw) << 4) | ((u64) ((XYOFFSET_Y + dh) << 4) << 16));
-    /* Back to the frame's framebuffer */
     note_frame_fixup(cur);
     ad(GSR_FRAME_1, frame_reg(draw_buffer));
     ad(GSR_SCISSOR_1, GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1));

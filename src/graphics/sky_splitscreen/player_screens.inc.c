@@ -531,66 +531,15 @@ void copiar_framebuffer(s32 parametro0, s32 parametro1, s32 ancho, s32 altura, u
 #endif
 
 void funcion_802A7728(void) {
-    s16 temporal_v0;
-
-    if (modo_pantalla_activo == PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
-        dato_800DC5DC = 0;
-    } else {
-        dato_800DC5DC = 128;
-    }
+    dato_800DC5DC = (modo_pantalla_activo == PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) ? 0 : 128;
     dato_800DC5E0 = 0;
-    temporal_v0 = (s16) s_framebuffer_renderizado - 1;
-    if (temporal_v0 < 0) {
-        temporal_v0 = 2;
-    } else if (temporal_v0 > 2) {
-        temporal_v0 = 0;
-    }
-    copiar_framebuffer(dato_800DC5DC, dato_800DC5E0, 64, 32, (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x8800));
-    copiar_framebuffer(dato_800DC5DC + 64, dato_800DC5E0, 64, 32, (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x9800));
-    copiar_framebuffer(dato_800DC5DC, dato_800DC5E0 + 32, 64, 32, (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xA800));
-    copiar_framebuffer(dato_800DC5DC + 64, dato_800DC5E0 + 32, 64, 32,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xB800));
-    copiar_framebuffer(dato_800DC5DC, dato_800DC5E0 + 64, 64, 32, (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xC800));
-    copiar_framebuffer(dato_800DC5DC + 64, dato_800DC5E0 + 64, 64, 32,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xD800));
+    update_jumbotron_screen(dato_800DC5DC, dato_800DC5E0, 128, 96,
+                            (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x8800));
 }
 
 void funcion_802A7940(void) {
-    s16 temporal_v0;
-
-    if (modo_pantalla_activo == PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
-        dato_800DC5DC = 0;
-    } else {
-        dato_800DC5DC = 128;
-    }
+    dato_800DC5DC = (modo_pantalla_activo == PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) ? 0 : 128;
     dato_800DC5E0 = 0;
-    temporal_v0 = (s16) s_framebuffer_renderizado - 1;
-    if (temporal_v0 < 0) {
-        temporal_v0 = 2;
-    } else if (temporal_v0 > 2) {
-        temporal_v0 = 0;
-    }
-    copiar_framebuffer(dato_800DC5DC, dato_800DC5E0, 0x40, 0x20, (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xF800));
-    copiar_framebuffer(dato_800DC5DC + 0x40, dato_800DC5E0, 0x40, 0x20,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x10800));
-    copiar_framebuffer(dato_800DC5DC, dato_800DC5E0 + 0x20, 0x40, 0x20,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x11800));
-    copiar_framebuffer(dato_800DC5DC + 0x40, dato_800DC5E0 + 0x20, 0x40, 0x20,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x12800));
-    copiar_framebuffer(dato_800DC5DC, dato_800DC5E0 + 0x40, 0x40, 0x20,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x13800));
-    copiar_framebuffer(dato_800DC5DC + 0x40, dato_800DC5E0 + 0x40, 0x40, 0x20,
-                     (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[temporal_v0]),
-                     (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x14800));
+    update_jumbotron_screen(dato_800DC5DC, dato_800DC5E0, 128, 96,
+                            (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xF800));
 }

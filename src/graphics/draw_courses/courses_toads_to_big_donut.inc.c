@@ -99,49 +99,10 @@ void renderizar_wario_stadium(struct desconocido_struct_800DC5EC* parametro0) {
 
     dato_800DC5DC = 88;
     dato_800DC5E0 = 72;
+    (void) frame_ant;
     if (modo_pantalla_activo == MODO_PANTALLA_1P) {
-        frame_ant = (s16) s_framebuffer_renderizado - 1;
-        if (frame_ant < 0) {
-            frame_ant = 2;
-        } else if (frame_ant >= 3) {
-            frame_ant = 0;
-        }
-        seccion_pantalla_actual++;
-        if (seccion_pantalla_actual > 5) {
-            seccion_pantalla_actual = 0;
-        }
-        switch (seccion_pantalla_actual) {
-            case 0:
-                copiar_framebuffer(dato_800DC5DC, dato_800DC5E0, 64, 32,
-                                 (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[frame_ant]),
-                                 (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x8800));
-                break;
-            case 1:
-                copiar_framebuffer(dato_800DC5DC + 64, dato_800DC5E0, 64, 32,
-                                 (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[frame_ant]),
-                                 (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x9800));
-                break;
-            case 2:
-                copiar_framebuffer(dato_800DC5DC, dato_800DC5E0 + 32, 64, 32,
-                                 (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[frame_ant]),
-                                 (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xA800));
-                break;
-            case 3:
-                copiar_framebuffer(dato_800DC5DC + 64, dato_800DC5E0 + 32, 64, 32,
-                                 (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[frame_ant]),
-                                 (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xB800));
-                break;
-            case 4:
-                copiar_framebuffer(dato_800DC5DC, dato_800DC5E0 + 64, 64, 32,
-                                 (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[frame_ant]),
-                                 (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xC800));
-                break;
-            case 5:
-                copiar_framebuffer(dato_800DC5DC + 64, dato_800DC5E0 + 64, 64, 32,
-                                 (u16*) FISICO_A_VIRTUAL(framebuffers_fisico[frame_ant]),
-                                 (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0xD800));
-                break;
-        }
+        update_jumbotron_screen(dato_800DC5DC, dato_800DC5E0, 128, 96,
+                                (u16*) FISICO_A_VIRTUAL(tabla_segmento[5] + 0x8800));
     }
 }
 
