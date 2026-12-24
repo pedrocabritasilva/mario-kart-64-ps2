@@ -578,16 +578,10 @@ void renderizar_kart(Jugador* jugador, s8 id_jugador, s8 parametro2, s8 voltear_
         gDPSetRenderMode(display_list_cabeza++, G_RM_AA_ZB_TEX_EDGE, G_RM_AA_ZB_TEX_EDGE2);
     }
 
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-
-    gDPLoadTextureBlock(display_list_cabeza++, textura_inferior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                        G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento + 4], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     gDPSetAlphaCompare(display_list_cabeza++, G_AC_NONE);
@@ -655,16 +649,10 @@ void renderizar_fantasma(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 vol
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                          GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
 
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-
-    gDPLoadTextureBlock(display_list_cabeza++, textura_inferior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                        G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento + 4], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     gDPSetAlphaCompare(display_list_cabeza++, G_AC_NONE);
@@ -699,16 +687,10 @@ void funcion_80025DE8(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 voltea
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
                          GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
 
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-
-    gDPLoadTextureBlock(display_list_cabeza++, textura_inferior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                        G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento + 4], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     cantidad_efecto_matriz += 1;
@@ -743,15 +725,10 @@ void renderizar_reflejo_hielo_jugador(Jugador* jugador, s8 id_jugador, s8 id_pan
                   efecto_cian_jugador[id_jugador], efecto_magenta_jugador[id_jugador], efecto_amarillo_jugador[id_jugador],
                   (s16) jugador->alpha / 2);
     gDPSetRenderMode(display_list_cabeza++, G_RM_ZB_XLU_SURF, G_RM_ZB_XLU_SURF2);
-    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, textura_superior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 64, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento], 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gDPLoadTextureBlock(display_list_cabeza++, textura_inferior_kart, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                        G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, &vtx_jugador[id_jugador][voltear_desplazamiento + 4], 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
     cantidad_efecto_matriz += 1;

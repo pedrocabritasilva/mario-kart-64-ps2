@@ -122,7 +122,7 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
             u32 p = (start + i) % total, c0 = p % pos_c, cy = (p / pos_c) * sh_h, age;
             if ((c0 * ATLAS_COL_W) & (align_x - 1u)) continue;
             age = shelf_age(c0, cols, cy, sh_h);
-            if (age == 0) continue;
+            if (age == 0 && gs_hires()) continue;
             if (!found || age > best_age) { found = 1; best_age = age; best = p; if (age >= 120u) break; }
         }
         if (!found) return 0;
@@ -326,7 +326,8 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
         }
     } else {
         u32 v = (siz == 0u) ? (((src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu) * 17u) : src[idx];
-        u32 a = v ? 0x80u : 0u;
+        u32 a = (v + 1u) >> 1;
+        if (a > 0x80u) a = 0x80u;
         return v | (v << 8) | (v << 16) | (a << 24);
     }
 }
