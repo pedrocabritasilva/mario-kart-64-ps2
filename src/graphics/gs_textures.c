@@ -23,7 +23,7 @@ typedef struct {
     u64 hash;
     const void *src, *pal;
     u16 ax, ay, w, h;
-    u8 wrap_s, wrap_t, white_rgb;
+    u8 wrap_s, wrap_t, mirror_s, mirror_t, white_rgb;
     u32 last_pass;
 } GsTexEntry;
 
@@ -209,9 +209,9 @@ void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
 
 void gs_tex_set_tile(u32 w0, u32 w1)
 {
-    s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
+    TileRdp prev = *t;
     t->fmt = (w0 >> 21) & 7u;
     t->siz = (w0 >> 19) & 3u;
     t->line = (w0 >> 9) & 0x1FFu;
@@ -223,17 +223,19 @@ void gs_tex_set_tile(u32 w0, u32 w1)
     t->cms = (w1 >> 8) & 3u;
     t->masks = (w1 >> 4) & 0xFu;
     t->shifts = w1 & 0xFu;
+    if (memcmp(&prev, t, sizeof(*t)) != 0) s_bind_gen++;
 }
 
 void gs_tex_set_tile_size(u32 w0, u32 w1)
 {
-    s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
-    t->uls = (w0 >> 12) & 0xFFFu;
-    t->ult = w0 & 0xFFFu;
-    t->lrs = (w1 >> 12) & 0xFFFu;
-    t->lrt = w1 & 0xFFFu;
+    u16 uls = (w0 >> 12) & 0xFFFu, ult = w0 & 0xFFFu;
+    u16 lrs = (w1 >> 12) & 0xFFFu, lrt = w1 & 0xFFFu;
+    if (t->uls != uls || t->ult != ult || t->lrs != lrs || t->lrt != lrt) {
+        t->uls = uls; t->ult = ult; t->lrs = lrs; t->lrt = lrt;
+        s_bind_gen++;
+    }
 }
 
 static void bind_loaded_tile(u32 idx)
@@ -371,8 +373,8 @@ static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
     out->height = e->h;
     out->maceta_w = (float) ATLAS_W;
     out->maceta_h = (float) (1u << s_atlas_th);
-    out->maceta_w_inv = 1.0f / out->maceta_w;
-    out->maceta_h_inv = 1.0f / out->maceta_h;
+    out->maceta_w_inv = (e->mirror_s ? 0.5f : 1.0f) / out->maceta_w;
+    out->maceta_h_inv = (e->mirror_t ? 0.5f : 1.0f) / out->maceta_h;
     out->origen_s = (float) e->ax;
     out->origen_t = (float) e->ay;
     out->envoltura_s = e->wrap_s;
@@ -391,8 +393,10 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     u32 line_texels = (t->line != 0u) ? (((u32) t->line * 8u) << (t->siz == 0u ? 1u : 0u)) >> (t->siz == 2u ? 1u : (t->siz == 3u ? 2u : 0u)) : 0u;
     u32 stride = (tile_st > 1u) ? tile_st : ((line_texels > w) ? line_texels : w);
     u32 h = ((t->lrt - t->ult) >> 2) + 1u;
-    u8 wrap_s = ((t->cms & 2u) == 0u && t->masks != 0u) ? 1u : 0u;
-    u8 wrap_t = ((t->cmt & 2u) == 0u && t->maskt != 0u) ? 1u : 0u;
+    u8 mirror_s = (t->cms & 1u) ? 1u : 0u;
+    u8 mirror_t = (t->cmt & 1u) ? 1u : 0u;
+    u8 wrap_s = (((t->cms & 2u) == 0u && t->masks != 0u) || mirror_s) ? 1u : 0u;
+    u8 wrap_t = (((t->cmt & 2u) == 0u && t->maskt != 0u) || mirror_t) ? 1u : 0u;
     u8 white_rgb = (flags & BLANCO_RGB_TMEM) ? 1u : 0u;
     u64 chash;
     int i, free_slot = -1, oldest = 0;
@@ -422,23 +426,33 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         u32 tbp = 0, tbw = 0, th = 0, y, x, pal_off = (t->siz == 0u) ? ((u32) t->palette * 16u) : 0u;
         int slot = (free_slot >= 0) ? free_slot : oldest;
 
-        if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
-            if (gs_hires()) { s_pass_failed = 1; return 0; }
-            gs_tex_rebuild_atlas();
-            gs_tex_begin_frame();
-            if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
-        }
-        for (y = 0; y < h; y++) {
-            u32 *dst_row = s_upload_buf + y * w;
-            for (x = 0; x < w; x++) {
-                u32 px = decode_texel_rgba32(src, stride, u0 + x, v0 + y, t->fmt, t->siz, pal, pal_off);
-                if (white_rgb) px = (px & 0xFF000000u) | 0x00FFFFFFu;
-                dst_row[x] = px;
+        {
+            u8 use_ms = (mirror_s && (w * 2u) <= 512u) ? 1u : 0u;
+            u8 use_mt = (mirror_t && (h * 2u) <= 256u) ? 1u : 0u;
+            u32 uw = use_ms ? (w * 2u) : w;
+            u32 uh = use_mt ? (h * 2u) : h;
+            if (!gs_vram_alloc_rect(uw, uh, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
+                if (gs_hires()) { s_pass_failed = 1; return 0; }
+                gs_tex_rebuild_atlas();
+                gs_tex_begin_frame();
+                if (!gs_vram_alloc_rect(uw, uh, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
             }
+            for (y = 0; y < h; y++) {
+                u32 *dst_row = s_upload_buf + y * uw;
+                for (x = 0; x < w; x++) {
+                    u32 px = decode_texel_rgba32(src, stride, u0 + x, v0 + y, t->fmt, t->siz, pal, pal_off);
+                    if (white_rgb) px = (px & 0xFF000000u) | 0x00FFFFFFu;
+                    dst_row[x] = px;
+                    if (use_ms) dst_row[uw - 1u - x] = px;
+                }
+                if (use_mt) {
+                    memcpy(s_upload_buf + (uh - 1u - y) * uw, dst_row, uw * sizeof(u32));
+                }
+            }
+            FlushCache(0);
+            gs_upload_image(tbp, tbw, GS_PSM_32, ax, ay, s_upload_buf, uw, uh, uw * uh * 4u);
+            s_cache[slot] = (GsTexEntry){ 1, chash, src, pal, ax, ay, (u16) w, (u16) h, wrap_s, wrap_t, use_ms, use_mt, white_rgb, s_pass_serial };
         }
-        FlushCache(0);
-        gs_upload_image(tbp, tbw, GS_PSM_32, ax, ay, s_upload_buf, w, h, w * h * 4u);
-        s_cache[slot] = (GsTexEntry){ 1, chash, src, pal, ax, ay, (u16) w, (u16) h, wrap_s, wrap_t, white_rgb, s_pass_serial };
         estadisticas_tmem.decodificaciones++;
         fill_tex_info(&s_cache[slot], out);
         return 1;
