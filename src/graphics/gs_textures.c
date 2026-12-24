@@ -38,7 +38,7 @@ static u32 s_bound_tex_stride;
 static const u8 *s_tlut_addr;
 
 static u32 s_atlas_tbp, s_atlas_rows, s_atlas_th;
-static u32 s_pass_serial = 1, s_ram_gen = 1;
+static u32 s_pass_serial = 1, s_ram_gen = 1, s_bind_gen = 1;
 static int s_pass_mode = NORMAL_PASADA_TMEM, s_pass_failed = 0;
 
 static GsShelf s_shelf[SHELF_CLASSES], s_shelf_page[SHELF_CLASSES];
@@ -122,7 +122,7 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
             u32 p = (start + i) % total, c0 = p % pos_c, cy = (p / pos_c) * sh_h, age;
             if ((c0 * ATLAS_COL_W) & (align_x - 1u)) continue;
             age = shelf_age(c0, cols, cy, sh_h);
-            /* Ring-evict oldest shelf even in 1080i so trees/track textures never fail mid-frame */
+            if (age == 0 && gs_hires()) continue;
             if (!found || age > best_age) { found = 1; best_age = age; best = p; if (age >= 120u) break; }
         }
         if (!found) return 0;
@@ -194,6 +194,7 @@ void gs_tex_begin_frame(void)
 
 void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
 {
+    s_bind_gen++;
     s_img.addr = (const u8 *) addr;
     s_img.fmt = fmt;
     s_img.siz = siz;
@@ -208,6 +209,7 @@ void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
 
 void gs_tex_set_tile(u32 w0, u32 w1)
 {
+    s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
     t->fmt = (w0 >> 21) & 7u;
@@ -225,6 +227,7 @@ void gs_tex_set_tile(u32 w0, u32 w1)
 
 void gs_tex_set_tile_size(u32 w0, u32 w1)
 {
+    s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
     t->uls = (w0 >> 12) & 0xFFFu;
@@ -249,6 +252,7 @@ static void bind_loaded_tile(u32 idx)
 
 void gs_tex_load_block(u32 w0, u32 w1)
 {
+    s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     int i;
     (void) w0;
@@ -266,6 +270,7 @@ void gs_tex_load_block(u32 w0, u32 w1)
 
 void gs_tex_load_tile(u32 w0, u32 w1)
 {
+    s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
     t->uls = (w0 >> 12) & 0xFFFu;
@@ -277,6 +282,7 @@ void gs_tex_load_tile(u32 w0, u32 w1)
 
 void gs_tex_load_tlut(u32 w0, u32 w1)
 {
+    s_bind_gen++;
     (void) w0;
     (void) w1;
     if (s_img.addr != NULL) s_tlut_addr = s_img.addr;
@@ -343,7 +349,24 @@ static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, 
 static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 {
     out->tex0 = GS_SETREG_TEX0(s_atlas_tbp, ATLAS_TBW, GS_PSM_32, 10, s_atlas_th, 1, 0, 0, 0, 0, 0, 0);
-    out->clamp = GS_SETREG_CLAMP(e->wrap_s ? 0 : 2, e->wrap_t ? 0 : 2, e->ax, e->ax + e->w - 1u, e->ay, e->ay + e->h - 1u);
+    {
+        u32 wms = 2u, wmt = 2u, minu = e->ax, maxu = e->ax + e->w - 1u, minv = e->ay, maxv = e->ay + e->h - 1u;
+        if (e->wrap_s) {
+            if ((e->w & (e->w - 1u)) == 0u && (e->ax & (e->w - 1u)) == 0u) {
+                wms = 3u; minu = e->w - 1u; maxu = e->ax;
+            } else {
+                wms = 0u;
+            }
+        }
+        if (e->wrap_t) {
+            if ((e->h & (e->h - 1u)) == 0u && (e->ay & (e->h - 1u)) == 0u) {
+                wmt = 3u; minv = e->h - 1u; maxv = e->ay;
+            } else {
+                wmt = 0u;
+            }
+        }
+        out->clamp = GS_SETREG_CLAMP(wms, wmt, minu, maxu, minv, maxv);
+    }
     out->width = e->w;
     out->height = e->h;
     out->maceta_w = (float) ATLAS_W;
@@ -424,6 +447,8 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
 
 void gs_tex_begin_pass(int mode) { s_pass_mode = mode; s_pass_failed = 0; }
 u32 gs_tex_pass_serial(void) { return s_pass_serial; }
+u32 gs_tex_bind_gen(void) { return s_bind_gen; }
+
 u32 gs_tex_series(void) { return s_pass_serial ^ (s_ram_gen << 16); }
 int gs_tex_pass_failed(void) { return s_pass_failed; }
 void gs_tex_notify_ram_write(const void *dst, u32 size)

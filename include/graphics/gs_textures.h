@@ -46,6 +46,7 @@ void gs_tex_load_tlut(u32 w0, u32 w1);
 int gs_tex_prepare(int tile, int tlut_mode, int flags, TextureInfo *out);
 void gs_tex_begin_pass(int mode);
 u32 gs_tex_series(void);
+u32 gs_tex_bind_gen(void);
 int gs_tex_pass_failed(void);
 void gs_tex_notify_ram_write(const void *dst, u32 size);
 void gs_tex_register_static(const void *start, u32 size, int permanent);
