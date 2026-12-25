@@ -379,8 +379,8 @@ static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
         }
         out->clamp = GS_SETREG_CLAMP(wms, wmt, minu, maxu, minv, maxv);
     }
-    out->width = e->w;
-    out->height = e->h;
+    out->width = e->mirror_s ? (e->w >> 1) : e->w;
+    out->height = e->mirror_t ? (e->h >> 1) : e->h;
     out->maceta_w = (float) ATLAS_W;
     out->maceta_h = (float) (1u << s_atlas_th);
     out->maceta_w_inv = 1.0f / out->maceta_w;
