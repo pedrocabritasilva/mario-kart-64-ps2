@@ -361,24 +361,12 @@ static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, 
 static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 {
     out->tex0 = GS_SETREG_TEX0(s_atlas_tbp, ATLAS_TBW, GS_PSM_32, 10, s_atlas_th, 1, 0, 0, 0, 0, 0, 0);
-    {
-        u32 wms = 2u, wmt = 2u, minu = e->ax, maxu = e->ax + e->w - 1u, minv = e->ay, maxv = e->ay + e->h - 1u;
-        if (e->wrap_s) {
-            if ((e->w & (e->w - 1u)) == 0u && (e->ax & (e->w - 1u)) == 0u) {
-                wms = 3u; minu = e->w - 1u; maxu = e->ax;
-            } else {
-                wms = 0u;
-            }
-        }
-        if (e->wrap_t) {
-            if ((e->h & (e->h - 1u)) == 0u && (e->ay & (e->h - 1u)) == 0u) {
-                wmt = 3u; minv = e->h - 1u; maxv = e->ay;
-            } else {
-                wmt = 0u;
-            }
-        }
-        out->clamp = GS_SETREG_CLAMP(wms, wmt, minu, maxu, minv, maxv);
-    }
+    out->clamp = GS_SETREG_CLAMP(
+        e->wrap_s ? 0u : 2u,
+        e->wrap_t ? 0u : 2u,
+        e->ax, e->ax + e->w - 1u,
+        e->ay, e->ay + e->h - 1u
+    );
     out->width = e->w;
     out->height = e->h;
     out->maceta_w = (float) ATLAS_W;
