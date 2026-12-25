@@ -370,10 +370,9 @@ static void ps2_read_kart_asset(uintptr_t rom_addr, void *dst, u32 fallback_size
         gs_tex_notify_ram_write(dst, raw_len);
         gs_tex_notify_ram_write(&dato_802BFB80, sizeof(dato_802BFB80));
     } else {
-        u32 read_size = fallback_size < 0x1000u ? 0x1000u : fallback_size;
-        osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, read_size, &cola_msj_dma);
+        osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, fallback_size, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
-        gs_tex_notify_ram_write(dst, read_size);
+        gs_tex_notify_ram_write(dst, fallback_size);
     }
 }
 
@@ -385,31 +384,31 @@ void cargar_textura_kart(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 id_
         ((temporal_ & desconocido_efecto_0_x_800000) == desconocido_efecto_0_x_800000) ||
         ((temporal_ & EFECTO_GOLPE_RAYO) == EFECTO_GOLPE_RAYO) || ((jugador->kart_props & sin_uso_0_x_800) != 0)) {
         if (jugador->anim_frame_selector[id_pantalla] != 0) {
-            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
 
             ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                              tabla_textura_kart_1[jugador->id_personaje][jugador->anim_selector_grupo[id_pantalla]]
-                                               [jugador->anim_frame_selector[id_pantalla]])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+                                               [jugador->anim_frame_selector[id_pantalla]])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
         } else {
-            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
 
             ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                              tabla_textura_kart_0[jugador->id_personaje][jugador->anim_selector_grupo[id_pantalla]]
-                                               [jugador->anim_frame_selector[id_pantalla]])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+                                               [jugador->anim_frame_selector[id_pantalla]])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
         }
     } else if (((temporal_ & GOLPE_POR_CAPARAZON_VERDE_EFECTO) == GOLPE_POR_CAPARAZON_VERDE_EFECTO) ||
                ((temporal_ & EFECTO_ERROR_EXPLOSION) == EFECTO_ERROR_EXPLOSION) ||
                ((temporal_ & GOLPE_POR_EFECTO_ESTRELLA) == GOLPE_POR_EFECTO_ESTRELLA) ||
                ((temporal_ & EFECTO_VUELCO_TERRENO) == EFECTO_VUELCO_TERRENO)) {
-        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x780U);
         ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                          tumbles_textura_kart[jugador->id_personaje][jugador->desconocido_0A8 >> 8])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x900);
     } else {
-        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
 
         ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                          tabla_textura_kart_0[jugador->id_personaje][jugador->anim_selector_grupo[id_pantalla]]
-                                           [jugador->anim_frame_selector[id_pantalla]])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, 0x1000u);
+                                           [jugador->anim_frame_selector[id_pantalla]])], &dato_802BFB80.tamanio_arreglo_8[index][id_pantalla_2][id_jugador].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
     }
 }
 
@@ -422,28 +421,28 @@ void cargar_kart_textura_no_bloqueante(Jugador* jugador, s8 parametro1, s8 param
         ((temporal_ & desconocido_efecto_0_x_800000) == desconocido_efecto_0_x_800000) ||
         ((temporal_ & EFECTO_GOLPE_RAYO) == EFECTO_GOLPE_RAYO) || ((jugador->kart_props & sin_uso_0_x_800) != 0)) {
         if (jugador->anim_frame_selector[parametro2] != 0) {
-            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);
+            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
 
             ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                              tabla_textura_kart_1[jugador->id_personaje][jugador->anim_selector_grupo[parametro2]]
-                                               [jugador->anim_frame_selector[parametro2]])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);} else {
-            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);
+                                               [jugador->anim_frame_selector[parametro2]])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);} else {
+            osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
 
             ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                              tabla_textura_kart_0[jugador->id_personaje][jugador->anim_selector_grupo[parametro2]]
-                                               [jugador->anim_frame_selector[parametro2]])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);}
+                                               [jugador->anim_frame_selector[parametro2]])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);}
     } else if (((temporal_ & GOLPE_POR_CAPARAZON_VERDE_EFECTO) == GOLPE_POR_CAPARAZON_VERDE_EFECTO) ||
                ((temporal_ & EFECTO_ERROR_EXPLOSION) == EFECTO_ERROR_EXPLOSION) ||
                ((temporal_ & GOLPE_POR_EFECTO_ESTRELLA) == GOLPE_POR_EFECTO_ESTRELLA) ||
                ((temporal_ & EFECTO_VUELCO_TERRENO) == EFECTO_VUELCO_TERRENO)) {
-        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);
+        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x780);
         ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                          tumbles_textura_kart[jugador->id_personaje][jugador->desconocido_0A8 >> 8])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x900);} else {
-        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);
+        osInvalDCache(&dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);
 
         ps2_read_kart_asset((uintptr_t) &_kart_texturesSegmentRomStart[SEGMENT_OFFSET(
                          tabla_textura_kart_0[jugador->id_personaje][jugador->anim_selector_grupo[parametro2]]
-                                           [jugador->anim_frame_selector[parametro2]])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, 0x1000u);}
+                                           [jugador->anim_frame_selector[parametro2]])], &dato_802BFB80.tamanio_arreglo_8[parametro4][parametro3][parametro1].arreglo_indice_pixel, dato_800DDEB0[jugador->id_personaje]);}
 }
 
 void cargar_paleta_kart(Jugador* jugador, s8 id_jugador, s8 id_pantalla, s8 index) {
