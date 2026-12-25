@@ -455,7 +455,7 @@ s32 generar_2d_camino(Camino2D* dest_camino, PuntoCaminoPista* orig_camino, s32 
     s32 elemento_nb;
     f32 sp7_c;
 
-#if defined(TARGET_PS2) && !defined(SMK64_PATH_CHECK)
+#if defined(TARGET_PS2) && !defined(MK64PS2_PATH_CHECK)
     elemento_nb = busqueda_camino_vehiculo_ps2(dest_camino, orig_camino, puntos_camino_num, es_modo_espejo);
     if (elemento_nb >= 0) {
         return elemento_nb;
@@ -517,7 +517,7 @@ s32 generar_2d_camino(Camino2D* dest_camino, PuntoCaminoPista* orig_camino, s32 
             }
         }
     }
-#ifdef SMK64_PATH_CHECK
+#ifdef MK64PS2_PATH_CHECK
     comprobar_camino_vehiculo_ps2(dest_camino - elemento_nb, elemento_nb, orig_camino, puntos_camino_num, es_modo_espejo);
 #endif
     return elemento_nb;

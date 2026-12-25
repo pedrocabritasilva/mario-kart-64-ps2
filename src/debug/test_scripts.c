@@ -1,4 +1,4 @@
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 #include <kernel.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -761,7 +761,7 @@ static void ejecutar_paso(OSContPad *relleno)
                 }
                 break;
             case OP_PROF:
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
                 if (st->value) {
                     iniciar_perfil_muestreo();
                     probar_registro("perfil: inicio");
@@ -770,7 +770,7 @@ static void ejecutar_paso(OSContPad *relleno)
                     probar_registro("perfil: fin %s", st->text);
                 }
 #else
-                probar_registro("perfil: hace falta -DSMK64_PROF");
+                probar_registro("perfil: hace falta -DMK64PS2_PROF");
 #endif
                 break;
             case OP_AUDIO:

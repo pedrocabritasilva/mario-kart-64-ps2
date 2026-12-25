@@ -132,7 +132,7 @@ static int salida_remuestreo_sin_uso(const u32 *cmd, u32 izquierda, u32 salida, 
     return 0;
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 static u32 cantidad_tarea, cmd_hist[32], salida_pico;
 static char traza[65536];
 static int largo_traza, hecho_traza, este_volcado, volcado;
@@ -160,7 +160,7 @@ static void trazar_vaciar(void)
 static void ejecutar_lista_audio(u64 *lista_cmd, u32 bytes_tamanio);
 static void ejecutar_ordenes(const u32 *cmd, u32 n);
 
-#ifdef SMK64_AUDIO_CHECK
+#ifdef MK64PS2_AUDIO_CHECK
 #define ZONAS_COMPROBACION 256
 #define MEMORIA_COMPROBACION (96 * 1024)
 
@@ -256,7 +256,7 @@ static void ejecutar_lista_audio(u64 *lista_cmd, u32 bytes_tamanio)
     u32 n = bytes_tamanio / 8;
     u32 i;
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     cantidad_tarea++;
     este_volcado = 0;
     if (cantidad_tarea > 600 && volcado < 3) {
@@ -310,7 +310,7 @@ static void ejecutar_ordenes(const u32 *cmd, u32 n)
     for (i = 0; i < n; i++, cmd += 2) {
         u32 w0 = cmd[0], w1 = cmd[1];
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
         if (este_volcado) {
             TRAZA("%08x %08x", (unsigned) w0, (unsigned) w1);
         }
@@ -333,7 +333,7 @@ static void ejecutar_ordenes(const u32 *cmd, u32 n)
                                         (Rsp.out & 0xFFF) + vueltas * 16);
                 int querer = !atajos_audio || lee_propia_salida || !salida_remuestreo_sin_uso(cmd + 2, n - i - 1, Rsp.out, vueltas * 16);
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
                 remuestreos_totales++;
                 remuestreos_sin_salida += !querer;
 #endif
@@ -361,7 +361,7 @@ static void ejecutar_ordenes(const u32 *cmd, u32 n)
                 break;
             case A_INTERLEAVE:
                 entrelazado_a(w1 >> 16, w1 & 0xFFFF);
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
                 {
                     int k;
                     s16 *d = DMEM_S16(Rsp.out);
@@ -424,7 +424,7 @@ static void ejecutar_ordenes(const u32 *cmd, u32 n)
     }
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Volcado de tareas completas para tools/audio/rsp_check */
 static FILE *archivo_volcado;
 static int izquierda_volcado;
@@ -504,7 +504,7 @@ static void volcar_tarea(const u32 *cmd, u32 n)
 }
 #endif
 
-#if defined(ASPMAIN_MMI) && defined(SMK64_DEV)
+#if defined(ASPMAIN_MMI) && defined(MK64PS2_DEV)
 /* Autoprueba de la version MMI */
 static u32 s_rnd = 0x12345678;
 
@@ -673,10 +673,10 @@ int autoprueba_aspmain(int vueltas)
 
 void ejecutar_tarea_aspmain(u64 *lista_cmd, u32 bytes_tamanio)
 {
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     volcar_tarea((const u32 *) lista_cmd, bytes_tamanio / 8);
 #endif
-#ifdef SMK64_AUDIO_CHECK
+#ifdef MK64PS2_AUDIO_CHECK
     comprobar_tarea_audio(lista_cmd, bytes_tamanio);
 #else
     ejecutar_lista_audio(lista_cmd, bytes_tamanio);

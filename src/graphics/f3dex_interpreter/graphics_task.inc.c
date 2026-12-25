@@ -12,7 +12,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         frame_ciclos += t0 - ultimo_inicio_frame;
     }
     ultimo_inicio_frame = t0;
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     medidor_inicio_frame();
 #endif
     {
@@ -53,15 +53,15 @@ void ejecutar_tarea_graficos(Gfx *dl)
     gs_tex_begin_frame();
     begin_giant_screens_frame();
     reiniciar_estado_rsp();
-#ifdef SMK64_GFX_TRACE
+#ifdef MK64PS2_GFX_TRACE
     if ((s_frame % 120) == 100) {
         tris_traza = 40;
     }
 #endif
-#ifdef SMK64_DEV_BLUE
+#ifdef MK64PS2_DEV_BLUE
     gs_fill_rect(0, 0, GS_WIDTH, GS_HEIGHT, 0, 0, 0xC0);
 #endif
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     {
         static DlEntradaVolcado buf_volcado[DL_MAX_VOLCADO];
 
@@ -75,21 +75,21 @@ void ejecutar_tarea_graficos(Gfx *dl)
         }
     }
 #endif
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     diag_frame = dl_volcado != NULL;
 #endif
-#ifndef SMK64_DEV_NODL
+#ifndef MK64PS2_DEV_NODL
     {
         EMPEZAR_PROF(PROF_DL);
         ejecutar_dl(dl);
         FIN_PROF(PROF_DL);
     }
 #endif
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     diag_frame = 0;
 #endif
     end_giant_screens_frame();
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     if (dl_volcado != NULL) {
         char nombre[32];
 
@@ -100,7 +100,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
 #endif
     dibujar_overlay_dev();
     gs_capture_uploads(0);
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     medidor_dibujar();
 #endif
     ps2_video_menu_draw();
@@ -116,7 +116,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     ultimo_real = t_real;
     if (interp_planned && (dl_corte || gs_tex_pass_failed() || gs_capture_failed() || !mtx_tab[act_mtx].valido)) {
         interp_planned = 0;
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
         por_que_interp[4 + (gs_tex_pass_failed() ? 0 : gs_capture_failed() ? 1 : 2)]++;
 #endif
     }
@@ -135,11 +135,11 @@ void ejecutar_tarea_graficos(Gfx *dl)
         gs_begin_packet(GS_PACKET_INTERP, s_disp ^ 1, GS_PACKET_NO_PARTIAL | GS_PACKET_KEEP_STATS);
         gs_emit_captured_uploads();
         reiniciar_estado_rsp();
-#ifndef SMK64_DEV_NODL
+#ifndef MK64PS2_DEV_NODL
         ejecutar_dl(dl);
 #endif
         dibujar_overlay_dev();
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
         medidor_dibujar();
 #endif
         ps2_video_menu_draw();
@@ -147,7 +147,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         if (gs_tex_pass_failed() || interp_abort || gs_packet_failed(GS_PACKET_INTERP) || pos_descarte != cantidad_descarte) {
             interp_planned = 0;
             interp_salteado++;
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
             por_que_interp[gs_tex_pass_failed() ? 0 : interp_abort ? 1 : gs_packet_failed(GS_PACKET_INTERP) ? 2 : 3]++;
 #endif
         }
@@ -168,19 +168,19 @@ void ejecutar_tarea_graficos(Gfx *dl)
 
     /* --- Presentacion --- */
     if (interp_planned) {
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
         u32 vb_i0 = contador_vblank(), vb_i1, c_i = read_cycle_counter();
 #endif
         gs_present_packet(GS_PACKET_INTERP);
         interp_frames++;
         medidor_frame_intermedio(); /* Count interpolated 60 FPS frames unconditionally */
-#ifndef SMK64_DEV_ONLYINTERP
+#ifndef MK64PS2_DEV_ONLYINTERP
         gs_present_packet(GS_PACKET_REAL); /* se muestra un retrazo despues de I */
 #else
         /* Depuracion */
         paquete_soltado = 1;
 #endif
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
         vb_i1 = contador_vblank();
         {
             static int logged;
@@ -200,25 +200,25 @@ void ejecutar_tarea_graficos(Gfx *dl)
     }
     cambios_modo_interp += (ultimo_usado_interp != 0) != (interp_planned != 0);
     ultimo_usado_interp = interp_planned;
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     medidor_fin_frame();
 #endif
     alimentar_perro_guardian();
     ps2_tiempos_frame_shown(dl);
     render_ciclos += read_cycle_counter() - t0;
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
     ciclos_prof[RENDER_PROF] += read_cycle_counter() - t0;
     prof_calls[RENDER_PROF]++;
 #endif
 
     s_frame++;
-#if defined(SMK64_DEBUG) || defined(SMK64_DEV)
+#if defined(MK64PS2_DEBUG) || defined(MK64PS2_DEV)
     if ((s_frame % 120) == 1) {
         int i;
 
         rend_registro_ps2("perf: render %u ms/frame, frame completo %u ms (media de 120)", (unsigned) (render_ciclos / 120 / 294912),
                 (unsigned) (frame_ciclos / 120 / 294912));
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
         {
             static const char *const nombres[CANTIDAD_PROF] = { "render", "dl", "vtx", "tri", "rect", "state",
                                                            "load", "prep", "decode", "kick", "audio", "juego",
@@ -255,7 +255,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
                     (unsigned) (estadisticas_tmem.bytes_hash_paleta / 120), (unsigned) (estadisticas_tmem.bytes_firmas / 120),
                     (unsigned) (estadisticas_tmem.golpes_memo / 120), (unsigned) (estadisticas_tmem.claves_calculadas / 120),
                     (unsigned) (estadisticas_tmem.firmas_paleta_usadas / 120), (unsigned) (estadisticas_tmem.firmas_carga_usadas / 120));
-#ifdef SMK64_SIGMAP
+#ifdef MK64PS2_SIGMAP
             {
                 extern u32 mapa_sig[512];
                 extern uintptr_t tabla_segmento[16];
@@ -283,7 +283,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
                 memset(mapa_sig, 0, sizeof(mapa_sig));
             }
 #endif
-            rend_registro_ps2("prof firmas/f: memorizadas %u, viejas (SMK64_SIGMEMO_CHECK) %u total",
+            rend_registro_ps2("prof firmas/f: memorizadas %u, viejas (MK64PS2_SIGMEMO_CHECK) %u total",
                     (unsigned) (estadisticas_tmem.golpes_memo_sig / 120), (unsigned) estadisticas_tmem.malo_memo_sig);
             estadisticas_tmem.golpes_memo_sig = 0;
             estadisticas_tmem.bytes_carga = estadisticas_tmem.hash_bytes = estadisticas_tmem.golpes_memo = estadisticas_tmem.bytes_firmas = 0;
@@ -298,7 +298,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
                 interp_user ? "si" : "no", (unsigned) interp_frames, (unsigned) interp_salteado,
                 (unsigned) (real_costo / 295), (unsigned) (interp_costo / 295), (unsigned) gs_stats.flips,
                 (unsigned) (apagado_libre / 295), (unsigned) (libre_en / 295));
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
         rend_registro_ps2("60 FPS descartes: I tex %u recorrido %u lleno %u cull %u; N desalojo %u subidas %u matrices %u",
                 (unsigned) por_que_interp[0], (unsigned) por_que_interp[1], (unsigned) por_que_interp[2], (unsigned) por_que_interp[3],
                 (unsigned) por_que_interp[4], (unsigned) por_que_interp[5], (unsigned) por_que_interp[6]);
@@ -331,7 +331,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
                 (int) estado_juego, (unsigned) gs_stats.triangles, (unsigned) gs_stats.sprites,
                 (unsigned) gs_stats.uploads, (unsigned) (gs_stats.upload_bytes / 1024), (unsigned) estadisticas_tmem.golpes,
                 (unsigned) estadisticas_tmem.decodificaciones, (unsigned) (gs_stats.packet_bytes / 1024));
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
         {
             extern s32 seleccion_menu;
             extern u32 duracion_transicion[];
@@ -370,7 +370,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
     }
 #endif
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     if (captura_pendiente_guion() != NULL) {
         gs_wait_flip();
         if (gs_hires()) {
@@ -386,7 +386,7 @@ void ejecutar_tarea_graficos(Gfx *dl)
         captura_hecha_guion();
     }
 #endif
-#ifdef SMK64_DEV_FRAMEDUMP
+#ifdef MK64PS2_DEV_FRAMEDUMP
     /* Volcados del framebuffer */
     if (!gs_hires() && (s_frame == 60 || s_frame == 200 || s_frame == 400 || s_frame == 700 || (s_frame % 1500) == 0)) {
         char nombre[32];

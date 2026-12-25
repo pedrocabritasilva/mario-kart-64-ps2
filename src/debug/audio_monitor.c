@@ -140,7 +140,7 @@ int ps2_audio_monitor_lineas(char (*lineas_2)[64], int lineas_max)
 
 void ps2_audio_monitor_frame(void)
 {
-#if defined(SMK64_DEBUG_AUDIO)
+#if defined(MK64PS2_DEBUG_AUDIO)
     static u32 s_frames;
     char lineas_2[8][64];
     int i, n;

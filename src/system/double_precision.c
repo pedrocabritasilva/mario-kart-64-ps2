@@ -24,7 +24,7 @@ int __real___gedf2(double a, double b);
 int __real___eqdf2(double a, double b);
 int __real___nedf2(double a, double b);
 
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
 #define RAPIDO(nombre) rapido_##nombre
 #else
 #define RAPIDO(nombre) __wrap_##nombre

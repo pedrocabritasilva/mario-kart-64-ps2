@@ -5,7 +5,7 @@
 #include <PR/abi.h>
 
 #include "audio/audio_microcode.h"
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 #include "system/ps2_system.h"
 #endif
 #include "audio_microcode/mix_and_adpcm.inc.c"

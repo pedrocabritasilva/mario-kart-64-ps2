@@ -295,7 +295,7 @@ void osCreateMesgQueue(OSMesgQueue *mq, OSMesg *mens, s32 cantidad)
     mq->msg = mens;
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 void comprobar_vigilancia(const char *where, void *llamador);
 #define VIGILANCIA(w) comprobar_vigilancia(w, __builtin_return_address(0))
 #else

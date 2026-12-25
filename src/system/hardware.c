@@ -118,7 +118,7 @@ s32 osPiStartDma(OSIoMesg *mb, s32 prioridad, s32 sentido, uintptr_t direccion_d
     (void) prioridad;
 
     if (sentido == OS_READ) {
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
         {
             void rango_vigilancia_ps2(const void *dst, u32 size, void *llamador);
 

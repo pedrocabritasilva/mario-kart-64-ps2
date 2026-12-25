@@ -47,7 +47,7 @@ static struct {
 #define LIBRO_DMEM 0xF80
 
 static int atajos_audio = 1;
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 static u32 remuestreos_totales, remuestreos_sin_salida;
 #endif
 
@@ -60,7 +60,7 @@ static inline s16 limitar16(s32 v)
 
 #ifdef ASPMAIN_MMI
 static int mmi_usar = 1;
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Comandos que fueron por el C (registro) */
 static u32 mmi_c[5];
 #define MMI_C(i) (mmi_c[i]++)
@@ -624,7 +624,7 @@ salida_estado:
     memcpy(estado + 8, DMEM_U8(Rsp.in + (rel & ~0xFu)), 8 * sizeof(s16));
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 static u32 envolventes_mudas, envolventes_sin_reverb, envolventes_totales, muestras_envolventes;
 #endif
 
@@ -640,7 +640,7 @@ static void a_envmixer(u32 w0, u32 w1)
     u16 vol0 = Rsp.vol[0], vol1 = Rsp.vol[1], humedo_vol = Rsp.humedo_vol;
     int i;
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     envolventes_totales++;
     muestras_envolventes += n;
     if (vol0 == 0 && vol1 == 0 && Rsp.tasa[0] == 0 && Rsp.tasa[1] == 0) {

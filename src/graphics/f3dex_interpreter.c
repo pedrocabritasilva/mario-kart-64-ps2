@@ -19,11 +19,11 @@
 #include <game/definiciones.h>
 #include "system/main.h" /* struct GfxPool: direcciones del pool de graficos */
 #include "debug/test_scripts.h"
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 #include "debug/perf_meter.h"
 #endif
 /* Diagnostico del combinador (combiner_diag.inc.c) */
-#ifdef SMK64_DIAG_CC
+#ifdef MK64PS2_DIAG_CC
 struct VtxColor;
 static u32 diag_timg_seg;
 static int diag_es_rect, diag_blanco;

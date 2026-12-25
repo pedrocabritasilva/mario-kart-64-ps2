@@ -12,7 +12,7 @@
 #include "graphics/f3dex_interpreter.h"
 #include "graphics/ps2_video_menu.h"
 #include "debug/test_scripts.h"
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 #include "debug/perf_meter.h"
 #endif
 
@@ -268,7 +268,7 @@ void ps2_read_controllers(void) {
             memset(&s_pads[player], 0, sizeof(OSContPad)); s_pads[player].errno = CONT_NO_RESPONSE_ERROR; continue;
         }
         if (s_padman_ok) update_actuators(port, slot, vib_small[player], vib_large[player]);
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
         if (player == 0) medidor_entrada_mando(s_devices[0].raw_buttons);
 #endif
     }

@@ -18,11 +18,11 @@
 #include "debug/perf_meter.h"
 extern int ps2_gfx_interp_activado(void); extern void alternar_interp_gfx_ps2(void);
 
-#ifndef SMK64_BUILD_ID
-#define SMK64_BUILD_ID "DEV"
+#ifndef MK64PS2_BUILD_ID
+#define MK64PS2_BUILD_ID "DEV"
 #endif
-#ifndef SMK64_BUILD_DATE
-#define SMK64_BUILD_DATE ""
+#ifndef MK64PS2_BUILD_DATE
+#define MK64PS2_BUILD_DATE ""
 #endif
 
 int mk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
@@ -481,7 +481,7 @@ static void refresh_menu_text(void) {
     }
     text_clear(&menu_tex);
     if (!menu_open) {
-        snprintf(line, sizeof(line), " MK64PS2 %s %s", SMK64_BUILD_ID, SMK64_BUILD_DATE);
+        snprintf(line, sizeof(line), " MK64PS2 %s %s", MK64PS2_BUILD_ID, MK64PS2_BUILD_DATE);
         text_write_line(&menu_tex, 0, line, TEXT_YELLOW);
         text_dirty = 0;
         return;

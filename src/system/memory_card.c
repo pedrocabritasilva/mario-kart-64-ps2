@@ -15,12 +15,12 @@
 
 #define PUERTO_MC 0
 #define RANURA_MC 0
-#define DIR_GUARDADO  "/BASLUS-99999SMK64"
-#define ARCHIVO_A_GUARDADO DIR_GUARDADO "/SMK64A.SAV"
-#define ARCHIVO_B_GUARDADO DIR_GUARDADO "/SMK64B.SAV"
-#define ARCHIVO_GUARDADO_VIEJO DIR_GUARDADO "/SMK64.SAV"
-#define ARCHIVO_TEMPORAL_VIEJO DIR_GUARDADO "/SMK64.TMP"
-#define ARCHIVO_ICONO DIR_GUARDADO "/SMK64.ICO"
+#define DIR_GUARDADO  "/BASLUS-99999MK64PS2"
+#define ARCHIVO_A_GUARDADO DIR_GUARDADO "/MK64PS2A.SAV"
+#define ARCHIVO_B_GUARDADO DIR_GUARDADO "/MK64PS2B.SAV"
+#define ARCHIVO_GUARDADO_VIEJO DIR_GUARDADO "/MK64PS2.SAV"
+#define ARCHIVO_TEMPORAL_VIEJO DIR_GUARDADO "/MK64PS2.TMP"
+#define ARCHIVO_ICONO DIR_GUARDADO "/MK64PS2.ICO"
 #define ARCHIVO_ICONO_SYS DIR_GUARDADO "/icon.sys"
 
 extern u8 icono_partida[];
@@ -32,7 +32,7 @@ static s32 sema_tic = -1;
 static u8 pila_guardado[16 * 1024] __attribute__((aligned(16)));
 static ImagenGuardadoPs2 copia_escritura __attribute__((aligned(64)));
 static int ranura_siguiente;      /* copia que recibe el proximo guardado */
-static int archivos_legacy;   /* quedan SMK64.SAV / SMK64.TMP de builds anteriores */
+static int archivos_legacy;   /* quedan MK64PS2.SAV / MK64PS2.TMP de builds anteriores */
 
 enum { PENDIENTE_CARGA, HECHO_CARGA, CARGA_ABANDONED };
 static volatile int estado_carga = PENDIENTE_CARGA;
@@ -179,9 +179,9 @@ static int escribir_archivos_icono(void)
     memcpy(icono.lightCol, col_luz, sizeof(col_luz));
     memcpy(icono.lightAmbient, ambiente, sizeof(ambiente));
     titulo_sjis((u8 *) icono.title, "MK64 PS2Save", 16);
-    strcpy((char *) icono.view, "SMK64.ICO");
-    strcpy((char *) icono.copy, "SMK64.ICO");
-    strcpy((char *) icono.del, "SMK64.ICO");
+    strcpy((char *) icono.view, "MK64PS2.ICO");
+    strcpy((char *) icono.copy, "MK64PS2.ICO");
+    strcpy((char *) icono.del, "MK64PS2.ICO");
 
     if (escribir_archivo_mc(ARCHIVO_ICONO_SYS, &icono, sizeof(icono)) != 0) {
         return -1;

@@ -373,7 +373,7 @@ static void draw_triangle(int i0, int i1, int i2)
     int n, i;
     u8 o_all = v0->clip | v1->clip | v2->clip;
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     {
         static int kart_pre;
 
@@ -388,7 +388,7 @@ static void draw_triangle(int i0, int i1, int i2)
     if ((v0->clip & v1->clip & v2->clip) | (v0->rej & v1->rej & v2->rej)) {
         return; /* fuera por completo del mismo lado */
     }
-#ifdef SMK64_DEV_NOTRIS
+#ifdef MK64PS2_DEV_NOTRIS
     return;
 #endif
 
@@ -492,7 +492,7 @@ static void draw_triangle(int i0, int i1, int i2)
         FIN_PROF(RECORTE_PROF);
         rebase_uv(salida, sn, tn, n);
     }
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     {
         static int registro_kart;
 
@@ -507,7 +507,7 @@ static void draw_triangle(int i0, int i1, int i2)
         }
     }
 #endif
-#ifdef SMK64_GFX_TRACE
+#ifdef MK64PS2_GFX_TRACE
     {
         float minx = salida[0].x, maxx = salida[0].x, miny = salida[0].y, maxy = salida[0].y;
 
@@ -626,7 +626,7 @@ static void dibujar_texrect(u32 w0, u32 w1, u32 mitad2, u32 halfc, int voltear)
     if (lrx <= ulx || lry <= uly) {
         return;
     }
-#ifdef SMK64_GFX_TRACE
+#ifdef MK64PS2_GFX_TRACE
     if (tris_traza > 0) {
         registrar("texrect cyc%d tile%d (%d,%d)-(%d,%d) st %d,%d d %d,%d omL%x cc%06x/%08x", ciclo, tile, (int) ulx,
                 (int) uly, (int) lrx, (int) lry, (int) s0, (int) t0, (int) (dsdx * 1000), (int) (dtdy * 1000),
@@ -718,7 +718,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
     float ulx = ((w1 >> 12) & 0xFFF) * 0.25f;
     float uly = (w1 & 0xFFF) * 0.25f;
 
-#ifdef SMK64_GFX_TRACE
+#ifdef MK64PS2_GFX_TRACE
     if (tris_traza > 0) {
         registrar("fill cyc%d (%d,%d)-(%d,%d) fill%08x prim%02x%02x%02x%02x omL%x cc%06x/%08x cimg%x zimg%x", ciclo,
                 (int) ulx, (int) uly, (int) lrx, (int) lry, (unsigned) St.color_relleno, St.prim[0], St.prim[1], St.prim[2],
@@ -731,7 +731,7 @@ static void dibujar_fillrect(u32 w0, u32 w1)
         lry += 1.0f;
     }
     if (St.cimg == St.zimg && St.zimg != 0) {
-#ifndef SMK64_DEV_NOZCLEAR
+#ifndef MK64PS2_DEV_NOZCLEAR
         gs_clear_z();
 #endif
         St.sucio_estado = 1;
@@ -845,7 +845,7 @@ static u32 edad_interp;              /* tareas desde la ultima medida del interm
 u32 interp_frames, interp_salteado;  /* estadisticas (registro, medidor) */
 /* Por que no hubo intermedio */
 static u32 por_que_saltear_interp[5];
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
 /* Motivos de descarte */
 static u32 por_que_interp[8];
 #endif

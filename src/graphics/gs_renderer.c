@@ -4,7 +4,7 @@ static int gs_snap_ld_y = 0;
 #include <kernel.h>
 #include <malloc.h>
 #include <string.h>
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 #include <stdio.h>
 #include <screenshot.h>
 #endif
@@ -15,7 +15,7 @@ static int gs_snap_ld_y = 0;
 #include "system/ps2_system.h"
 #include "graphics/giant_screens.h"
 #include "system/profiling.h"
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 #include "debug/perf_meter.h"
 #endif
 
@@ -220,7 +220,7 @@ int gs_take_lost_uploads(void)
     return lost;
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Called from the VI thread every couple of seconds */
 void gs_hires_log_status(void)
 {
@@ -334,7 +334,7 @@ static inline void band_room(int k)
 static void wait_gif(void)
 {
     u32 spins = 0;
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     u32 start = medidor_leer_ciclos();
 #endif
 
@@ -343,7 +343,7 @@ static void wait_gif(void)
             detener_por_gif_trabado("GIF DMA not finished after ~20M reads");
         }
     }
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     if (spins != 0) {
         medidor_sumar_espera_dma(medidor_leer_ciclos() - start);
     }
@@ -357,7 +357,7 @@ static void send_dma(Qword *start, u32 qwc)
 
         wait_gif();
         dmaKit_send(DMA_CHANNEL_GIF, start, n);
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
         medidor_contar_envio_dma();
 #endif
         start += n;
@@ -434,7 +434,7 @@ u32 gs_vram_texture_start(void)
     return (m > 0x2A0000u) ? m : 0x2A0000u;
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Hires: one strip of CT32 for gs_hires_capture at the end of VRAM */
 static u32 vram_capture_strip(void)
 {
@@ -445,7 +445,7 @@ static u32 vram_capture_strip(void)
 /* The giant screen slots go right after the textures */
 u32 gs_vram_texture_end(void)
 {
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     if (hires) {
         return vram_capture_strip() - BYTES_VRAM_PANTALLAS_GIGANTES;
     }
@@ -913,7 +913,7 @@ void gs_wait_flip(void)
 /* Waits for a packet buffer to become free. */
 static void wait_slot(int slot)
 {
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     if (slot_busy & (1u << slot)) {
         u32 start = medidor_leer_ciclos();
 
@@ -1171,7 +1171,7 @@ void gs_present_packet(int packet)
         /* A frame's uploads are only in its own packet, so a frame that is never shown would leave
            textures the cache thinks are in VRAM: wait (at most a refresh) for the pending one
            instead of replacing it */
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
         {
             u32 t0 = medidor_leer_ciclos();
 
@@ -1207,7 +1207,7 @@ void gs_present_packet(int packet)
     if (intr) {
         EI();
     }
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     medidor_contar_envio_dma();
 #endif
 }
@@ -1551,7 +1551,7 @@ void gs_fill_rect(int x0, int y0, int x1, int y1, u8 r, u8 g, u8 b)
     a.r = r;
     a.g = g;
     a.b = b;
-#ifdef SMK64_DEV_ALPHA0
+#ifdef MK64PS2_DEV_ALPHA0
     a.a = (b == 0xC0 && r == 0) ? 0 : 0x80;
 #else
     a.a = 0x80;
@@ -1697,7 +1697,7 @@ int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw
     return 1;
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Copies the on-screen image (CT16S) into the Z-buffer area as CT32: ps2_screenshot cannot read CT16S.
    Only between frames: the Z-buffer is cleared again when the next one begins. */
 u32 gs_screen_to_ct32(void)
@@ -2069,8 +2069,8 @@ void ps2_flush_queued_sprite(int idx) {
     if (pal && (uintptr_t) pal < 0x10000000u) pal = segmentado_a_duplicado_virtual(pal);
     if ((uintptr_t) src < 0x00100000u || (q->fmt == 1u && (uintptr_t) pal < 0x00100000u)) return;
 
-    src_bpp = (q->fmt == 1u) ? 1u : ((q->fmt == 3u) ? 4u : 2u);
-    sub_src = src + ((u32) q->ult * q->tex_w + (u32) q->uls) * src_bpp;
+    src_bpp = (q->fmt == 1u) ? 1u : ((q->fmt == 3u) ? 4u : ((q->fmt == 5u) ? 1u : 2u));
+    sub_src = (q->fmt == 5u) ? (src + (((u32) q->ult * q->tex_w + (u32) q->uls) >> 1)) : (src + ((u32) q->ult * q->tex_w + (u32) q->uls) * src_bpp);
     chash = ps2_sp_hash(sub_src, pal, sub_w, sub_h, q->tex_w, q->fmt);
 
     for (i = 0; i < PS2_SP_CACHE_SLOTS; i++) {
@@ -2191,7 +2191,7 @@ void ps2_flush_queued_sprite(int idx) {
     va.r = (q->r + 1) >> 1; va.g = (q->g + 1) >> 1; va.b = (q->b + 1) >> 1; va.a = (q->a + 1) >> 1;
     va.fog = 255;
     vb.y = (float) (q->dst_y + q->dst_h) * sy_s;
-    vb.q = 1.0f; vb.r = (q->r2 + 1) >> 1; vb.g = (q->g2 + 1) >> 1; vb.b = (q->b2 + 1) >> 1; vb.a = va.a; vb.fog = 255;
+    vb.q = 1.0f; vb.r = (q->r2 + 1) >> 1; vb.g = (q->g2 + 1) >> 1; vb.b = (q->b2 + 1) >> 1; vb.a = (q->a + 1) >> 1; vb.fog = 255;
     va.s = (float) ax / 1024.0f; va.t = (float) ay / (float) (1u << th);
     vb.s = (float) (ax + sub_w) / 1024.0f; vb.t = (float) (ay + sub_h) / (float) (1u << th);
     if (q->r != q->r2 || q->g != q->g2 || q->b != q->b2) {

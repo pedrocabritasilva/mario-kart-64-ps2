@@ -1,7 +1,7 @@
 static void update_ps2_screen_params(void);
 // Listas dibujo
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Volcado de la display list procesada de un frame a host */
 #define DL_MAX_VOLCADO 60000
 typedef struct {
@@ -63,7 +63,7 @@ static void ejecutar_dl(Gfx *dl)
         w1 = dl->words.w1;
         op = w0 >> 24;
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
         if (dl_volcado != NULL && largo_volcado < DL_MAX_VOLCADO) {
             dl_volcado[largo_volcado].w0 = w0;
             dl_volcado[largo_volcado].w1 = w1;
@@ -109,7 +109,7 @@ static void ejecutar_dl(Gfx *dl)
                 cmd_moveword(w0, w1);
                 break;
             case OP_VTX:
-#ifdef SMK64_GFX_TRACE
+#ifdef MK64PS2_GFX_TRACE
                 if (tris_traza > 0) {
                     const Vtx *vv = (const Vtx *) seg_addr(w1);
 
@@ -289,7 +289,7 @@ static void ejecutar_dl(Gfx *dl)
                 if (St.tijera[3] > GS_HEIGHT) St.tijera[3] = GS_HEIGHT;
                 if (St.tijera[2] <= St.tijera[0]) St.tijera[2] = St.tijera[0] + 1;
                 if (St.tijera[3] <= St.tijera[1]) St.tijera[3] = St.tijera[1] + 1;
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
                 if (diag_frame) {
                     registrar("scissor %d,%d-%d,%d", St.tijera[0], St.tijera[1], St.tijera[2], St.tijera[3]);
                 }
@@ -366,7 +366,7 @@ static void ejecutar_dl(Gfx *dl)
 void inicializar_renderizador(void)
 {
     memset(&St, 0, sizeof(St));
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     {
         /* Autoprueba de la transformacion con la VU0. */
         static Vtx tv[1] __attribute__((aligned(16)));
@@ -448,7 +448,7 @@ u32 inicio_pre_prof[CANTIDAD_PROF];
 volatile u32 prof_preempt;
 #endif
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Marca de control en builds de desarrollo */
 static void dibujar_overlay_dev(void)
 {
@@ -467,7 +467,7 @@ static void dibujar_overlay_dev(void)
 
 static int interp_planned;
 static int s_disp; /* buffer en pantalla al empezar la tarea */
-#ifdef SMK64_DEV_ONLYINTERP
+#ifdef MK64PS2_DEV_ONLYINTERP
 static int paquete_soltado;
 #endif
 

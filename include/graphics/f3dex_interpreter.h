@@ -5,7 +5,7 @@
 
 void inicializar_renderizador(void);
 void ejecutar_tarea_graficos(Gfx *dl);
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 void pedir_volcado_display_list(void);
 #endif
 

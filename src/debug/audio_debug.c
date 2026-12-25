@@ -1,4 +1,4 @@
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 #include <ultra64.h>
 #include "audio/internal.h"
 #include "audio/load.h"

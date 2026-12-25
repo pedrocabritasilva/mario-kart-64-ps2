@@ -1,7 +1,7 @@
-// Diagnostico del combinador (solo con -DSMK64_DIAG_CC): compara el color exacto del RDP con el que
+// Diagnostico del combinador (solo con -DMK64PS2_DIAG_CC): compara el color exacto del RDP con el que
 // sale del GS con las pasadas que arma combinar_color(), para tres valores de texel.
 
-#ifdef SMK64_DIAG_CC
+#ifdef MK64PS2_DIAG_CC
 
 static float diag_rgb(const ColoresCombinador *col, const u8 *sh, int sel, int cual, int c, float t, const float comb[4])
 {

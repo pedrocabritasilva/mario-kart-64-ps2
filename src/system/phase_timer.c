@@ -108,7 +108,7 @@ void fin_tiempos_ps2(void)
     g->done = 1;
     activo = NULL;
     nombre_activo = NULL;
-#if defined(SMK64_DEV) || defined(SMK64_DEBUG)
+#if defined(MK64PS2_DEV) || defined(MK64PS2_DEBUG)
     {
         char lineas_2[PASOS_MAX + 1][96];
         int i, n = informe_tiempos_ps2(g->name, lineas_2, PASOS_MAX + 1);

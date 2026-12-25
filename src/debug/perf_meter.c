@@ -26,7 +26,7 @@
 /* Con DEBUG_AUDIO hay una pagina mas */
 /* PANEL_PERFIL: the hottest code addresses (sampled at 1 kHz), to look up in the ELF's symbols */
 enum { PANEL_OCULTO, PANEL_LINEA, PANEL_COMPLETO, PANEL_PERFIL, PANEL_AUDIO };
-#ifdef SMK64_DEBUG_AUDIO
+#ifdef MK64PS2_DEBUG_AUDIO
 #include "debug/audio_monitor.h"
 #define PANEL_ULTIMO PANEL_AUDIO
 #else
@@ -81,7 +81,7 @@ static u32 audio_inicio_frame;
 
 static TextTexture texto;
 static int texto_rendimiento; /* la textura tiene el panel de rendimiento (no el de audio) */
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 static u32 ventanas_registro;
 #endif
 
@@ -373,7 +373,7 @@ static void cerrar_ventana(u32 ahora, u32 vblank_ahora)
         text_write_line(&texto, 11, linea, TEXT_WHITE);
     }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     /* Al registro de host */
     if ((++ventanas_registro % 5) != 0) {
         return;
@@ -446,7 +446,7 @@ void medidor_dibujar(void)
         texto_rendimiento = 1;
         return;
     }
-#ifdef SMK64_DEBUG_AUDIO
+#ifdef MK64PS2_DEBUG_AUDIO
     if (modo_panel == PANEL_AUDIO) {
         /* Rewritten every 30 frames */
         static u32 cuenta;

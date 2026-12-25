@@ -12,7 +12,7 @@
 #include "system/ps2_system.h"
 #include "audio/audio_output.h"
 #include "audio/audio_microcode.h"
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 #include "debug/perf_meter.h"
 #endif
 
@@ -57,10 +57,10 @@ void ejecutar_tarea_ps2_audio(u64 *lista_cmd, u32 bytes_tamanio)
     if (us > estadisticas.max_us_tarea) {
         estadisticas.max_us_tarea = us;
     }
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     medidor_sumar_audio(us * 295);
 #endif
-#ifdef SMK64_DEBUG_AUDIO
+#ifdef MK64PS2_DEBUG_AUDIO
     {
         extern void ps2_audio_monitor_frame(void);
 
@@ -281,7 +281,7 @@ static u32 remuestrear(const s16 *in, u32 frames, s16 *salida, u32 max_salida)
     return n;
 }
 
-#if defined(PS2_AUDIO_MMI) && defined(SMK64_DEV)
+#if defined(PS2_AUDIO_MMI) && defined(MK64PS2_DEV)
 /* El remuestreo MMI contra el C */
 static int remuestrear_autoprueba(void)
 {
@@ -334,7 +334,7 @@ static int remuestrear_autoprueba(void)
 static s16 s_salida[FRAMES_MAX_SALIDA * 2] __attribute__((aligned(64)));
 static int tamanio_anillo;
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Captura de los primeros segundos de audio en host */
 static FILE *capturar;
 static u32 capturado;
@@ -350,7 +350,7 @@ void inicializar_ps2_audio(void)
 
     inicializar_aspmain(datos_microcodigo_audio);
     inicializar_resampler();
-#if defined(PS2_AUDIO_MMI) && defined(SMK64_DEV)
+#if defined(PS2_AUDIO_MMI) && defined(MK64PS2_DEV)
     /* La version MMI del audio contra la de C (en el registro). */
     autoprueba_aspmain(4000);
     remuestrear_autoprueba();
@@ -393,7 +393,7 @@ s32 osAiSetFrequency(u32 frecuencia)
 #define AI_EXTRA_COLA_BYTES (TASA_SALIDA / 60 * 4 * 2)
 static int empezado;
 static int ultimo_pico; /* pico del ultimo bloque entregado */
-#if defined(SMK64_DEBUG) || defined(SMK64_DEV)
+#if defined(MK64PS2_DEBUG) || defined(MK64PS2_DEV)
 static u32 vaciados, ai_frames;
 #endif
 
@@ -407,7 +407,7 @@ u32 osAiGetLength(void)
     en_cola = tamanio_anillo - audsrv_available();
     estadisticas.vaciados += empezado && en_cola <= 0 && ultimo_pico > 0;
     estadisticas.ms_cola = en_cola > 0 ? (u32) en_cola / (TASA_SALIDA * 4 / 1000) : 0;
-#if defined(SMK64_DEBUG) || defined(SMK64_DEV)
+#if defined(MK64PS2_DEBUG) || defined(MK64PS2_DEV)
     /* Anillo vacio al entregar el bloque siguiente: corte audible. */
     /* Solo cuenta si lo ultimo que sono tenia sonido */
     vaciados += empezado && en_cola <= 0 && ultimo_pico > 0;
@@ -444,7 +444,7 @@ s32 osAiSetNextBuffer(void *buf, u32 size)
     const s16 *in = (const s16 *) buf;
     u32 frames = size / 4;
     u32 frames_salida = 0;
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     u32 inicio_medidor = medidor_leer_ciclos();
 #endif
 
@@ -458,11 +458,11 @@ s32 osAiSetNextBuffer(void *buf, u32 size)
         in += trozo * 2;
         frames -= trozo;
     }
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     medidor_sumar_audio(medidor_leer_ciclos() - inicio_medidor);
 #endif
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     bloquear_host();
     if (pedido_capturar) {
         if (capturar != NULL) {
@@ -490,7 +490,7 @@ s32 osAiSetNextBuffer(void *buf, u32 size)
     }
     desbloquear_host();
 #endif
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     {
         int encolado = tamanio_anillo - audsrv_available();
 
@@ -528,7 +528,7 @@ s32 osAiSetNextBuffer(void *buf, u32 size)
     return 0;
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 void grabar_salida_audio(const char *nombre, int segundos)
 {
     snprintf(nombre_capturar, sizeof(nombre_capturar), "host:%s", nombre);

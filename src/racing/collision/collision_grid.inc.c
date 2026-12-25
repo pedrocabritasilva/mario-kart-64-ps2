@@ -209,7 +209,7 @@ static void generar_rapido_cuadricula_colision(void) {
 }
 
 void generar_cuadricula_colision(void) {
-#ifdef SMK64_GRID_CHECK
+#ifdef MK64PS2_GRID_CHECK
     /* Comprobacion */
     static CuadriculaColision cuadricula_ref[TAMANIO_CUADRICULA * TAMANIO_CUADRICULA];
     static u16 ref_indices[0x10000];

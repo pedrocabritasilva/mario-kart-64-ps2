@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 void inicializar_guiones_prueba(void);
 int guion_prueba_activo(void);
 void avanzar_guion_prueba(OSContPad *rellenos);

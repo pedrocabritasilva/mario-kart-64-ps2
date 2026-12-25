@@ -195,7 +195,7 @@ void hilo1_inactivo(void* parametro) {
     osStartThread(&hilo_video);
     osSetThreadPri(NULL, 0);
 
-#if defined(TARGET_PS2) && defined(SMK64_MEDIDOR)
+#if defined(TARGET_PS2) && defined(MK64PS2_MEDIDOR)
     {
         void medidor_bucle_inactivo(void);
         medidor_bucle_inactivo();

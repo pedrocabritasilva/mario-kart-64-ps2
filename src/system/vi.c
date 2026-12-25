@@ -25,7 +25,7 @@ static OSMesg mens_audio;
 extern void *_gp;
 
 void gs_on_vblank(void);
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 void gs_hires_log_status(void);
 #endif
 
@@ -61,7 +61,7 @@ static void hilo_vi(void *parametro)
             osSendMesg(cola_audio, mens_audio, OS_MESG_NOBLOCK);
         }
         avanzar_temporizadores();
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
         if ((retrazo % 120) == 0) {
             gs_hires_log_status();
         }

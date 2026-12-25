@@ -24,13 +24,13 @@ void osSpTaskStartGo(OSTask *tarea)
         return;
     }
 
-#ifdef SMK64_TRAZA
+#ifdef MK64PS2_TRAZA
     marcar_punto_control(tarea->t.type == M_GFXTASK ? "rsp: graficos inicio" : "rsp: audio inicio");
 #endif
     switch (tarea->t.type) {
         case M_GFXTASK:
             ejecutar_tarea_graficos((Gfx *) tarea->t.data_ptr);
-#ifdef SMK64_TRAZA
+#ifdef MK64PS2_TRAZA
             marcar_punto_control("rsp: graficos fin");
 #endif
             enviar_evento_sistema(OS_EVENT_SP);
@@ -40,7 +40,7 @@ void osSpTaskStartGo(OSTask *tarea)
             EMPEZAR_PROF(PROF_AUDIO);
             ejecutar_tarea_ps2_audio((u64 *) tarea->t.data_ptr, tarea->t.data_size);
             FIN_PROF(PROF_AUDIO);
-#ifdef SMK64_TRAZA
+#ifdef MK64PS2_TRAZA
             marcar_punto_control("rsp: audio fin");
 #endif
             enviar_evento_sistema(OS_EVENT_SP);

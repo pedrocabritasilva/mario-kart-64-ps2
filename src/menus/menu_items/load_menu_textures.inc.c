@@ -541,7 +541,7 @@ void* segmentado_a_duplicado_virtual_2(const void* direccion) {
     return (void*) FISICO_A_VIRTUAL(tabla_segmento[segmento] + desplazamiento);
 }
 
-#if defined(TARGET_PS2) && defined(SMK64_DEV)
+#if defined(TARGET_PS2) && defined(MK64PS2_DEV)
 s32 menu_texturas_salteado;
 #endif
 #ifdef AVOID_UB
@@ -561,7 +561,7 @@ static s32 cabe_textura_menu(TexturaMenu* direccion_tex) {
     if ((entradas_textura_menu < TEXTURA_MAX_MAPA) && ((menu_textura_buffer_tamanio == 0) || (end <= menu_textura_buffer_tamanio))) {
         return true;
     }
-#if defined(TARGET_PS2) && defined(SMK64_DEV)
+#if defined(TARGET_PS2) && defined(MK64PS2_DEV)
     menu_texturas_salteado++;
     {
         void registrar(const char* fmt, ...);
@@ -590,7 +590,7 @@ void cargar_img_menu(TexturaMenu* direccion) {
                 break;
             }
         }
-#if defined(TARGET_PS2) && defined(SMK64_DEV_TRACE)
+#if defined(TARGET_PS2) && defined(MK64PS2_DEV_TRACE)
         {
             void registrar(const char* fmt, ...);
             registrar("load_menu_img %p -> %p (desde %p): tipo %d datos %p %ux%u tam %u", direccion, direccion_tex, __builtin_return_address(0), direccion_tex->type,

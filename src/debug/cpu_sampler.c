@@ -11,7 +11,7 @@
 #define CANTIDAD_CUBOS ((1600 * 1024) >> DESPLAZAMIENTO_CUBOS)
 
 #define RELOJ_BUS_256 2
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
 #define PERIODO_MUESTREO 288
 #else
 #define PERIODO_MUESTREO 576
@@ -31,7 +31,7 @@ static volatile s32 hilo_inactivo = -1;
 static volatile u32 muestras_totales, muestras_inactivo;
 static volatile u32 muestras_por_hilo[HILOS_MUESTREO];
 
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 /* On-screen profile (meter page): busy samples per 128 bytes of code */
 #define PERFIL_DESPL 7
 #define PERFIL_CUBOS ((1536 * 1024) >> PERFIL_DESPL)
@@ -50,7 +50,7 @@ static void contar_muestra_cpu(u32 epc)
         muestras_inactivo++;
     }
     muestras_por_hilo[(th > 0 && th < HILOS_MUESTREO) ? th : 0]++;
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
     if (perfil_activo_pantalla && !inactivo) {
         u32 apagado = epc - (u32) _ftext;
 
@@ -64,7 +64,7 @@ static void contar_muestra_cpu(u32 epc)
 #endif
 }
 
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 void perfil_pantalla_empezar(void)
 {
     perfil_activo_pantalla = 0;
@@ -98,7 +98,7 @@ int perfil_pantalla_top(u32 *dir, u32 *muestras, int n, u32 *total, u32 *kernel)
 }
 #endif
 
-#ifndef SMK64_PROF
+#ifndef MK64PS2_PROF
 static s32 muestreador_manejador(s32 causa)
 {
     u32 epc;
@@ -139,7 +139,7 @@ void leer_muestras_cpu(MuestrasCpu *salida)
     }
 }
 
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
 
 static u32 cubos[CANTIDAD_CUBOS];
 static u32 cubos_llamador[CANTIDAD_CUBOS];
@@ -266,7 +266,7 @@ static void iniciar_temporizador_muestreo(void)
     }
 }
 
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
 
 static void escribir_tabla_muestras(FILE *f, const char *magico, const u32 *buckets)
 {

@@ -132,12 +132,12 @@ u64 gs_zbuf_value(int write_enable);
 u32 gs_vram_video_menu(void);
 u32 gs_vram_texture_start(void);
 u32 gs_vram_texture_end(void);
-#ifdef SMK64_MEDIDOR
+#ifdef MK64PS2_MEDIDOR
 /* Fixed VRAM area for the performance meter panel (src/debug). */
 u32 gs_vram_meter(void);
 #endif
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 u32 gs_screen_to_ct32(void);
 /* Hires screenshot to a 24-bit TGA (path includes "host:"); renders the bands one by one */
 int gs_hires_capture(const char *path);

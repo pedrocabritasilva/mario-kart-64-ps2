@@ -44,13 +44,13 @@ endif
 ROM_STREAM ?= $(if $(filter 1,$(DEV)),0,1)
 BUILD_ID ?= 2026-09-25
 DEFINES := -D_LANGUAGE_C -D_EE -DTARGET_PS2=1 -DVERSION_US=1 -DF3DEX_GBI=1 -DF3D_OLD=1 \
-           -DNON_MATCHING=1 -DAVOID_UB=1 -DSMK64_ROM_STREAM=$(ROM_STREAM) $(EXTRA_DEFINES)
+           -DNON_MATCHING=1 -DAVOID_UB=1 -DMK64PS2_ROM_STREAM=$(ROM_STREAM) $(EXTRA_DEFINES)
 OBJDIR := $(BUILD)
 ifeq ($(DEV),1)
-  DEFINES += -DSMK64_DEV=1 -DSMK64_DEBUG=1 -DPS2_BUILD_ID=\"$(BUILD_ID)-dev\"
+  DEFINES += -DMK64PS2_DEV=1 -DMK64PS2_DEBUG=1 -DPS2_BUILD_ID=\"$(BUILD_ID)-dev\"
   OBJDIR  := $(BUILD)/dev
 else ifeq ($(DEBUG),1)
-  DEFINES += -DSMK64_DEBUG=1 -DPS2_BUILD_ID=\"$(BUILD_ID)-debug\"
+  DEFINES += -DMK64PS2_DEBUG=1 -DPS2_BUILD_ID=\"$(BUILD_ID)-debug\"
   OBJDIR  := $(BUILD)/debug
 else
   DEFINES += -DPS2_BUILD_ID=\"$(BUILD_ID)\"
@@ -64,7 +64,7 @@ ifeq ($(DEBUG_AUDIO),1)
   ifneq ($(DEBUG),1)
     $(error DEBUG_AUDIO=1 necesita DEBUG=1 o DEV=1)
   endif
-  DEFINES += -DSMK64_DEBUG_AUDIO=1
+  DEFINES += -DMK64PS2_DEBUG_AUDIO=1
   OBJDIR  := $(OBJDIR)/debug_audio
 endif
 # Panel de rendimiento en pantalla (L3 + R3)
@@ -72,7 +72,7 @@ MEDIDOR ?= 1
 ifeq ($(MEDIDOR),1)
   EXTRA_SRC += src/debug/perf_meter.c \
                src/debug/mem_stats.c
-  DEFINES += -DSMK64_MEDIDOR=1
+  DEFINES += -DMK64PS2_MEDIDOR=1
 endif
 # Los guiones de prueba (DEV) registran la memoria con la orden "memoria"
 ifeq ($(DEV)$(MEDIDOR),10)
@@ -93,10 +93,10 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
 # Versioning contract: clean commits use short git hash; dirty trees auto-increment YYYYMMDD_RC<N>.
-SMK64_VERSION_TAG := $(shell sh tools/build_tag.sh)
+MK64PS2_VERSION_TAG := $(shell sh tools/build_tag.sh)
 
 OPT      ?= -O2 -fno-math-errno -ffinite-math-only
-CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(SMK64_VERSION_TAG)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -ffunction-sections -fdata-sections -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
+CFLAGS   := $(OPT) -DMK64PS2_BUILD_ID=\"$(MK64PS2_VERSION_TAG)\" -DMK64PS2_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -ffunction-sections -fdata-sections -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
 DATAFLAGS := -O1 -G0 -fno-toplevel-reorder -fno-common -fno-zero-initialized-in-bss -w $(DEFINES) $(INCLUDES)
 ASFLAGS  := -G0 -msingle-float -march=r5900 -I include/game -I . -I $(BUILD) --defsym VERSION_US=1
 
@@ -106,7 +106,7 @@ LDFLAGS  := -T config/ps2.ld -L$(BUILD) -L$(PS2SDK)/ee/lib -L$(PS2DEV)/gsKit/lib
 SOFTDOUBLE_RAPIDO := __adddf3 __subdf3 __muldf3 __extendsfdf2 __truncdfsf2 __floatsidf __fixdfsi \
                      __ltdf2 __gtdf2 __ledf2 __gedf2 __eqdf2 __nedf2
 LDFLAGS += $(foreach f,$(SOFTDOUBLE_RAPIDO),-Wl,--wrap=$(f))
-ifneq ($(findstring SMK64_PROF,$(EXTRA_DEFINES)),)
+ifneq ($(findstring MK64PS2_PROF,$(EXTRA_DEFINES)),)
   LDFLAGS += -Wl,--wrap=memcpy -Wl,--wrap=memset -Wl,--wrap=__divdf3
 endif
 LIBS     := -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lmtap -lmc -lcdvd -ldebug -leedebug -lpatches -lpoweroff -lkernel -lm -lc
@@ -217,7 +217,7 @@ all: elf
 elf: $(ELF)
 
 # ISO: assets/disc (SYSTEM.CNF) + ELF + ROM, empaquetado con mkisofs
-ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(SMK64_VERSION_TAG)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
+ISO_BASE     := SLUS_999.99.MarioKart64PS2_$(MK64PS2_VERSION_TAG)$(if $(filter 1,$(DEBUG)),_DEBUG).iso
 ISO_NAME     := releases/$(ISO_BASE)
 ISO_STAGE    := $(OBJDIR)/iso
 ISO_OPL      := releases/disc/OPL/CD
@@ -228,7 +228,7 @@ iso: $(ELF)
 	$(if $(filter 1,$(ROM_STREAM)),$(V)cp $(OBJDIR)/MK64ROM.BIN $(ISO_STAGE)/MK64ROM.BIN)
 	$(V)$(PYTHON) tools/build_boot_splash.py assets/ps2_splash $(ISO_STAGE)/SPLASH.RAW
 	$(V)mkdir -p $(ISO_OPL)
-	$(V)mkisofs -quiet -o $(ISO_NAME) -iso-level 2 -V SMK64_PS2 $(ISO_STAGE)/
+	$(V)mkisofs -quiet -o $(ISO_NAME) -iso-level 2 -V MK64PS2_PS2 $(ISO_STAGE)/
 	$(V)cp $(ISO_NAME) $(ISO_OPL)/$(ISO_BASE)
 	-@explorer.exe "$$(wslpath -w releases)" >/dev/null 2>&1 || true
 
@@ -498,4 +498,4 @@ $(ELF): $(CODE_OBJS) $(BUILD)/src/system/poweroff_irx.o $(ROM_BLOB) $(BUILD)/rom
 print-%:
 	@echo $($*)
 
-$(OBJDIR)/src/graphics/ps2_video_menu.o: DEFINES += -DSMK64_BUILD_ID=\"$(SMK64_VERSION_TAG)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"
+$(OBJDIR)/src/graphics/ps2_video_menu.o: DEFINES += -DMK64PS2_BUILD_ID=\"$(MK64PS2_VERSION_TAG)\" -DMK64PS2_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\"

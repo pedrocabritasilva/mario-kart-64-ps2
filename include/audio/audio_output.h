@@ -14,7 +14,7 @@ typedef struct {
 void inicializar_ps2_audio(void);
 void obtener_estadisticas_audio_ps2(EstadisticasAudioPs2 *salida);
 void ejecutar_tarea_ps2_audio(u64 *lista_cmd, u32 bytes_tamanio);
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 void grabar_salida_audio(const char *nombre, int segundos);
 #endif
 

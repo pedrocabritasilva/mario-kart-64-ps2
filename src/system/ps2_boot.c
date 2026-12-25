@@ -30,11 +30,11 @@ extern void funcion_principal(void);
 /* Lowest user priority so background ROM/MC threads preempt main() cleanly. */
 #define MAIN_THREAD_PRIORITY 126
 
-#ifdef SMK64_BOOT_STOP
+#ifdef MK64PS2_BOOT_STOP
 #include <debug/game_debug.h>
 static void halt_at_boot_stage(int stage)
 {
-    if (stage == SMK64_BOOT_STOP) {
+    if (stage == MK64PS2_BOOT_STOP) {
         init_scr();
         scr_printf("\n  MK64 PS2: diagnostic halt at stage %d\n", stage);
         for (;;) {
@@ -145,7 +145,7 @@ int main(int argc, char *argv[])
      * the diagnostic screen instead of freezing on OPL's "Loading config...". */
     inicializar_depuracion();
 
-#ifndef SMK64_NO_IOP_RESET
+#ifndef MK64PS2_NO_IOP_RESET
     if (is_launched_by_opl(argc > 0 ? argv[0] : NULL)) {
         prepare_iop_without_reset();
         registrar("boot: launched via OPL, keeping IOP");

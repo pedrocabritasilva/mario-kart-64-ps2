@@ -209,7 +209,7 @@ void imprimir_texto1(s32 columna, s32 renglon, char* text, s32 tracking, f32 esc
 
     while (*text != 0) {
         indice_glifo = car_a_indice_glifo(text);
-#if defined(TARGET_PS2) && defined(SMK64_DEV)
+#if defined(TARGET_PS2) && defined(MK64PS2_DEV)
         if (indice_glifo >= (s32) (sizeof(lut_textura_glifo) / sizeof(lut_textura_glifo[0]))) {
             void registrar(const char* fmt, ...);
             registrar("print_text1: glifo %d fuera de rango en \"%s\" (%02x %02x %02x)", indice_glifo, text,

@@ -83,8 +83,8 @@ static float guardia_x = GUARDIA_MAX, guardia_y = GUARDIA_MAX;
    but N64 x 0 and 320 stay on the screen edges, so full-width backgrounds, fades and split-screen
    viewports still fill 16:9. 3D (perspective projections) is drawn aspect-correct inside that
    wider viewport, which widens the horizontal field of view (Hor+). */
-#ifndef SMK64_WIDESCREEN
-#define SMK64_WIDESCREEN 1
+#ifndef MK64PS2_WIDESCREEN
+#define MK64PS2_WIDESCREEN 1
 #endif
 static float ws_widen = 1.0f;   /* display aspect / (4:3) */
 static float ws_scale_x = 1.0f; /* aspect-correct GS pixels per N64 pixel */
@@ -166,12 +166,12 @@ static struct {
 /* Estadisticas y diagnostico */
 static u32 ops_desconocido[256];
 static u32 s_frame;
-static int tris_traza; /* >0: registrar los siguientes triangulos (SMK64_GFX_TRACE) */
-#ifdef SMK64_DEV
+static int tris_traza; /* >0: registrar los siguientes triangulos (MK64PS2_GFX_TRACE) */
+#ifdef MK64PS2_DEV
 static int diag_frame;    /* este frame se vuelca: registrar tambien la franja inferior */
 #endif
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 static void bajo_seg(u32 direccion, uintptr_t a)
 {
     static int logged;
@@ -187,7 +187,7 @@ static inline void *seg_addr(u32 direccion)
 {
     uintptr_t a = St.seg[(direccion >> 24) & 0xF] + (direccion & 0x00FFFFFF);
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     if (a < 0x00100000 && direccion != 0) {
         bajo_seg(direccion, a);
     }
@@ -876,7 +876,7 @@ static int preparar_textura_2(int indice_tile, int tlut, int banderas)
     return ultimo_prep.ok;
 }
 
-#if defined(SMK64_PROF) || defined(SMK64_MEDIDOR)
+#if defined(MK64PS2_PROF) || defined(MK64PS2_MEDIDOR)
 /* Inside build_state_impl: 0 combiner analysis, 1 afecta_rgb_texel, 2 can_add_pass,
    3 gs_apply_state, 4 vertex generations */
 u32 prof_x[8], prof_xn[8], prof_xt;

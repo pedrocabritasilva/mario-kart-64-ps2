@@ -23,7 +23,7 @@ enum {
     CANTIDAD_PROF
 };
 
-#if defined(SMK64_PROF) || defined(SMK64_MEDIDOR)
+#if defined(MK64PS2_PROF) || defined(MK64PS2_MEDIDOR)
 #define SECCIONES_PROF_PS2 1
 extern u32 ciclos_prof[CANTIDAD_PROF];
 extern u32 prof_calls[CANTIDAD_PROF];
@@ -36,7 +36,7 @@ static inline u32 ahora_prof(void)
     return c;
 }
 
-#ifdef SMK64_PROF
+#ifdef MK64PS2_PROF
 /* Perfilador por muestreo (muestreo_cpu.c). */
 void iniciar_perfil_muestreo(void);
 void terminar_perfil_muestreo(const char *nombre);

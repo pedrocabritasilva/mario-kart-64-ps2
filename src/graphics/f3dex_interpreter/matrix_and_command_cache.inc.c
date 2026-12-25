@@ -104,7 +104,7 @@ static void cmd_mtx(u32 w0, u32 w1, const Gfx *siguiente, Gfx **pila, int sp)
         interp_matrix(m, (uintptr_t) seg_addr(w1), (p & G_MTX_PROJECTION) ? PROY_TIPO_MTX : MV_TIPO_MTX, siguiente, pila,
                       sp);
     }
-#ifdef SMK64_GFX_TRACE
+#ifdef MK64PS2_GFX_TRACE
     if (tris_traza > 0) {
         registrar("mtx p%x @%08x -> %p: %d %d %d %d / %d %d %d %d / %d %d %d %d (x1000)", (unsigned) p, (unsigned) w1,
                 seg_addr(w1), (int) (m[0][0] * 1000), (int) (m[0][1] * 1000), (int) (m[0][2] * 1000),
@@ -149,7 +149,7 @@ static void cmd_movemem(u32 w0, u32 w1)
         St.vp_trans[2] = vp->vtrans[2] / 4.0f;
         ws_viewport();
         St.sucio_estado = 1; /* el scissor de los triangulos depende del viewport */
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
         if (diag_frame) {
             registrar("viewport %p escala %d %d trasl %d %d", (const void *) vp, (int) vp->vscale[0], (int) vp->vscale[1],
                     (int) vp->vtrans[0], (int) vp->vtrans[1]);
@@ -521,7 +521,7 @@ static int tri_uses_stale_verts(u8 op, u32 w0, u32 w1)
         }
     }
     usa_viejo++;
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     if (usa_viejo <= 8) {
         registrar("descarte de listas: un triangulo usa vertices de una lista descartada (%08x %08x)", (unsigned) w0,
                 (unsigned) w1);

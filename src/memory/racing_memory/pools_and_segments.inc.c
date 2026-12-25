@@ -68,7 +68,7 @@ void* obtener_siguiente_disponible_memoria_direccion(uintptr_t size) {
     uintptr_t liberar_espacio = (uintptr_t) siguiente_libre_memoria_direccion;
     size = ALIGN16(size);
     siguiente_libre_memoria_direccion += size;
-#if defined(TARGET_PS2) && defined(SMK64_DEV)
+#if defined(TARGET_PS2) && defined(MK64PS2_DEV)
     if (size >= 0x2000) {
         void registrar(const char* fmt, ...);
         registrar("heap: +%x en %x (fin %x, techo %x) desde %p", (unsigned) size, (unsigned) liberar_espacio,
@@ -80,7 +80,7 @@ void* obtener_siguiente_disponible_memoria_direccion(uintptr_t size) {
 
 uintptr_t fijar_direccion_base_segmento(s32 segmento, void* direccion) {
     tabla_segmento[segmento] = (uintptr_t) direccion & 0x1FFFFFFF;
-#if defined(TARGET_PS2) && defined(SMK64_DEV)
+#if defined(TARGET_PS2) && defined(MK64PS2_DEV)
     if (segmento == 2) {
         void registrar(const char* fmt, ...);
         void fijar_vigilancia(void* direccion);

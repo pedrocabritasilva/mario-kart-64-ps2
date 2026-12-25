@@ -14,8 +14,8 @@
 #include "graphics/gs_renderer.h"
 #include "system/ps2_system.h"
 #include "system/phase_timer.h"
-#ifndef SMK64_BUILD_ID
-#define SMK64_BUILD_ID "dev"
+#ifndef MK64PS2_BUILD_ID
+#define MK64PS2_BUILD_ID "dev"
 #endif
 
 #define LINEAS_REGISTRO 32
@@ -34,11 +34,11 @@ static const char *volatile punto_control[RANURAS_CKPT];
 
 static void show_crash_screen(const char *titulo);
 
-#if defined(SMK64_DEV) || defined(SMK64_DEBUG)
+#if defined(MK64PS2_DEV) || defined(MK64PS2_DEBUG)
 #define REGISTRO_A_PRINTF 1
 #endif
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 #include <screenshot.h>
 static char host_buf[48 * 1024];
 static int largo_host;
@@ -162,7 +162,7 @@ void registrar(const char *fmt, ...)
 
 void rend_registro_ps2(const char *fmt, ...)
 {
-#if defined(REGISTRO_A_PRINTF) || defined(SMK64_DEV)
+#if defined(REGISTRO_A_PRINTF) || defined(MK64PS2_DEV)
     va_list ap;
     char line[ANCHO_REGISTRO];
 
@@ -175,7 +175,7 @@ void rend_registro_ps2(const char *fmt, ...)
 #endif
 }
 
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
 /* Punto de observacion por software */
 static volatile u32 *direccion_vigilancia;
 static u32 valor_vigilancia;
@@ -222,16 +222,16 @@ void marcar_punto_control(const char *where)
 
     punto_control[id & (RANURAS_CKPT - 1)] = where;
     cantidad_punto_control++;
-#ifdef SMK64_TRAZA
-    if (contador_vblank() >= SMK64_TRAZA) {
+#ifdef MK64PS2_TRAZA
+    if (contador_vblank() >= MK64PS2_TRAZA) {
         registrar("hang trace thread %d: %s", (int) id, where);
     }
 #endif
-#ifdef SMK64_DEV_TRACE
+#ifdef MK64PS2_DEV_TRACE
     registrar("ckpt %d thread %d: %s", cantidad_punto_control, (int) id, where);
 #endif
-#ifdef SMK64_CKPT_STOP
-    if (cantidad_punto_control == SMK64_CKPT_STOP) {
+#ifdef MK64PS2_CKPT_STOP
+    if (cantidad_punto_control == MK64PS2_CKPT_STOP) {
         ChangeThreadPriority(id, 0);
         registrar("stopped at checkpoint %d: %s", cantidad_punto_control, where);
         show_crash_screen("DIAGNOSTIC STOP");
@@ -315,7 +315,7 @@ static void show_crash_screen(const char *titulo)
     scr_setbgcolor(0x00400000); /* azul oscuro: distinto de cualquier frame del juego */
     scr_clear();
 
-    snprintf(line, sizeof(line), " SMK64 PS2 %s - %s  (VBlank %u)", SMK64_BUILD_ID, titulo,
+    snprintf(line, sizeof(line), " MK64PS2 PS2 %s - %s  (VBlank %u)", MK64PS2_BUILD_ID, titulo,
              (unsigned) contador_vblank());
     crash_screen_line(&renglon, line);
     if (estado_gif[0] != '\0') {
@@ -480,7 +480,7 @@ static void hilo_perro(void *parametro)
 {
     u32 ultimo = 0;
     int trabado = 0;
-#ifdef SMK64_THREAD_DUMP
+#ifdef MK64PS2_THREAD_DUMP
     int segundos = 0;
 #endif
 
@@ -491,8 +491,8 @@ static void hilo_perro(void *parametro)
         /* 15 734 lineas H por segundo en NTSC */
         SetAlarm(15734, alarma_perro, NULL);
         WaitSema(sema_perro);
-#ifdef SMK64_THREAD_DUMP
-        if (++segundos % SMK64_THREAD_DUMP == 0) {
+#ifdef MK64PS2_THREAD_DUMP
+        if (++segundos % MK64PS2_THREAD_DUMP == 0) {
             rend_registro_ps2("threads (VBlank %u, frames %u):", (unsigned) contador_vblank(), (unsigned) alimentacion);
             {
                 char line[ANCHO_REGISTRO];
@@ -587,7 +587,7 @@ void inicializar_depuracion(void)
     memset(&sema, 0, sizeof(sema));
     sema.max_count = 1;
     sema_perro = CreateSema(&sema);
-#ifdef SMK64_DEV
+#ifdef MK64PS2_DEV
     sema.init_count = 1;
     host_sema = CreateSema(&sema);
     sema.init_count = 0;
