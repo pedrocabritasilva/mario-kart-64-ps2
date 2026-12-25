@@ -23,7 +23,7 @@ typedef struct {
     u64 hash;
     const void *src, *pal;
     u16 ax, ay, w, h;
-    u8 wrap_s, wrap_t, white_rgb;
+    u8 wrap_s, wrap_t, mirror_s, mirror_t, white_rgb;
     u32 last_pass;
 } GsTexEntry;
 
@@ -393,7 +393,10 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     u32 h = ((t->lrt - t->ult) >> 2) + 1u;
     u8 wrap_s = ((t->cms & 2u) == 0u && t->masks != 0u) ? 1u : 0u;
     u8 wrap_t = ((t->cmt & 2u) == 0u && t->maskt != 0u) ? 1u : 0u;
+    u8 mirror_s = (wrap_s && (t->cms & 1u) != 0u) ? 1u : 0u;
+    u8 mirror_t = (wrap_t && (t->cmt & 1u) != 0u) ? 1u : 0u;
     u8 white_rgb = (flags & BLANCO_RGB_TMEM) ? 1u : 0u;
+    u32 uw = w, uh = h;
     u64 chash;
     int i, free_slot = -1, oldest = 0;
 
@@ -402,10 +405,15 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     if (!src || w == 0 || h == 0 || w > 512u || h > 256u) return 0;
     if (stride == 0) stride = w;
 
+    if (mirror_s && w * 2u <= 512u) uw = w * 2u; else mirror_s = 0u;
+    if (mirror_t && h * 2u <= 256u) uh = h * 2u; else mirror_t = 0u;
+
     chash = hash_region(src, stride, u0, v0, w, h, t->fmt, t->siz, pal, white_rgb);
     for (i = 0; i < CACHE_SLOTS; i++) {
-        if (s_cache[i].valid && s_cache[i].hash == chash && s_cache[i].w == w && s_cache[i].h == h &&
-            s_cache[i].wrap_s == wrap_s && s_cache[i].wrap_t == wrap_t && s_cache[i].white_rgb == white_rgb) {
+        if (s_cache[i].valid && s_cache[i].hash == chash && s_cache[i].w == uw && s_cache[i].h == uh &&
+            s_cache[i].wrap_s == wrap_s && s_cache[i].wrap_t == wrap_t &&
+            s_cache[i].mirror_s == mirror_s && s_cache[i].mirror_t == mirror_t &&
+            s_cache[i].white_rgb == white_rgb) {
             s_cache[i].last_pass = s_pass_serial;
             estadisticas_tmem.golpes++;
             fill_tex_info(&s_cache[i], out);
@@ -415,30 +423,32 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         if (s_cache[i].last_pass < s_cache[oldest].last_pass) oldest = i;
     }
 
-    if (s_pass_mode == REGISTRO_PASADA_TMEM || !gs_upload_fits(w * h * 4u)) { s_pass_failed = 1; return 0; }
+    if (s_pass_mode == REGISTRO_PASADA_TMEM || !gs_upload_fits(uw * uh * 4u)) { s_pass_failed = 1; return 0; }
 
     {
         u16 ax = 0, ay = 0;
         u32 tbp = 0, tbw = 0, th = 0, y, x, pal_off = (t->siz == 0u) ? ((u32) t->palette * 16u) : 0u;
         int slot = (free_slot >= 0) ? free_slot : oldest;
 
-        if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
+        if (!gs_vram_alloc_rect(uw, uh, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
             if (gs_hires()) { s_pass_failed = 1; return 0; }
             gs_tex_rebuild_atlas();
             gs_tex_begin_frame();
-            if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
+            if (!gs_vram_alloc_rect(uw, uh, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
         }
-        for (y = 0; y < h; y++) {
-            u32 *dst_row = s_upload_buf + y * w;
-            for (x = 0; x < w; x++) {
-                u32 px = decode_texel_rgba32(src, stride, u0 + x, v0 + y, t->fmt, t->siz, pal, pal_off);
+        for (y = 0; y < uh; y++) {
+            u32 sy = (y < h) ? y : ((h * 2u - 1u) - y);
+            u32 *dst_row = s_upload_buf + y * uw;
+            for (x = 0; x < uw; x++) {
+                u32 sx = (x < w) ? x : ((w * 2u - 1u) - x);
+                u32 px = decode_texel_rgba32(src, stride, u0 + sx, v0 + sy, t->fmt, t->siz, pal, pal_off);
                 if (white_rgb) px = (px & 0xFF000000u) | 0x00FFFFFFu;
                 dst_row[x] = px;
             }
         }
         FlushCache(0);
-        gs_upload_image(tbp, tbw, GS_PSM_32, ax, ay, s_upload_buf, w, h, w * h * 4u);
-        s_cache[slot] = (GsTexEntry){ 1, chash, src, pal, ax, ay, (u16) w, (u16) h, wrap_s, wrap_t, white_rgb, s_pass_serial };
+        gs_upload_image(tbp, tbw, GS_PSM_32, ax, ay, s_upload_buf, uw, uh, uw * uh * 4u);
+        s_cache[slot] = (GsTexEntry){ 1, chash, src, pal, ax, ay, (u16) uw, (u16) uh, wrap_s, wrap_t, mirror_s, mirror_t, white_rgb, s_pass_serial };
         estadisticas_tmem.decodificaciones++;
         fill_tex_info(&s_cache[slot], out);
         return 1;
