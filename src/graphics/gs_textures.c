@@ -484,7 +484,12 @@ void gs_tex_notify_ram_write(const void *dst, u32 size)
         if (s_cache[i].valid) {
             const u8 *s = resolve_ptr(s_cache[i].src);
             const u8 *pl = s_cache[i].pal ? resolve_ptr(s_cache[i].pal) : NULL;
-            if ((s && s >= p0 && s < p1) || (pl && pl >= p0 && pl < p1)) {
+            u32 tex_bytes = (u32) s_cache[i].w * (u32) s_cache[i].h * 4u;
+            const u8 *s_end = s ? (s + tex_bytes) : NULL;
+            const u8 *pl_end = pl ? (pl + 512u) : NULL;
+            int hit_src = s && (s < p1) && (s_end > p0);
+            int hit_pal = pl && (pl < p1) && (pl_end > p0);
+            if (hit_src || hit_pal) {
                 s_cache[i].valid = 0;
             }
         }
