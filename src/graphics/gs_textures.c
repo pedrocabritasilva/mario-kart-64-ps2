@@ -425,7 +425,7 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         if (s_cache[i].valid && s_cache[i].hash == chash && s_cache[i].w == uw && s_cache[i].h == uh &&
             s_cache[i].wrap_s == wrap_s && s_cache[i].wrap_t == wrap_t &&
             s_cache[i].mirror_s == mirror_s && s_cache[i].mirror_t == mirror_t &&
-            s_cache[i].white_rgb == white_rgb) {
+            s_cache[i].white_rgb == white_rgb && s_cache[i].pal == pal) {
             s_cache[i].last_pass = s_pass_serial;
             estadisticas_tmem.golpes++;
             fill_tex_info(&s_cache[i], out);
