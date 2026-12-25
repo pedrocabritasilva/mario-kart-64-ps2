@@ -482,9 +482,9 @@ void gs_tex_notify_ram_write(const void *dst, u32 size)
     if (!p0 || size == 0) return;
     for (i = 0; i < CACHE_SLOTS; i++) {
         if (s_cache[i].valid) {
-            const u8 *s = (const u8 *) s_cache[i].src;
-            const u8 *pl = (const u8 *) s_cache[i].pal;
-            if ((s >= p0 && s < p1) || (pl && pl >= p0 && pl < p1)) {
+            const u8 *s = resolve_ptr(s_cache[i].src);
+            const u8 *pl = s_cache[i].pal ? resolve_ptr(s_cache[i].pal) : NULL;
+            if ((s && s >= p0 && s < p1) || (pl && pl >= p0 && pl < p1)) {
                 s_cache[i].valid = 0;
             }
         }
