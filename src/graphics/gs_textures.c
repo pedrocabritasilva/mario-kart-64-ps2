@@ -43,6 +43,12 @@ static int s_pass_mode = NORMAL_PASADA_TMEM, s_pass_failed = 0;
 
 static GsShelf s_shelf[SHELF_CLASSES], s_shelf_page[SHELF_CLASSES];
 static GsTexEntry s_cache[CACHE_SLOTS];
+static u32 s_tile_gen[8];
+
+u32 gs_tex_tile_gen(int tile_idx)
+{
+    return s_tile_gen[tile_idx & 7];
+}
 static u32 s_ring_y, s_ring_c;
 static u32 s_upload_buf[512 * 256] __attribute__((aligned(64)));
 
@@ -167,6 +173,7 @@ void gs_tex_rebuild_atlas(void)
 void gs_tex_init(void)
 {
     memset(tiles_rdp, 0, sizeof(tiles_rdp));
+    for (int i = 0; i < 8; i++) s_tile_gen[i]++;
     memset(&s_img, 0, sizeof(s_img));
     memset(s_tile_addr, 0, sizeof(s_tile_addr)); memset(s_tile_stride, 0, sizeof(s_tile_stride)); s_bound_tex_addr = NULL; s_bound_tex_stride = 0;
     s_tlut_addr = NULL;
@@ -212,6 +219,7 @@ void gs_tex_set_tile(u32 w0, u32 w1)
     s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
+    s_tile_gen[idx & 7]++;
     t->fmt = (w0 >> 21) & 7u;
     t->siz = (w0 >> 19) & 3u;
     t->line = (w0 >> 9) & 0x1FFu;
@@ -230,6 +238,7 @@ void gs_tex_set_tile_size(u32 w0, u32 w1)
     s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
+    s_tile_gen[idx & 7]++;
     t->uls = (w0 >> 12) & 0xFFFu;
     t->ult = w0 & 0xFFFu;
     t->lrs = (w1 >> 12) & 0xFFFu;
@@ -244,6 +253,7 @@ static void bind_loaded_tile(u32 idx)
     s_bound_tex_stride = s_img.width;
     for (i = 0; i < 8; i++) {
         if (i == (int) idx || tiles_rdp[i].tmem == tiles_rdp[idx].tmem) {
+            s_tile_gen[i]++;
             s_tile_addr[i] = s_img.addr;
             s_tile_stride[i] = s_img.width;
         }
@@ -261,6 +271,7 @@ void gs_tex_load_block(u32 w0, u32 w1)
         s_bound_tex_stride = 0;
         for (i = 0; i < 8; i++) {
             if (i == (int) idx || tiles_rdp[i].tmem == tiles_rdp[idx].tmem) {
+            s_tile_gen[i]++;
                 s_tile_addr[i] = s_img.addr;
                 s_tile_stride[i] = 0;
             }
@@ -273,6 +284,7 @@ void gs_tex_load_tile(u32 w0, u32 w1)
     s_bind_gen++;
     u32 idx = (w1 >> 24) & 7u;
     TileRdp *t = &tiles_rdp[idx];
+    s_tile_gen[idx & 7]++;
     t->uls = (w0 >> 12) & 0xFFFu;
     t->ult = w0 & 0xFFFu;
     t->lrs = (w1 >> 12) & 0xFFFu;

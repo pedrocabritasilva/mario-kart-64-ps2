@@ -839,27 +839,11 @@ static void build_state(int tile, int es_rect)
     FIN_PROF(ESTADO_PROF);
 }
 
-static inline u64 tile_state_key(const TileRdp *t)
-{
-    u64 k = ((u64) (t->fmt & 0x7u)) |
-            ((u64) (t->siz & 0x3u) << 3) |
-            ((u64) (t->cms & 0x3u) << 5) |
-            ((u64) (t->cmt & 0x3u) << 7) |
-            ((u64) (t->palette & 0xFu) << 9) |
-            ((u64) (t->masks & 0xFu) << 13) |
-            ((u64) (t->maskt & 0xFu) << 17) |
-            ((u64) (t->shifts & 0xFu) << 21) |
-            ((u64) (t->shiftt & 0xFu) << 25);
-    k ^= ((u64) (t->uls & 0xFFFu) << 29) ^ ((u64) (t->ult & 0xFFFu) << 41) ^
-         ((u64) (t->lrs & 0xFFFu) << 53) ^ ((u64) (t->lrt & 0xFFFu) << 11) ^
-         ((u64) (t->line & 0x1FFu) << 37);
-    return k;
-}
+extern u32 gs_tex_tile_gen(int tile_idx);
 
 /* La ultima preparacion de textura */
 static struct {
-    u32 serie, decodificaciones, bind_gen;
-    u64 tile_key;
+    u32 serie, decodificaciones, bind_gen, tile_gen;
     int indice_tile, tlut, flags, ok;
     TextureInfo tex;
     int valido;
@@ -868,14 +852,14 @@ static struct {
 static int preparar_textura_2(int indice_tile, int tlut, int banderas)
 {
     u32 serie = gs_tex_series();
-    const TileRdp *t = &tiles_rdp[indice_tile];
-    u64 key = tile_state_key(t);
+    u32 tile_gen = gs_tex_tile_gen(indice_tile);
     u32 bind_gen = gs_tex_bind_gen();
 
     if (ultimo_prep.valido && ultimo_prep.serie == serie && ultimo_prep.bind_gen == bind_gen &&
         ultimo_prep.decodificaciones == estadisticas_tmem.decodificaciones &&
+        ultimo_prep.tile_gen == tile_gen &&
         ultimo_prep.indice_tile == indice_tile && ultimo_prep.tlut == tlut &&
-        ultimo_prep.flags == banderas && ultimo_prep.tile_key == key) {
+        ultimo_prep.flags == banderas) {
         St.tex = ultimo_prep.tex;
         return ultimo_prep.ok;
     }
@@ -883,7 +867,7 @@ static int preparar_textura_2(int indice_tile, int tlut, int banderas)
     ultimo_prep.serie = gs_tex_series();
     ultimo_prep.bind_gen = bind_gen;
     ultimo_prep.decodificaciones = estadisticas_tmem.decodificaciones;
-    ultimo_prep.tile_key = key;
+    ultimo_prep.tile_gen = tile_gen;
     ultimo_prep.indice_tile = indice_tile;
     ultimo_prep.tlut = tlut;
     ultimo_prep.flags = banderas;
