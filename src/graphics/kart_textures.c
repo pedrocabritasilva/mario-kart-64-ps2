@@ -368,6 +368,7 @@ static void ps2_read_kart_asset(uintptr_t rom_addr, void *dst, u32 fallback_size
         osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
         gs_tex_notify_ram_write(dst, raw_len);
+        gs_tex_notify_ram_write(&dato_802BFB80, sizeof(dato_802BFB80));
     } else {
         osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, fallback_size, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
