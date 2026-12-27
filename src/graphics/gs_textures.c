@@ -379,12 +379,16 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     const u8 *src = resolve_ptr(raw_src);
     const u8 *pal = (tlut_mode != 0 || t->fmt == 2u) ? resolve_ptr(s_tlut_addr) : NULL;
     u32 u0 = t->uls >> 2, v0 = t->ult >> 2;
-    u32 w = ((t->lrs - t->uls) >> 2) + 1u;
+    u32 src_w = ((t->lrs - t->uls) >> 2) + 1u;
     u32 line_texels = (t->line != 0u) ? (((u32) t->line * 8u) << (t->siz == 0u ? 1u : 0u)) >> (t->siz == 2u ? 1u : (t->siz == 3u ? 2u : 0u)) : 0u;
-    u32 stride = is_block ? w : ((tile_st > 1u) ? tile_st : ((line_texels > w) ? line_texels : w));
-    u32 h = ((t->lrt - t->ult) >> 2) + 1u;
+    u32 stride = is_block ? src_w : ((tile_st > 1u) ? tile_st : ((line_texels > src_w) ? line_texels : src_w));
+    u32 src_h = ((t->lrt - t->ult) >> 2) + 1u;
+    int mirror_s = ((t->cms & 1u) != 0u && src_w <= 256u) ? 1 : 0;
+    int mirror_t = ((t->cmt & 1u) != 0u && src_h <= 128u) ? 1 : 0;
     u8 wrap_s = ((t->cms & 2u) == 0u && t->masks != 0u) ? 1u : 0u;
     u8 wrap_t = ((t->cmt & 2u) == 0u && t->maskt != 0u) ? 1u : 0u;
+    u32 w = mirror_s ? (src_w * 2u) : src_w;
+    u32 h = mirror_t ? (src_h * 2u) : src_h;
     u8 white_rgb = (flags & BLANCO_RGB_TMEM) ? 1u : 0u;
     u64 chash;
     u32 base_slot;
@@ -392,10 +396,10 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
 
     if (s_atlas_rows == 0) gs_tex_begin_frame();
     if (find_giant_screen(src, out)) return 1;
-    if (!src || w == 0 || h == 0 || w > 512u || h > 256u) return 0;
-    if (stride == 0) stride = w;
+    if (!src || src_w == 0 || src_h == 0 || w > 512u || h > 256u) return 0;
+    if (stride == 0) stride = src_w;
 
-    chash = hash_region(src, stride, u0, v0, w, h, t->fmt, t->siz, pal, white_rgb);
+    chash = hash_region(src, stride, u0, v0, w, h, t->fmt, t->siz, pal, white_rgb ^ ((u32) mirror_s << 1) ^ ((u32) mirror_t << 2));
     base_slot = (u32) ((chash >> 32) & (CACHE_SETS - 1u)) * CACHE_WAYS;
     oldest = (int) base_slot;
 
@@ -427,9 +431,11 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
             if (!gs_vram_alloc_rect(w, h, ATLAS_COL_W, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
         }
         for (y = 0; y < h; y++) {
+            u32 sy = (mirror_t && y >= src_h) ? (src_h * 2u - 1u - y) : y;
             u32 *dst_row = s_upload_buf + y * w;
             for (x = 0; x < w; x++) {
-                u32 px = decode_texel_rgba32(src, stride, u0 + x, v0 + y, t->fmt, t->siz, pal, pal_off);
+                u32 sx = (mirror_s && x >= src_w) ? (src_w * 2u - 1u - x) : x;
+                u32 px = decode_texel_rgba32(src, stride, u0 + sx, v0 + sy, t->fmt, t->siz, pal, pal_off);
                 if (white_rgb) px = (px & 0xFF000000u) | 0x00FFFFFFu;
                 dst_row[x] = px;
             }
