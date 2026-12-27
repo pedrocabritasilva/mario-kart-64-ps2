@@ -841,7 +841,8 @@ static void build_state(int tile, int es_rect)
 
 /* La ultima preparacion de textura */
 static struct {
-    u32 serie, decodificaciones;
+    u32 serie, decodificaciones, timg_fmt;
+    const void *timg, *tlut_ptr;
     TileRdp tile;
     int indice_tile, tlut, flags, ok;
     TextureInfo tex;
@@ -850,10 +851,13 @@ static struct {
 
 static int preparar_textura_2(int indice_tile, int tlut, int banderas)
 {
-    u32 serie = gs_tex_series();
+    u32 serie = gs_tex_series(), timg_fmt = 0;
+    const void *timg = gs_tex_current_image(&timg_fmt);
+    const void *tlut_ptr = gs_tex_current_tlut();
     const TileRdp *t = &tiles_rdp[indice_tile];
 
     if (ultimo_prep.valido && ultimo_prep.serie == serie && ultimo_prep.decodificaciones == estadisticas_tmem.decodificaciones &&
+        ultimo_prep.timg == timg && ultimo_prep.timg_fmt == timg_fmt && ultimo_prep.tlut_ptr == tlut_ptr &&
         ultimo_prep.indice_tile == indice_tile && ultimo_prep.tlut == tlut &&
         ultimo_prep.flags == banderas && memcmp(&ultimo_prep.tile, t, sizeof(*t)) == 0) {
         St.tex = ultimo_prep.tex;
@@ -862,6 +866,9 @@ static int preparar_textura_2(int indice_tile, int tlut, int banderas)
     ultimo_prep.ok = gs_tex_prepare(indice_tile, tlut, banderas, &St.tex);
     ultimo_prep.serie = gs_tex_series();
     ultimo_prep.decodificaciones = estadisticas_tmem.decodificaciones;
+    ultimo_prep.timg = timg;
+    ultimo_prep.timg_fmt = timg_fmt;
+    ultimo_prep.tlut_ptr = tlut_ptr;
     ultimo_prep.tile = *t;
     ultimo_prep.indice_tile = indice_tile;
     ultimo_prep.tlut = tlut;
