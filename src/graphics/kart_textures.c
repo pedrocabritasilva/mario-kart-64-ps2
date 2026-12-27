@@ -358,9 +358,24 @@ u8* paletas_kart[] = {
     kart_dk_paleta,    kart_wario_paleta, kart_peach_paleta, kart_bowser_paleta,
 };
 
+static struct { void *dst; uintptr_t rom; u32 len; } s_kart_slot_cache[32];
+
 static void ps2_read_kart_asset(uintptr_t rom_addr, void *dst, u32 fallback_size) {
     u8 hdr[16] __attribute__((aligned(16)));
     extern void gs_tex_notify_ram_write(const void *dst, u32 size);
+    int i, free_i = -1;
+    if (memo_kart_ps2_en()) {
+        for (i = 0; i < 32; i++) {
+            if (s_kart_slot_cache[i].dst == dst) {
+                if (s_kart_slot_cache[i].rom == rom_addr && s_kart_slot_cache[i].len != 0u) return;
+                free_i = i;
+                break;
+            }
+            if (s_kart_slot_cache[i].dst == NULL && free_i < 0) free_i = i;
+        }
+    } else {
+        memset(s_kart_slot_cache, 0, sizeof(s_kart_slot_cache));
+    }
     osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, hdr, 16u, &cola_msj_dma);
     osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
     if (hdr[0] == 'R' && hdr[1] == 'A' && hdr[2] == 'W' && hdr[3] == '0') {
@@ -368,11 +383,12 @@ static void ps2_read_kart_asset(uintptr_t rom_addr, void *dst, u32 fallback_size
         osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr + 16u, dst, raw_len, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
         gs_tex_notify_ram_write(dst, raw_len);
-        gs_tex_notify_ram_write(&dato_802BFB80, sizeof(dato_802BFB80));
+        if (free_i >= 0) { s_kart_slot_cache[free_i].dst = dst; s_kart_slot_cache[free_i].rom = rom_addr; s_kart_slot_cache[free_i].len = raw_len; }
     } else {
         osPiStartDma(&msj_io_dma, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, fallback_size, &cola_msj_dma);
         osRecvMesg(&cola_msj_dma, &msj_recibido_principal, OS_MESG_BLOCK);
         gs_tex_notify_ram_write(dst, fallback_size);
+        if (free_i >= 0) { s_kart_slot_cache[free_i].dst = dst; s_kart_slot_cache[free_i].rom = rom_addr; s_kart_slot_cache[free_i].len = fallback_size; }
     }
 }
 
