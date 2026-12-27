@@ -1,7 +1,6 @@
 #include <gsKit.h>
 #include <gs_psm.h>
 #include <gs_gp.h>
-#include <gs_psm.h>
 #include <kernel.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,7 +14,9 @@
 #define ATLAS_COL_W   32u
 #define ATLAS_COLS    (ATLAS_W / ATLAS_COL_W)
 #define SHELF_CLASSES 9
-#define CACHE_SLOTS   512
+#define CACHE_SETS    128
+#define CACHE_WAYS    4
+#define CACHE_SLOTS   (CACHE_SETS * CACHE_WAYS)
 
 typedef struct { u8 open; u16 x, y, x_fin; } GsShelf;
 typedef struct {
@@ -33,8 +34,11 @@ EstadisticasTmem estadisticas_tmem;
 static struct { const u8 *addr; u32 fmt, siz, width; } s_img;
 static const u8 *s_tile_addr[8];
 static u32 s_tile_stride[8];
+static u8 s_tile_is_block[8];
 static const u8 *s_bound_tex_addr;
+static const u8 *s_last_tex_addr;
 static u32 s_bound_tex_stride;
+static u8 s_bound_is_block;
 static const u8 *s_tlut_addr;
 
 static u32 s_atlas_tbp, s_atlas_rows, s_atlas_th;
@@ -122,7 +126,7 @@ int gs_vram_alloc_rect(u32 w, u32 h, u32 align_x, int page_aligned,
             u32 p = (start + i) % total, c0 = p % pos_c, cy = (p / pos_c) * sh_h, age;
             if ((c0 * ATLAS_COL_W) & (align_x - 1u)) continue;
             age = shelf_age(c0, cols, cy, sh_h);
-            if (age == 0) continue;
+            if (age < 2u) continue;
             if (!found || age > best_age) { found = 1; best_age = age; best = p; if (age >= 120u) break; }
         }
         if (!found) return 0;
@@ -147,7 +151,12 @@ place:
 void gs_tex_rebuild_atlas(void)
 {
     memset(s_tile_addr, 0, sizeof(s_tile_addr));
+    memset(s_tile_stride, 0, sizeof(s_tile_stride));
+    memset(s_tile_is_block, 0, sizeof(s_tile_is_block));
     s_bound_tex_addr = NULL;
+    s_last_tex_addr = NULL;
+    s_bound_tex_stride = 0;
+    s_bound_is_block = 0;
     s_img.addr = NULL;
     extern void gs_invalidate_state(void);
     extern void ps2_interp_reset_estado(void);
@@ -168,7 +177,6 @@ void gs_tex_init(void)
 {
     memset(tiles_rdp, 0, sizeof(tiles_rdp));
     memset(&s_img, 0, sizeof(s_img));
-    memset(s_tile_addr, 0, sizeof(s_tile_addr)); memset(s_tile_stride, 0, sizeof(s_tile_stride)); s_bound_tex_addr = NULL; s_bound_tex_stride = 0;
     s_tlut_addr = NULL;
     gs_tex_rebuild_atlas();
 }
@@ -198,9 +206,10 @@ void gs_tex_set_image(const void *addr, u32 fmt, u32 siz, u32 width)
     s_img.fmt = fmt;
     s_img.siz = siz;
     s_img.width = width;
-    if (fmt == 0 && siz == 2 && width == 1 && addr != NULL) {
+    if (fmt == 0u && siz == 2u && width == 1u && addr != NULL) {
         s_tlut_addr = (const u8 *) addr;
     } else if (addr != NULL) {
+        s_last_tex_addr = s_bound_tex_addr;
         s_bound_tex_addr = (const u8 *) addr;
         s_bound_tex_stride = (width > 1u) ? width : 0u;
     }
@@ -233,16 +242,20 @@ void gs_tex_set_tile_size(u32 w0, u32 w1)
     t->lrt = w1 & 0xFFFu;
 }
 
-static void bind_loaded_tile(u32 idx)
+static void bind_loaded_tile(u32 idx, int is_block)
 {
     int i;
+    u32 stride = is_block ? 0u : s_img.width;
     if (s_img.addr == NULL) return;
     s_bound_tex_addr = s_img.addr;
-    s_bound_tex_stride = s_img.width;
+    s_bound_tex_stride = stride;
+    s_bound_is_block = (u8) is_block;
+    s_last_tex_addr = s_img.addr;
     for (i = 0; i < 8; i++) {
-        if (i == (int) idx || tiles_rdp[i].tmem == tiles_rdp[idx].tmem) {
+        if (i == (int) idx || tiles_rdp[i].tmem == tiles_rdp[idx & 7u].tmem) {
             s_tile_addr[i] = s_img.addr;
-            s_tile_stride[i] = s_img.width;
+            s_tile_stride[i] = stride;
+            s_tile_is_block[i] = (u8) is_block;
         }
     }
 }
@@ -250,18 +263,8 @@ static void bind_loaded_tile(u32 idx)
 void gs_tex_load_block(u32 w0, u32 w1)
 {
     u32 idx = (w1 >> 24) & 7u;
-    int i;
     (void) w0;
-    if (s_img.addr != NULL) {
-        s_bound_tex_addr = s_img.addr;
-        s_bound_tex_stride = 0;
-        for (i = 0; i < 8; i++) {
-            if (i == (int) idx || tiles_rdp[i].tmem == tiles_rdp[idx].tmem) {
-                s_tile_addr[i] = s_img.addr;
-                s_tile_stride[i] = 0;
-            }
-        }
-    }
+    bind_loaded_tile(idx, 1);
 }
 
 void gs_tex_load_tile(u32 w0, u32 w1)
@@ -272,14 +275,17 @@ void gs_tex_load_tile(u32 w0, u32 w1)
     t->ult = w0 & 0xFFFu;
     t->lrs = (w1 >> 12) & 0xFFFu;
     t->lrt = w1 & 0xFFFu;
-    bind_loaded_tile(idx);
+    bind_loaded_tile(idx, 0);
 }
 
 void gs_tex_load_tlut(u32 w0, u32 w1)
 {
     (void) w0;
     (void) w1;
-    if (s_img.addr != NULL) s_tlut_addr = s_img.addr;
+    if (s_img.addr != NULL) {
+        s_tlut_addr = s_img.addr;
+        if (s_bound_tex_addr == s_img.addr) s_bound_tex_addr = s_last_tex_addr;
+    }
 }
 
 static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt, u32 siz, const u8 *pal, u32 pal_off)
@@ -312,8 +318,8 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
     } else if (fmt == 3u) {
         if (siz == 0u) {
             u8 v = (src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu;
-            u32 i4 = v * 17u;
-            return i4 | (i4 << 8) | (i4 << 16) | ((v & 1u) ? 0x80000000u : 0u);
+            u32 i3 = ((u32) (v >> 1) * 255u) / 7u;
+            return i3 | (i3 << 8) | (i3 << 16) | ((v & 1u) ? 0x80000000u : 0u);
         } else if (siz == 1u) {
             u8 v = src[idx];
             u32 i4 = (v >> 4) * 17u;
@@ -326,8 +332,8 @@ static u32 decode_texel_rgba32(const u8 *src, u32 stride, u32 x, u32 y, u32 fmt,
         }
     } else {
         u32 v = (siz == 0u) ? (((src[idx >> 1] >> ((idx & 1u) ? 0 : 4)) & 0xFu) * 17u) : src[idx];
-        u32 a = v ? 0x80u : 0u;
-        return v | (v << 8) | (v << 16) | (a << 24);
+        u32 a = (v + 1u) >> 1;
+        return v | (v << 8) | (v << 16) | ((a > 0x80u ? 0x80u : a) << 24);
     }
 }
 
@@ -341,8 +347,16 @@ static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, 
 
 static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 {
+    int pot_w = (e->w & (e->w - 1u)) == 0u && ((e->ax & (e->w - 1u)) == 0u);
+    int pot_h = (e->h & (e->h - 1u)) == 0u && ((e->ay & (e->h - 1u)) == 0u);
+    u64 wms = e->wrap_s ? (pot_w ? 3u : 0u) : 2u;
+    u64 wmt = e->wrap_t ? (pot_h ? 3u : 0u) : 2u;
+    u64 minu = (wms == 3u) ? (e->w - 1u) : e->ax;
+    u64 maxu = (wms == 3u) ? e->ax : (e->ax + e->w - 1u);
+    u64 minv = (wmt == 3u) ? (e->h - 1u) : e->ay;
+    u64 maxv = (wmt == 3u) ? e->ay : (e->ay + e->h - 1u);
     out->tex0 = GS_SETREG_TEX0(s_atlas_tbp, ATLAS_TBW, GS_PSM_32, 10, s_atlas_th, 1, 0, 0, 0, 0, 0, 0);
-    out->clamp = GS_SETREG_CLAMP(e->wrap_s ? 0 : 2, e->wrap_t ? 0 : 2, e->ax, e->ax + e->w - 1u, e->ay, e->ay + e->h - 1u);
+    out->clamp = GS_SETREG_CLAMP(wms, wmt, minu, maxu, minv, maxv);
     out->width = e->w;
     out->height = e->h;
     out->maceta_w = (float) ATLAS_W;
@@ -357,21 +371,24 @@ static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 
 int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
 {
-    const TileRdp *t = &tiles_rdp[tile_idx & 7];
-    const u8 *raw_src = s_bound_tex_addr ? s_bound_tex_addr : s_img.addr;
-    u32 tile_st = s_bound_tex_stride;
+    u32 tidx = (u32) tile_idx & 7u;
+    const TileRdp *t = &tiles_rdp[tidx];
+    const u8 *raw_src = s_tile_addr[tidx] ? s_tile_addr[tidx] : (s_bound_tex_addr ? s_bound_tex_addr : s_img.addr);
+    u32 tile_st = s_tile_addr[tidx] ? s_tile_stride[tidx] : (s_bound_tex_addr ? s_bound_tex_stride : s_img.width);
+    int is_block = s_tile_addr[tidx] ? s_tile_is_block[tidx] : (s_bound_tex_addr ? s_bound_is_block : 0);
     const u8 *src = resolve_ptr(raw_src);
     const u8 *pal = (tlut_mode != 0 || t->fmt == 2u) ? resolve_ptr(s_tlut_addr) : NULL;
     u32 u0 = t->uls >> 2, v0 = t->ult >> 2;
     u32 w = ((t->lrs - t->uls) >> 2) + 1u;
     u32 line_texels = (t->line != 0u) ? (((u32) t->line * 8u) << (t->siz == 0u ? 1u : 0u)) >> (t->siz == 2u ? 1u : (t->siz == 3u ? 2u : 0u)) : 0u;
-    u32 stride = (tile_st > 1u) ? tile_st : ((line_texels > w) ? line_texels : w);
+    u32 stride = is_block ? w : ((tile_st > 1u) ? tile_st : ((line_texels > w) ? line_texels : w));
     u32 h = ((t->lrt - t->ult) >> 2) + 1u;
     u8 wrap_s = ((t->cms & 2u) == 0u && t->masks != 0u) ? 1u : 0u;
     u8 wrap_t = ((t->cmt & 2u) == 0u && t->maskt != 0u) ? 1u : 0u;
     u8 white_rgb = (flags & BLANCO_RGB_TMEM) ? 1u : 0u;
     u64 chash;
-    int i, free_slot = -1, oldest = 0;
+    u32 base_slot;
+    int way, free_slot = -1, oldest;
 
     if (s_atlas_rows == 0) gs_tex_begin_frame();
     if (find_giant_screen(src, out)) return 1;
@@ -379,7 +396,11 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     if (stride == 0) stride = w;
 
     chash = hash_region(src, stride, u0, v0, w, h, t->fmt, t->siz, pal, white_rgb);
-    for (i = 0; i < CACHE_SLOTS; i++) {
+    base_slot = (u32) ((chash >> 32) & (CACHE_SETS - 1u)) * CACHE_WAYS;
+    oldest = (int) base_slot;
+
+    for (way = 0; way < CACHE_WAYS; way++) {
+        int i = (int) base_slot + way;
         if (s_cache[i].valid && s_cache[i].hash == chash && s_cache[i].w == w && s_cache[i].h == h &&
             s_cache[i].wrap_s == wrap_s && s_cache[i].wrap_t == wrap_t && s_cache[i].white_rgb == white_rgb) {
             s_cache[i].last_pass = s_pass_serial;
@@ -398,11 +419,12 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         u32 tbp = 0, tbw = 0, th = 0, y, x, pal_off = (t->siz == 0u) ? ((u32) t->palette * 16u) : 0u;
         int slot = (free_slot >= 0) ? free_slot : oldest;
 
-        if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) {
+        u32 req_align = (wrap_s && (w & (w - 1u)) == 0u && w > ATLAS_COL_W) ? w : ATLAS_COL_W;
+        if (!gs_vram_alloc_rect(w, h, req_align, 0, &ax, &ay, &tbp, &tbw, &th)) {
             if (gs_hires()) { s_pass_failed = 1; return 0; }
             gs_tex_rebuild_atlas();
             gs_tex_begin_frame();
-            if (!gs_vram_alloc_rect(w, h, 64, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
+            if (!gs_vram_alloc_rect(w, h, ATLAS_COL_W, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
         }
         for (y = 0; y < h; y++) {
             u32 *dst_row = s_upload_buf + y * w;
@@ -443,7 +465,8 @@ void gs_tex_notify_ram_write(const void *dst, u32 size)
     }
 }
 void gs_tex_register_static(const void *start, u32 size, int permanent) { (void) start; (void) size; (void) permanent; }
-void gs_tex_set_static_range(const void *start, u32 size) { (void) start; (void) size; }
+void gs_tex_set_static_range(const void *start, u32 size) { (void) start; (void) size; s_ram_gen++; memset(s_tile_addr, 0, sizeof(s_tile_addr)); s_bound_tex_addr = NULL;
+    s_last_tex_addr = NULL; }
 int gs_tex_is_static_src(const void *orig, u32 len, u32 *gen) { (void) orig; (void) len; if (gen) *gen = s_ram_gen; return 1; }
 const void *gs_tex_current_image(u32 *width_siz_fmt) { if (width_siz_fmt) *width_siz_fmt = (s_img.width << 16) | (s_img.siz << 8) | s_img.fmt; return s_img.addr; }
 const void *gs_tex_current_tlut(void) { return s_tlut_addr; }
