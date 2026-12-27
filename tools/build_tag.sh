@@ -3,12 +3,13 @@
 # boot stamp, Select menu version label, and crash diagnostic screen).
 #
 # Contract:
-#   - Clean git working tree (release commit): returns `git rev-parse --short HEAD`.
-#   - Dirty working tree (uncommitted work): returns `YYYYMMDD_RC<N>`, scanning
+#   - Default (`RC` not set to 1): ALWAYS returns `git rev-parse --short HEAD`.
+#     Requires a clean git working tree when building an ISO unless `RC=1` is set.
+#   - Explicit RC test build (`RC=1`): returns `YYYYMMDD_RC<N>`, scanning
 #     `releases/` so RC1, RC2, RC3... never overwrite a previous test ISO.
 set -eu
 
-if [ -z "$(git status --porcelain 2>/dev/null || true)" ]; then
+if [ "${RC:-0}" != "1" ]; then
     git rev-parse --short HEAD 2>/dev/null || echo "dev"
     exit 0
 fi

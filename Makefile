@@ -93,7 +93,7 @@ WARNINGS := -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-
             -Wno-address-of-packed-member -Wno-format -Wno-parentheses
 
 # Versioning contract: clean commits use short git hash; dirty trees auto-increment YYYYMMDD_RC<N>.
-SMK64_VERSION_TAG := $(shell sh tools/build_tag.sh)
+SMK64_VERSION_TAG := $(shell RC=$(RC) sh tools/build_tag.sh)
 
 OPT      ?= -O2 -fno-math-errno -ffinite-math-only
 CFLAGS   := $(OPT) -DSMK64_BUILD_ID=\"$(SMK64_VERSION_TAG)\" -DSMK64_BUILD_DATE=\"$(shell date +%Y-%m-%d_%H:%M)\" -G0 -ffunction-sections -fdata-sections -fno-strict-aliasing -fno-common -fwrapv -ffast-math -fno-reciprocal-math $(WARNINGS) $(DEFINES) $(INCLUDES)
@@ -222,6 +222,7 @@ ISO_NAME     := releases/$(ISO_BASE)
 ISO_STAGE    := $(OBJDIR)/iso
 ISO_OPL      := releases/disc/OPL/CD
 iso: $(ELF)
+	$(if $(filter 1,$(RC)),,$(if $(shell git status --porcelain),$(error Working tree has uncommitted changes! Commit and push to GitHub first, or pass RC=1 for a temporary test ISO)))
 	@echo "  ISO     $(ISO_NAME)"
 	$(V)rm -rf $(ISO_STAGE) && cp -r assets/disc $(ISO_STAGE)
 	$(V)cp $(OBJDIR)/SLUS_999.99 $(ISO_STAGE)/SLUS_999.99
