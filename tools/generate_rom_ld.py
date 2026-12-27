@@ -21,8 +21,8 @@ def segments(b):
     lo que va en el ELF y lo que se carga del disco en segundo plano."""
     head = [
         ('data_segment2', '0x02000000',
-         ['%s/src/data/texturas.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b,
-          '%s/src/data/segmento_datos_2.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, None),
+         ['%s/src/data/textures.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b,
+          '%s/src/data/data_segment_2.o(.data .data.* .rodata .rodata.* .bss .bss.* COMMON)' % b], 0, None),
         ('common_textures', '0x0D000000',
          ['%s/assets/common/common_data.mio0.o(.data)' % b], 0x10, None),
         ('startupLogo', '0x06000000',

@@ -11,7 +11,7 @@ typedef struct {
 
 /* Por camino */
 static const s16 tabla[] = {
-#include "tabla_caminos_vehiculos.h" /* generado en build/ */
+#include "vehicle_paths_table.h" /* generado en build/ */
 };
 
 static const s16 *buscar(const PuntoCaminoPista *orig_, s32 puntos_camino_num, s32 *cantidad)
