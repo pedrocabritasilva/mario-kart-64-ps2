@@ -498,6 +498,11 @@ void renderizar_menu_item_anuncio_fantasma(MenuItem*);
 void renderizar_menu_pausa(MenuItem*);
 void renderizar_menu_pausa_contrarreloj(MenuItem*);
 void renderizar_menu_pausa_versus(MenuItem*);
+/* Grand Prix pause menu item count (SpaghettiKart-style single source of truth):
+ * 1P GP: Continue, Retry, Next Course (0 pt), Options, Quit (5 items: states 31..35)
+ * MP GP: Continue, Retry, Options, Quit (4 items: states 31..34) */
+#define GP_PAUSE_ITEM_COUNT() ((cantidad_jugador == 1) ? 5 : 4)
+
 void renderizar_pausa_gran_premio(MenuItem*);
 void renderizar_batalla_pausa(MenuItem*);
 void funcion_800A54EC(void);
@@ -768,11 +773,6 @@ extern AnimacionMk* dato_800E7E14[];
 #define dato_800E7E20 (&dato_800E7E14[3])
 #else
 extern AnimacionMk* dato_800E7E20[];
-
-/* Grand Prix pause menu item count (SpaghettiKart-style single source of truth):
- * 1P GP: Continue, Retry, Next Course (0 pt), Options, Quit (5 items: states 31..35)
- * MP GP: Continue, Retry, Options, Quit (4 items: states 31..34) */
-#define GP_PAUSE_ITEM_COUNT() ((cantidad_jugador == 1) ? 5 : 4)
 
 #endif
 extern AnimacionMk* dato_800E7E34[];

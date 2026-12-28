@@ -407,13 +407,30 @@ void funcion_800ADF48(MenuItem* parametro0) {
                         }
                     }
                     if (mando->boton_pulsado & (START_BUTTON | A_BUTTON)) {
-                        if (seleccion_modo == 0 && parametro0->state == 32) { ps2_video_menu_open(); return; } if (parametro0->state == dato_800F0B50[seleccion_modo]) {
+                        s32 gp_count = GP_PAUSE_ITEM_COUNT();
+                        s32 opt_st = 31 + gp_count - 2;
+                        s32 quit_st = 31 + gp_count - 1;
+                        if (seleccion_modo == 0 && parametro0->state == opt_st) { ps2_video_menu_open(); return; }
+                        if (parametro0->state == dato_800F0B50[seleccion_modo]) {
                             parametro0->state = 0;
                             juego_en_pausa = 0;
                             funcion_8028DF38();
                             funcion_800C9F90(0U);
+                        } else if (seleccion_modo == 0 && gp_count == 5 && parametro0->state == 33) {
+                            /* 1P GP: Next Course (0 pt) - advance 1 track placing player 8th */
+                            extern void funcion_8028E3A0(void);
+                            reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
+                            funcion_800CA330(FUNC_800ADF48DEF);
+                            es_en_abandonar_a_transicion_menu = 1;
+                            abandonar_a_contador_transicion_menu = 5;
+                            estado_carrera = RESULTADOS_CUADRANTE_CARRERA;
+                            funcion_8028E3A0();
                         } else {
-                            if (seleccion_modo == 0 && parametro0->state == 33) parametro0->state = 32; funcion_8009DFE0(30);
+                            if (seleccion_modo == 0) {
+                                if (parametro0->state == 32) parametro0->state = 31; /* Retry current GP race */
+                                else if (parametro0->state == quit_st) parametro0->state = 32; /* Quit GP */
+                            }
+                            funcion_8009DFE0(30);
                             reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
                             funcion_800CA330(FUNC_800ADF48DEF);
                             if (parametro0->paramf < 4.2) {

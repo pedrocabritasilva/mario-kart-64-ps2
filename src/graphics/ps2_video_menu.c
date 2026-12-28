@@ -581,12 +581,12 @@ static void refresh_menu_text(void) {
     }
 
     text_write_line(&menu_tex, 0,
-                    (tab == TAB_VIDEO) ? " < L1/L2 [VIDEO] misc  debug R1/R2 > "
-                                       : ((tab == TAB_MISC) ? " < L1/L2  video [MISC] debug R1/R2 > "
-                                                            : " < L1/L2  video  misc [DEBUG] R1/R2 > "),
+                    (tab == TAB_VIDEO) ? "< L1/L2 [VIDEO]  misc   debug  R1/R2 >"
+                                       : ((tab == TAB_MISC) ? "< L1/L2  video  [MISC]  debug  R1/R2 >"
+                                                            : "< L1/L2  video   misc  [DEBUG] R1/R2 >"),
                     TEXT_WHITE);
     {
-        int col0 = (tab == TAB_VIDEO) ? 9 : ((tab == TAB_MISC) ? 16 : 23);
+        int col0 = (tab == TAB_VIDEO) ? 8 : ((tab == TAB_MISC) ? 16 : 23);
         int len = (tab == TAB_VIDEO) ? 7 : ((tab == TAB_MISC) ? 6 : 7);
         int ci, px, py;
         for (ci = 0; ci < len; ci++) {
