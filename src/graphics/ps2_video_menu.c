@@ -26,6 +26,9 @@ extern int ps2_gfx_interp_activado(void); extern void alternar_interp_gfx_ps2(vo
 #endif
 
 static int reset_flash_frames = 0;
+static int tri_holding = 0;
+static int tri_triggered = 0;
+static u32 tri_start_tick = 0;
 int mk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 1;
 int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1;
 int ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 1;
@@ -197,6 +200,8 @@ static void do_open_menu(void) {
     }
     menu_open = 1;
     reset_flash_frames = 0;
+    tri_holding = 0;
+    tri_triggered = 0;
     text_dirty = 1;
     repeat_timer = 0;
 }
@@ -473,9 +478,6 @@ void ps2_video_menu_input(u32 raw_buttons) {
     }
     {
         extern u32 temporizador_global;
-        static int tri_holding = 0;
-        static int tri_triggered = 0;
-        static u32 tri_start_tick = 0;
         if (raw_buttons & PAD_TRIANGLE) {
             if (tab == TAB_VIDEO) {
                 if (newly_pressed & PAD_TRIANGLE) {
@@ -647,12 +649,13 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s SHUTDOWN PS2", (cursor == D_SHUTDOWN) ? ">" : " ");
         text_write_line(&menu_tex, 9, line, (cursor == D_SHUTDOWN) ? TEXT_RED : TEXT_WHITE);
     }
+    memset(&menu_tex.pixels[13 * TEXT_LINE_HEIGHT * TEXT_TEX_WIDTH], 0, TEXT_LINE_HEIGHT * TEXT_TEX_WIDTH * sizeof(u32));
     if (reset_flash_frames > 0) {
-        text_write_line(&menu_tex, 13, (tab == TAB_MISC) ? "   MISC DEFAULTS RESTORED!" : "   DEBUG DEFAULTS RESTORED!", TEXT_GREEN);
+        text_write_line(&menu_tex, 13, (tab == TAB_MISC) ? "    Misc Defaults Restored!" : "    Debug Defaults Restored!", TEXT_GREEN);
     } else if (tab == TAB_MISC) {
-        text_write_line(&menu_tex, 13, "  [X] OK   [O] EXIT   [^] HOLD: MISC DEFAULTS", TEXT_WHITE);
+        text_write_line(&menu_tex, 13, " [X] OK  [O] EXIT  [/\\] Misc Defaults", TEXT_WHITE);
     } else if (tab == TAB_DEBUG) {
-        text_write_line(&menu_tex, 13, "  [X] OK   [O] EXIT   [^] HOLD: DEBUG DEFAULTS", TEXT_WHITE);
+        text_write_line(&menu_tex, 13, " [X] OK  [O] EXIT  [/\\] Debug Defaults", TEXT_WHITE);
     } else {
         text_write_line(&menu_tex, 13, "   [X] OK     [O] EXIT", TEXT_WHITE);
     }
