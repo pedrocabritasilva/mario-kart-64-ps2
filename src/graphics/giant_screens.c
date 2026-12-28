@@ -4,7 +4,6 @@
 #include "graphics/gs_renderer.h"
 #include "graphics/giant_screens.h"
 
-int ps2_jumbo_tint = 0;
 
 #define JUMBOTRON_N64_W       128
 #define JUMBOTRON_N64_H       96

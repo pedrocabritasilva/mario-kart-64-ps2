@@ -1650,7 +1650,7 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
         }
         ad(GSR_SCISSOR_1, scissor);
         ad(GSR_PRIM, 6 | (1 << 4) | (1 << 8)); /* sprite, textured, UV coordinates */
-        { extern int ps2_jumbo_tint; ad(GSR_RGBAQ, ps2_jumbo_tint ? 0x80807A58ULL : 0x80808080ULL); }
+        ad(GSR_RGBAQ, 0x80808080ULL);
         ad(GSR_UV, (u64) (lx * 16.0f) | ((u64) (ly * 16.0f) << 16));
         ad(GSR_XYZ2, (u64) (XYOFFSET_X << 4) | ((u64) (XYOFFSET_Y << 4) << 16));
         ad(GSR_UV, (u64) ((lx + w) * 16.0f) | ((u64) ((ly + h) * 16.0f) << 16));
@@ -1666,7 +1666,6 @@ static int copy_from_bands(float x, float y, float w, float h, u32 dst_vram, int
 
 int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw, int dh)
 {
-    extern int ps2_jumbo_tint;
     Qword *tag;
     u32 orig_ = s_gs->ScreenBuffer[1 - draw_buffer] / 256;
 
@@ -1685,7 +1684,7 @@ int gs_copy_from_screen(float x, float y, float w, float h, u32 dst_vram, int dw
     ad(GSR_TEX1_1, GS_SETREG_TEX1(0, 0, 0, 0, 0, 0, 0));
     ad(GSR_CLAMP_1, GS_SETREG_CLAMP(2, 2, (int) x, (int) (x + w) - 1, (int) y, (int) (y + h) - 1));
     ad(GSR_PRIM, 6 | (1 << 4) | (1 << 8));
-    ad(GSR_RGBAQ, ps2_jumbo_tint ? 0x80807A58ULL : 0x80808080ULL);
+    ad(GSR_RGBAQ, 0x80808080ULL);
     ad(GSR_UV, (u64) ((int) (x * 16.0f)) | ((u64) ((int) (y * 16.0f)) << 16));
     ad(GSR_XYZ2, (u64) (XYOFFSET_X << 4) | ((u64) (XYOFFSET_Y << 4) << 16));
     ad(GSR_UV, (u64) ((int) ((x + w) * 16.0f)) | ((u64) ((int) ((y + h) * 16.0f)) << 16));

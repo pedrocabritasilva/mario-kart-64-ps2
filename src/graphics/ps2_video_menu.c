@@ -25,9 +25,10 @@ extern int ps2_gfx_interp_activado(void); extern void alternar_interp_gfx_ps2(vo
 #define SMK64_BUILD_DATE ""
 #endif
 
-int mk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 0;
+static int reset_flash_frames = 0;
+int mk64_widescreen = 1, smk64_menu_ws_centered = 0, ps2_perf_bg_transp = 1;
 int ps2_misc_auto_hold_item = 0, ps2_misc_auto_accel = 0, ps2_misc_rear_view = 1, ps2_misc_rumble = 1;
-int ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 0;
+int ps2_misc_speed_mph = 0, ps2_misc_fast_roulette = 0, ps2_misc_no_rubberband = 0, ps2_misc_disable_lod = 1;
 int ps2_misc_shell_behaviour = 1, ps2_misc_mirror_mode = 0, ps2_misc_200cc = 0, ps2_misc_all_cup = 0, ps2_misc_mk8_horn = 0;
 
 extern s32 estado_juego, seleccion_menu;
@@ -41,7 +42,7 @@ extern int ps2_rom_is_loaded(void);
 extern void leer_mandos_ps2(void);
 
 enum { TAB_VIDEO = 0, TAB_MISC = 1, TAB_DEBUG = 2, TAB_COUNT = 3 };
-enum { V_OUT = 0, V_PRE, V_REBUILD, V_SCANLINES, V_RATIO, V_60FPS, V_THEME, V_JUMBO, V_SAVE, V_COUNT };
+enum { V_OUT = 0, V_PRE, V_REBUILD, V_SCANLINES, V_RATIO, V_60FPS, V_THEME, V_SAVE, V_COUNT };
 enum { M_RUMBLE = 0, M_HOLD, M_ACCEL, M_ROULETTE, M_RUBBER, M_SHELL, M_LOD, M_HORN, M_START_SCR, M_MIRROR, M_COUNT };
 enum { D_PERF = 0, D_TRANSP, D_FSKIP, D_HASH, D_SCREENSHOT, D_RESTART, D_EXIT, D_SHUTDOWN, D_COUNT };
 
@@ -195,9 +196,34 @@ static void do_open_menu(void) {
         if (!muted_by_menu) { funcion_800C9F90(1); muted_by_menu = 1; }
     }
     menu_open = 1;
+    reset_flash_frames = 0;
     text_dirty = 1;
     repeat_timer = 0;
 }
+static void reset_misc_defaults(void)
+{
+    ps2_misc_rumble = 1;
+    ps2_misc_auto_hold_item = 0;
+    ps2_misc_auto_accel = 0;
+    ps2_misc_fast_roulette = 0;
+    ps2_misc_no_rubberband = 0;
+    ps2_misc_shell_behaviour = 1;
+    ps2_misc_disable_lod = 1;
+    ps2_misc_mk8_horn = 0;
+    start_screen_mode = 0;
+    ps2_misc_mirror_mode = 0;
+}
+
+static void reset_debug_defaults(void)
+{
+    ps2_meter_set_mode(0);
+    ps2_perf_bg_transp = 1;
+    fskip_mode = 0;
+    fskip_cnt = 0;
+    fskip_auto_cd = 0;
+    show_build_hash = 0;
+}
+
 void ps2_video_menu_input(u32 raw_buttons) {
     u32 newly_pressed = raw_buttons & ~prev_buttons;
     int combo_held = ((raw_buttons & (PAD_CROSS | PAD_SQUARE | PAD_TRIANGLE | PAD_CIRCLE)) ==
@@ -214,6 +240,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
     if (boot_stamp_frames > 0 && --boot_stamp_frames == 0) text_dirty = 1;
     if (rebuild_flash_frames > 0 && --rebuild_flash_frames == 0) text_dirty = 1;
     if (save_flash_frames > 0 && --save_flash_frames == 0) text_dirty = 1;
+    if (reset_flash_frames > 0 && --reset_flash_frames == 0) text_dirty = 1;
 
     if ((raw_buttons & RESET_COMBO) == RESET_COMBO) {
         if (++reset_frames >= OPEN_HOLD_FRAMES) {
@@ -341,10 +368,7 @@ void ps2_video_menu_input(u32 raw_buttons) {
         } else if (cursor == V_THEME && (newly_pressed & (PAD_LEFT | PAD_RIGHT))) {
             menu_theme = (menu_theme + 1) % 2;
             text_dirty = 1;
-        } else if (cursor == V_JUMBO && (newly_pressed & (PAD_LEFT | PAD_RIGHT))) {
-            extern int ps2_jumbo_tint;
-            ps2_jumbo_tint = !ps2_jumbo_tint;
-            text_dirty = 1;
+
         }
 
         if (newly_pressed & PAD_CROSS) {
@@ -442,10 +466,46 @@ void ps2_video_menu_input(u32 raw_buttons) {
         }
     }
 
-    if (newly_pressed & (PAD_SELECT | PAD_CIRCLE | PAD_TRIANGLE | PAD_START)) {
+    if (newly_pressed & (PAD_SELECT | PAD_CIRCLE | PAD_START)) {
         close_video_menu();
         prev_buttons = raw_buttons;
         return;
+    }
+    {
+        extern u32 temporizador_global;
+        static int tri_holding = 0;
+        static int tri_triggered = 0;
+        static u32 tri_start_tick = 0;
+        if (raw_buttons & PAD_TRIANGLE) {
+            if (tab == TAB_VIDEO) {
+                if (newly_pressed & PAD_TRIANGLE) {
+                    close_video_menu();
+                    prev_buttons = raw_buttons;
+                    return;
+                }
+            } else {
+                if (!tri_holding) {
+                    tri_holding = 1;
+                    tri_triggered = 0;
+                    tri_start_tick = temporizador_global;
+                } else if (!tri_triggered && (temporizador_global - tri_start_tick) >= 20u) {
+                    tri_triggered = 1;
+                    if (tab == TAB_MISC) reset_misc_defaults();
+                    else if (tab == TAB_DEBUG) reset_debug_defaults();
+                    reset_flash_frames = 90;
+                    text_dirty = 1;
+                }
+            }
+        } else {
+            if (tri_holding && !tri_triggered && tab != TAB_VIDEO) {
+                tri_holding = 0;
+                close_video_menu();
+                prev_buttons = raw_buttons;
+                return;
+            }
+            tri_holding = 0;
+            tri_triggered = 0;
+        }
     }
     prev_buttons = raw_buttons;
 }
@@ -501,7 +561,28 @@ static void refresh_menu_text(void) {
                     (tab == TAB_VIDEO) ? " [VIDEO]   misc     debug   [L1/R1]"
                                        : ((tab == TAB_MISC) ? "  video   [MISC]    debug   [L1/R1]"
                                                             : "  video    misc    [DEBUG]  [L1/R1]"),
-                    TEXT_YELLOW);
+                    TEXT_WHITE);
+    {
+        int col0 = (tab == TAB_VIDEO) ? 1 : ((tab == TAB_MISC) ? 10 : 19);
+        int len = (tab == TAB_VIDEO) ? 7 : ((tab == TAB_MISC) ? 6 : 7);
+        int ci, px, py;
+        for (ci = 0; ci < len; ci++) {
+            int x0 = (col0 + ci) * 6 + 1;
+            int y0 = 1;
+            int r, c;
+            for (r = 0; r < 7; r++) {
+                for (c = 0; c < 5; c++) {
+                    if (menu_tex.pixels[(y0 + r) * TEXT_TEX_WIDTH + (x0 + c)] != 0u) {
+                        menu_tex.pixels[(y0 + r) * TEXT_TEX_WIDTH + (x0 + c)] = TEXT_ORANGE;
+                    }
+                }
+            }
+        }
+        py = 9;
+        for (px = col0 * 6 + 1; px < (col0 + len) * 6; px++) {
+            menu_tex.pixels[py * TEXT_TEX_WIDTH + px] = TEXT_ORANGE;
+        }
+    }
 
     if (tab == TAB_VIDEO) {
         snprintf(line, sizeof(line), " %s OUTPUT:    < %s >", (cursor == V_OUT) ? ">" : " ", onm[out_idx]);
@@ -522,13 +603,8 @@ static void refresh_menu_text(void) {
         text_write_line(&menu_tex, 7, line, (cursor == V_60FPS) ? TEXT_YELLOW : (interp ? TEXT_GREEN : TEXT_WHITE));
         snprintf(line, sizeof(line), " %s MENU THEME: < %s >", (cursor == V_THEME) ? ">" : " ", tn[menu_theme % 2]);
         text_write_line(&menu_tex, 8, line, (cursor == V_THEME) ? TEXT_YELLOW : (menu_theme ? TEXT_GREEN : TEXT_WHITE));
-        {
-            extern int ps2_jumbo_tint;
-            snprintf(line, sizeof(line), " %s JUMBO TINT: < %s >", (cursor == V_JUMBO) ? ">" : " ", ps2_jumbo_tint ? "ON" : "OFF");
-            text_write_line(&menu_tex, 9, line, (cursor == V_JUMBO) ? TEXT_YELLOW : (ps2_jumbo_tint ? TEXT_GREEN : TEXT_WHITE));
-        }
-        snprintf(line, sizeof(line), " %s SAVE CURRENT VIDEO SETTINGS%s", (cursor == V_SAVE) ? ">" : " ", (save_flash_frames > 0) ? " (SAVED!)" : "");
-        text_write_line(&menu_tex, 10, line, (save_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_SAVE) ? TEXT_YELLOW : TEXT_WHITE));
+        snprintf(line, sizeof(line), " %s SAVE CURRENT VIDEO SETTINGS (MC0)%s", (cursor == V_SAVE) ? ">" : " ", (save_flash_frames > 0) ? " (SAVED!)" : "");
+        text_write_line(&menu_tex, 9, line, (save_flash_frames > 0) ? TEXT_GREEN : ((cursor == V_SAVE) ? TEXT_YELLOW : TEXT_WHITE));
     } else if (tab == TAB_MISC) {
         snprintf(line, sizeof(line), " %s RUMBLE:          < %s >", (cursor == M_RUMBLE) ? ">" : " ", ps2_misc_rumble ? "ON" : "OFF");
         text_write_line(&menu_tex, 2, line, (cursor == M_RUMBLE) ? TEXT_YELLOW : (ps2_misc_rumble ? TEXT_GREEN : TEXT_WHITE));
@@ -571,7 +647,15 @@ static void refresh_menu_text(void) {
         snprintf(line, sizeof(line), " %s SHUTDOWN PS2", (cursor == D_SHUTDOWN) ? ">" : " ");
         text_write_line(&menu_tex, 9, line, (cursor == D_SHUTDOWN) ? TEXT_RED : TEXT_WHITE);
     }
-    text_write_line(&menu_tex, 13, "   [X] OK     [O] EXIT", TEXT_WHITE);
+    if (reset_flash_frames > 0) {
+        text_write_line(&menu_tex, 13, (tab == TAB_MISC) ? "   MISC DEFAULTS RESTORED!" : "   DEBUG DEFAULTS RESTORED!", TEXT_GREEN);
+    } else if (tab == TAB_MISC) {
+        text_write_line(&menu_tex, 13, "  [X] OK   [O] EXIT   [^] HOLD: MISC DEFAULTS", TEXT_WHITE);
+    } else if (tab == TAB_DEBUG) {
+        text_write_line(&menu_tex, 13, "  [X] OK   [O] EXIT   [^] HOLD: DEBUG DEFAULTS", TEXT_WHITE);
+    } else {
+        text_write_line(&menu_tex, 13, "   [X] OK     [O] EXIT", TEXT_WHITE);
+    }
     text_dirty = 0;
 }
 static void draw_mk64_frame(float x, float y, float w, float h) {

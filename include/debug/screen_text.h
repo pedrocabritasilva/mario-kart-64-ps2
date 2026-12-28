@@ -15,6 +15,7 @@
 /* Colores CT32 (A en el byte alto */
 #define TEXT_WHITE   0x80FFFFFFu
 #define TEXT_GREEN    0x8040FF40u
+#define TEXT_ORANGE 0x800088FFu
 #define TEXT_YELLOW 0x8000E0FFu
 #define TEXT_RED     0x800080FFu
 
