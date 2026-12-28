@@ -1319,9 +1319,14 @@ void gs_apply_state(const GsState *st)
         ad_band(GSR_SCISSOR_1, st->scissor);
         n += 2;
     }
-    ad(GSR_FOGCOL, st->fogcol);
-    ad(GSR_DTHE, 0);
-    n += 2;
+    if (!state_valid || st->fogcol != state.fogcol) {
+        ad(GSR_FOGCOL, st->fogcol);
+        n++;
+    }
+    if (!state_valid || st->dither != state.dither) {
+        ad(GSR_DTHE, st->dither ? 1 : 0);
+        n++;
+    }
     if (st->textured) {
         ad(GSR_TEX0_1, st->tex0);
         ad(GSR_TEX1_1, st->tex1);
@@ -1359,7 +1364,6 @@ static inline void emit_vertex(const GsVertex *v)
     /* Signed */
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (gs_snap_ld_y && !ps2_drawing_scanlines) y &= ~0x1Fu;
 
     if (prim_regs == 3) {
         cur->f[0] = v->s;
@@ -1385,7 +1389,6 @@ void gs_pack_vertex(const GsVertex *v, u128 out[3])
     Qword *q = (Qword *) out;
     u32 x = (u32) (s32) ((v->x + XYOFFSET_X) * 16.0f);
     u32 y = (u32) (s32) ((v->y + XYOFFSET_Y) * 16.0f);
-    if (gs_snap_ld_y && !ps2_drawing_scanlines) y &= ~0x1Fu;
 
     q[0].f[0] = v->s;
     q[0].f[1] = v->t;

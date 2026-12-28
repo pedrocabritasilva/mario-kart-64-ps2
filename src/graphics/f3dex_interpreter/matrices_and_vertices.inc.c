@@ -932,7 +932,7 @@ static void build_state_impl(int tile, int es_rect)
     niebla_en = (ciclo == 1) && (((mezclar_bits >> 14) & 3) == G_BL_CLR_FOG) && (St.geom & G_FOG);
     mezcla_alpha = 0;
     alfa_dither = 0;
-    if ((l & FORCE_BL) || m == G_BL_CLR_MEM || ((l & 0x0C00) != 0)) {
+    if ((l & FORCE_BL) || m == G_BL_CLR_MEM) {
         if (m == G_BL_CLR_MEM && b == G_BL_1MA) {
             st->alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
             mezcla_alpha = 1;
@@ -967,7 +967,6 @@ static void build_state_impl(int tile, int es_rect)
     } else if ((l & CVG_X_ALPHA) && (l & ALPHA_CVG_SEL)) {
         ate = 1;
         aref = 0x40;
-        if (!(l & FORCE_BL)) { mezcla_alpha = 0; }
     } else if (l & CVG_X_ALPHA) {
         /* Cobertura por alfa (el kart con el Boo, humo) */
         ate = 1;
@@ -983,7 +982,7 @@ static void build_state_impl(int tile, int es_rect)
         aref = 1;
     }
     st->test = GS_SETREG_TEST(ate, ate ? 5 : 1, aref, 0, 0, 0, 1, zcmp ? 2 : 1);
-    st->zbuf = gs_zbuf_value(zupd && !mezcla_alpha);
+    st->zbuf = gs_zbuf_value(zupd);
     st->scissor = es_rect ? reg_tijera() : tri_reg_tijera();
     st->fogcol = (u64) St.fogc[0] | ((u64) St.fogc[1] << 8) | ((u64) St.fogc[2] << 16);
 
@@ -1043,7 +1042,7 @@ static void build_state_impl(int tile, int es_rect)
     st->prim = (1 << 3)  | (st->textured ? (1 << 4) : 0) | (niebla_en ? (1 << 5) : 0) |
                (mezcla_alpha ? (1 << 6) : 0);
     /* Los triangulos 3D llevan Gouraud, niebla o transparencias; el HUD, los menus y el texto son rectangulos. */
-    st->dither = !es_rect && ciclo < (G_CYC_COPY >> G_MDSFT_CYCLETYPE);
+    st->dither = !es_rect && !mezcla_alpha && ciclo < (G_CYC_COPY >> G_MDSFT_CYCLETYPE);
     EMPEZAR_PX();
     gs_apply_state(st);
     FIN_PX(3);

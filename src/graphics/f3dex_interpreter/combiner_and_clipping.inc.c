@@ -193,7 +193,7 @@ static inline void proyectar_wi(const VerticeRecorte *c, GsVertex *o, float *sn,
 
     o->x = ws_ortho ? ws_x_orto(sx) : ws_vp_centre + (sx - St.vp_trans[0]) * ws_scale_x;
     o->y = sy * gs_scale_y;
-    o->z = (u32) (s32) (zf * 16772000.0f) + (decal ? 256u : 0u); /* zf en [0, 1]: cabe en s32 */
+    o->z = (u32) (s32) (zf * 16777000.0f) + (decal ? 1024 : 0); /* zf en [0, 1]: cabe en s32 */
     if (St.valido_tex) {
         float s = c->s * mul_st[0] + agregar_st[0];
         float tt = c->t * mul_st[1] + agregar_st[1];
@@ -268,7 +268,7 @@ static void agregar_pasada_dibujo(const float agregar_color[][3], GsVertex *sali
         }
     }
     agregar.alpha = GS_SETREG_ALPHA(0, 2, 0, 1, 0);
-    agregar.zbuf = gs_zbuf_value(1);
+    agregar.zbuf = gs_zbuf_value(0);
     agregar.prim = (agregar.prim | (1 << 6)) & ~(1u << 5); /* ABE si, FGE no */
     gs_apply_state(&agregar);
     for (i = 0; i < n; i++) {
