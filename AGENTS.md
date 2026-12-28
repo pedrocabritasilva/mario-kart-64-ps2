@@ -18,3 +18,9 @@
   - Toggleable GP pause menu (`GP_PAUSE_ENABLE_RETRY`, `GP_PAUSE_ENABLE_NEXT_COURSE`, `GP_PAUSE_ENABLE_OPTIONS` in `include/menus/menu_items.h`), Race-4 guard on `NEXT COURSE`, working `RETRY`, and universal Up/Down wrap-around across pause and post-race menus.
   - PS2 OSD menu with `< L1/L2 ... R1/R2 >` tabs, orange underlined active tab, real `△` glyph, isolated `[△] Misc Defaults` / `[△] Debug Defaults` hold resets, `SAVE CURRENT VIDEO SETTINGS (MC0)`, `VARIABLE LOD` = `OFF` default, `PERF HUD BG TRANSP` = `ON` default, and DualShock 1/2 rumble test pulse (excluding `pademu`/BT).
 - **Rule for Future Changes:** Never regress this baseline; test experimental work with `make iso RC=1` and revert anything that does not show a clear improvement.
+
+## Engine Modernization & SpaghettiKart-Parity Roadmap
+- **Native PS2 Texture & CLUT Pipeline:** Convert `RAW0` assets offline to little-endian + `CSM1`-swizzled `GS_PSM_T8` / `GS_PSM_T4` / `GS_PSM_CT16` so the GS samples directly via DMA without EE CPU `decode_texel_rgba32` loops or N64 TMEM emulation.
+- **Scrolling UVs & 3D Stability:** Fix `G_SETTILESIZE` / `agregar_st` / `rebase_uv` scrolling on waterfalls, DK Jungle water, and boost ramps; audit remaining `0f0ea96` camera/projection diffs for 3D vertex stability.
+- **Direct PS2 Geometry Path (Off F3DEX):** Gradually replace runtime F3DEX GBI display-list encoding/decoding in hot renderers (`draw_courses.c`, `draw_player.c`, `draw_objects.c`) with direct PS2 GS / VU0 vertex and texture submission.
+- **SpaghettiKart Feature Parity:** Keep gameplay enhancements, HUD/camera options, and custom mode hooks cleanly separated in modular headers/files (following `GP_PAUSE_ENABLE_*` and `ps2_video_menu.c`) so SpaghettiKart features can be ported cleanly.
