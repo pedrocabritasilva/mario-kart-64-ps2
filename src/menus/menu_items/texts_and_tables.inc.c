@@ -374,7 +374,7 @@ char* dato_800E7744[] = {
 };
 
 char* boton_pausa_texto[] = {
-    "CONTINUE", "RETRY", "COURSE CHANGE", "DRIVER CHANGE", "QUIT", "REPLAY", "SAVE GHOST", "OPTIONS",
+    "CONTINUE", "RETRY", "COURSE CHANGE", "DRIVER CHANGE", "QUIT", "REPLAY", "SAVE GHOST", "OPTIONS", "NEXT COURSE (0 PT)",
 };
 
 char* dato_800E7778[] = {
