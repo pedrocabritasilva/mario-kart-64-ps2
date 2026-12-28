@@ -51,12 +51,17 @@ void funcion_800AD2E8(MenuItem* parametro0) {
                         if ((publicar_contrarreloj_guardado_no_puede_repeticion == 1) && (parametro0->state == 9)) {
                             parametro0->state--;
                         }
-                        reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
-                        if (parametro0->paramf < 4.2) {
-                            parametro0->paramf += 4.0;
+                    } else {
+                        parametro0->state = (b_jugador_fantasma_desactivado != 0) ? 8 : 0x0A;
+                        if ((publicar_contrarreloj_guardado_no_puede_repeticion == 1) && (parametro0->state == 9)) {
+                            parametro0->state = 8;
                         }
-                        parametro0->estado_sub = -1;
                     }
+                    reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
+                    if (parametro0->paramf < 4.2) {
+                        parametro0->paramf += 4.0;
+                    }
+                    parametro0->estado_sub = -1;
                 }
                 if ((mando_uno->boton_pulsado | mando_uno->palanca_pulsado) & D_JPAD) {
                     if (parametro0->state < 0xA) {
@@ -65,15 +70,16 @@ void funcion_800AD2E8(MenuItem* parametro0) {
                             parametro0->state++;
                         }
                         if ((parametro0->state == 0x0000000A) && (b_jugador_fantasma_desactivado != 0)) {
-                            parametro0->state -= 2;
-                        } else {
-                            reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
-                            if (parametro0->paramf < 4.2) {
-                                parametro0->paramf += 4.0;
-                            }
-                            parametro0->estado_sub = 1;
+                            parametro0->state = 5;
                         }
+                    } else {
+                        parametro0->state = 5;
                     }
+                    reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
+                    if (parametro0->paramf < 4.2) {
+                        parametro0->paramf += 4.0;
+                    }
+                    parametro0->estado_sub = 1;
                 }
                 if (mando_uno->boton_pulsado & (START_BUTTON | A_BUTTON)) {
                     if (parametro0->state == 0x0000000A) {
@@ -461,24 +467,20 @@ void funcion_800AE218(MenuItem* parametro0) {
         case 16:
             if (es_pantalla_siendo_fundido() == 0) {
                 if ((mando_uno->boton_pulsado | mando_uno->palanca_pulsado) & U_JPAD) {
-                    if (parametro0->state >= 0xC) {
-                        parametro0->state--;
-                        reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
-                        if (parametro0->paramf < 4.2) {
-                            parametro0->paramf += 4.0;
-                        }
-                        parametro0->estado_sub = -1;
+                    parametro0->state = (parametro0->state >= 0xC) ? (parametro0->state - 1) : 0x10;
+                    reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
+                    if (parametro0->paramf < 4.2) {
+                        parametro0->paramf += 4.0;
                     }
+                    parametro0->estado_sub = -1;
                 }
                 if ((mando_uno->boton_pulsado | mando_uno->palanca_pulsado) & D_JPAD) {
-                    if (parametro0->state < 0x10) {
-                        parametro0->state++;
-                        reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
-                        if (parametro0->paramf < 4.2) {
-                            parametro0->paramf += 4.0;
-                        }
-                        parametro0->estado_sub = 1;
+                    parametro0->state = (parametro0->state < 0x10) ? (parametro0->state + 1) : 0x0B;
+                    reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
+                    if (parametro0->paramf < 4.2) {
+                        parametro0->paramf += 4.0;
                     }
+                    parametro0->estado_sub = 1;
                 }
                 if (mando_uno->boton_pulsado & (START_BUTTON | A_BUTTON)) {
                     if (parametro0->state == 0x00000010) {

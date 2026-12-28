@@ -336,8 +336,22 @@ void ps2_video_menu_input(u32 raw_buttons) {
         return;
     }
 
-    if (newly_pressed & PAD_L1) { tab = (tab + TAB_COUNT - 1) % TAB_COUNT; cursor = 0; text_dirty = 1; }
-    if (newly_pressed & PAD_R1) { tab = (tab + 1) % TAB_COUNT; cursor = 0; text_dirty = 1; }
+    if (newly_pressed & (PAD_L1 | PAD_L2)) {
+        tab = (tab + TAB_COUNT - 1) % TAB_COUNT;
+        cursor = 0;
+        reset_flash_frames = 0;
+        tri_holding = 0;
+        tri_triggered = 0;
+        text_dirty = 1;
+    }
+    if (newly_pressed & (PAD_R1 | PAD_R2)) {
+        tab = (tab + 1) % TAB_COUNT;
+        cursor = 0;
+        reset_flash_frames = 0;
+        tri_holding = 0;
+        tri_triggered = 0;
+        text_dirty = 1;
+    }
     {
         int max_items = (tab == TAB_VIDEO) ? V_COUNT : ((tab == TAB_MISC) ? M_COUNT : D_COUNT);
         if (raw_buttons & (PAD_UP | PAD_DOWN)) {
@@ -560,12 +574,12 @@ static void refresh_menu_text(void) {
     }
 
     text_write_line(&menu_tex, 0,
-                    (tab == TAB_VIDEO) ? " [VIDEO]   misc     debug   [L1/R1]"
-                                       : ((tab == TAB_MISC) ? "  video   [MISC]    debug   [L1/R1]"
-                                                            : "  video    misc    [DEBUG]  [L1/R1]"),
+                    (tab == TAB_VIDEO) ? "< L1/L2 [VIDEO]  misc   debug  R1/R2 >"
+                                       : ((tab == TAB_MISC) ? "< L1/L2  video  [MISC]  debug  R1/R2 >"
+                                                            : "< L1/L2  video   misc  [DEBUG] R1/R2 >"),
                     TEXT_WHITE);
     {
-        int col0 = (tab == TAB_VIDEO) ? 1 : ((tab == TAB_MISC) ? 10 : 19);
+        int col0 = (tab == TAB_VIDEO) ? 8 : ((tab == TAB_MISC) ? 16 : 23);
         int len = (tab == TAB_VIDEO) ? 7 : ((tab == TAB_MISC) ? 6 : 7);
         int ci, px, py;
         for (ci = 0; ci < len; ci++) {
@@ -653,9 +667,9 @@ static void refresh_menu_text(void) {
     if (reset_flash_frames > 0) {
         text_write_line(&menu_tex, 13, (tab == TAB_MISC) ? "    Misc Defaults Restored!" : "    Debug Defaults Restored!", TEXT_GREEN);
     } else if (tab == TAB_MISC) {
-        text_write_line(&menu_tex, 13, " [X] OK  [O] EXIT  [/\\] Misc Defaults", TEXT_WHITE);
+        text_write_line(&menu_tex, 13, " [X] OK   [O] EXIT   [^] Misc Defaults", TEXT_WHITE);
     } else if (tab == TAB_DEBUG) {
-        text_write_line(&menu_tex, 13, " [X] OK  [O] EXIT  [/\\] Debug Defaults", TEXT_WHITE);
+        text_write_line(&menu_tex, 13, " [X] OK   [O] EXIT  [^] Debug Defaults", TEXT_WHITE);
     } else {
         text_write_line(&menu_tex, 13, "   [X] OK     [O] EXIT", TEXT_WHITE);
     }
