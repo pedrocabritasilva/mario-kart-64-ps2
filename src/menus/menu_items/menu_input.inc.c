@@ -373,31 +373,32 @@ void funcion_800ADF48(MenuItem* parametro0) {
             case 31:
             case 32:
             case 33:
+            case 34:
+            case 35:
             case 41:
             case 42:
             case 43:
             case 44:
                 if (es_pantalla_siendo_fundido() == 0) {
+                    u8 gp_opts[5];
+                    s32 min_st = dato_800F0B50[seleccion_modo];
+                    s32 max_st = (seleccion_modo == 0) ? (31 + gp_pause_build_options(gp_opts) - 1) : dato_800F0B54[seleccion_modo];
                     mando = &mandos[juego_en_pausa - 1];
                     if ((mando->boton_pulsado | mando->palanca_pulsado) & U_JPAD) {
-                        if (dato_800F0B50[seleccion_modo] < parametro0->state) {
-                            parametro0->state--;
-                            reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
-                            if (parametro0->paramf < 4.2) {
-                                parametro0->paramf += 4.0;
-                            }
-                            parametro0->estado_sub = -1;
+                        parametro0->state = (parametro0->state > min_st) ? (parametro0->state - 1) : max_st;
+                        reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
+                        if (parametro0->paramf < 4.2) {
+                            parametro0->paramf += 4.0;
                         }
+                        parametro0->estado_sub = -1;
                     }
                     if ((mando->boton_pulsado | mando->palanca_pulsado) & D_JPAD) {
-                        if (parametro0->state < dato_800F0B54[seleccion_modo]) {
-                            parametro0->state++;
-                            reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
-                            if (parametro0->paramf < 4.2) {
-                                parametro0->paramf += 4.0;
-                            }
-                            parametro0->estado_sub = 1;
+                        parametro0->state = (parametro0->state < max_st) ? (parametro0->state + 1) : min_st;
+                        reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
+                        if (parametro0->paramf < 4.2) {
+                            parametro0->paramf += 4.0;
                         }
+                        parametro0->estado_sub = 1;
                     }
                     if (mando->boton_pulsado & B_BUTTON) {
                         if (parametro0->state != dato_800F0B50[seleccion_modo]) {

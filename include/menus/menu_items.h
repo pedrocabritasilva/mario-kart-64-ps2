@@ -520,7 +520,8 @@ static inline s32 gp_pause_build_options(u8 out_opts[5]) {
     out_opts[n++] = GP_OPT_RETRY;
 #endif
 #if GP_PAUSE_ENABLE_NEXT_COURSE
-    if (cantidad_jugador == 1) {
+    extern s8 indice_circuito_en_copa;
+    if (cantidad_jugador == 1 && indice_circuito_en_copa < 3) {
         out_opts[n++] = GP_OPT_NEXT_COURSE;
     }
 #endif
