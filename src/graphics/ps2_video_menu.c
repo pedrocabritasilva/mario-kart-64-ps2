@@ -437,7 +437,14 @@ void ps2_video_menu_input(u32 raw_buttons) {
             }
         }
     } else if (tab == TAB_MISC) {
-        if (cursor == M_RUMBLE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_rumble = !ps2_misc_rumble; text_dirty = 1; }
+        if (cursor == M_RUMBLE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) {
+            ps2_misc_rumble = !ps2_misc_rumble;
+            if (ps2_misc_rumble) {
+                extern void ps2_trigger_test_rumble(void);
+                ps2_trigger_test_rumble();
+            }
+            text_dirty = 1;
+        }
         else if (cursor == M_HOLD && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_auto_hold_item = !ps2_misc_auto_hold_item; text_dirty = 1; }
         else if (cursor == M_ACCEL && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_auto_accel = !ps2_misc_auto_accel; text_dirty = 1; }
         else if (cursor == M_ROULETTE && (newly_pressed & (PAD_LEFT | PAD_RIGHT | PAD_CROSS))) { ps2_misc_fast_roulette = !ps2_misc_fast_roulette; text_dirty = 1; }
@@ -574,12 +581,12 @@ static void refresh_menu_text(void) {
     }
 
     text_write_line(&menu_tex, 0,
-                    (tab == TAB_VIDEO) ? "< L1/L2 [VIDEO]  misc   debug  R1/R2 >"
-                                       : ((tab == TAB_MISC) ? "< L1/L2  video  [MISC]  debug  R1/R2 >"
-                                                            : "< L1/L2  video   misc  [DEBUG] R1/R2 >"),
+                    (tab == TAB_VIDEO) ? " < L1/L2 [VIDEO] misc  debug R1/R2 > "
+                                       : ((tab == TAB_MISC) ? " < L1/L2  video [MISC] debug R1/R2 > "
+                                                            : " < L1/L2  video  misc [DEBUG] R1/R2 > "),
                     TEXT_WHITE);
     {
-        int col0 = (tab == TAB_VIDEO) ? 8 : ((tab == TAB_MISC) ? 16 : 23);
+        int col0 = (tab == TAB_VIDEO) ? 9 : ((tab == TAB_MISC) ? 16 : 23);
         int len = (tab == TAB_VIDEO) ? 7 : ((tab == TAB_MISC) ? 6 : 7);
         int ci, px, py;
         for (ci = 0; ci < len; ci++) {

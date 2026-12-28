@@ -11,3 +11,5 @@ void ps2_update_rumble(u8 small_motor[MAXCONTROLLERS], u8 large_motor[MAXCONTROL
 void ps2_trigger_collision_rumble(Jugador *player);
 
 #endif
+
+void ps2_trigger_test_rumble(void);

@@ -44,6 +44,12 @@ static u8 s_large_strength[MAXCONTROLLERS];
 static u8 s_small_strength[MAXCONTROLLERS];
 static u8 s_frames_remaining[MAXCONTROLLERS];
 static u8 choque_pendiente[MAXCONTROLLERS];
+static u8 s_test_rumble_frames = 0;
+
+void ps2_trigger_test_rumble(void)
+{
+    s_test_rumble_frames = 15;
+}
 
 void ps2_trigger_collision_rumble(Jugador *player)
 {
@@ -107,7 +113,16 @@ void ps2_update_rumble(u8 small[MAXCONTROLLERS], u8 large[MAXCONTROLLERS])
     extern int ps2_misc_rumble;
     memset(small, 0, MAXCONTROLLERS);
     memset(large, 0, MAXCONTROLLERS);
-    if (!ps2_misc_rumble) return;
+    if (!ps2_misc_rumble) {
+        s_test_rumble_frames = 0;
+        return;
+    }
+    if (s_test_rumble_frames > 0) {
+        s_test_rumble_frames--;
+        small[0] = 1;
+        large[0] = 200;
+        return;
+    }
 
     if (!vibracion_activa()) {
         memset(s_prev_effects, 0, sizeof(s_prev_effects));

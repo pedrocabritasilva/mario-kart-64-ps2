@@ -141,6 +141,8 @@ JUEGO_SRC := \
 # Texto japones: el juego lo espera en EUC-JP (tambien sus partes .inc.c)
 JP_SRC := src/racing/ai/vehicle_and_camera_ai.c src/menus/menu_items.c src/ending/credits.c
 JP_PARTES := $(foreach f,$(JP_SRC),$(wildcard $(basename $(f))/*.inc.c))
+# Rebuild JP menu_items.o whenever any included .inc.c file changes
+$(OBJDIR)/jp/src/menus/menu_items.o: $(JP_PARTES)
 
 # libultra portable (matematicas, printf, cadenas, tablas)
 LIBULTRA_SRC := \
