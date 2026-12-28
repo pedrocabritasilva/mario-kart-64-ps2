@@ -202,15 +202,14 @@ void renderizar_pausa_gran_premio(MenuItem* parametro0) {
     imprimir_modo_centro_texto1_1(160, temporal_s3->row - 30,
                               duplicar_nombres_circuito[orden_circuito_copa[seleccion_copa][indice_circuito_en_copa]], 0, 1.0f, 1.0f);
     {
-        /* Index lookup into boton_pausa_texto[]: 0=CONTINUE, 1=RETRY, 8=NEXT COURSE (0 PT), 7=OPTIONS, 4=QUIT */
-        static const u8 gp_idx_1p[5] = { 0, 1, 8, 7, 4 };
-        static const u8 gp_idx_mp[4] = { 0, 1, 7, 4 };
-        s32 count = GP_PAUSE_ITEM_COUNT();
-        s32 base_row = temporal_s3->row - ((count == 5) ? 13 : 0);
+        /* Maps GpPauseOptionId -> boton_pausa_texto[] index */
+        static const u8 opt_to_txt[5] = { 0, 1, 8, 7, 4 };
+        u8 opts[5];
+        s32 count = gp_pause_build_options(opts);
+        s32 base_row = temporal_s3->row - (((count - 3) * 13) / 2);
         for (variable_s0 = 0; variable_s0 < count; variable_s0++) {
-            u8 txt_idx = (count == 5) ? gp_idx_1p[variable_s0] : gp_idx_mp[variable_s0];
             efecto_rainbow_texto(parametro0->state - 31, variable_s0, AMARILLO_TEXTO);
-            imprimir_modo_texto_1(temporal_s3->column, base_row + (variable_s0 * 13), boton_pausa_texto[txt_idx], 0, 0.75f, 0.75f);
+            imprimir_modo_texto_1(temporal_s3->column, base_row + (variable_s0 * 13), boton_pausa_texto[opt_to_txt[opts[variable_s0]]], 0, 0.75f, 0.75f);
         }
     }
 }
@@ -281,7 +280,11 @@ void funcion_800A54EC(void) {
     }
     secuela_el_por_que = dato_800F0B50[por_que];
     sp50.column = variable_v1->column - 8;
-    sp50.row = ((variable_v1->row - ((por_que == 0 && GP_PAUSE_ITEM_COUNT() == 5) ? 13 : 0)) + ((sp48->state - secuela_el_por_que) * 0xD)) - 8;
+    {
+        u8 tmp_opts[5];
+        s32 row_shift = (por_que == 0) ? (((gp_pause_build_options(tmp_opts) - 3) * 13) / 2) : 0;
+        sp50.row = ((variable_v1->row - row_shift) + ((sp48->state - secuela_el_por_que) * 0xD)) - 8;
+    }
     funcion_800A66A8(sp48, &sp50);
 }
 

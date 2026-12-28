@@ -498,10 +498,38 @@ void renderizar_menu_item_anuncio_fantasma(MenuItem*);
 void renderizar_menu_pausa(MenuItem*);
 void renderizar_menu_pausa_contrarreloj(MenuItem*);
 void renderizar_menu_pausa_versus(MenuItem*);
-/* Grand Prix pause menu item count (SpaghettiKart-style single source of truth):
- * 1P GP: Continue, Retry, Next Course (0 pt), Options, Quit (5 items: states 31..35)
- * MP GP: Continue, Retry, Options, Quit (4 items: states 31..34) */
-#define GP_PAUSE_ITEM_COUNT() ((cantidad_jugador == 1) ? 5 : 4)
+/* Grand Prix pause menu feature toggles (SpaghettiKart-style single source of truth).
+ * Set any flag to 0 to disable that option across drawing, cursor, and input automatically. */
+#define GP_PAUSE_ENABLE_RETRY       1
+#define GP_PAUSE_ENABLE_NEXT_COURSE 1
+#define GP_PAUSE_ENABLE_OPTIONS     1
+
+enum GpPauseOptionId {
+    GP_OPT_CONTINUE = 0,
+    GP_OPT_RETRY,
+    GP_OPT_NEXT_COURSE,
+    GP_OPT_OPTIONS,
+    GP_OPT_QUIT
+};
+
+static inline s32 gp_pause_build_options(u8 out_opts[5]) {
+    extern s8 cantidad_jugador;
+    s32 n = 0;
+    out_opts[n++] = GP_OPT_CONTINUE;
+#if GP_PAUSE_ENABLE_RETRY
+    out_opts[n++] = GP_OPT_RETRY;
+#endif
+#if GP_PAUSE_ENABLE_NEXT_COURSE
+    if (cantidad_jugador == 1) {
+        out_opts[n++] = GP_OPT_NEXT_COURSE;
+    }
+#endif
+#if GP_PAUSE_ENABLE_OPTIONS
+    out_opts[n++] = GP_OPT_OPTIONS;
+#endif
+    out_opts[n++] = GP_OPT_QUIT;
+    return n;
+}
 
 void renderizar_pausa_gran_premio(MenuItem*);
 void renderizar_batalla_pausa(MenuItem*);
