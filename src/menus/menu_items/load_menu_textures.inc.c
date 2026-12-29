@@ -91,9 +91,11 @@ Gfx* render_font_glyph(Gfx* dl, u8* glyph_tex, f32 x, f32 y, u32 width, u32 heig
     if ((s32) g_color_texto < 4) {
         color_idx = (g_color_texto >= 0) ? (s32) g_color_texto : 3;
     } else {
-        /* Match N64's exact 30Hz two-color shimmer: CICLO_1 = Blue<->Green (0/1), CICLO_2 = Red<->Gold (2/3) */
+        /* Single central rainbow text shimmer clock (SpaghettiKart-style):
+         * temporizador_global increments 2x per frame on PS2, so (>> 3) yields a smooth ~3.75Hz shimmer
+         * across all bitmap strings (CICLO_1 = Blue<->Green [0/1], CICLO_2 = Red<->Gold [2/3]). */
         s32 base_pair = (g_color_texto == 5) ? 2 : 0;
-        color_idx = base_pair + ((s32) temporizador_global & 1);
+        color_idx = base_pair + (((s32) temporizador_global >> 3) & 1);
     }
 
     idx = ps2_ui_sprite_gradient(glyph_tex, NULL, PS2_UI_FMT_I4, width, height,

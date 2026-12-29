@@ -417,30 +417,32 @@ void funcion_800ADF48(MenuItem* parametro0) {
                                 ps2_video_menu_open();
                                 return;
                             }
-                            parametro0->state = 0;
-                            juego_en_pausa = 0;
-                            funcion_8028DF38();
-                            funcion_800C9F90(0U);
-                            if (chosen == GP_OPT_RETRY) {
-                                extern void funcion_802903B0(void);
-                                reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
-                                funcion_800CA330(FUNC_800ADF48DEF);
-                                funcion_802903B0();
-                            } else if (chosen == GP_OPT_NEXT_COURSE) {
-                                extern void funcion_8028E3A0(void);
-                                reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
-                                funcion_800CA330(FUNC_800ADF48DEF);
-                                es_en_abandonar_a_transicion_menu = 1;
-                                abandonar_a_contador_transicion_menu = 5;
-                                estado_carrera = RESULTADOS_CUADRANTE_CARRERA;
-                                funcion_8028E3A0();
-                            } else if (chosen == GP_OPT_QUIT) {
+                            if (chosen == GP_OPT_QUIT) {
                                 parametro0->state = 32;
                                 funcion_8009DFE0(30);
                                 reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
                                 funcion_800CA330(FUNC_800ADF48DEF);
                                 if (parametro0->paramf < 4.2) {
                                     parametro0->paramf += 4.0;
+                                }
+                            } else {
+                                parametro0->state = 0;
+                                juego_en_pausa = 0;
+                                funcion_8028DF38();
+                                funcion_800C9F90(0U);
+                                if (chosen == GP_OPT_RETRY) {
+                                    extern void funcion_802903B0(void);
+                                    reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
+                                    funcion_800CA330(FUNC_800ADF48DEF);
+                                    funcion_802903B0();
+                                } else if (chosen == GP_OPT_NEXT_COURSE) {
+                                    extern void funcion_8028E3A0(void);
+                                    reproducir_sonido2(SONIDO_DESCONOCIDO_CONTINUAR_ACCION);
+                                    funcion_800CA330(FUNC_800ADF48DEF);
+                                    es_en_abandonar_a_transicion_menu = 1;
+                                    abandonar_a_contador_transicion_menu = 5;
+                                    estado_carrera = RESULTADOS_CUADRANTE_CARRERA;
+                                    funcion_8028E3A0();
                                 }
                             }
                         } else if (parametro0->state == dato_800F0B50[seleccion_modo]) {

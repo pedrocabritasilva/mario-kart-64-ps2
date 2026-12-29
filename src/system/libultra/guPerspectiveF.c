@@ -5,7 +5,7 @@ void guPerspectiveF(float mf[4][4], u16* perspNorm, float fovy, float aspect, fl
     int row;
     int col;
     guMtxIdentF(mf);
-    fovy *= GU_PI / 180.0f;
+    fovy *= GU_PI / 180.0;
     yscale = cosf(fovy / 2) / sinf(fovy / 2);
     mf[0][0] = yscale / aspect;
     mf[1][1] = yscale;
@@ -19,10 +19,10 @@ void guPerspectiveF(float mf[4][4], u16* perspNorm, float fovy, float aspect, fl
         }
     }
     if (perspNorm != NULL) {
-        if (near + far <= 2.0f) {
+        if (near + far <= 2.0) {
             *perspNorm = 65535;
         } else {
-            *perspNorm = 131072.0f / (near + far);
+            *perspNorm = (double) (1 << 17) / (near + far);
             if (*perspNorm <= 0) {
                 *perspNorm = 1;
             }

@@ -17,6 +17,7 @@
   - Single-quad `64x60` karts, system-wide `G_TX_MIRROR`, smooth `IA4`/`I4`/`I8` alpha, and `ultimo_prep` texture/TLUT pointer keying.
   - Toggleable GP pause menu (`GP_PAUSE_ENABLE_RETRY`, `GP_PAUSE_ENABLE_NEXT_COURSE`, `GP_PAUSE_ENABLE_OPTIONS` in `include/menus/menu_items.h`), Race-4 guard on `NEXT COURSE`, working `RETRY`, and universal Up/Down wrap-around across pause and post-race menus.
   - PS2 OSD menu with `< L1/L2 ... R1/R2 >` tabs, orange underlined active tab, real `△` glyph, isolated `[△] Misc Defaults` / `[△] Debug Defaults` hold resets, `SAVE CURRENT VIDEO SETTINGS (MC0)`, `VARIABLE LOD` = `OFF` default, `PERF HUD BG TRANSP` = `ON` default, and DualShock 1/2 rumble test pulse (excluding `pademu`/BT).
+- **Centralized Rainbow Text Timing:** All bitmap font color cycling (`TEXTO_AZUL_VERDE_ROJO_CICLO_1` / `CICLO_2`) is controlled in one single place: `render_font_glyph()` inside `src/menus/menu_items/load_menu_textures.inc.c` using `((s32) temporizador_global >> 3) & 1`. Never tune rainbow text speed in individual callers.
 - **Rule for Future Changes:** Never regress this baseline; test experimental work with `make iso RC=1` and revert anything that does not show a clear improvement.
 
 ## Engine Modernization & SpaghettiKart-Parity Roadmap

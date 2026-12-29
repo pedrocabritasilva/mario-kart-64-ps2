@@ -301,6 +301,8 @@ static void load_vertices(const Vtx *orig_, int n, int dst)
     float proporcion = (float) St.clip_ratio;
 
     update_mvp();
+    /* Defensive VU0 $vf4..$vf7 reload (matches 0f0ea96) in case other math routines clobbered COP2 */
+    load_mvp_vu0();
     if (St.geom & G_LIGHTING) {
         update_lights();
     }

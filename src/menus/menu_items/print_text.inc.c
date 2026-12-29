@@ -119,6 +119,7 @@ s32 obtener_ancho_cadena(char* buffer) {
     return ancho_cadena;
 }
 
+/* NOTE: All bitmap font color & rainbow shimmer timing is controlled centrally in render_font_glyph() (load_menu_textures.inc.c). */
 void fijar_color_texto(s32 parametro0) {
     g_color_texto = parametro0;
 }
