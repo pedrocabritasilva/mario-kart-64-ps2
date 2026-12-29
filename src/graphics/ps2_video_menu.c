@@ -205,7 +205,7 @@ static void do_open_menu(void) {
     text_dirty = 1;
     repeat_timer = 0;
 }
-static void reset_misc_defaults(void)
+void ps2_enhancements_reset_misc(void)
 {
     ps2_misc_rumble = 1;
     ps2_misc_auto_hold_item = 0;
@@ -219,7 +219,7 @@ static void reset_misc_defaults(void)
     ps2_misc_mirror_mode = 0;
 }
 
-static void reset_debug_defaults(void)
+void ps2_enhancements_reset_debug(void)
 {
     ps2_meter_set_mode(0);
     ps2_perf_bg_transp = 1;
@@ -513,8 +513,8 @@ void ps2_video_menu_input(u32 raw_buttons) {
                     tri_start_tick = temporizador_global;
                 } else if (!tri_triggered && (temporizador_global - tri_start_tick) >= 20u) {
                     tri_triggered = 1;
-                    if (tab == TAB_MISC) reset_misc_defaults();
-                    else if (tab == TAB_DEBUG) reset_debug_defaults();
+                    if (tab == TAB_MISC) ps2_enhancements_reset_misc();
+                    else if (tab == TAB_DEBUG) ps2_enhancements_reset_debug();
                     reset_flash_frames = 90;
                     text_dirty = 1;
                 }

@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include "graphics/ps2_ui.h"
 
 extern int ps2_queue_sprite_gradient(const void *tex_addr, const void *pal_addr, u32 fmt,
@@ -9,7 +10,6 @@ extern int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
                             u32 tex_w, u32 tex_h, s32 uls, s32 ult, s32 lrs, s32 lrt,
                             s32 dst_x, s32 dst_y, s32 dst_w, s32 dst_h,
                             u8 r, u8 g, u8 b, u8 a, int modulate, int ws_center);
-extern int mk64_widescreen;
 
 static inline int ps2_ui_resolve_ws_center(Ps2UiSpace space) {
     if (!mk64_widescreen) return 0;

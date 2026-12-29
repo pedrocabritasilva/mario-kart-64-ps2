@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/definiciones.h>
@@ -393,7 +394,6 @@ bool is_cc_mode_completed(s32 modo_cc) {
 }
 
 s32 is_extra_mode_unlocked(void) {
-    extern int ps2_misc_mirror_mode;
     if (ps2_misc_mirror_mode) return 1;
     return is_cc_mode_completed(CC_150);
 }

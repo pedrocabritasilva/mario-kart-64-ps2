@@ -1,4 +1,3 @@
-extern int ps2_misc_disable_lod;
 #include <ultra64.h>
 #include <game/macros.h>
 #include <game/tipos_actores.h>

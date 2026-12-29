@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include <kernel.h>
 #include <libpad.h>
 #include <loadfile.h>
@@ -17,7 +18,6 @@
 #endif
 
 extern s32 estado_juego;
-extern int ps2_misc_rear_view, ps2_misc_auto_accel, ps2_misc_auto_hold_item;
 enum { PORT_CLOSED, PORT_WAIT_STABLE, PORT_WAIT_MODE, PORT_WAIT_ACTUATORS, PORT_READY };
 
 static char s_pad_dma_buf[PS2_PAD_PORTS][PS2_MULTITAP_SLOTS][256] __attribute__((aligned(64)));

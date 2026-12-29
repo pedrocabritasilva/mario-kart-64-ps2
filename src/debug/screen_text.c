@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include <string.h>
 
 #include <gsKit.h>
@@ -147,7 +148,6 @@ void texto_dibujar(TextTexture *tex, float x, float y, int lineas)
     a.fog = 0xFF;
     b = a;
 
-    extern int ps2_perf_bg_transp;
     estado.test = GS_SETREG_TEST(0, 0, 0, 0, 0, 0, 1, 1);
     estado.alpha = ps2_perf_bg_transp ? GS_SETREG_ALPHA(0, 1, 0, 1, 0) : 0;
     estado.prim = ps2_perf_bg_transp ? (1 << 6) : 0;

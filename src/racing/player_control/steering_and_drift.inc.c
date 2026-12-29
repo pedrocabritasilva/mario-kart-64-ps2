@@ -754,7 +754,6 @@ void funcion_80037CFC(Jugador* jugador, struct Mando* mando, s8 indice_jugador) 
             }
         }
         if ((jugador->kart_props & ARRIBA_ATRAS) != ARRIBA_ATRAS) {
-            extern int ps2_misc_auto_accel;
             int auto_throttle = (ps2_misc_auto_accel && (jugador == jugador_uno) && ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !(mando->button & B_BUTTON));
             if ((mando->button & A_BUTTON) || auto_throttle) {
                 alternativo_acelerar_jugador(jugador);

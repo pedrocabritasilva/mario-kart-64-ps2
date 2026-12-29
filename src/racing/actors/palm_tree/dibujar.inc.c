@@ -1,4 +1,3 @@
-extern int ps2_misc_disable_lod;
 #include <racing/actors.h>
 #include <system/main.h>
 #include "assets/courses/koopa_troopa_beach/course_data.h"

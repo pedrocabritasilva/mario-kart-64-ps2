@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include <ultra64.h>
 #include <string.h>
 #include <game/macros.h>
@@ -110,7 +111,6 @@ void ps2_update_rumble(u8 small[MAXCONTROLLERS], u8 large[MAXCONTROLLERS])
 {
     int player;
 
-    extern int ps2_misc_rumble;
     memset(small, 0, MAXCONTROLLERS);
     memset(large, 0, MAXCONTROLLERS);
     if (!ps2_misc_rumble) {

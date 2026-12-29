@@ -116,7 +116,6 @@ Gfx* funcion_80095BD0(Gfx* display_list_cabeza_2, u8* parametro1, f32 parametro2
 
 #ifdef TARGET_PS2
 #include "graphics/gs_renderer.h"
-extern int smk64_menu_ws_centered;
 
 static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_addr, u32 tex_w, u32 tex_h,
                                              s32 uls, s32 ult, s32 lrs, s32 lrt,

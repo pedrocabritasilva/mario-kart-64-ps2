@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include <game/definiciones.h>
 #include <game/mk64.h>
 #include <game/pista.h>

@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include "input/controllers.h"
 #include <ultra64.h>
 #include <game/macros.h>
@@ -441,8 +442,7 @@ void update_triple_shell_actor(TriplePadreCaparazon* padre, s16 tipo_caparazon) 
                 if (padre->indices_caparazon[0] > 0.0f) {
                     caparazon = (struct ActorCaparazon*) &lista_actor[(s16) padre->indices_caparazon[0]];
                     if ((caparazon->angulo_rot < GRADOS(5)) || (caparazon->angulo_rot > -GRADOS(5))) {
-                        { extern int ps2_misc_shell_behaviour;
-                          int throw_back = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
+                        {                          int throw_back = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
                           algun_velocidad[0] = 0;
                           algun_velocidad[1] = 0;
                           algun_velocidad[2] = throw_back ? -8 : 8;
@@ -471,7 +471,7 @@ void update_triple_shell_actor(TriplePadreCaparazon* padre, s16 tipo_caparazon) 
                 if (padre->indices_caparazon[1] > 0.0f) {
                     caparazon = (struct ActorCaparazon*) &lista_actor[(s16) padre->indices_caparazon[1]];
                     if ((caparazon->angulo_rot < GRADOS(14.95)) || (caparazon->angulo_rot > GRADOS(5))) {
-                        { extern int ps2_misc_shell_behaviour; int tb = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
+                        { int tb = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
                           algun_velocidad[0] = 0; algun_velocidad[1] = 0; algun_velocidad[2] = tb ? -8 : 8;
                           vec3f_rotar_eje_y(algun_velocidad, jugador->rotacion[1] + jugador->desconocido_0C0);
                           caparazon->velocidad[0] = algun_velocidad[0]; caparazon->velocidad[1] = algun_velocidad[1]; caparazon->velocidad[2] = algun_velocidad[2];
@@ -494,7 +494,7 @@ void update_triple_shell_actor(TriplePadreCaparazon* padre, s16 tipo_caparazon) 
                 if (padre->indices_caparazon[2] > 0.0f) {
                     caparazon = (struct ActorCaparazon*) &lista_actor[(s16) padre->indices_caparazon[2]];
                     if ((caparazon->angulo_rot < -GRADOS(5)) || (caparazon->angulo_rot > -GRADOS(10))) {
-                        { extern int ps2_misc_shell_behaviour; int tb = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
+                        { int tb = (ps2_misc_shell_behaviour && (mandos[padre->id_jugador].palanca_y_crudo < -0x2D));
                           algun_velocidad[0] = 0; algun_velocidad[1] = 0; algun_velocidad[2] = tb ? -8 : 8;
                           vec3f_rotar_eje_y(algun_velocidad, jugador->rotacion[1] + jugador->desconocido_0C0);
                           caparazon->velocidad[0] = algun_velocidad[0]; caparazon->velocidad[1] = algun_velocidad[1]; caparazon->velocidad[2] = algun_velocidad[2];
@@ -946,14 +946,12 @@ void check_player_use_item(void) {
                   prev_slot_item[pidx] = jugador->copia_item_actual;
               }
               if (jugador == jugador_uno) {
-                  extern int ps2_misc_auto_hold_item;
                   if (ps2_misc_auto_hold_item && !prev_auto_hold && jugador->copia_item_actual != NINGUNO_ITEM) defer_preexisting_item = 1;
                   if (!ps2_misc_auto_hold_item || jugador->copia_item_actual == NINGUNO_ITEM) defer_preexisting_item = 0;
                   prev_auto_hold = ps2_misc_auto_hold_item;
               }
               if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual != NINGUNO_ITEM) &&
                 ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !holding_now) {
-                extern int ps2_misc_auto_hold_item;
                 s32 it = jugador->copia_item_actual;
                 int is_holdable = (it == ITEM_BANANA || it == GRUPO_BANANA_ITEM || it == ITEM_CAPARAZON_VERDE || it == ITEM_CAPARAZON_ROJO || it == TRIPLE_ITEM_CAPARAZON_VERDE || it == TRIPLE_ITEM_CAPARAZON_ROJO || it == ITEM_CAJA_ITEM_FALSA);
                 if (ps2_misc_auto_hold_item && (jugador == jugador_uno) && !defer_preexisting_item && is_holdable) {
@@ -964,7 +962,6 @@ void check_player_use_item(void) {
               } else if (((jugador->type & HUMANO_JUGADOR) != 0) && (jugador->copia_item_actual == NINGUNO_ITEM) &&
                          ((jugador->type & SECUENCIA_INICIO_JUGADOR) == 0) && !holding_now &&
                          input_consume_horn_action(pidx)) {
-                extern int ps2_misc_mk8_horn;
                 extern void ps2_trigger_horn(Jugador*, s32);
                 s32 ridx = ventana_item_objeto_por_id_jugador[pidx];
                 if (ps2_misc_mk8_horn && (ridx < 0 || lista_objeto[ridx].state == 0)) {

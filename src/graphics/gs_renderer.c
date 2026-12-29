@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 static int gs_snap_ld_y = 0;
 #include <dmaKit.h>
 #include <gsKit.h>
@@ -2039,7 +2040,6 @@ void ps2_flush_queued_sprite(int idx) {
         memset(&va, 0, sizeof(va));
         memset(&vb, 0, sizeof(vb));
         {
-            extern int mk64_widescreen;
             float ws_widen = mk64_widescreen ? (4.0f / 3.0f) : 1.0f;
             float ws_scale_x = sx_s / ws_widen;
             float x0f = (float) q->dst_x;
@@ -2169,7 +2169,6 @@ void ps2_flush_queued_sprite(int idx) {
 
     memset(&va, 0, sizeof(va));
     {
-        extern int mk64_widescreen;
         float ws_widen = mk64_widescreen ? (4.0f / 3.0f) : 1.0f;
         float ws_scale_x = sx_s / ws_widen;
         float x0f = (float) q->dst_x;

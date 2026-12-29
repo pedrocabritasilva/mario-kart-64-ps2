@@ -1,3 +1,4 @@
+#include "system/ps2_enhancements.h"
 #include <ultra64.h>
 #include <PR/ultratypes.h>
 #include <game/macros.h>

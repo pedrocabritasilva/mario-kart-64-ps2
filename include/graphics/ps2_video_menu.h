@@ -3,8 +3,7 @@
 
 #include <tamtypes.h>
 
-extern int mk64_widescreen;
-extern int smk64_menu_ws_centered;
+#include "system/ps2_enhancements.h"
 
 int ps2_video_menu_is_open(void);
 void ps2_video_menu_open(void);

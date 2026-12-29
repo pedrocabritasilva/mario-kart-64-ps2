@@ -122,7 +122,6 @@ void funcion_8028E3A0(void) {
     if (dato_80150120) {
 
         if (indice_circuito_en_copa == CIRCUITO_CUATRO) {
-            extern int ps2_misc_all_cup;
             if (ps2_misc_all_cup && seleccion_copa < COPA_ESPECIAL) {
                 seleccion_copa++;
                 indice_circuito_en_copa = CIRCUITO_UNO;

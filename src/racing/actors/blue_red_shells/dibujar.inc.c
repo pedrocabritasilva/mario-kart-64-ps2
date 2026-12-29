@@ -1,4 +1,3 @@
-extern int ps2_misc_disable_lod;
 #include <racing/actors.h>
 #include <PR/gbi.h>
 
