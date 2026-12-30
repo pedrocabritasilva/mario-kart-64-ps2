@@ -80,7 +80,7 @@ Gfx* render_font_glyph(Gfx* dl, u8* glyph_tex, f32 x, f32 y, u32 width, u32 heig
         { 0xFF, 0x18, 0x18 }, /* 2: White -> Vivid Red (TEXTO_ROJO) */
         { 0xFF, 0xC8, 0x00 }, /* 3: White -> Rich Gold (AMARILLO_TEXTO) */
     };
-    s32 color_idx;
+    u8 bot_r, bot_g, bot_b;
     s32 dst_w = (s32) ((f32) width * scale_x + 0.5f);
     s32 dst_h = (s32) ((f32) height * scale_y + 0.5f);
     s32 dst_x = (s32) (x + 0.5f);
@@ -89,20 +89,29 @@ Gfx* render_font_glyph(Gfx* dl, u8* glyph_tex, f32 x, f32 y, u32 width, u32 heig
 
     if (!glyph_tex || dst_w <= 0 || dst_h <= 0) return dl;
     if ((s32) g_color_texto < 4) {
-        color_idx = (g_color_texto >= 0) ? (s32) g_color_texto : 3;
+        s32 color_idx = (g_color_texto >= 0) ? (s32) g_color_texto : 3;
+        bot_r = kBottomColors[color_idx][0];
+        bot_g = kBottomColors[color_idx][1];
+        bot_b = kBottomColors[color_idx][2];
     } else {
-        /* Single central rainbow text shimmer clock (SpaghettiKart-style):
-         * temporizador_global increments 2x per frame on PS2, so (>> 3) yields a smooth ~3.75Hz shimmer
-         * across all bitmap strings (CICLO_1 = Blue<->Green [0/1], CICLO_2 = Red<->Gold [2/3]). */
+        /* Single central smooth rainbow text interpolator (SpaghettiKart-style):
+         * Smooth 16-step triangle wave across kBottomColors pairs (CICLO_1 = Blue<->Green, CICLO_2 = Red<->Gold)
+         * so bitmap banners blend continuously rather than flickering between two discrete colors. */
         s32 base_pair = (g_color_texto == 5) ? 2 : 0;
-        color_idx = base_pair + (((s32) temporizador_global >> 3) & 1);
+        s32 phase = ((s32) temporizador_global >> 1) & 15;
+        s32 blend = (phase <= 8) ? phase : (16 - phase);
+        const u8 *c0 = kBottomColors[base_pair];
+        const u8 *c1 = kBottomColors[base_pair + 1];
+        bot_r = (u8) (c0[0] + (((s32) c1[0] - (s32) c0[0]) * blend) / 8);
+        bot_g = (u8) (c0[1] + (((s32) c1[1] - (s32) c0[1]) * blend) / 8);
+        bot_b = (u8) (c0[2] + (((s32) c1[2] - (s32) c0[2]) * blend) / 8);
     }
 
     idx = ps2_ui_sprite_gradient(glyph_tex, NULL, PS2_UI_FMT_I4, width, height,
                                  0, 0, (s32) width, (s32) height,
                                  dst_x, dst_y, dst_w, dst_h,
                                  0xFF, 0xFF, 0xFF, 0xFF,
-                                 kBottomColors[color_idx][0], kBottomColors[color_idx][1], kBottomColors[color_idx][2],
+                                 bot_r, bot_g, bot_b,
                                  1, PS2_UI_SPACE_CANVAS_4_3);
     if (idx >= 0) {
         dl->words.w0 = (0xE0u << 24);

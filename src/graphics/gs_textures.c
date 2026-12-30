@@ -24,7 +24,7 @@ typedef struct {
     u64 hash;
     const void *src, *pal;
     u16 ax, ay, w, h;
-    u8 wrap_s, wrap_t, white_rgb;
+    u8 wrap_s, wrap_t, white_rgb, nativo, tw, th;
     u32 last_pass;
 } GsTexEntry;
 
@@ -345,28 +345,44 @@ static u64 hash_region(const u8 *src, u32 stride, u32 u0, u32 v0, u32 w, u32 h, 
     return k * 11400714819323198485ULL;
 }
 
+static u32 ilog2_ceil_u32(u32 v)
+{
+    u32 n = 0u;
+    while ((1u << n) < v) n++;
+    return n;
+}
+
 static void fill_tex_info(const GsTexEntry *e, TextureInfo *out)
 {
-    int pot_w = (e->w & (e->w - 1u)) == 0u && ((e->ax & (e->w - 1u)) == 0u);
-    int pot_h = (e->h & (e->h - 1u)) == 0u && ((e->ay & (e->h - 1u)) == 0u);
-    u64 wms = e->wrap_s ? (pot_w ? 3u : 0u) : 2u;
-    u64 wmt = e->wrap_t ? (pot_h ? 3u : 0u) : 2u;
-    u64 minu = (wms == 3u) ? (e->w - 1u) : e->ax;
-    u64 maxu = (wms == 3u) ? e->ax : (e->ax + e->w - 1u);
-    u64 minv = (wmt == 3u) ? (e->h - 1u) : e->ay;
-    u64 maxv = (wmt == 3u) ? e->ay : (e->ay + e->h - 1u);
-    out->tex0 = GS_SETREG_TEX0(s_atlas_tbp, ATLAS_TBW, GS_PSM_32, 10, s_atlas_th, 1, 0, 0, 0, 0, 0, 0);
-    out->clamp = GS_SETREG_CLAMP(wms, wmt, minu, maxu, minv, maxv);
     out->width = e->w;
     out->height = e->h;
-    out->maceta_w = (float) ATLAS_W;
-    out->maceta_h = (float) (1u << s_atlas_th);
-    out->maceta_w_inv = 1.0f / out->maceta_w;
-    out->maceta_h_inv = 1.0f / out->maceta_h;
-    out->origen_s = (float) e->ax;
-    out->origen_t = (float) e->ay;
     out->envoltura_s = e->wrap_s;
     out->envoltura_t = e->wrap_t;
+    if (e->nativo) {
+        /* Standalone 64x32 page-aligned TBP with native GS REPEAT (0) and origen_s/t = 0
+         * (matches 0f0ea96; prevents REGION_REPEAT atlas sub-texel swimming on large ground triangles). */
+        u32 page = ((u32) e->ay / 32u) * ATLAS_TBW + ((u32) e->ax / 64u);
+        out->tex0 = GS_SETREG_TEX0(s_atlas_tbp + page * 32u, ATLAS_TBW, GS_PSM_32, e->tw, e->th, 1, 0, 0, 0, 0, 0, 0);
+        out->clamp = GS_SETREG_CLAMP(e->wrap_s ? 0u : 2u, e->wrap_t ? 0u : 2u,
+                                   0u, e->wrap_s ? 0u : (e->w - 1u),
+                                   0u, e->wrap_t ? 0u : (e->h - 1u));
+        out->maceta_w = (float) (1u << e->tw);
+        out->maceta_h = (float) (1u << e->th);
+        out->maceta_w_inv = 1.0f / out->maceta_w;
+        out->maceta_h_inv = 1.0f / out->maceta_h;
+        out->origen_s = 0.0f;
+        out->origen_t = 0.0f;
+    } else {
+        u64 wms = 2u, wmt = 2u;
+        out->tex0 = GS_SETREG_TEX0(s_atlas_tbp, ATLAS_TBW, GS_PSM_32, 10, s_atlas_th, 1, 0, 0, 0, 0, 0, 0);
+        out->clamp = GS_SETREG_CLAMP(wms, wmt, e->ax, e->ax + e->w - 1u, e->ay, e->ay + e->h - 1u);
+        out->maceta_w = (float) ATLAS_W;
+        out->maceta_h = (float) (1u << s_atlas_th);
+        out->maceta_w_inv = 1.0f / out->maceta_w;
+        out->maceta_h_inv = 1.0f / out->maceta_h;
+        out->origen_s = (float) e->ax;
+        out->origen_t = (float) e->ay;
+    }
 }
 
 int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
@@ -378,18 +394,24 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     int is_block = s_tile_addr[tidx] ? s_tile_is_block[tidx] : (s_bound_tex_addr ? s_bound_is_block : 0);
     const u8 *src = resolve_ptr(raw_src);
     const u8 *pal = (tlut_mode != 0 || t->fmt == 2u) ? resolve_ptr(s_tlut_addr) : NULL;
-    u32 u0 = t->uls >> 2, v0 = t->ult >> 2;
-    u32 src_w = ((t->lrs - t->uls) >> 2) + 1u;
+    u8 wrap_s = ((t->cms & G_TX_CLAMP) == 0u && t->masks != 0u) ? 1u : 0u;
+    u8 wrap_t = ((t->cmt & G_TX_CLAMP) == 0u && t->maskt != 0u) ? 1u : 0u;
+    u32 u0 = wrap_s ? 0u : (t->uls >> 2);
+    u32 v0 = wrap_t ? 0u : (t->ult >> 2);
+    u32 src_w = wrap_s ? (1u << t->masks) : ((((t->lrs - t->uls) & 0xFFFu) >> 2) + 1u);
+    u32 src_h = wrap_t ? (1u << t->maskt) : ((((t->lrt - t->ult) & 0xFFFu) >> 2) + 1u);
     u32 line_texels = (t->line != 0u) ? (((u32) t->line * 8u) << (t->siz == 0u ? 1u : 0u)) >> (t->siz == 2u ? 1u : (t->siz == 3u ? 2u : 0u)) : 0u;
     u32 stride = is_block ? src_w : ((tile_st > 1u) ? tile_st : ((line_texels > src_w) ? line_texels : src_w));
-    u32 src_h = ((t->lrt - t->ult) >> 2) + 1u;
-    int mirror_s = ((t->cms & 1u) != 0u && src_w <= 256u) ? 1 : 0;
-    int mirror_t = ((t->cmt & 1u) != 0u && src_h <= 128u) ? 1 : 0;
-    u8 wrap_s = ((t->cms & 2u) == 0u && t->masks != 0u) ? 1u : 0u;
-    u8 wrap_t = ((t->cmt & 2u) == 0u && t->maskt != 0u) ? 1u : 0u;
+    int mirror_s = ((t->cms & G_TX_MIRROR) != 0u && src_w <= 256u) ? 1 : 0;
+    int mirror_t = ((t->cmt & G_TX_MIRROR) != 0u && src_h <= 128u) ? 1 : 0;
     u32 w = mirror_s ? (src_w * 2u) : src_w;
     u32 h = mirror_t ? (src_h * 2u) : src_h;
     u8 white_rgb = (flags & BLANCO_RGB_TMEM) ? 1u : 0u;
+    int pot_w = (w & (w - 1u)) == 0u;
+    int pot_h = (h & (h - 1u)) == 0u;
+    /* Only true power-of-two repeating 3D textures allocate page-aligned REPEAT(0) slots;
+     * non-power-of-two textures (including future HD sprites) pack tightly in shelves. */
+    u8 nativo = (!(flags & TMEM_PARA_RECT) && (wrap_s || wrap_t) && pot_w && pot_h && w <= 256u && h <= 256u) ? 1u : 0u;
     u64 chash;
     u32 base_slot;
     int way, free_slot = -1, oldest;
@@ -399,14 +421,14 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
     if (!src || src_w == 0 || src_h == 0 || w > 512u || h > 256u) return 0;
     if (stride == 0) stride = src_w;
 
-    chash = hash_region(src, stride, u0, v0, w, h, t->fmt, t->siz, pal, white_rgb ^ ((u32) mirror_s << 1) ^ ((u32) mirror_t << 2));
+    chash = hash_region(src, stride, u0, v0, w, h, t->fmt, t->siz, pal, white_rgb ^ ((u32) mirror_s << 1) ^ ((u32) mirror_t << 2) ^ ((u32) nativo << 3));
     base_slot = (u32) ((chash >> 32) & (CACHE_SETS - 1u)) * CACHE_WAYS;
     oldest = (int) base_slot;
 
     for (way = 0; way < CACHE_WAYS; way++) {
         int i = (int) base_slot + way;
         if (s_cache[i].valid && s_cache[i].hash == chash && s_cache[i].w == w && s_cache[i].h == h &&
-            s_cache[i].wrap_s == wrap_s && s_cache[i].wrap_t == wrap_t && s_cache[i].white_rgb == white_rgb) {
+            s_cache[i].wrap_s == wrap_s && s_cache[i].wrap_t == wrap_t && s_cache[i].white_rgb == white_rgb && s_cache[i].nativo == nativo) {
             s_cache[i].last_pass = s_pass_serial;
             estadisticas_tmem.golpes++;
             fill_tex_info(&s_cache[i], out);
@@ -423,12 +445,22 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         u32 tbp = 0, tbw = 0, th = 0, y, x, pal_off = (t->siz == 0u) ? ((u32) t->palette * 16u) : 0u;
         int slot = (free_slot >= 0) ? free_slot : oldest;
 
-        u32 req_align = (wrap_s && (w & (w - 1u)) == 0u && w > ATLAS_COL_W) ? w : ATLAS_COL_W;
-        if (!gs_vram_alloc_rect(w, h, req_align, 0, &ax, &ay, &tbp, &tbw, &th)) {
-            if (gs_hires()) { s_pass_failed = 1; return 0; }
-            gs_tex_rebuild_atlas();
-            gs_tex_begin_frame();
-            if (!gs_vram_alloc_rect(w, h, ATLAS_COL_W, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
+        u32 req_align = nativo ? 64u : ATLAS_COL_W;
+        if (!gs_vram_alloc_rect(w, h, req_align, nativo, &ax, &ay, &tbp, &tbw, &th)) {
+            if (nativo) {
+         nativo = 0u;
+                if (!gs_vram_alloc_rect(w, h, ATLAS_COL_W, 0, &ax, &ay, &tbp, &tbw, &th)) {
+                    if (gs_hires()) { s_pass_failed = 1; return 0; }
+                    gs_tex_rebuild_atlas();
+                    gs_tex_begin_frame();
+                    if (!gs_vram_alloc_rect(w, h, ATLAS_COL_W, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
+                }
+            } else {
+                if (gs_hires()) { s_pass_failed = 1; return 0; }
+                gs_tex_rebuild_atlas();
+                gs_tex_begin_frame();
+                if (!gs_vram_alloc_rect(w, h, ATLAS_COL_W, 0, &ax, &ay, &tbp, &tbw, &th)) { s_pass_failed = 1; return 0; }
+            }
         }
         for (y = 0; y < h; y++) {
             u32 sy = (mirror_t && y >= src_h) ? (src_h * 2u - 1u - y) : y;
@@ -442,7 +474,7 @@ int gs_tex_prepare(int tile_idx, int tlut_mode, int flags, TextureInfo *out)
         }
         FlushCache(0);
         gs_upload_image(tbp, tbw, GS_PSM_32, ax, ay, s_upload_buf, w, h, w * h * 4u);
-        s_cache[slot] = (GsTexEntry){ 1, chash, src, pal, ax, ay, (u16) w, (u16) h, wrap_s, wrap_t, white_rgb, s_pass_serial };
+        s_cache[slot] = (GsTexEntry){ 1, chash, src, pal, ax, ay, (u16) w, (u16) h, wrap_s, wrap_t, white_rgb, nativo, (u8) ilog2_ceil_u32(w), (u8) ilog2_ceil_u32(h), s_pass_serial };
         estadisticas_tmem.decodificaciones++;
         fill_tex_info(&s_cache[slot], out);
         return 1;
