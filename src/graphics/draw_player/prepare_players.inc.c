@@ -101,6 +101,19 @@ u16 comprobar_colision_camara_jugador(Jugador* jugador, Camara* camara, f32 para
             variable_v0 = 0x1FFE;
             break;
     }
+#ifdef TARGET_PS2
+    {
+        extern int mk64_widescreen;
+        extern int ps2_misc_disable_lod;
+        if (mk64_widescreen) {
+            s32 widened = ((s32) variable_v0 * 4) / 3;
+            variable_v0 = (widened > 0x7FFF) ? 0x7FFF : (s16) widened;
+        }
+        if (ps2_misc_disable_lod) {
+            parametro2 *= 4.0f;
+        }
+    }
+#endif
     sp4_c = (parametro2 * coss((camara->rot[1] - variable_v0))) + camara->pos[2];
     sp58 = (parametro2 * senos((camara->rot[1] - variable_v0))) + camara->pos[0];
     sp48 = (parametro2 * coss((camara->rot[1] + variable_v0))) + camara->pos[2];
