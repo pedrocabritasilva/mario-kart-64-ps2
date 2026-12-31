@@ -583,6 +583,7 @@ void funcion_800ACA14(MenuItem* parametro0) {
             break;
         case 11:
         case 12:
+        case 13:
             if (es_pantalla_siendo_fundido()) {
                 break;
             }
@@ -598,7 +599,7 @@ void funcion_800ACA14(MenuItem* parametro0) {
                 }
             }
             if ((mando_cinco->boton_pulsado | mando_cinco->palanca_pulsado) & D_JPAD) {
-                if (parametro0->state < 0xC) {
+                if (parametro0->state < 0xD) {
                     parametro0->state++;
                     reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
                     if (parametro0->paramf < 4.2) {
