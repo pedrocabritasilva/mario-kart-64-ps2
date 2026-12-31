@@ -25,3 +25,9 @@
 - **Scrolling UVs & 3D Stability:** Fix `G_SETTILESIZE` / `agregar_st` / `rebase_uv` scrolling on waterfalls, DK Jungle water, and boost ramps; audit remaining `0f0ea96` camera/projection diffs for 3D vertex stability.
 - **Direct PS2 Geometry Path (Off F3DEX):** Gradually replace runtime F3DEX GBI display-list encoding/decoding in hot renderers (`draw_courses.c`, `draw_player.c`, `draw_objects.c`) with direct PS2 GS / VU0 vertex and texture submission.
 - **SpaghettiKart Feature Parity:** Keep gameplay enhancements, HUD/camera options, and custom mode hooks cleanly separated in modular headers/files (following `GP_PAUSE_ENABLE_*` and `ps2_video_menu.c`) so SpaghettiKart features can be ported cleanly.
+
+## Build & Release Rules
+- Always run `make iso` when building for hardware or emulator testing so a fresh `.iso` is generated in `releases/`.
+- Keep `hd-boot-menu` as the active development branch on `origin` and commit each isolated subsystem fix atomically before building the release ISO.
+- Unified 3-band `128x32` GS Jumbotron capture (`src/graphics/giant_screens.c`) is used across both SD (`240p/480i/480p`) and HD (`720p/1080i`) video modes.
+- Widescreen (`16:9`) adjustments must preserve `4:3` and `16:9 Centered` behavior untouched; `16:9 Full` HUD elements drawn through `guOrtho(0, 320, 0, 240)` require `0.75f` X-aspect compensation before rotation.
