@@ -376,18 +376,6 @@ void funcion_800518F8(s32 indice_objeto, s16 parametro1, s16 parametro2) {
                           lista_objeto[indice_objeto].textura_altura);
         }
         funcion_80042330(parametro1, parametro2, 0U, lista_objeto[indice_objeto].escalado_tamanio);
-#ifdef TARGET_PS2
-        {
-            extern int mk64_widescreen;
-            if (mk64_widescreen) {
-                Mat4 ws_aspect;
-                guScaleF(ws_aspect, 0.75f, 1.0f, 1.0f);
-                convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], ws_aspect);
-                gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_hud[cantidad_hud_matriz++]),
-                          G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-            }
-        }
-#endif
         gSPVertex(display_list_cabeza++, lista_objeto[indice_objeto].vertice, 4, 0);
         gSPDisplayList(display_list_cabeza++, pantalla_rectangulo_comun);
     }
@@ -402,18 +390,6 @@ void funcion_800519D4(s32 indice_objeto, s16 parametro1, s16 parametro2) {
         }
         funcion_8004B138(0x000000FF, 0x000000FF, 0x000000FF, lista_objeto[indice_objeto].prim_alpha);
         funcion_80042330(parametro1, parametro2, 0U, lista_objeto[indice_objeto].escalado_tamanio);
-#ifdef TARGET_PS2
-        {
-            extern int mk64_widescreen;
-            if (mk64_widescreen) {
-                Mat4 ws_aspect;
-                guScaleF(ws_aspect, 0.75f, 1.0f, 1.0f);
-                convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], ws_aspect);
-                gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_hud[cantidad_hud_matriz++]),
-                          G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-            }
-        }
-#endif
         gSPVertex(display_list_cabeza++, lista_objeto[indice_objeto].vertice, 4, 0);
         gSPDisplayList(display_list_cabeza++, pantalla_rectangulo_comun);
     }

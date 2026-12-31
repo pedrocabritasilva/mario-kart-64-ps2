@@ -148,7 +148,7 @@ void actualizar_nubes_circuito(s32 parametro0) {
         }
 
         {
-        s16 ws_margin = mk64_widescreen ? GRADOS(28) : GRADOS(10);
+        s16 ws_margin = mk64_widescreen ? GRADOS(18) : GRADOS(10);
         if (mk64_widescreen) dato_8018D200 *= (4.0f / 3.0f);
         dato_8018D208 = ((dato_8018D200 / 2) * GRADOS(1)) + ws_margin;
         dato_8018D210 = (-(dato_8018D200 / 2) * GRADOS(1)) - ws_margin;
