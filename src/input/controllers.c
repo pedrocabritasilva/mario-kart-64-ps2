@@ -56,7 +56,9 @@ void input_reset_default_bindings(int player) {
     s_action_bindings[player][ACTION_USE_ITEM]   = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_HORN]       = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_REARVIEW]   = PAD_TRIANGLE;
-    s_action_bindings[player][ACTION_PAUSE]      = PAD_START;
+    s_action_bindings[player][ACTION_PAUSE]        = PAD_START;
+    s_action_bindings[player][ACTION_MENU_CONFIRM] = PAD_CROSS | PAD_START;
+    s_action_bindings[player][ACTION_MENU_CANCEL]  = PAD_CIRCLE;
 }
 
 static void ensure_bindings_init(void) {
@@ -198,16 +200,20 @@ static void prepare_actuators(int port, int slot) {
     s_has_actuators[port][slot] = 0;
     s_sent_actuators[port][slot][0] = s_sent_actuators[port][slot][1] = 0;
     if (ps2_is_pademu_active()) {
+        if (padInfoAct(port, slot, -1, 0) != 0) padSetActAlign(port, slot, align);
+        s_has_actuators[port][slot] = 1;
         s_connector_state[port][slot] = PORT_READY;
         return;
     }
-    if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 30) {
+    if (padGetReqState(port, slot) == PAD_RSTAT_BUSY) return;
+    if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 90) {
         s_mode_retries[port][slot]++;
         return;
     }
     if (padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
         s_connector_state[port][slot] = PORT_WAIT_ACTUATORS; s_mode_retries[port][slot] = 0; return;
     }
+    s_mode_retries[port][slot] = 0;
     s_connector_state[port][slot] = PORT_READY;
 }
 
@@ -218,23 +224,30 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
     out->button = 0; out->stick_x = 0; out->stick_y = 0; out->errno = CONT_NO_RESPONSE_ERROR;
     if (*st == PORT_CLOSED) { dev->connected = 0; return 0; }
     status = padGetState(port, slot);
-    if (status == PAD_STATE_DISCONN) { *st = PORT_WAIT_STABLE; s_has_actuators[port][slot] = 0; dev->connected = 0; return 0; }
+    if (status == PAD_STATE_DISCONN) { *st = PORT_WAIT_STABLE; s_has_actuators[port][slot] = 0; s_mode_retries[port][slot] = 0; dev->connected = 0; return 0; }
     if (status != PAD_STATE_STABLE && status != PAD_STATE_FINDCTP1) return 0;
     if (*st == PORT_WAIT_STABLE) {
-        if (!ps2_is_pademu_active() && padInfoMode(port, slot, PAD_MODECUREXID, 0) != 0 && padSetMainMode(port, slot, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK) == 1) {
+        if (padGetReqState(port, slot) == PAD_RSTAT_BUSY) return 0;
+        if (!ps2_is_pademu_active() && padSetMainMode(port, slot, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK) == 1) {
             *st = PORT_WAIT_MODE; s_mode_retries[port][slot] = 0; return 0;
         }
         prepare_actuators(port, slot); return 0;
     } else if (*st == PORT_WAIT_MODE) {
-        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 120) prepare_actuators(port, slot);
+        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 120) {
+            s_mode_retries[port][slot] = 0;
+            prepare_actuators(port, slot);
+        }
         return 0;
     } else if (*st == PORT_WAIT_ACTUATORS) {
         if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 120) {
-            s_has_actuators[port][slot] = padGetReqState(port, slot) != PAD_RSTAT_FAILED; *st = PORT_READY;
+            s_has_actuators[port][slot] = (padGetReqState(port, slot) != PAD_RSTAT_FAILED) ? 1 : 0;
+            s_mode_retries[port][slot] = 0;
+            *st = PORT_READY;
         }
         return 0;
     }
     if (padRead(port, slot, &buttons) == 0) return 0;
+    if (!s_has_actuators[port][slot] && !ps2_is_pademu_active() && padGetReqState(port, slot) != PAD_RSTAT_BUSY && ++s_mode_retries[port][slot] >= 120) { s_mode_retries[port][slot] = 0; *st = PORT_WAIT_STABLE; return 0; }
     id = padInfoMode(port, slot, PAD_MODECURID, 0);
     is_analog = (id == PAD_TYPE_DUALSHOCK || id == PAD_TYPE_ANALOG || ps2_is_pademu_active());
     dev->connected = 1; dev->is_analog = (u8)is_analog; dev->has_rumble = s_has_actuators[port][slot]; dev->pademu_active = (u8)ps2_is_pademu_active();

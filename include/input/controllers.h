@@ -14,6 +14,8 @@ typedef enum {
     ACTION_CAMERA_TOGGLE,
     ACTION_HUD_TOGGLE,
     ACTION_PAUSE,
+    ACTION_MENU_CONFIRM,
+    ACTION_MENU_CANCEL,
     ACTION_COUNT
 } GameInputAction;
 
