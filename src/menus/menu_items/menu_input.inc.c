@@ -352,6 +352,17 @@ void funcion_800AD2E8(MenuItem* parametro0) {
 #else
 #define FUNC_800ADF48DEF 60
 #endif
+#ifdef TARGET_PS2
+#include "input/controllers.h"
+static void pause_menu_resume(MenuItem* item) {
+    item->state = 0;
+    juego_en_pausa = 0;
+    funcion_8028DF38();
+    funcion_800C9F90(0U);
+    reproducir_sonido2(SONIDO_ATRAS_IR_MENU);
+}
+#endif
+
 void funcion_800ADF48(MenuItem* parametro0) {
     SIN_USO s32 margen_pila;
     struct Mando* mando;
@@ -400,6 +411,12 @@ void funcion_800ADF48(MenuItem* parametro0) {
                         }
                         parametro0->estado_sub = 1;
                     }
+#ifdef TARGET_PS2
+                    if (input_action_pressed(juego_en_pausa - 1, ACTION_MENU_CANCEL)) {
+                        pause_menu_resume(parametro0);
+                        return;
+                    }
+#else
                     if (mando->boton_pulsado & B_BUTTON) {
                         if (parametro0->state != dato_800F0B50[seleccion_modo]) {
                             parametro0->state = dato_800F0B50[seleccion_modo];
@@ -407,6 +424,7 @@ void funcion_800ADF48(MenuItem* parametro0) {
                             return;
                         }
                     }
+#endif
                     if (mando->boton_pulsado & (START_BUTTON | A_BUTTON)) {
                         if (seleccion_modo == 0) {
                             u8 gp_opts[5];
