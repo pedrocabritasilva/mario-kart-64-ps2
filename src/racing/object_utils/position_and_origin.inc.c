@@ -276,6 +276,13 @@ bool es_visible_objeto_en_camara(s32 indice_objeto, Camara* camara, u16 angulo) 
     u16 temporal_t2;
     s32 variable_t0;
 
+#ifdef TARGET_PS2
+    extern int mk64_widescreen;
+    if (mk64_widescreen) {
+        u32 widened = ((u32) angulo * 4u) / 3u;
+        angulo = (widened > 0xFFFFu) ? 0xFFFFu : (u16) widened;
+    }
+#endif
     variable_t0 = false;
     temporal_t2 = (obtener_angulo_entre_xy(camara->pos[0], lista_objeto[indice_objeto].pos[0], camara->pos[2],
                                     lista_objeto[indice_objeto].pos[2]) +
