@@ -193,24 +193,22 @@ void ps2_init_controllers(void) {
     inicializar_guiones_prueba();
 }
 
+static u8 s_act_aligned[2][4];
+
 static void prepare_actuators(int port, int slot) {
     static const char align[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
-    s_has_actuators[port][slot] = 0;
+    s_has_actuators[port][slot] = 1;
+    s_act_aligned[port][slot] = 0;
     s_sent_actuators[port][slot][0] = s_sent_actuators[port][slot][1] = 0;
-    if (ps2_is_pademu_active()) {
-        if (padInfoAct(port, slot, -1, 0) != 0) {
-            padSetActAlign(port, slot, align);
+    if (padInfoAct(port, slot, -1, 0) != 0 || ps2_is_pademu_active()) {
+        if (padSetActAlign(port, slot, align) == 1) {
+            s_act_aligned[port][slot] = 1;
+            if (!ps2_is_pademu_active()) {
+                s_connector_state[port][slot] = PORT_WAIT_ACTUATORS;
+                s_mode_retries[port][slot] = 0;
+                return;
+            }
         }
-        s_has_actuators[port][slot] = 1;
-        s_connector_state[port][slot] = PORT_READY;
-        return;
-    }
-    if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 180) {
-        s_mode_retries[port][slot]++;
-        return;
-    }
-    if (padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
-        s_connector_state[port][slot] = PORT_WAIT_ACTUATORS; s_mode_retries[port][slot] = 0; return;
     }
     s_mode_retries[port][slot] = 0;
     s_connector_state[port][slot] = PORT_READY;
@@ -235,23 +233,15 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
         return 0;
     } else if (*st == PORT_WAIT_ACTUATORS) {
         if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 120) {
-            s_has_actuators[port][slot] = padGetReqState(port, slot) != PAD_RSTAT_FAILED; *st = PORT_READY;
+            s_act_aligned[port][slot] = (padGetReqState(port, slot) != PAD_RSTAT_FAILED) ? 1 : 0;
+            s_has_actuators[port][slot] = 1;
+            *st = PORT_READY;
         }
         return 0;
     }
     if (padRead(port, slot, &buttons) == 0) return 0;
     id = padInfoMode(port, slot, PAD_MODECURID, 0);
     is_analog = (id == PAD_TYPE_DUALSHOCK || id == PAD_TYPE_ANALOG || ps2_is_pademu_active());
-    if (!s_has_actuators[port][slot] && id == PAD_TYPE_DUALSHOCK && padGetReqState(port, slot) != PAD_RSTAT_BUSY) {
-        if (++s_mode_retries[port][slot] >= 60) {
-            static const char align[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
-            s_mode_retries[port][slot] = 0;
-            if (padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
-                *st = PORT_WAIT_ACTUATORS;
-                return 0;
-            }
-        }
-    }
     dev->connected = 1; dev->is_analog = (u8)is_analog; dev->has_rumble = s_has_actuators[port][slot]; dev->pademu_active = (u8)ps2_is_pademu_active();
     { int pid = (int)(dev - s_devices), bit;
       u16 raw = (u16)(0xFFFFu ^ buttons.btns), stab = 0;
@@ -270,11 +260,21 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
 }
 
 static void update_actuators(int port, int slot, u8 small_motor, u8 large_motor) {
+    static const char align[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
     char action[6] = { 0, 0, 0, 0, 0, 0 };
     u8 *sent = s_sent_actuators[port][slot];
-    if (!s_has_actuators[port][slot] || s_connector_state[port][slot] != PORT_READY || (sent[0] == small_motor && sent[1] == large_motor)) return;
-    action[0] = (char)small_motor; action[1] = (char)large_motor;
-    if (padSetActDirect(port, slot, action) == 1) { sent[0] = small_motor; sent[1] = large_motor; }
+    if (s_connector_state[port][slot] != PORT_READY || (sent[0] == small_motor && sent[1] == large_motor)) return;
+    if (!s_act_aligned[port][slot] && (small_motor != 0 || large_motor != 0)) {
+        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY && padSetActAlign(port, slot, align) == 1) {
+            s_act_aligned[port][slot] = 1;
+        }
+    }
+    action[0] = (char)small_motor;
+    action[1] = (char)large_motor;
+    if (padSetActDirect(port, slot, action) == 1) {
+        sent[0] = small_motor;
+        sent[1] = large_motor;
+    }
 }
 
 void ps2_read_controllers(void) {
