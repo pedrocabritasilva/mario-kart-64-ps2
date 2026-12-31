@@ -198,16 +198,21 @@ static void prepare_actuators(int port, int slot) {
     s_has_actuators[port][slot] = 0;
     s_sent_actuators[port][slot][0] = s_sent_actuators[port][slot][1] = 0;
     if (ps2_is_pademu_active()) {
+        if (padInfoAct(port, slot, -1, 0) != 0) {
+            padSetActAlign(port, slot, align);
+        }
+        s_has_actuators[port][slot] = 1;
         s_connector_state[port][slot] = PORT_READY;
         return;
     }
-    if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 30) {
+    if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 180) {
         s_mode_retries[port][slot]++;
         return;
     }
     if (padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
         s_connector_state[port][slot] = PORT_WAIT_ACTUATORS; s_mode_retries[port][slot] = 0; return;
     }
+    s_mode_retries[port][slot] = 0;
     s_connector_state[port][slot] = PORT_READY;
 }
 
@@ -237,6 +242,16 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
     if (padRead(port, slot, &buttons) == 0) return 0;
     id = padInfoMode(port, slot, PAD_MODECURID, 0);
     is_analog = (id == PAD_TYPE_DUALSHOCK || id == PAD_TYPE_ANALOG || ps2_is_pademu_active());
+    if (!s_has_actuators[port][slot] && id == PAD_TYPE_DUALSHOCK && padGetReqState(port, slot) != PAD_RSTAT_BUSY) {
+        if (++s_mode_retries[port][slot] >= 60) {
+            static const char align[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
+            s_mode_retries[port][slot] = 0;
+            if (padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
+                *st = PORT_WAIT_ACTUATORS;
+                return 0;
+            }
+        }
+    }
     dev->connected = 1; dev->is_analog = (u8)is_analog; dev->has_rumble = s_has_actuators[port][slot]; dev->pademu_active = (u8)ps2_is_pademu_active();
     { int pid = (int)(dev - s_devices), bit;
       u16 raw = (u16)(0xFFFFu ^ buttons.btns), stab = 0;
