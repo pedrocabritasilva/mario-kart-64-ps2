@@ -344,8 +344,11 @@ void funcion_8009CE64(s32 parametro0) {
                                 funcion_802903B0();
                                 dato_8016556E = 1;
                                 break;
-                            default:
                             case 12:
+                                funcion_80290388();
+                                break;
+                            default:
+                            case 13:
                                 funcion_80290338();
                                 break;
                         }

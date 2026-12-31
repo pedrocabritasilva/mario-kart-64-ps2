@@ -469,39 +469,29 @@ void funcion_800A6034(MenuItem* parametro0) {
 }
 
 void funcion_800A6154(MenuItem* parametro0) {
-    SIN_USO s32 margen_pila_0;
-    SIN_USO s32 margen_pila_1;
-    SIN_USO s32 margen_pila_2;
+    static const u8 fail_txt_idx[3] = { 1, 7, 4 };
     desconocido_d_800E70A0 sp6_c;
-    SIN_USO s32 margen_pila_3;
     s32 variable_s0;
     s32 variable_s1;
 
-    {
-        static const u8 fail_txt_idx[3] = { 1, 7, 4 };
-        if (parametro0->state == 0) {
-            display_list_cabeza = dibujar_caja(display_list_cabeza, 0, 0, 0x0000013F, 0x000000EF, 0, 0, 0, parametro0->param1);
-            fijar_color_texto(AMARILLO_TEXTO);
-            gDPSetPrimColor(display_list_cabeza++, 0, 0, 0x00, 0x00, 0x00, (parametro0->param1 * 0xFF) / 100);
-            for (variable_s1 = 0, variable_s0 = 0x8E; variable_s1 < 3; variable_s1++, variable_s0 += 0x12) {
-                imprimir_modo_texto_2(0x0000007C, variable_s0, boton_pausa_texto[fail_txt_idx[variable_s1]], 0, 1.0f, 1.0f);
-            }
-        } else {
-            display_list_cabeza = dibujar_caja(display_list_cabeza, 0, 0, 0x0000013F, 0x000000EF, 0, 0, 0, 0x00000064);
-            for (variable_s1 = 0, variable_s0 = 0x8E; variable_s1 < 3; variable_s1++, variable_s0 += 0x12) {
-                efecto_rainbow_texto(parametro0->state - 0xB, variable_s1, AMARILLO_TEXTO);
-                imprimir_modo_texto_1(0x0000007C, variable_s0, boton_pausa_texto[fail_txt_idx[variable_s1]], 0, 1.0f, 1.0f);
-            }
+    if (parametro0->state == 0) {
+        display_list_cabeza = dibujar_caja(display_list_cabeza, 0, 0, 0x0000013F, 0x000000EF, 0, 0, 0, parametro0->param1);
+        fijar_color_texto(AMARILLO_TEXTO);
+        gDPSetPrimColor(display_list_cabeza++, 0, 0, 0x00, 0x00, 0x00, (parametro0->param1 * 0xFF) / 100);
+        for (variable_s1 = 0, variable_s0 = 0x8E; variable_s1 < 3; variable_s1++, variable_s0 += 0x12) {
+            imprimir_modo_texto_2(0x0000007C, variable_s0, boton_pausa_texto[fail_txt_idx[variable_s1]], 0, 1.0f, 1.0f);
+        }
+    } else {
+        display_list_cabeza = dibujar_caja(display_list_cabeza, 0, 0, 0x0000013F, 0x000000EF, 0, 0, 0, 0x00000064);
+        for (variable_s1 = 0, variable_s0 = 0x8E; variable_s1 < 3; variable_s1++, variable_s0 += 0x12) {
+            efecto_rainbow_texto(parametro0->state - 0xB, variable_s1, AMARILLO_TEXTO);
+            imprimir_modo_texto_1(0x0000007C, variable_s0, boton_pausa_texto[fail_txt_idx[variable_s1]], 0, 1.0f, 1.0f);
         }
     }
     if (parametro0->state >= 0xB) {
         sp6_c.column = 0x0074;
         sp6_c.row = ((parametro0->state - 0xB) * 0x12) + 0x86;
         funcion_800A66A8(parametro0, &sp6_c);
-    }
-    if (parametro0->param2 > 0) {
-        display_list_cabeza = funcion_80098FC8(display_list_cabeza, 0, 0, 0x0000013F, parametro0->param2);
-        display_list_cabeza = funcion_80098FC8(display_list_cabeza, 0, 0xEF - parametro0->param2, 0x0000013F, 0x000000EF);
     }
 }
 
