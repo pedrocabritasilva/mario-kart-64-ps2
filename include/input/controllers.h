@@ -12,6 +12,13 @@ typedef enum {
 InputContext input_get_context(void);
 
 typedef enum {
+    INPUT_CONTEXT_GAMEPLAY = 0,
+    INPUT_CONTEXT_MENU     = 1
+} InputContext;
+
+InputContext input_get_context(void);
+
+typedef enum {
     ACTION_ACCELERATE = 0,
     ACTION_BRAKE,
     ACTION_DRIFT,
