@@ -367,9 +367,40 @@ void renderizar_particulas_copos_objeto(void) {
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
 }
 
+#ifdef TARGET_PS2
+#include "graphics/ps2_ui.h"
+static int ps2_try_draw_sky_sprite_native(s32 indice_objeto, s16 cx, s16 cy, u8 alpha) {
+    extern s32 modo_pantalla_activo;
+    Objeto* obj;
+    s32 tex_w, tex_h, dst_w, dst_h, qidx;
+    f32 scale;
+    if (modo_pantalla_activo != 0 || dato_8015F890 != 0) return 0;
+    obj = &lista_objeto[indice_objeto];
+    tex_w = obj->textura_ancho;
+    tex_h = obj->textura_altura;
+    scale = obj->escalado_tamanio;
+    dst_w = (s32) ((f32) tex_w * scale + 0.5f);
+    dst_h = (s32) ((f32) tex_h * scale + 0.5f);
+    if (dst_w <= 0 || dst_h <= 0 || alpha == 0 || obj->textura_activo == NULL) return 1;
+    qidx = ps2_ui_sprite(obj->textura_activo, NULL, PS2_UI_FMT_I4,
+                         (u32) tex_w, (u32) tex_h, 0, 0, tex_w, tex_h,
+                         (s32) cx - (dst_w >> 1), (s32) cy - (dst_h >> 1), dst_w, dst_h,
+                         0xFF, 0xFF, 0xFF, alpha, 1, PS2_UI_SPACE_CANVAS_4_3);
+    if (qidx >= 0) {
+        display_list_cabeza->words.w0 = (0xE0u << 24);
+        display_list_cabeza->words.w1 = (u32) qidx;
+        display_list_cabeza++;
+    }
+    return 1;
+}
+#endif
+
 void funcion_800518F8(s32 indice_objeto, s16 parametro1, s16 parametro2) {
     SIN_USO s32 relleno[1];
     if (lista_objeto[indice_objeto].status & 0x10) {
+#ifdef TARGET_PS2
+        if (ps2_try_draw_sky_sprite_native(indice_objeto, parametro1, parametro2, 0xFF)) return;
+#endif
         if (dato_8018D228 != lista_objeto[indice_objeto].desconocido_0D5) {
             dato_8018D228 = lista_objeto[indice_objeto].desconocido_0D5;
             funcion_80044DA0(lista_objeto[indice_objeto].textura_activo, lista_objeto[indice_objeto].textura_ancho,
@@ -383,6 +414,9 @@ void funcion_800518F8(s32 indice_objeto, s16 parametro1, s16 parametro2) {
 
 void funcion_800519D4(s32 indice_objeto, s16 parametro1, s16 parametro2) {
     if (lista_objeto[indice_objeto].status & 0x10) {
+#ifdef TARGET_PS2
+        if (ps2_try_draw_sky_sprite_native(indice_objeto, parametro1, parametro2, lista_objeto[indice_objeto].prim_alpha)) return;
+#endif
         if (dato_8018D228 != lista_objeto[indice_objeto].desconocido_0D5) {
             dato_8018D228 = lista_objeto[indice_objeto].desconocido_0D5;
             funcion_80044DA0(lista_objeto[indice_objeto].textura_activo, lista_objeto[indice_objeto].textura_ancho,
