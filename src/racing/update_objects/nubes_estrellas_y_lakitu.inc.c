@@ -147,13 +147,14 @@ void actualizar_nubes_circuito(s32 parametro0) {
                 break;
         }
 
+        if (mk64_widescreen) {
+            dato_8018D200 *= (4.0f / 3.0f);
+        }
         dato_8018D1E8 = 1.7578125f / dato_8018D200;
         {
-            /* Native PS2 GS canvas maps 4:3 (0..320) to center and 16:9 (-53.3..373.3) linearly at 1:1 angular speed */
-            f32 half_fov_deg = (dato_8018D200 * 0.5f) * (mk64_widescreen ? (4.0f / 3.0f) : 1.0f);
-            s16 ws_margin = mk64_widescreen ? (s16) (80.0f / dato_8018D1E8) : GRADOS(10);
-            dato_8018D208 = (s16) (half_fov_deg * GRADOS(1)) + ws_margin;
-            dato_8018D210 = -(s16) (half_fov_deg * GRADOS(1)) - ws_margin;
+            s16 ws_margin = mk64_widescreen ? (s16) (64.0f / dato_8018D1E8) : GRADOS(10);
+            dato_8018D208 = ((dato_8018D200 / 2) * GRADOS(1)) + ws_margin;
+            dato_8018D210 = (-(dato_8018D200 / 2) * GRADOS(1)) - ws_margin;
         }
         dato_8018D218 = 0xA0;
 #if !ACTIVACION_PERSONALIZADO_CIRCUITO_MOTOR
