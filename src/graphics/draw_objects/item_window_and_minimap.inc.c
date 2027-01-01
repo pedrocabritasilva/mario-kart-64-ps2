@@ -553,7 +553,7 @@ void funcion_8004EB38(s32 id_jugador) {
 }
 
 void funcion_8004ED40(s32 parametro0) {
-    funcion_8004A2F4(h_ud_jugador[parametro0].velocimetro_x, h_ud_jugador[parametro0].velocimetro_y, 0U, 1to_8018D300, dato_8018D308,
+    funcion_8004A2F4(h_ud_jugador[parametro0].velocimetro_x, h_ud_jugador[parametro0].velocimetro_y, 0U, 1.0f, dato_8018D300, dato_8018D308,
                   dato_8018D310, 0xFF, velocimetro_textura_comun, dato_0D0064B0, 64, 96, 64, 48);
 #ifdef TARGET_PS2
     extern int mk64_widescreen;
