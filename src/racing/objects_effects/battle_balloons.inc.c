@@ -103,32 +103,7 @@ void renderizar_globo_batalla(Jugador* jugador, s8 indice_jugador, s16 indice_gl
                ((dato_8018D890[indice_jugador][indice_globo] * 8) * senos(temporal_t1));
     trasladar_rotacion_mtxf(sp140, sp134, sp12_c);
     escala2_mtxf(sp140, variable_f20);
-    convertir_a_matriz_punto_fijo(&gfx_pool->efecto_mtx[cantidad_efecto_matriz], sp140);
-
-    gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->efecto_mtx[cantidad_efecto_matriz]),
-              G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    gSPDisplayList(display_list_cabeza++, dato_0D008DB8);
-    gDPLoadTLUT_pal256(display_list_cabeza++, dato_800E52D0);
-    gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-
-    funcion_8004B614(prim_rojo, verde_prim, azul_prim, amb_rojo, verde_amb, azul_amb, 0x000000D8);
-
-    gDPSetRenderMode(display_list_cabeza++,
-                     AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
-                         GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
-                     AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
-                         GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
-    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4BC, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, plano_vertice_globo_1, 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4C0 - 0x40, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                        G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, plano_vertice_globo_2, 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gSPTexture(display_list_cabeza++, 0x0001, 0x0001, 0, G_TX_RENDERTILE, G_OFF);
-    cantidad_efecto_matriz++;
+    draw_balloon_billboard_ci8(sp140, jugador->id_personaje);
 }
 
 void inicializar_todos_globos_jugador(Jugador* jugador, s8 indice_jugador) {

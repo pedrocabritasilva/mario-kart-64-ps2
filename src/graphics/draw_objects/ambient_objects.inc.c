@@ -374,9 +374,9 @@ static int ps2_try_draw_sky_sprite_native(s32 indice_objeto, s16 cx, s16 cy, u8 
     Objeto* obj;
     s32 tex_w, tex_h, dst_w, dst_h, qidx;
     f32 scale;
-    extern s32 estado_carrera;
+    extern int ps2_interp_scissor_is_fullscreen(void);
     if (modo_pantalla_activo != 0 || dato_8015F890 != 0) return 0;
-    if (estado_carrera >= 4) return 0;
+    if (!ps2_interp_scissor_is_fullscreen()) return 0;
     obj = &lista_objeto[indice_objeto];
     tex_w = obj->textura_ancho;
     tex_h = obj->textura_altura;
