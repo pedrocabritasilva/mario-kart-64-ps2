@@ -24,6 +24,7 @@ static void draw_balloon_billboard_ci8(const Mat4 mtx, s32 color_idx) {
     gDPLoadTLUT_pal256(display_list_cabeza++, dato_800E52D0);
     gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
     funcion_8004B614(prim_rojo, verde_prim, azul_prim, amb_rojo, verde_amb, azul_amb, 0x000000D8);
+    gDPSetBlendColor(display_list_cabeza++, 0, 0, 0, 0x80);
     gDPSetAlphaCompare(display_list_cabeza++, G_AC_THRESHOLD);
     gDPSetRenderMode(display_list_cabeza++,
                      AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
