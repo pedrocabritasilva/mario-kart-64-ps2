@@ -280,6 +280,17 @@ bool es_visible_objeto_en_camara(s32 indice_objeto, Camara* camara, u16 angulo) 
     extern int mk64_widescreen;
     if (mk64_widescreen) {
         u32 widened = ((u32) angulo * 4u) / 3u;
+        f32 radius = lista_objeto[indice_objeto].escalado_tamanio * 48.0f;
+        if (radius > 16.0f) {
+            f32 dx = lista_objeto[indice_objeto].pos[0] - camara->pos[0];
+            f32 dz = lista_objeto[indice_objeto].pos[2] - camara->pos[2];
+            f32 dist = sqrtf((dx * dx) + (dz * dz));
+            if (dist > 1.0f) {
+                widened += (u32) atan2s(radius, dist) * 2u;
+            } else {
+                widened = 0xFFFFu;
+            }
+        }
         angulo = (widened > 0xFFFFu) ? 0xFFFFu : (u16) widened;
     }
 #endif
