@@ -766,6 +766,31 @@ void funcion_80019ED0(void) {
 }
 
 void funcion_80019FB4(s32 id_camara) {
+#ifdef TARGET_PS2
+    if (juego_en_pausa != 0) {
+        dato_801645D0[id_camara] = 0;
+        dato_801645E8[id_camara] = 0;
+        dato_80164608[id_camara] = 0;
+        dato_80164628[id_camara] = 0;
+        return;
+    }
+    if (input_action_pressed(id_camara, ACTION_CAMERA_VIEW)) {
+        dato_801645D0[id_camara] += 1;
+    } else {
+        dato_801645D0[id_camara] = 0;
+    }
+    if (input_action_pressed(id_camara, ACTION_CAMERA_TOGGLE)) {
+        dato_801645E8[id_camara] += 1;
+    } else {
+        dato_801645E8[id_camara] = 0;
+    }
+    if (input_action_pressed(id_camara, ACTION_CAMERA_RESET)) {
+        dato_80164608[id_camara] += 1;
+    } else {
+        dato_80164608[id_camara] = 0;
+    }
+    if (input_action_pressed(id_camara, ACTION_CAMERA_DETAIL)) {
+#else
     struct Mando* mando;
 
     mando = &mando_uno[id_camara];
@@ -785,6 +810,7 @@ void funcion_80019FB4(s32 id_camara) {
         dato_80164608[id_camara] = 0;
     }
     if (mando->boton_pulsado & R_CBUTTONS) {
+#endif
         dato_80164628[id_camara] += 1;
     } else {
         dato_80164628[id_camara] = 0;
