@@ -2124,7 +2124,7 @@ void ps2_flush_queued_sprite(int idx) {
                         u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
                         u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
                         u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
-                        u32 a8 = (force_opaque || (p & 1u) || (p & 0xFFFEu) != 0u) ? 0x80000000u : 0u;
+                        u32 a8 = (force_opaque || (p & 1u)) ? 0x80000000u : 0u;
                         dr[x] = r8 | (g8 << 8) | (b8 << 16) | a8;
                     }
                 } else if (q->fmt == 1u) {
