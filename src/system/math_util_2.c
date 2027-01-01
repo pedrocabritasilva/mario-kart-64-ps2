@@ -584,6 +584,12 @@ void rotar_escala_x_y_z_traslacion_x_y_mtxf(Mat4 dest, s32 x, s32 y, u16 angulo,
     dest[2][3] = 0.0f;
 }
 
+void ps2_hud_rotate_scale_translate_aspect_mtxf(Mat4 dest, s32 x, s32 y, u16 angulo, f32 escalar, f32 aspect_x) {
+    rotar_escala_x_y_z_traslacion_x_y_mtxf(dest, x, y, angulo, escalar);
+    dest[0][0] *= aspect_x;
+    dest[1][0] *= aspect_x;
+}
+
 void funcion_80041D24(void) {
     dato_801658FE = 1;
 }
