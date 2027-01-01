@@ -440,7 +440,8 @@ Gfx* draw_filled_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, s32 red, s32 g
     a8 = alpha ? 0xFF : 0x00;
 
     if (a8 > 0) {
-        Ps2UiSpace space = (ulx <= 0 && lrx >= 319) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
+        if (ulx <= 0 && uly <= 0 && lrx >= 319 && lry >= 239) { lrx = 320; lry = 240; }
+        Ps2UiSpace space = (ulx <= 0 && lrx >= 320) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
         int idx = ps2_ui_rect(ulx, uly, (lrx - ulx) + 1, (lry - uly) + 1, r8, g8, b8, a8, space);
         if (idx >= 0) {
             dl->words.w0 = (0xE0u << 24);
@@ -479,7 +480,8 @@ Gfx* draw_translucent_box(Gfx* dl, s32 ulx, s32 uly, s32 lrx, s32 lry, u32 red, 
     if (lry >= 0xF1) lry = 0xF0;
 
     if (lrx > ulx && lry > uly && alpha > 0) {
-        Ps2UiSpace space = (ulx <= 0 && lrx >= 319) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
+        if (ulx <= 0 && uly <= 0 && lrx >= 319 && lry >= 239) { lrx = 320; lry = 240; }
+        Ps2UiSpace space = (ulx <= 0 && lrx >= 320) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
         int idx = ps2_ui_rect(ulx, uly, lrx - ulx, lry - uly, (u8) red, (u8) green, (u8) blue, (u8) alpha, space);
         if (idx >= 0) {
             dl->words.w0 = (0xE0u << 24);
