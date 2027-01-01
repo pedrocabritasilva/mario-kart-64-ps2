@@ -1,5 +1,49 @@
 // Globos batalla
 
+static void draw_balloon_billboard_ci8(const Mat4 mtx, s32 color_idx) {
+    static const s32 colores_prim[] = {
+        HACER_RGB(0xC8, 0x01, 0x00), HACER_RGB(0x00, 0x70, 0x01), HACER_RGB(0x10, 0x79, 0x51), HACER_RGB(0x00, 0x59, 0x70),
+        HACER_RGB(0x70, 0x55, 0x00), HACER_RGB(0x7A, 0x7E, 0x00), HACER_RGB(0x77, 0x2C, 0x24), HACER_RGB(0x30, 0x14, 0x58),
+    };
+    static const s32 colores_amb[] = {
+        HACER_RGB(0xDC, 0x00, 0x00), HACER_RGB(0x00, 0x8C, 0x06), HACER_RGB(0x00, 0x00, 0x51), HACER_RGB(0x00, 0x00, 0x00),
+        HACER_RGB(0x00, 0x00, 0x00), HACER_RGB(0x00, 0x00, 0x00), HACER_RGB(0x00, 0x00, 0x00), HACER_RGB(0x00, 0x00, 0x00),
+    };
+    s32 idx = color_idx & 7;
+    s16 prim_rojo  = (colores_prim[idx] >> 0x10) & 0xFF;
+    s16 verde_prim = (colores_prim[idx] >> 0x08) & 0xFF;
+    s16 azul_prim  = (colores_prim[idx] >> 0x00) & 0xFF;
+    s16 amb_rojo   = (colores_amb[idx] >> 0x10) & 0xFF;
+    s16 verde_amb  = (colores_amb[idx] >> 0x08) & 0xFF;
+    s16 azul_amb   = (colores_amb[idx] >> 0x00) & 0xFF;
+
+    convertir_a_matriz_punto_fijo(&gfx_pool->efecto_mtx[cantidad_efecto_matriz], mtx);
+    gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->efecto_mtx[cantidad_efecto_matriz]),
+              G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPDisplayList(display_list_cabeza++, dato_0D008DB8);
+    gDPLoadTLUT_pal256(display_list_cabeza++, dato_800E52D0);
+    gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
+    funcion_8004B614(prim_rojo, verde_prim, azul_prim, amb_rojo, verde_amb, azul_amb, 0x000000D8);
+    gDPSetAlphaCompare(display_list_cabeza++, G_AC_THRESHOLD);
+    gDPSetRenderMode(display_list_cabeza++,
+                     AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
+                         GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
+                     AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
+                         GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
+    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4BC, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP,
+                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gSPVertex(display_list_cabeza++, plano_vertice_globo_1, 4, 0);
+    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
+    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4C0 - 0x40, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
+                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
+                        G_TX_NOLOD);
+    gSPVertex(display_list_cabeza++, plano_vertice_globo_2, 4, 0);
+    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
+    gDPSetAlphaCompare(display_list_cabeza++, G_AC_NONE);
+    gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
+    cantidad_efecto_matriz += 1;
+}
+
 void renderizar_globo_batalla(Jugador* jugador, s8 indice_jugador, s16 indice_globo, s8 id_pantalla) {
     Mat4 sp140;
     Vec3f sp134;
@@ -148,28 +192,7 @@ void renderizar_globo(Vec3f parametro0, f32 parametro1, s16 parametro2, s16 para
     Mat4 sp108;
     Vec3f sp_fc;
     Vec3s sp_f4;
-    SIN_USO s16 margen_pila;
-    s16 prim_rojo;
-    s16 verde_prim;
-    s16 azul_prim;
-    s16 amb_rojo;
-    s16 verde_amb;
-    s16 azul_amb;
-    s32 colores_prim[] = {
-        HACER_RGB(0xC8, 0x01, 0x00), HACER_RGB(0x00, 0x70, 0x01), HACER_RGB(0x10, 0x79, 0x51), HACER_RGB(0x00, 0x59, 0x70),
-        HACER_RGB(0x70, 0x55, 0x00), HACER_RGB(0x7A, 0x7E, 0x00), HACER_RGB(0x77, 0x2C, 0x24), HACER_RGB(0x30, 0x14, 0x58),
-    };
-    s32 colores_amb[] = {
-        HACER_RGB(0xDC, 0x00, 0x00), HACER_RGB(0x00, 0x8C, 0x06), HACER_RGB(0x00, 0x00, 0x51), HACER_RGB(0x00, 0x00, 0x00),
-        HACER_RGB(0x00, 0x00, 0x00), HACER_RGB(0x00, 0x00, 0x00), HACER_RGB(0x00, 0x00, 0x00), HACER_RGB(0x00, 0x00, 0x00),
-    };
 
-    prim_rojo = (colores_prim[parametro3] >> 0x10) & 0xFF;
-    verde_prim = (colores_prim[parametro3] >> 0x08) & 0xFF;
-    azul_prim = (colores_prim[parametro3] >> 0x00) & 0xFF;
-    amb_rojo = (colores_amb[parametro3] >> 0x10) & 0xFF;
-    verde_amb = (colores_amb[parametro3] >> 0x08) & 0xFF;
-    azul_amb = (colores_amb[parametro3] >> 0x00) & 0xFF;
     sp_fc[0] = parametro0[0];
     sp_fc[1] = parametro0[1];
     sp_fc[2] = parametro0[2];
@@ -178,29 +201,7 @@ void renderizar_globo(Vec3f parametro0, f32 parametro1, s16 parametro2, s16 para
     sp_f4[2] = parametro2;
     trasladar_rotacion_mtxf(sp108, sp_fc, sp_f4);
     escala2_mtxf(sp108, parametro1);
-    convertir_a_matriz_punto_fijo(&gfx_pool->efecto_mtx[cantidad_efecto_matriz], sp108);
-    gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->efecto_mtx[cantidad_efecto_matriz]),
-              G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    gSPDisplayList(display_list_cabeza++, dato_0D008DB8);
-    gDPLoadTLUT_pal256(display_list_cabeza++, dato_800E52D0);
-    gDPSetTextureLUT(display_list_cabeza++, G_TT_RGBA16);
-    funcion_8004B614(prim_rojo, verde_prim, azul_prim, amb_rojo, verde_amb, azul_amb, 0x000000D8);
-    gDPSetRenderMode(display_list_cabeza++,
-                     AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
-                         GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA),
-                     AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_WRAP | ZMODE_XLU | CVG_X_ALPHA | FORCE_BL |
-                         GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
-    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4BC, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, plano_vertice_globo_1, 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4C0 - 0x40, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                        G_TX_NOLOD);
-    gSPVertex(display_list_cabeza++, plano_vertice_globo_2, 4, 0);
-    gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
-    cantidad_efecto_matriz += 1;
+    draw_balloon_billboard_ci8(sp108, parametro3);
 }
 
 void funcion_8006C0C8(Vec3f parametro0, f32 parametro1, s32 rgb, s16 alpha) {
