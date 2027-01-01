@@ -338,8 +338,11 @@ static void ejecutar_dl(Gfx *dl)
                 FIN_PROF(PROF_RECT);
                 break;
             }
-            case 0xE0:
+            case 0xE0: {
+                extern void ps2_set_sp_scissor(int x0, int y0, int x1, int y1);
+                ps2_set_sp_scissor((int) St.tijera[0], (int) St.tijera[1], (int) St.tijera[2] - 1, (int) St.tijera[3] - 1);
                 ps2_flush_queued_sprite((int) w1);
+            }
                 St.sucio_estado = 1;
                 break;
             case G_TEXRECT:

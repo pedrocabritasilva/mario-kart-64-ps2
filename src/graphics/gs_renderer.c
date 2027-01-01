@@ -2008,6 +2008,11 @@ int ps2_queue_sprite(const void *tex_addr, const void *pal_addr, u32 fmt,
                                      r, g, b, a, r, g, b, modulate, ws_center);
 }
 
+static int s_sp_sc_x0 = 0, s_sp_sc_y0 = 0, s_sp_sc_x1 = -1, s_sp_sc_y1 = -1;
+void ps2_set_sp_scissor(int x0, int y0, int x1, int y1) {
+    s_sp_sc_x0 = x0; s_sp_sc_y0 = y0; s_sp_sc_x1 = x1; s_sp_sc_y1 = y1;
+}
+
 void ps2_flush_queued_sprite(int idx) {
     flush_prims();
     extern void *segmentado_a_duplicado_virtual(const void *addr);
@@ -2030,7 +2035,7 @@ void ps2_flush_queued_sprite(int idx) {
         /* Native PS2 GS untextured alpha-blended sprite (bypasses F3DEX/TMEM for UI boxes & fades) */
         memset(&st, 0, sizeof(st));
         st.zbuf = gs_zbuf_value(1);
-        st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+        st.scissor = (s_sp_sc_x1 >= s_sp_sc_x0 && s_sp_sc_y1 >= s_sp_sc_y0) ? GS_SETREG_SCISSOR(s_sp_sc_x0, s_sp_sc_x1, s_sp_sc_y0, s_sp_sc_y1) : GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
         st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
         st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
         st.prim = (1 << 6); /* GS_PRIM_ABE */
@@ -2119,7 +2124,7 @@ void ps2_flush_queued_sprite(int idx) {
                         u32 r8 = ((p >> 11) & 0x1Fu) * 255u / 31u;
                         u32 g8 = ((p >> 6) & 0x1Fu) * 255u / 31u;
                         u32 b8 = ((p >> 1) & 0x1Fu) * 255u / 31u;
-                        u32 a8 = (force_opaque || (p & 1u)) ? 0x80000000u : 0u;
+                        u32 a8 = (force_opaque || (p & 1u) || (p & 0xFFFEu) != 0u) ? 0x80000000u : 0u;
                         dr[x] = r8 | (g8 << 8) | (b8 << 16) | a8;
                     }
                 } else if (q->fmt == 1u) {
@@ -2157,7 +2162,7 @@ void ps2_flush_queued_sprite(int idx) {
 
     memset(&st, 0, sizeof(st));
     st.zbuf = gs_zbuf_value(1);
-    st.scissor = GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
+    st.scissor = (s_sp_sc_x1 >= s_sp_sc_x0 && s_sp_sc_y1 >= s_sp_sc_y0) ? GS_SETREG_SCISSOR(s_sp_sc_x0, s_sp_sc_x1, s_sp_sc_y0, s_sp_sc_y1) : GS_SETREG_SCISSOR(0, GS_WIDTH - 1, 0, GS_HEIGHT - 1);
     st.test = GS_SETREG_TEST(1, 5, 0x01, 0, 0, 0, 1, 1);
     st.alpha = GS_SETREG_ALPHA(0, 1, 0, 1, 0);
     st.tex0 = GS_SETREG_TEX0(tbp, tbw, GS_PSM_CT32, 10, th, 1, q->modulate ? 0u : 1u, 0, 0, 0, 0, 0);

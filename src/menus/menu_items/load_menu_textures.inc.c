@@ -134,7 +134,6 @@ static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_ad
                                              u8 r, u8 g, u8 b, u8 a, int modulate) {
     s32 src_h = lrt - ult;
     int is_fullscreen_bg = (dst_x <= 0 && dst_w >= 320 && dst_h >= 200);
-    if (fmt == 0 && tex_w == 64 && tex_h == 64) fmt = (s8) PS2_UI_FMT_RGBA16_OPAQUE;
     Ps2UiSpace space = (is_fullscreen_bg && !smk64_menu_ws_centered) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
     if (src_h > 64) {
         s32 step = 60, y0;
@@ -377,7 +376,7 @@ Gfx* funcion_80097A14(Gfx* display_list_cabeza_2, s8 parametro1, s32 parametro2,
 Gfx* funcion_80097AE4(Gfx* dl, s8 fmt, s32 x, s32 y, u8* tex_addr, s32 ancho) {
     s32 draw_w = 64 - ancho * 2;
     if (ancho >= 32 || draw_w <= 0) return dl;
-    return emit_ps2_sprite(dl, fmt, tex_addr, 64, 64, 0, 0, 64, 64, x + ancho, y, draw_w, 64);
+    return emit_ps2_sprite(dl, (fmt == 0) ? (s8) PS2_UI_FMT_RGBA16_OPAQUE : fmt, tex_addr, 64, 64, 0, 0, 64, 64, x + ancho, y, draw_w, 64);
 }
 
 Gfx* funcion_80097E58(Gfx* dl, s8 fmt, SIN_USO u32 p2, u32 ult, SIN_USO u32 p4, u32 lrt,
