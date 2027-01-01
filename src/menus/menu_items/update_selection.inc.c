@@ -589,25 +589,21 @@ void funcion_800ACA14(MenuItem* parametro0) {
             }
 
             if ((mando_cinco->boton_pulsado | mando_cinco->palanca_pulsado) & U_JPAD) {
-                if (parametro0->state >= 0xC) {
-                    parametro0->state--;
+                parametro0->state = (parametro0->state >= 0xC) ? (parametro0->state - 1) : 0xD;
                     reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
                     if (parametro0->paramf < 4.2) {
                         parametro0->paramf += 4.0;
                     }
                     parametro0->estado_sub = -1;
                 }
-            }
             if ((mando_cinco->boton_pulsado | mando_cinco->palanca_pulsado) & D_JPAD) {
-                if (parametro0->state < 0xD) {
-                    parametro0->state++;
+                parametro0->state = (parametro0->state < 0xD) ? (parametro0->state + 1) : 0xB;
                     reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
                     if (parametro0->paramf < 4.2) {
                         parametro0->paramf += 4.0;
                     }
                     parametro0->estado_sub = 1;
                 }
-            }
             if (mando_cinco->boton_pulsado & (A_BUTTON | START_BUTTON)) {
                 funcion_8009DFE0(0x0000001E);
                 funcion_800CA330(0x19U);
@@ -661,25 +657,21 @@ void funcion_800ACC50(MenuItem* parametro0) {
         case 13:
             if (es_pantalla_siendo_fundido() == 0) {
                 if ((mando_cinco->boton_pulsado | mando_cinco->palanca_pulsado) & U_JPAD) {
-                    if (parametro0->state >= 0xB) {
-                        parametro0->state--;
+                    parametro0->state = (parametro0->state >= 0xB) ? (parametro0->state - 1) : 0xD;
                         reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
                         if (parametro0->paramf < 4.2) {
                             parametro0->paramf += 4.0;
                         }
                         parametro0->estado_sub = -1;
                     }
-                }
                 if ((mando_cinco->boton_pulsado | mando_cinco->palanca_pulsado) & D_JPAD) {
-                    if (parametro0->state < 0xD) {
-                        parametro0->state++;
+                    parametro0->state = (parametro0->state < 0xD) ? (parametro0->state + 1) : 0xA;
                         reproducir_sonido2(SONIDO_MOVIMIENTO_CURSOR_MENU);
                         if (parametro0->paramf < 4.2) {
                             parametro0->paramf += 4.0;
                         }
                         parametro0->estado_sub = 1;
                     }
-                }
                 if (mando_cinco->boton_pulsado & (START_BUTTON | A_BUTTON)) {
                     funcion_8009DFE0(0x0000001E);
                     reproducir_sonido2(SONIDO_MENU_OK_CLICKED);
