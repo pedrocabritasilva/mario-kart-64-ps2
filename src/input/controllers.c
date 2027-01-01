@@ -272,7 +272,7 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
     dev->raw_buttons = (u16)(0xFFFFu ^ buttons.btns);
     dev->prev_rstick_x = dev->rstick_x;
     dev->prev_rstick_y = dev->rstick_y;
-    dev->x = is_analog ? convert_axis(buttons.ljoy_h) : 0; dev->stick_y = is_analog ? (s8)-convert_axis(buttons.ljoy_v) : 0;
+    dev->stick_x = is_analog ? convert_axis(buttons.ljoy_h) : 0; dev->stick_y = is_analog ? (s8)-convert_axis(buttons.ljoy_v) : 0;
     dev->rstick_x = is_analog ? convert_axis(buttons.rjoy_h) : 0; dev->rstick_y = is_analog ? (s8)-convert_axis(buttons.rjoy_v) : 0;
     build_legacy_n64_pad(dev, out);
     return 1;
