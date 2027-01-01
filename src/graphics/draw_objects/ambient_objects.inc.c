@@ -367,9 +367,30 @@ void renderizar_particulas_copos_objeto(void) {
     gSPTexture(display_list_cabeza++, 1, 1, 0, G_TX_RENDERTILE, G_OFF);
 }
 
+#ifdef TARGET_PS2
+#include "graphics/ps2_ui.h"
+static void ps2_draw_sky_sprite_native(s32 indice_objeto, s16 cx, s16 cy, u8 alpha) {
+    Objeto* obj = &lista_objeto[indice_objeto];
+    s32 tex_w = obj->textura_ancho;
+    s32 tex_h = obj->textura_altura;
+    f32 scale = obj->escalado_tamanio;
+    s32 dst_w = (s32) ((f32) tex_w * scale + 0.5f);
+    s32 dst_h = (s32) ((f32) tex_h * scale + 0.5f);
+    if (dst_w <= 0 || dst_h <= 0 || alpha == 0 || obj->textura_activo == NULL) return;
+    ps2_ui_sprite(obj->textura_activo, NULL, PS2_UI_FMT_I4,
+                  (u32) tex_w, (u32) tex_h, 0, 0, tex_w, tex_h,
+                  (s32) cx - (dst_w >> 1), (s32) cy - (dst_h >> 1), dst_w, dst_h,
+                  0xFF, 0xFF, 0xFF, alpha, 1, PS2_UI_SPACE_CANVAS_4_3);
+}
+#endif
+
 void funcion_800518F8(s32 indice_objeto, s16 parametro1, s16 parametro2) {
     SIN_USO s32 relleno[1];
     if (lista_objeto[indice_objeto].status & 0x10) {
+#ifdef TARGET_PS2
+        ps2_draw_sky_sprite_native(indice_objeto, parametro1, parametro2, 0xFF);
+        return;
+#else
         if (dato_8018D228 != lista_objeto[indice_objeto].desconocido_0D5) {
             dato_8018D228 = lista_objeto[indice_objeto].desconocido_0D5;
             funcion_80044DA0(lista_objeto[indice_objeto].textura_activo, lista_objeto[indice_objeto].textura_ancho,
@@ -378,20 +399,26 @@ void funcion_800518F8(s32 indice_objeto, s16 parametro1, s16 parametro2) {
         funcion_80042330(parametro1, parametro2, 0U, lista_objeto[indice_objeto].escalado_tamanio);
         gSPVertex(display_list_cabeza++, lista_objeto[indice_objeto].vertice, 4, 0);
         gSPDisplayList(display_list_cabeza++, pantalla_rectangulo_comun);
+#endif
     }
 }
 
 void funcion_800519D4(s32 indice_objeto, s16 parametro1, s16 parametro2) {
     if (lista_objeto[indice_objeto].status & 0x10) {
+#ifdef TARGET_PS2
+        ps2_draw_sky_sprite_native(indice_objeto, parametro1, parametro2, lista_objeto[indice_objeto].prim_alpha);
+        return;
+#else
         if (dato_8018D228 != lista_objeto[indice_objeto].desconocido_0D5) {
             dato_8018D228 = lista_objeto[indice_objeto].desconocido_0D5;
             funcion_80044DA0(lista_objeto[indice_objeto].textura_activo, lista_objeto[indice_objeto].textura_ancho,
                           lista_objeto[indice_objeto].textura_altura);
         }
-        funcion_8004B138(0x000000FF, 0x000000FF, 0x000000FF, lista_objeto[indice_objeto].prim_alpha);
+        funcion_38(0x000000FF, 0x000000FF, 0x000000FF, lista_objeto[indice_objeto].prim_alpha);
         funcion_80042330(parametro1, parametro2, 0U, lista_objeto[indice_objeto].escalado_tamanio);
         gSPVertex(display_list_cabeza++, lista_objeto[indice_objeto].vertice, 4, 0);
         gSPDisplayList(display_list_cabeza++, pantalla_rectangulo_comun);
+#endif
     }
 }
 
