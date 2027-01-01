@@ -55,6 +55,7 @@ void input_reset_default_bindings(int player) {
     s_action_bindings[player][ACTION_USE_ITEM]   = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_HORN]       = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_REARVIEW]   = PAD_TRIANGLE;
+    s_action_bindings[player][ACTION_MUSIC_VOLUME]  = PAD_SELECT;
     s_action_bindings[player][ACTION_PAUSE]         = PAD_START;
     s_action_bindings[player][ACTION_CAMERA_VIEW]   = 0;
     s_action_bindings[player][ACTION_CAMERA_RESET]  = 0;
@@ -234,26 +235,27 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
     if (*st == PORT_WAIT_STABLE) {
         if (padGetReqState(port, slot) == PAD_RSTAT_BUSY) return 0;
         if (!ps2_is_pademu_active()) {
+            int cur_id = padInfoMode(port, slot, PAD_MODECURID, 0);
             int modes = padInfoMode(port, slot, PAD_MODETABLE, -1);
-            if (modes == 0 && s_mode_retries[port][slot] < 30) {
+            if (cur_id == 0 && modes == 0 && s_mode_retries[port][slot] < 30) {
                 s_mode_retries[port][slot]++;
                 return 0;
             }
-            if (modes > 0 && padSetMainMode(port, slot, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK) == 1) {
+            if (cur_id != PAD_TYPE_DUALSHOCK && modes > 0 && padSetMainMode(port, slot, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK) == 1) {
                 *st = PORT_WAIT_MODE; s_mode_retries[port][slot] = 0; return 0;
             }
         }
         s_mode_retries[port][slot] = 0;
         prepare_actuators(port, slot); return 0;
     } else if (*st == PORT_WAIT_MODE) {
-        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 60) {
+        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 30) {
             s_mode_retries[port][slot] = 0;
             prepare_actuators(port, slot);
         }
         return 0;
     } else if (*st == PORT_WAIT_ACTUATORS) {
-        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 60) {
-            s_has_actuators[port][slot] = (padGetReqState(port, slot) != PAD_RSTAT_FAILED) ? 1 : 0;
+        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 30) {
+            s_has_actuators[port][slot] = 1;
             s_mode_retries[port][slot] = 0;
             *st = PORT_READY;
         }

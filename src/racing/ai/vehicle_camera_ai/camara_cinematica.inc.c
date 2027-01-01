@@ -779,7 +779,7 @@ void funcion_80019FB4(s32 id_camara) {
     } else {
         dato_801645D0[id_camara] = 0;
     }
-    if (input_action_pressed(id_camara, ACTION_CAMERA_TOGGLE)) {
+    if (input_action_held(id_camara, ACTION_CAMERA_TOGGLE)) {
         dato_801645E8[id_camara] += 1;
     } else {
         dato_801645E8[id_camara] = 0;
