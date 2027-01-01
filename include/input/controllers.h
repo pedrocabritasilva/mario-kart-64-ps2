@@ -12,13 +12,6 @@ typedef enum {
 InputContext input_get_context(void);
 
 typedef enum {
-    INPUT_CONTEXT_GAMEPLAY = 0,
-    INPUT_CONTEXT_MENU     = 1
-} InputContext;
-
-InputContext input_get_context(void);
-
-typedef enum {
     ACTION_ACCELERATE = 0,
     ACTION_BRAKE,
     ACTION_DRIFT,
@@ -47,6 +40,8 @@ typedef struct {
     s8 stick_y;
     s8 rstick_x;
     s8 rstick_y;
+    s8 prev_rstick_x;
+    s8 prev_rstick_y;
 } PS2InputDevice;
 
 void ps2_init_controllers(void);
