@@ -377,10 +377,15 @@ static void ps2_draw_sky_sprite_native(s32 indice_objeto, s16 cx, s16 cy, u8 alp
     s32 dst_w = (s32) ((f32) tex_w * scale + 0.5f);
     s32 dst_h = (s32) ((f32) tex_h * scale + 0.5f);
     if (dst_w <= 0 || dst_h <= 0 || alpha == 0 || obj->textura_activo == NULL) return;
-    ps2_ui_sprite(obj->textura_activo, NULL, PS2_UI_FMT_I4,
-                  (u32) tex_w, (u32) tex_h, 0, 0, tex_w, tex_h,
-                  (s32) cx - (dst_w >> 1), (s32) cy - (dst_h >> 1), dst_w, dst_h,
-                  0xFF, 0xFF, 0xFF, alpha, 1, PS2_UI_SPACE_CANVAS_4_3);
+    int qidx = ps2_ui_sprite(obj->textura_activo, NULL, PS2_UI_FMT_I4,
+                             (u32) tex_w, (u32) tex_h, 0, 0, tex_w, tex_h,
+                             (s32) cx - (dst_w >> 1), (s32) cy - (dst_h >> 1), dst_w, dst_h,
+                             0xFF, 0xFF, 0xFF, alpha, 1, PS2_UI_SPACE_CANVAS_4_3);
+    if (qidx >= 0) {
+        display_list_cabeza->words.w0 = (0xE0u << 24);
+        display_list_cabeza->words.w1 = (u32) qidx;
+        display_list_cabeza++;
+    }
 }
 #endif
 

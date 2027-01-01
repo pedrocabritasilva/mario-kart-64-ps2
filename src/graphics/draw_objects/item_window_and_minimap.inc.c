@@ -553,32 +553,6 @@ void funcion_8004EB38(s32 id_jugador) {
 }
 
 void funcion_8004ED40(s32 parametro0) {
-#ifdef TARGET_PS2
-    extern int mk64_widescreen;
-    extern int smk64_menu_ws_centered;
-    if (mk64_widescreen && !smk64_menu_ws_centered) {
-        extern void ps2_hud_rotate_scale_translate_aspect_mtxf(Mat4 dest, s32 x, s32 y, u16 angulo, f32 escalar, f32 aspect_x);
-        Mat4 matriz;
-
-        ps2_hud_rotate_scale_translate_aspect_mtxf(matriz, h_ud_jugador[parametro0].velocimetro_x,
-                                                   h_ud_jugador[parametro0].velocimetro_y, 0U, 1.0f, 0.75f);
-        convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], matriz);
-        gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_hud[cantidad_hud_matriz++]),
-                  G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        gSPDisplayList(display_list_cabeza++, dato_0D007A40);
-        funcion_8004B414(dato_8018D300, dato_8018D308, dato_8018D310, 0xFF);
-        funcion_80049970(velocimetro_textura_comun, dato_0D0064B0, 64, 96, 64, 48);
-
-        ps2_hud_rotate_scale_translate_aspect_mtxf(matriz, h_ud_jugador[parametro0].velocimetro_x + 18, dato_8018CFF4, dato_8016579E, 1.0f, 0.75f);
-        convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], matriz);
-        gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_hud[cantidad_hud_matriz++]),
-                  G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        gSPDisplayList(display_list_cabeza++, dato_0D007A60);
-        gDPSetCombineLERP(display_list_cabeza++, 1, 0, SHADE, 0, 0, 0, 0, TEXEL0, 1, 0, SHADE, 0, 0, 0, 0, TEXEL0);
-        funcion_80049970(comun_textura_velocimetro_aguja, dato_0D005FF0, 0x40, 0x20, 0x40, 0x20);
-        return;
-    }
-#endif
     funcion_8004A2F4(h_ud_jugador[parametro0].velocimetro_x, h_ud_jugador[parametro0].velocimetro_y, 0U, 1.0f, dato_8018D300, dato_8018D308,
                   dato_8018D310, 0xFF, velocimetro_textura_comun, dato_0D0064B0, 64, 96, 64, 48);
     funcion_8004A258(dato_8018CFEC, dato_8018CFF4, dato_8016579E, 1.0f, comun_textura_velocimetro_aguja, dato_0D005FF0, 0x40, 0x20,
