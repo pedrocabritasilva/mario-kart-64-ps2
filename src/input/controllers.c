@@ -56,9 +56,12 @@ void input_reset_default_bindings(int player) {
     s_action_bindings[player][ACTION_USE_ITEM]   = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_HORN]       = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_REARVIEW]   = PAD_TRIANGLE;
-    s_action_bindings[player][ACTION_PAUSE]        = PAD_START;
-    s_action_bindings[player][ACTION_MENU_CONFIRM] = PAD_CROSS | PAD_START;
-    s_action_bindings[player][ACTION_MENU_CANCEL]  = PAD_CIRCLE;
+    s_action_bindings[player][ACTION_PAUSE]         = PAD_START;
+    s_action_bindings[player][ACTION_CAMERA_VIEW]   = PAD_LEFT;
+    s_action_bindings[player][ACTION_CAMERA_RESET]  = PAD_UP;
+    s_action_bindings[player][ACTION_CAMERA_DETAIL] = PAD_RIGHT;
+    s_action_bindings[player][ACTION_MENU_CONFIRM]  = PAD_CROSS | PAD_START;
+    s_action_bindings[player][ACTION_MENU_CANCEL]   = PAD_CIRCLE;
 }
 
 static void ensure_bindings_init(void) {
@@ -197,12 +200,18 @@ void ps2_init_controllers(void) {
 
 static void prepare_actuators(int port, int slot) {
     static const char align[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
-    s_has_actuators[port][slot] = 1;
+    s_has_actuators[port][slot] = 0;
     s_sent_actuators[port][slot][0] = s_sent_actuators[port][slot][1] = 0;
-    if (!ps2_is_pademu_active() && padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
-        s_connector_state[port][slot] = PORT_WAIT_ACTUATORS;
-        s_mode_retries[port][slot] = 0;
+    if (ps2_is_pademu_active()) {
+        s_connector_state[port][slot] = PORT_READY;
         return;
+    }
+    if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 30) {
+        s_mode_retries[port][slot]++;
+        return;
+    }
+    if (padInfoAct(port, slot, -1, 0) != 0 && padSetActAlign(port, slot, align) == 1) {
+        s_connector_state[port][slot] = PORT_WAIT_ACTUATORS; s_mode_retries[port][slot] = 0; return;
     }
     s_connector_state[port][slot] = PORT_READY;
 }
@@ -226,8 +235,7 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
         return 0;
     } else if (*st == PORT_WAIT_ACTUATORS) {
         if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 120) {
-            s_has_actuators[port][slot] = 1;
-            *st = PORT_READY;
+            s_has_actuators[port][slot] = padGetReqState(port, slot) != PAD_RSTAT_FAILED; *st = PORT_READY;
         }
         return 0;
     }
