@@ -210,11 +210,19 @@ static void prepare_actuators(int port, int slot) {
     static const char align[6] = { 0, 1, 0xff, 0xff, 0xff, 0xff };
     s_has_actuators[port][slot] = 1;
     s_sent_actuators[port][slot][0] = s_sent_actuators[port][slot][1] = 0;
-    if (!ps2_is_pademu_active() && padSetActAlign(port, slot, align) == 1) {
-        s_connector_state[port][slot] = PORT_WAIT_ACTUATORS;
-        s_mode_retries[port][slot] = 0;
-        return;
+    if (!ps2_is_pademu_active()) {
+        if (padInfoAct(port, slot, -1, 0) == 0 && s_mode_retries[port][slot] < 30) {
+            s_mode_retries[port][slot]++;
+            s_connector_state[port][slot] = PORT_WAIT_MODE;
+            return;
+        }
+        if (padSetActAlign(port, slot, align) == 1) {
+            s_connector_state[port][slot] = PORT_WAIT_ACTUATORS;
+            s_mode_retries[port][slot] = 0;
+            return;
+        }
     }
+    s_mode_retries[port][slot] = 0;
     s_connector_state[port][slot] = PORT_READY;
 }
 
