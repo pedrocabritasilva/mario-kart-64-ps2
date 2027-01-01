@@ -569,10 +569,19 @@ static void ws_viewport(void)
    split-screen viewports the edges are 0, 160 and 320, where this matches ws_x. */
 static inline float ws_x_orto(float sx)
 {
+    extern s32 cantidad_hud_matriz;
     if (ws_widen == 1.0f) {
         return sx * gs_scale_x;
     }
-    if (sx - ws_vp_izq <= 0.5f && sx - ws_vp_izq >= -0.5f) {
+    if (cantidad_hud_matriz == 0) {
+        if (sx - ws_vp_izq <= 0.5f && sx - ws_vp_izq >= -0.5f) {
+            return ws_vp_centre - ws_vp_half + (sx - ws_vp_izq) * ws_scale_x;
+        }
+        if (sx - ws_vp_der <= 0.5f && sx - ws_vp_der >= -0.5f) {
+            return ws_vp_centre + ws_vp_half + (sx - ws_vp_der) * ws_scale_x;
+        }
+    }
+    if (0) {
         return ws_vp_centre - ws_vp_half + (sx - ws_vp_izq) * ws_scale_x;
     }
     if (sx - ws_vp_der <= 0.5f && sx - ws_vp_der >= -0.5f) {
