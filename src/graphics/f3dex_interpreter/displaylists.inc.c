@@ -638,3 +638,7 @@ static void interp_feedback(u32 periodo)
 
 /* Ciclos de la sintesis de audio (tareas_rsp.c) */
 extern volatile u32 ps2_audio_tarea_ciclos;
+
+int ps2_interp_scissor_is_fullscreen(void) {
+    return (St.tijera[0] <= 1 && St.tijera[1] <= 1 && St.tijera[2] >= (GS_WIDTH - 1) && St.tijera[3] >= (GS_HEIGHT - 1));
+}
