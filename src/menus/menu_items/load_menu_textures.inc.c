@@ -134,6 +134,7 @@ static inline Gfx* emit_ps2_sprite_modulated(Gfx* dl, s8 fmt, const void* tex_ad
                                              u8 r, u8 g, u8 b, u8 a, int modulate) {
     s32 src_h = lrt - ult;
     int is_fullscreen_bg = (dst_x <= 0 && dst_w >= 320 && dst_h >= 200);
+    if (fmt == 0 && tex_w == 64 && tex_h == 64) fmt = (s8) PS2_UI_FMT_RGBA16_OPAQUE;
     Ps2UiSpace space = (is_fullscreen_bg && !smk64_menu_ws_centered) ? PS2_UI_SPACE_FULLBLEED : PS2_UI_SPACE_CANVAS_4_3;
     if (src_h > 64) {
         s32 step = 60, y0;
