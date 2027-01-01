@@ -467,7 +467,7 @@ void funcion_8005A3C0(void) {
     if ((estado_juego != FINAL) && (estado_juego != SECUENCIA_CREDITOS) && !dato_8018D204) {
         switch (seleccion_cantidad_jugador_1) {
             case 1:
-                if (mando_uno->boton_pulsado & R_CBUTTONS) {
+                if (input_action_pressed(0, ACTION_HUD_TOGGLE)) {
                     if (++dato_801657E4 >= 3) {
                         dato_801657E4 = 0;
                     }
@@ -489,11 +489,11 @@ void funcion_8005A3C0(void) {
                 break;
             case 2:
                 if (seleccion_modo != BATALLA) {
-                    if (mando_uno->boton_pulsado & R_CBUTTONS) {
+                    if (input_action_pressed(0, ACTION_HUD_TOGGLE)) {
                         dato_80165800[0] = (dato_80165800[0] + 1) & 1;
                         b = true;
                     }
-                    if (mando_dos->boton_pulsado & R_CBUTTONS) {
+                    if (input_action_pressed(1, ACTION_HUD_TOGGLE)) {
                         dato_80165800[1] = (dato_80165800[1] + 1) & 1;
                         b = true;
                     }
@@ -508,8 +508,8 @@ void funcion_8005A3C0(void) {
                 }
                 break;
             case 3:
-                if ((mando_uno->boton_pulsado & R_CBUTTONS) || (mando_dos->boton_pulsado & R_CBUTTONS) ||
-                    (mando_tres->boton_pulsado & R_CBUTTONS)) {
+                if (input_action_pressed(0, ACTION_HUD_TOGGLE) || input_action_pressed(1, ACTION_HUD_TOGGLE) ||
+                    input_action_pressed(2, ACTION_HUD_TOGGLE)) {
                     if (seleccion_modo != BATALLA) {
                         dato_801657F0 = (dato_801657F0 + 1) & 1;
                     }
@@ -518,8 +518,8 @@ void funcion_8005A3C0(void) {
                 }
                 break;
             case 4:
-                if ((mando_uno->boton_pulsado & R_CBUTTONS) || (mando_dos->boton_pulsado & R_CBUTTONS) ||
-                    (mando_tres->boton_pulsado & R_CBUTTONS) || (mando_cuatro->boton_pulsado & R_CBUTTONS)) {
+                if (input_action_pressed(0, ACTION_HUD_TOGGLE) || input_action_pressed(1, ACTION_HUD_TOGGLE) ||
+                    input_action_pressed(2, ACTION_HUD_TOGGLE) || input_action_pressed(3, ACTION_HUD_TOGGLE)) {
                     dato_801657E4 = (dato_801657E4 + 1) & 1;
                     dato_801657F8 = (dato_801657F8 + 1) & 1;
                     dato_80165800[0] = (dato_80165800[0] + 1) & 1;
