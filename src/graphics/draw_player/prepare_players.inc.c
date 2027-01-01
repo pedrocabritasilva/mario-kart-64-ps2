@@ -252,7 +252,7 @@ void renderizar_particula_kart_en_pantalla_uno_textura_kart_carga_y(void) {
     renderizar_particula_kart_en_pantalla_uno(jugador_dos, JUGADOR_DOS, JUGADOR_UNO);
     renderizar_particula_kart_en_pantalla_uno(jugador_tres, JUGADOR_TRES, JUGADOR_UNO);
     renderizar_particula_kart_en_pantalla_uno(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_UNO);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         renderizar_particula_kart_en_pantalla_uno(jugador_cinco, JUGADOR_CINCO, JUGADOR_UNO);
         renderizar_particula_kart_en_pantalla_uno(jugador_seis, JUGADOR_SEIS, JUGADOR_UNO);
         renderizar_particula_kart_en_pantalla_uno(jugador_siete, JUGADOR_SIETE, JUGADOR_UNO);
@@ -277,7 +277,7 @@ void renderizar_particula_kart_en_pantalla_dos_textura_kart_carga_y(void) {
     renderizar_particula_kart_en_pantalla_dos(jugador_dos, JUGADOR_DOS, JUGADOR_DOS);
     renderizar_particula_kart_en_pantalla_dos(jugador_tres, JUGADOR_TRES, JUGADOR_DOS);
     renderizar_particula_kart_en_pantalla_dos(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_DOS);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         renderizar_particula_kart_en_pantalla_dos(jugador_cinco, JUGADOR_CINCO, JUGADOR_DOS);
         renderizar_particula_kart_en_pantalla_dos(jugador_seis, JUGADOR_SEIS, JUGADOR_DOS);
         renderizar_particula_kart_en_pantalla_dos(jugador_siete, JUGADOR_SIETE, JUGADOR_DOS);
@@ -347,7 +347,7 @@ void renderizar_jugadores_en_pantalla_uno(void) {
     renderizar_jugador_inicializacion(jugador_dos, camara1, JUGADOR_DOS, JUGADOR_UNO);
     renderizar_jugador_inicializacion(jugador_tres, camara1, JUGADOR_TRES, JUGADOR_UNO);
     renderizar_jugador_inicializacion(jugador_cuatro, camara1, JUGADOR_CUATRO, JUGADOR_UNO);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         renderizar_jugador_inicializacion(jugador_cinco, camara1, JUGADOR_CINCO, JUGADOR_UNO);
         renderizar_jugador_inicializacion(jugador_seis, camara1, JUGADOR_SEIS, JUGADOR_UNO);
         renderizar_jugador_inicializacion(jugador_siete, camara1, JUGADOR_SIETE, JUGADOR_UNO);
@@ -357,7 +357,7 @@ void renderizar_jugadores_en_pantalla_uno(void) {
     intentar_jugador_renderizado(jugador_dos, JUGADOR_DOS, JUGADOR_UNO);
     intentar_jugador_renderizado(jugador_tres, JUGADOR_TRES, JUGADOR_UNO);
     intentar_jugador_renderizado(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_UNO);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         intentar_jugador_renderizado(jugador_cinco, JUGADOR_CINCO, JUGADOR_UNO);
         intentar_jugador_renderizado(jugador_seis, JUGADOR_SEIS, JUGADOR_UNO);
         intentar_jugador_renderizado(jugador_siete, JUGADOR_SIETE, JUGADOR_UNO);
@@ -370,7 +370,7 @@ void renderizar_jugadores_en_pantalla_uno(void) {
         renderizar_particula_kart_en_pantalla_uno(jugador_dos, JUGADOR_DOS, JUGADOR_UNO);
         renderizar_particula_kart_en_pantalla_uno(jugador_tres, JUGADOR_TRES, JUGADOR_UNO);
         renderizar_particula_kart_en_pantalla_uno(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_UNO);
-        if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+        if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
             renderizar_particula_kart_en_pantalla_uno(jugador_cinco, JUGADOR_CINCO, JUGADOR_UNO);
             renderizar_particula_kart_en_pantalla_uno(jugador_seis, JUGADOR_SEIS, JUGADOR_UNO);
             renderizar_particula_kart_en_pantalla_uno(jugador_siete, JUGADOR_SIETE, JUGADOR_UNO);
@@ -466,7 +466,7 @@ void renderizar_jugadores_en_pantalla_dos(void) {
     renderizar_jugador_inicializacion(jugador_dos, camara2, JUGADOR_DOS, JUGADOR_DOS);
     renderizar_jugador_inicializacion(jugador_tres, camara2, JUGADOR_TRES, JUGADOR_DOS);
     renderizar_jugador_inicializacion(jugador_cuatro, camara2, JUGADOR_CUATRO, JUGADOR_DOS);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         renderizar_jugador_inicializacion(jugador_cinco, camara2, JUGADOR_CINCO, JUGADOR_DOS);
         renderizar_jugador_inicializacion(jugador_seis, camara2, JUGADOR_SEIS, JUGADOR_DOS);
         renderizar_jugador_inicializacion(jugador_siete, camara2, JUGADOR_SIETE, JUGADOR_DOS);
@@ -476,7 +476,7 @@ void renderizar_jugadores_en_pantalla_dos(void) {
     intentar_jugador_renderizado(jugador_dos, JUGADOR_DOS, JUGADOR_DOS);
     intentar_jugador_renderizado(jugador_tres, JUGADOR_TRES, JUGADOR_DOS);
     intentar_jugador_renderizado(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_DOS);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         intentar_jugador_renderizado(jugador_cinco, JUGADOR_CINCO, JUGADOR_DOS);
         intentar_jugador_renderizado(jugador_seis, JUGADOR_SEIS, JUGADOR_DOS);
         intentar_jugador_renderizado(jugador_siete, JUGADOR_SIETE, JUGADOR_DOS);
@@ -489,7 +489,7 @@ void renderizar_jugadores_en_pantalla_dos(void) {
         renderizar_particula_kart_en_pantalla_dos(jugador_dos, JUGADOR_DOS, JUGADOR_DOS);
         renderizar_particula_kart_en_pantalla_dos(jugador_tres, JUGADOR_TRES, JUGADOR_DOS);
         renderizar_particula_kart_en_pantalla_dos(jugador_cuatro, JUGADOR_CUATRO, JUGADOR_DOS);
-        if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+        if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
             renderizar_particula_kart_en_pantalla_dos(jugador_cinco, JUGADOR_CINCO, JUGADOR_DOS);
             renderizar_particula_kart_en_pantalla_dos(jugador_seis, JUGADOR_SEIS, JUGADOR_DOS);
             renderizar_particula_kart_en_pantalla_dos(jugador_siete, JUGADOR_SIETE, JUGADOR_DOS);
@@ -546,7 +546,7 @@ void funcion_80021B0C(void) {
     funcion_8006E7CC(jugador_dos, 1, 0);
     funcion_8006E7CC(jugador_tres, 2, 0);
     funcion_8006E7CC(jugador_cuatro, 3, 0);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         funcion_8006E7CC(jugador_cinco, 4, 0);
         funcion_8006E7CC(jugador_seis, 5, 0);
         funcion_8006E7CC(jugador_siete, 6, 0);
@@ -573,7 +573,7 @@ void funcion_80021C78(void) {
     funcion_8006E848(jugador_dos, 1, 1);
     funcion_8006E848(jugador_tres, 2, 1);
     funcion_8006E848(jugador_cuatro, 3, 1);
-    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
+    if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA || dato_8015F890 != 0) {
         funcion_8006E848(jugador_cinco, 4, 1);
         funcion_8006E848(jugador_seis, 5, 1);
         funcion_8006E848(jugador_siete, 6, 1);
