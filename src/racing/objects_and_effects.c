@@ -1,3 +1,4 @@
+#include "input/controllers.h"
 #include "system/ps2_enhancements.h"
 #include <ultra64.h>
 #include <game/macros.h>
