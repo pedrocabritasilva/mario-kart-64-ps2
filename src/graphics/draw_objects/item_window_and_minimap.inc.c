@@ -569,7 +569,7 @@ void funcion_8004ED40(s32 parametro0) {
         funcion_8004B414(dato_8018D300, dato_8018D308, dato_8018D310, 0xFF);
         funcion_80049970(velocimetro_textura_comun, dato_0D0064B0, 64, 96, 64, 48);
 
-        ps2_hud_rotate_scale_translate_aspect_mtxf(matriz, dato_8018CFEC, dato_8018CFF4, dato_8016579E, 1.0f, 0.75f);
+        ps2_hud_rotate_scale_translate_aspect_mtxf(matriz, h_ud_jugador[parametro0].velocimetro_x + 18, dato_8018CFF4, dato_8016579E, 1.0f, 0.75f);
         convertir_a_matriz_punto_fijo(&gfx_pool->mtx_hud[cantidad_hud_matriz], matriz);
         gSPMatrix(display_list_cabeza++, VIRTUAL_A_FISICO(&gfx_pool->mtx_hud[cantidad_hud_matriz++]),
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
