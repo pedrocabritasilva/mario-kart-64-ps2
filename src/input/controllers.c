@@ -251,7 +251,7 @@ static int poll_connector(int port, int slot, PS2InputDevice *dev, OSContPad *ou
         s_mode_retries[port][slot] = 0;
         prepare_actuators(port, slot); return 0;
     } else if (*st == PORT_WAIT_MODE) {
-        if (padGetReqState(port, slot) != PAD_RSTAT_BUSY || ++s_mode_retries[port][slot] > 30) {
+        if ((padGetReqState(port, slot) != PAD_RSTAT_BUSY && status == PAD_STATE_STABLE) || ++s_mode_retries[port][slot] > 45) {
             s_mode_retries[port][slot] = 0;
             prepare_actuators(port, slot);
         }

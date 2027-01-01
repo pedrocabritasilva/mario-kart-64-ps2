@@ -803,7 +803,7 @@ void funcion_8028F970(void) {
         }
 
         if (modo_pantalla_activo != PANTALLA_DIVIDIDA_MODO_3J_4J_PANTALLA) {
-            if (input_action_pressed(i, ACTION_HUD_TOGGLE)) {
+            if (input_action_pressed(i, ACTION_MUSIC_VOLUME)) {
 
                 dato_800DC5A8++;
                 if (dato_800DC5A8 >= 3) {
