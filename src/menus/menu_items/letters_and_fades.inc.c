@@ -344,9 +344,14 @@ void funcion_8009CE64(s32 parametro0) {
                                 funcion_802903B0();
                                 dato_8016556E = 1;
                                 break;
-                            case 12:
-                                funcion_80290388();
+                            case 12: {
+                                extern void funcion_8028E3A0(void);
+                                es_en_abandonar_a_transicion_menu = 1;
+                                abandonar_a_contador_transicion_menu = 5;
+                                estado_carrera = RESULTADOS_CUADRANTE_CARRERA;
+                                funcion_8028E3A0();
                                 break;
+                            }
                             default:
                             case 13:
                                 funcion_80290338();
