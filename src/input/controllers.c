@@ -170,7 +170,6 @@ static void build_legacy_n64_pad(const PS2InputDevice *dev, OSContPad *out) {
     if (b & PAD_LEFT)  n |= L_JPAD;
     if (b & PAD_RIGHT) n |= R_JPAD;
     if (dev->is_analog) {
-        if (dev->rstick_x < -40) n |= L_TRIG;
         if (dev->rstick_x >  40) n |= R_CBUTTONS;
         if (dev->rstick_y < -40 || dev->rstick_y > 40) n |= U_CBUTTONS;
     }
