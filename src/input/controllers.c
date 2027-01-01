@@ -55,7 +55,7 @@ void input_reset_default_bindings(int player) {
     s_action_bindings[player][ACTION_USE_ITEM]   = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_HORN]       = PAD_L1 | PAD_L2 | PAD_R2 | PAD_CIRCLE;
     s_action_bindings[player][ACTION_REARVIEW]   = PAD_TRIANGLE;
-    s_action_bindings[player][ACTION_MUSIC_VOLUME]  = PAD_SELECT;
+    s_action_bindings[player][ACTION_MUSIC_VOLUME]  = 0;
     s_action_bindings[player][ACTION_PAUSE]         = PAD_START;
     s_action_bindings[player][ACTION_CAMERA_VIEW]   = 0;
     s_action_bindings[player][ACTION_CAMERA_RESET]  = 0;
@@ -110,7 +110,8 @@ static inline int input_action_allowed_in_context(GameInputAction action, InputC
 
 static int action_raw_active(const PS2InputDevice *d, u16 raw, s8 rx, s8 ry, GameInputAction action) {
     if (action == ACTION_CAMERA_TOGGLE) return (ry < -40) || (ry > 40);
-    if (action == ACTION_HUD_TOGGLE) return (rx < -40) || (rx > 40);
+    if (action == ACTION_HUD_TOGGLE) return (rx > 40);
+    if (action == ACTION_MUSIC_VOLUME) return (rx < -40);
     return (raw & action_button_mask((int)(d - s_devices), action)) != 0;
 }
 
