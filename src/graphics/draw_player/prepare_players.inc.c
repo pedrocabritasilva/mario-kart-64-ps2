@@ -112,7 +112,7 @@ u16 comprobar_colision_camara_jugador(Jugador* jugador, Camara* camara, f32 para
         /* PERF NOTE (Variable LOD = Off): 2.2x N64 frustum depth keeps distant racers visible on straightaways
            without rendering full-detail karts across the entire map; raise toward 3.0f if any pop-in is noticed. */
         if (ps2_misc_disable_lod) {
-            parametro2 *= 2.2f;
+            parametro2 *= 4.0f;
         }
     }
 #endif
