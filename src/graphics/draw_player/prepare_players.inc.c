@@ -107,7 +107,7 @@ u16 comprobar_colision_camara_jugador(Jugador* jugador, Camara* camara, f32 para
         extern int ps2_misc_disable_lod;
         if (mk64_widescreen) {
             s32 widened = ((s32) variable_v0 * 4) / 3;
-            variable_v0 = (widened > 0x7FFF) ? 0x7FFF : (s16) widened;
+            variable_v0 = (widened > 0x3E00) ? 0x3E00 : (s16) widened;
         }
         /* PERF NOTE (Variable LOD = Off): 2.2x N64 frustum depth keeps distant racers visible on straightaways
            without rendering full-detail karts across the entire map; raise toward 3.0f if any pop-in is noticed. */
