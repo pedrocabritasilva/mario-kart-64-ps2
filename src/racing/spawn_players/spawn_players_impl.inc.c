@@ -337,6 +337,24 @@ void aparecer_jugador(Jugador* jugador, s8 indice_jugador, f32 renglon_inicial, 
 }
 
 void funcion_80039AE4(void) {
+#ifdef TARGET_PS2
+    /* PS2 Global Parity: promote full 1P kart draw, detail LOD, particle, and shadow distances
+       across 1P, 2P, 3P, 4P, and Battle modes instead of N64 splitscreen downgrades. */
+    if ((estado_juego == FINAL) || (seleccion_modo == BATALLA)) {
+        dato_80165578 = 0x898; dato_8016557A = 0;
+        dato_8016557C = 0x384; dato_8016557E = 0;
+        dato_80165574 = 0x384; dato_80165576 = 0;
+        dato_80165570 = 0x35C; dato_80165572 = 0;
+        dato_80165580 = 0x1F4; dato_80165582 = 0;
+    } else {
+        dato_80165578 = 0x4B0; dato_8016557A = -0xA;
+        dato_8016557C = 0x384; dato_8016557E = 0x32;
+        dato_80165574 = 0x1F4; dato_80165576 = 0;
+        dato_80165570 = 0x15E; dato_80165572 = 0;
+        dato_80165580 = 0xFA;  dato_80165582 = 0;
+    }
+    return;
+#endif
     switch (modo_pantalla_activo) {
         case MODO_PANTALLA_1P:
             if (estado_juego == FINAL) {
