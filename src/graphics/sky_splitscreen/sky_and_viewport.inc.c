@@ -51,8 +51,8 @@ static Vtx cielo_p4[] = {
 #ifdef TARGET_PS2
 s32 ps2_active_vp_x = 0;
 s32 ps2_active_vp_y = 0;
-s32 ps2_active_vp_w = 320;
-s32 ps2_active_vp_h = 240;
+s32 ps2_active_vp_w = ANCHO_PANTALLA;
+s32 ps2_active_vp_h = ALTURA_PANTALLA;
 #endif
 
 void funcion_802A3730(struct desconocido_struct_800DC5EC* parametro0) {
@@ -83,8 +83,6 @@ void funcion_802A3730(struct desconocido_struct_800DC5EC* parametro0) {
     inicio_x_pantalla /= 4;
     inicio_y_pantalla /= 4;
 
-    ulx = (inicio_x_pantalla < 0) ? 0 : inicio_x_pantalla;
-    uly = (inicio_y_pantalla < 0) ? 0 : inicio_y_pantalla;
     lrx = inicio_x_pantalla + ancho_pantalla;
     if (lrx > ANCHO_PANTALLA) {
         lrx = ANCHO_PANTALLA;
@@ -94,11 +92,17 @@ void funcion_802A3730(struct desconocido_struct_800DC5EC* parametro0) {
     if (lry > ALTURA_PANTALLA) {
         lry = ALTURA_PANTALLA;
     }
+    ulx = 0;
+    uly = 0;
 #ifdef TARGET_PS2
-    ps2_active_vp_x = ulx;
-    ps2_active_vp_y = uly;
-    ps2_active_vp_w = (lrx > ulx) ? (lrx - ulx) : 320;
-    ps2_active_vp_h = (lry > uly) ? (lry - uly) : 240;
+    {
+        s32 vp_left = inicio_x_pantalla - (ancho_pantalla / 2);
+        s32 vp_top  = inicio_y_pantalla - (altura_pantalla / 2);
+        ps2_active_vp_x = (vp_left < 0) ? 0 : vp_left;
+        ps2_active_vp_y = (vp_top  < 0) ? 0 : vp_top;
+        ps2_active_vp_w = (ancho_pantalla  > 0) ? ancho_pantalla  : ANCHO_PANTALLA;
+        ps2_active_vp_h = (altura_pantalla > 0) ? altura_pantalla : ALTURA_PANTALLA;
+    }
 #endif
 
     gDPSetScissor(display_list_cabeza++, G_SC_NON_INTERLACE, ulx, uly, lrx, lry);
