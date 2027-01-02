@@ -35,7 +35,7 @@ static void draw_balloon_billboard_ci8(const Mat4 mtx, s32 color_idx) {
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     gSPVertex(display_list_cabeza++, plano_vertice_globo_1, 4, 0);
     gSPDisplayList(display_list_cabeza++, renderizar_simple_cuadrado_comun);
-    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4C0 - 0x40, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
+    gDPLoadTextureBlock(display_list_cabeza++, dato_8018D4C0, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                         G_TX_NOLOD);
     gSPVertex(display_list_cabeza++, plano_vertice_globo_2, 4, 0);
