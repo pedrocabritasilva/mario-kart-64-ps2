@@ -370,20 +370,24 @@ void renderizar_particulas_copos_objeto(void) {
 #ifdef TARGET_PS2
 #include "graphics/ps2_ui.h"
 static int ps2_try_draw_sky_sprite_native(s32 indice_objeto, s16 cx, s16 cy, u8 alpha) {
-    extern s32 modo_pantalla_activo;
+    extern s32 ps2_active_vp_x, ps2_active_vp_y, ps2_active_vp_w, ps2_active_vp_h;
     Objeto* obj;
-    s32 tex_w, tex_h, dst_w, dst_h, qidx;
-    f32 scale;
+    s32 tex_w, tex_h, dst_w, dst_h, mapped_cx, mapped_cy, qidx;
+    f32 scale, sx_ratio, sy_ratio;
     obj = &lista_objeto[indice_objeto];
     tex_w = obj->textura_ancho;
     tex_h = obj->textura_altura;
     scale = obj->escalado_tamanio;
-    dst_w = (s32) ((f32) tex_w * scale + 0.5f);
-    dst_h = (s32) ((f32) tex_h * scale + 0.5f);
+    sx_ratio = (f32) ps2_active_vp_w / 320.0f;
+    sy_ratio = (f32) ps2_active_vp_h / 240.0f;
+    dst_w = (s32) ((f32) tex_w * scale * sx_ratio + 0.5f);
+    dst_h = (s32) ((f32) tex_h * scale * sy_ratio + 0.5f);
     if (dst_w <= 0 || dst_h <= 0 || alpha == 0 || obj->textura_activo == NULL) return 1;
+    mapped_cx = ps2_active_vp_x + (s32) ((f32) cx * sx_ratio + 0.5f);
+    mapped_cy = ps2_active_vp_y + (s32) ((f32) cy * sy_ratio + 0.5f);
     qidx = ps2_ui_sprite(obj->textura_activo, NULL, PS2_UI_FMT_I4,
                          (u32) tex_w, (u32) tex_h, 0, 0, tex_w, tex_h,
-                         (s32) cx - (dst_w >> 1), (s32) cy - (dst_h >> 1), dst_w, dst_h,
+                         mapped_cx - (dst_w >> 1), mapped_cy - (dst_h >> 1), dst_w, dst_h,
                          0xFF, 0xFF, 0xFF, alpha, 1, PS2_UI_SPACE_CANVAS_4_3);
     if (qidx >= 0) {
         display_list_cabeza->words.w0 = (0xE0u << 24);

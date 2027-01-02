@@ -55,6 +55,13 @@ s32 ps2_active_vp_w = 320;
 s32 ps2_active_vp_h = 240;
 #endif
 
+#ifdef TARGET_PS2
+s32 ps2_active_vp_x = 0;
+s32 ps2_active_vp_y = 0;
+s32 ps2_active_vp_w = 320;
+s32 ps2_active_vp_h = 240;
+#endif
+
 void funcion_802A3730(struct desconocido_struct_800DC5EC* parametro0) {
     s32 ulx;
     s32 uly;
