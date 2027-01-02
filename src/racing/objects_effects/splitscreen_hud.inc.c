@@ -467,9 +467,11 @@ void funcion_8005A3C0(void) {
     if ((estado_juego != FINAL) && (estado_juego != SECUENCIA_CREDITOS) && !dato_8018D204) {
         switch (seleccion_cantidad_jugador_1) {
             case 1:
-                if (input_action_pressed(0, ACTION_HUD_TOGGLE)) {
-                    if (++dato_801657E4 >= 3) {
-                        dato_801657E4 = 0;
+                if (input_action_pressed(0, ACTION_HUD_TOGGLE) || input_action_pressed(0, ACTION_HUD_PREV)) {
+                    if (input_action_pressed(0, ACTION_HUD_TOGGLE)) {
+                        if (++dato_801657E4 >= 3) dato_801657E4 = 0;
+                    } else {
+                        if (--dato_801657E4 < 0) dato_801657E4 = 2;
                     }
                     if (dato_801657E4 == 2) {
                         dato_801657E8 = false;
@@ -489,11 +491,11 @@ void funcion_8005A3C0(void) {
                 break;
             case 2:
                 if (seleccion_modo != BATALLA) {
-                    if (input_action_pressed(0, ACTION_HUD_TOGGLE)) {
+                    if (input_action_pressed(0, ACTION_HUD_TOGGLE) || input_action_pressed(0, ACTION_HUD_PREV)) {
                         dato_80165800[0] = (dato_80165800[0] + 1) & 1;
                         b = true;
                     }
-                    if (input_action_pressed(1, ACTION_HUD_TOGGLE)) {
+                    if (input_action_pressed(1, ACTION_HUD_TOGGLE) || input_action_pressed(1, ACTION_HUD_PREV)) {
                         dato_80165800[1] = (dato_80165800[1] + 1) & 1;
                         b = true;
                     }

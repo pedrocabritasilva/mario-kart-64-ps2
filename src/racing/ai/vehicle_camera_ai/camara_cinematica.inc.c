@@ -688,6 +688,18 @@ void funcion_80019B50(s32 indice_camara, u16 parametro1) {
 }
 
 void funcion_80019C50(s32 indice_jugador) {
+#ifdef TARGET_PS2
+    if (input_action_pressed(indice_jugador, ACTION_CAMERA_ZOOM_OUT) && dato_80164678[indice_jugador] == 0) {
+        dato_80164678[indice_jugador] = 1;
+        funcion_800C9060(indice_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x90, 0x4F));
+        dato_80164670[indice_jugador] = 1;
+    } else if (input_action_pressed(indice_jugador, ACTION_CAMERA_ZOOM_IN) && dato_80164678[indice_jugador] != 0) {
+        dato_80164678[indice_jugador] = 0;
+        funcion_800C9060(indice_jugador, SONIDO_CARGA_PARAMETRO(0x19, 0x00, 0x90, 0x50));
+        dato_80164670[indice_jugador] = 0;
+    }
+    return;
+#endif
     switch (dato_80164678[indice_jugador]) {
         case 0:
             if (dato_80164608[indice_jugador] == 1) {
