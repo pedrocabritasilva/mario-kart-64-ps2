@@ -7,6 +7,9 @@
 #include "system/main.h"
 #include "racing/race_setup.h"
 #include "input/rumble.h"
+int ps2_misc_rumble_strength = 0;
+static int s_boot_vroom_frames = 0;
+static u8 s_boost_ticks[MAXCONTROLLERS], s_boost_sm[MAXCONTROLLERS], s_boost_lg[MAXCONTROLLERS];
 
 /* Un golpe de vibracion: al activarse alguno de los efectos, los motores se encienden unos frames. */
 typedef struct {
@@ -120,7 +123,13 @@ void ps2_update_rumble(u8 small[MAXCONTROLLERS], u8 large[MAXCONTROLLERS])
     if (s_test_rumble_frames > 0) {
         s_test_rumble_frames--;
         small[0] = 1;
-        large[0] = 200;
+        large[0] = ps2_misc_rumble_strength ? 255 : 200;
+        return;
+    }
+    if (s_boot_vroom_frames > 0) {
+        int e = 75 - s_boot_vroom_frames--;
+        small[0] = (e < 12 || e > 52) ? 1 : 0;
+        large[0] = (e < 45) ? (u8)(110 + e * 3) : (u8)(245 - (e - 45) * 6);
         return;
     }
 
